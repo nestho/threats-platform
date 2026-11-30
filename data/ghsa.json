@@ -1,11 +1,219 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-30T11:57:07Z",
+  "updated_at": "2026-11-30T21:11:58Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-p7cw-whjw-crcm",
+      "title": "NukeViet CMS: Stored XSS via internal marker injection in iframe srcdoc sanitization",
+      "published": "2026-11-30T21:09:47Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nA stored cross-site scripting (XSS) vulnerability exists in the HTML sanitizer of `NukeViet\\Core\\Request` (`filterTags()` and `filterAttr()`).\n\nWhen an attribute contains HTML content (the `srcdoc` attribute of `<iframe>`), the sanitizer decodes its value and filters it again with `filte",
+      "link": "https://github.com/advisories/GHSA-p7cw-whjw-crcm"
+    },
+    {
+      "id": "GHSA-2cvj-x8hg-6wcq",
+      "title": "NukeViet CMS: Remote Code Execution via image-upload bypass chain (PHP short-tag detection bypass + double-extension filename)",
+      "published": "2026-11-30T21:05:01Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nThis is a Remote Code Execution (RCE) vulnerability (`CWE-434`) reachable through NukeViet's file-upload pipeline (`NukeViet\\Files\\Upload::save_file()`).\nThe pipeline is used by the admin uploader and by user-facing endpoints: avatar, banner, and comment attachments (when enabled).\n\nAn a",
+      "link": "https://github.com/advisories/GHSA-2cvj-x8hg-6wcq"
+    },
+    {
+      "id": "GHSA-cp55-wmv6-wxpp",
+      "title": "NukeViet CMS: Stored XSS via internal DTD entities in SVG uploads",
+      "published": "2026-11-30T21:03:40Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nThis is a **stored cross-site scripting (XSS)** vulnerability. An uploaded SVG can carry a `<script>` element hidden inside an internal DTD entity; the server-side sanitizer never sees it, stores the file byte-for-byte, and serves it as `image/svg+xml`, so the script executes in the site",
+      "link": "https://github.com/advisories/GHSA-cp55-wmv6-wxpp"
+    },
+    {
+      "id": "GHSA-rfq9-vxwf-vmg8",
+      "title": "TastyIgniter: Unrestricted outbound URL fetch in Media::addFromUrl() is a latent SSRF gadget",
+      "published": "2026-11-30T20:57:01Z",
+      "ecosystem": "composer",
+      "summary": "### Summary\nThe framework-level media-attachment helper `Media::addFromUrl()` performs an outbound HTTP GET against a caller-supplied URL with no host/scheme validation — no protection against loopback, link-local/cloud-metadata, or private-network targets. No shipped feature in the current codebase",
+      "link": "https://github.com/advisories/GHSA-rfq9-vxwf-vmg8"
+    },
+    {
+      "id": "GHSA-46f8-hgf3-9p6m",
+      "title": "TastyIgniter: Password reset code comparison is not constant-time (timing side-channel)",
+      "published": "2026-11-30T20:55:51Z",
+      "ecosystem": "composer",
+      "summary": "### Summary\nThe password-reset code verification compares the submitted code to the stored value using PHP's `!=` operator instead of a constant-time comparison function, creating a theoretical timing side-channel on a security-sensitive token comparison.\n\n### Details\n`checkResetPasswordCode()` (`sr",
+      "link": "https://github.com/advisories/GHSA-46f8-hgf3-9p6m"
+    },
+    {
+      "id": "GHSA-w5x6-r6v9-m8mg",
+      "title": "TastyIgniter: Password-reset request endpoint leaks account existence via response-time side channel",
+      "published": "2026-11-30T20:50:44Z",
+      "ecosystem": "composer",
+      "summary": "### Summary\nWhile the \"forgot password\" endpoint returns an identical response body regardless of whether an account exists, it performs measurably more work (a database write plus sending an email) on the \"account exists\" path than on the \"no such account\" path, allowing account enumeration via res",
+      "link": "https://github.com/advisories/GHSA-w5x6-r6v9-m8mg"
+    },
+    {
+      "id": "GHSA-whc7-2g23-hfwj",
+      "title": "TastyIgniter: Mollie payment confirmation does not verify payment-to-order binding or amount, allowing order status forgery",
+      "published": "2026-11-30T20:48:51Z",
+      "ecosystem": "composer",
+      "summary": "### Summary\nThe Mollie payment gateway's server-to-server payment confirmation endpoint marks an order as paid based solely on whether a Mollie payment ID is \"paid,\" without verifying that the payment actually belongs to that order or that its amount matches the order total. This allows a customer t",
+      "link": "https://github.com/advisories/GHSA-whc7-2g23-hfwj"
+    },
+    {
+      "id": "GHSA-mf4q-589h-8gwx",
+      "title": "PowerShell MCP: WinRM credentials exposed in spawned PowerShell command line",
+      "published": "2026-11-30T20:47:44Z",
+      "ecosystem": "npm",
+      "summary": "The winrm_exec tool constructed a PowerShell script containing the caller-supplied WinRM username and plaintext password, then passed that full script as the literal value of the PowerShell -Command process argument. Local users, privileged monitoring agents, process-creation audit logs, EDR, or SIE",
+      "link": "https://github.com/advisories/GHSA-mf4q-589h-8gwx"
+    },
+    {
+      "id": "GHSA-f8rf-rcrx-h6r9",
+      "title": "Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix",
+      "published": "2026-11-30T20:39:44Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nThe fix for CVE-2026-77359/CVE-2026-77318 (GHSA-9x8x-crjq-g64h) added a middleware that checks whether `request.url.hostname` is `localhost`/`127.0.0.1`/`::1` before allowing access to the `/api/connect`, `/api/stop`, and `/api/healthz` management routes. That check reads Starlette's par",
+      "link": "https://github.com/advisories/GHSA-f8rf-rcrx-h6r9"
+    },
+    {
+      "id": "GHSA-7pv3-g7fw-7xhq",
+      "title": "NukeViet CMS: Unauthenticated Stored XSS in the Contact Module via HTML Sanitizer Bypass",
+      "published": "2026-11-30T20:37:39Z",
+      "ecosystem": "composer",
+      "summary": "## Summary\n\nAn unauthenticated stored Cross-Site Scripting (XSS) vulnerability exists in the **Contact** module of NukeViet CMS. An anonymous visitor can submit crafted HTML through the message content (`fcon`) field. The payload survives the server-side HTML sanitizer and is later rendered in the a",
+      "link": "https://github.com/advisories/GHSA-7pv3-g7fw-7xhq"
+    },
+    {
+      "id": "GHSA-662q-v5rm-78gm",
+      "title": "NukeViet CMS: Unauthenticated Stored XSS in the Contact Module",
+      "published": "2026-11-30T20:33:42Z",
+      "ecosystem": "composer",
+      "summary": "### Summary\nA stored-XSS vulnerability in the Contact module allows any unauthenticated user to inject malicious Javascript.\n\n### Details\nNukeViet's central input filter (`NukeViet\\Core\\Request::filterTags`), applied to virtually all `POST` data, is a denylist HTML sanitizer. Its most important rule",
+      "link": "https://github.com/advisories/GHSA-662q-v5rm-78gm"
+    },
+    {
+      "id": "GHSA-hjxg-4v29-j33c",
+      "title": "NukeViet CMS: Remote Code Execution via unrestricted custom field validation callback in the `users` module",
+      "published": "2026-11-30T20:32:58Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\n_What kind of vulnerability is it? Who is impacted?_\n\nThe `users` module lets an administrator define custom profile fields. When a field uses the `callback` validation type, the supplied function name (`func_callback`) was accepted after only a `function_exists()` check — with **no allo",
+      "link": "https://github.com/advisories/GHSA-hjxg-4v29-j33c"
+    },
+    {
+      "id": "GHSA-ccf2-6mf6-j78j",
+      "title": "NukeViet: Login Lockout Bypass via Untrusted Forwarded-IP Headers",
+      "published": "2026-11-30T20:31:31Z",
+      "ecosystem": "composer",
+      "summary": "## Summary\n\nNukeViet 4.6.00 unconditionally trusts client-controlled proxy headers, including `X-Forwarded-For`, when determining the client IP. It does not verify that the request came from a trusted reverse proxy.\n\nAn unauthenticated attacker can therefore rotate the header to bypass the built-in ",
+      "link": "https://github.com/advisories/GHSA-ccf2-6mf6-j78j"
+    },
+    {
+      "id": "GHSA-8xch-674f-grqr",
+      "title": "NukeViet: Pre-authentication SSRF via incomplete X-Forwarded-Host fix",
+      "published": "2026-11-30T20:30:45Z",
+      "ecosystem": "composer",
+      "summary": "## Summary\n\nNukeViet 4.6.00 remains vulnerable to pre-authentication SSRF despite the fix for CVE-2026-55372 / GHSA-4chg-4752-w88r.\n\nThe fix validates the host derived from `X-Forwarded-Host`, but NukeViet separately retains the ordinary `Host` header as `NV_SERVER_NAME`. During server-information c",
+      "link": "https://github.com/advisories/GHSA-8xch-674f-grqr"
+    },
+    {
+      "id": "GHSA-j79f-jrwm-2f2h",
+      "title": "NukeViet CMS: Authenticated path traversal to arbitrary file write via S/MIME certificate CN in SMTP settings",
+      "published": "2026-11-30T20:29:56Z",
+      "ecosystem": "composer",
+      "summary": "## Summary\nWhen an authenticated non-super administrator (settings-module admin) adds an S/MIME signing certificate via the `smimeadd` handler (`admin/settings/smtp.php:220-296`), the on-disk output filename is derived **entirely from the certificate's X.509 Subject CN** with only `str_replace('@','",
+      "link": "https://github.com/advisories/GHSA-j79f-jrwm-2f2h"
+    },
+    {
+      "id": "GHSA-qwwm-vrm9-4mw8",
+      "title": "mcp-ssh-manager: Remote code execution (RCE) via command injection in the backup subsystem",
+      "published": "2026-11-30T20:02:31Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\n`src/backup-manager.js` builds shell command strings for the `ssh_backup_*` tools by concatenating **caller-controlled tool arguments** (`database`, `dbUser`, `dbPassword`, `dbHost`, `backupDir`, `paths`, `exclude`, …) directly into the string with **no shell escaping**. The resulting st",
+      "link": "https://github.com/advisories/GHSA-qwwm-vrm9-4mw8"
+    },
+    {
+      "id": "GHSA-pvh8-4vwp-j58p",
+      "title": "isomorphic-git: Arbitrary File Write via Symlink",
+      "published": "2026-11-30T20:00:55Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThere is an **arbitrary file write vulnerability** in `isomorphic-git` (verified on `v1.38.7`). When applying tree changes during `git cherry-pick`, the helper `applyTreeChanges` materializes files by joining the worktree root with the entry path and writing the blob contents, but it nev",
+      "link": "https://github.com/advisories/GHSA-pvh8-4vwp-j58p"
+    },
+    {
+      "id": "GHSA-9xfw-vx6g-wpmm",
+      "title": "NukeViet CMS: PHP Object Injection to RCE in extension store via unverified HTTP response",
+      "published": "2026-11-30T19:55:15Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\n**PHP Object Injection leading to Remote Code Execution (RCE).**\n\nThe extension/store management handlers deserialize an HTTP response body with an unrestricted `unserialize()` (no `allowed_classes` restriction), while the bundled HTTP client disables TLS certificate verification by defa",
+      "link": "https://github.com/advisories/GHSA-9xfw-vx6g-wpmm"
+    },
+    {
+      "id": "GHSA-4jx9-2fwj-pg4j",
+      "title": "mcp-ssh-manager: Command injection in database helpers (ssh_db_list / ssh_db_dump / ssh_db_import)",
+      "published": "2026-11-30T19:52:11Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nEvery `ssh_db_*` tool argument — `database`, `table`, `collection`, output/input file paths, and the `user` / `host` / `port` / `password` connection fields — arrives from tool-call parameters and was interpolated directly into a **shell-evaluated** command string in `src/database-manage",
+      "link": "https://github.com/advisories/GHSA-4jx9-2fwj-pg4j"
+    },
+    {
+      "id": "GHSA-6fxm-h49m-4fg3",
+      "title": "isomorphic-git: NTFS .git::$INDEX_ALLOCATION alias bypass writes into the active gitdir",
+      "published": "2026-11-30T19:22:58Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\n`isomorphic-git@1.38.6` incompletely implements Git's reserved `.git` pathname validation. Its tree parser rejects literal and normalized `.git` names and selected NTFS 8.3 aliases, but it does not reject a colon after `.git`.\n\nOn Windows NTFS, the directory name:\n\n```text\n.git::$INDEX_A",
+      "link": "https://github.com/advisories/GHSA-6fxm-h49m-4fg3"
+    },
+    {
+      "id": "GHSA-p83c-4wj9-p6w9",
+      "title": "http4s: Ember Server Accepts Duplicate Content-Length Headers",
+      "published": "2026-11-30T18:41:03Z",
+      "ecosystem": "maven",
+      "summary": "Ember's HTTP/1.1 parser accepts a request that carries two `Content-Length` headers with differing values, accepting the latter value.  [RFC 9112 §6.3](https://www.rfc-editor.org/info/rfc9112/#section-6.3-2.5) requires a recipient to respond `400` (Bad Request) and close the connection. \n\nWhen an Em",
+      "link": "https://github.com/advisories/GHSA-p83c-4wj9-p6w9"
+    },
+    {
+      "id": "GHSA-2rgg-r783-mrx4",
+      "title": "http4s: FollowRedirect exposes sensitive headers on same-authority HTTPS-to-HTTP redirects",
+      "published": "2026-11-30T18:30:53Z",
+      "ecosystem": "maven",
+      "summary": "The `FollowRedirect` client middleware strips sensitive headers (e.g., `Authorization`, `Cookie`)\nheaders only when the redirect target has a different authority.  Because authority excludes the scheme, a redirect from `https://example.com` to `http://example.com` (same authority) is treated as same",
+      "link": "https://github.com/advisories/GHSA-2rgg-r783-mrx4"
+    },
+    {
+      "id": "GHSA-7qh7-rghh-698h",
+      "title": "http4s: Set-Cookie rendering does not escape attribute delimiters",
+      "published": "2026-11-30T18:09:38Z",
+      "ecosystem": "maven",
+      "summary": "## Summary\n\n`ResponseCookie.render` writes the cookie `name`, `content`, `domain`, `path`, and `extension` fields verbatim, with no sanitization of `;` or control characters.  An application that places attacker-controlled data into any of these fields lets the attacker inject additional cookie attr",
+      "link": "https://github.com/advisories/GHSA-7qh7-rghh-698h"
+    },
+    {
+      "id": "GHSA-3j86-pj9g-jchr",
+      "title": "http4s WebSocket decoder accepts negative length, causing infinite decode loop",
+      "published": "2026-11-30T18:08:11Z",
+      "ecosystem": "maven",
+      "summary": "WebSocket's `FrameTranscoder.bodyLength` reads a 64-bit extended payload length and rejects only values greater than `Integer.MAX_VALUE`. A negative length passes validation. This makes the decoder return an empty frame without advancing the buffer, and drives the decode loop into an uninterruptible",
+      "link": "https://github.com/advisories/GHSA-3j86-pj9g-jchr"
+    },
+    {
+      "id": "GHSA-vx8c-f5hh-c8pf",
+      "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
+      "published": "2026-11-30T18:03:20Z",
+      "ecosystem": "go",
+      "summary": "**Summary**\n\nTinyauth's Nginx forward-auth endpoint trusts the client-supplied `X-Original-URL` header when determining which application's access controls to enforce. This allows an attacker to bypass authentication by referencing another application's public path or bypass application-specific acc",
+      "link": "https://github.com/advisories/GHSA-vx8c-f5hh-c8pf"
+    },
+    {
+      "id": "GHSA-cv5q-7543-48q4",
+      "title": "node-opcua-client is vulnerable to prototype pollution via fieldsToJson()",
+      "published": "2026-11-30T17:33:43Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nA Prototype Pollution vulnerability exists in `node-opcua-client@2.144.0` due to an unsafe internal implementation of the `fieldsToJson()` function, which allows attackers to inject malicious properties into the global prototype chain via unsanitized field names.\n\nAlthough [CVE-2024-570",
+      "link": "https://github.com/advisories/GHSA-cv5q-7543-48q4"
+    },
     {
       "id": "GHSA-rj59-9f77-mvg5",
       "title": "TastyIgniter permits Path Traversal in Media Upload",
@@ -597,214 +805,6 @@
       "ecosystem": "composer",
       "summary": "### Impact\n\nOpen redirect vulnerabilities in LoginFormAuthenticator allow attackers to redirect users to attacker-controlled domains after login success or login failure, enabling phishing attacks and potential token theft.\n\n### Patches\n\nThis has been patched in Bolt 6.1.4.",
       "link": "https://github.com/advisories/GHSA-xr6g-7g83-j865"
-    },
-    {
-      "id": "GHSA-wj7x-58c2-5793",
-      "title": "Daptin: Broken Access Control (IDOR) in the generic YJS collaboration endpoint",
-      "published": "2026-11-20T00:14:14Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nDaptin registers a generic WebSocket endpoint, `GET /yjs/:documentName`, for real-time collaborative\ndocument editing (YJS/CRDT). Unlike its purpose-built sibling route, this generic endpoint performs\nno per-resource authorization check - it only verifies that *some* user session exists",
-      "link": "https://github.com/advisories/GHSA-wj7x-58c2-5793"
-    },
-    {
-      "id": "GHSA-hq2p-f2vj-v3cm",
-      "title": "Daptin: Unauthenticated SQL Injection via the `sort` query parameter on every entity list endpoint",
-      "published": "2026-11-20T00:13:19Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nAn unauthenticated attacker can inject arbitrary SQL through the `sort` query parameter accepted by\nDaptin's generic entity list endpoint (`GET /api/<entity>`), which every table in a Daptin instance\nexposes. The parameter is concatenated into raw SQL identifiers with no validation that",
-      "link": "https://github.com/advisories/GHSA-hq2p-f2vj-v3cm"
-    },
-    {
-      "id": "GHSA-9x8x-crjq-g64h",
-      "title": "Jupyter MCP Server: Browser DNS rebinding can hijack the Jupyter backend through management routes",
-      "published": "2026-11-20T00:12:51Z",
-      "ecosystem": "pip",
-      "summary": "Standalone `streamable-http` mode in `datalayer/jupyter-mcp-server` rejects forged `Host` and `Origin` headers on `/mcp`, but custom management routes mounted on the same application do not get the same browser-origin protection. A malicious website can keep an attacker origin while its hostname res",
-      "link": "https://github.com/advisories/GHSA-9x8x-crjq-g64h"
-    },
-    {
-      "id": "GHSA-24pw-rf5p-mgp7",
-      "title": "Jupyter MCP Server: Unauthenticated management routes can hijack the Jupyter backend in standalone HTTP mode",
-      "published": "2026-11-20T00:12:14Z",
-      "ecosystem": "pip",
-      "summary": "Standalone `streamable-http` mode in `datalayer/jupyter-mcp-server` requires `MCP_TOKEN` for `/mcp`, but the custom management routes mounted on the same application do not enforce that token. An unauthenticated network caller can invoke `PUT /api/connect`, choose the Jupyter backend URL and token f",
-      "link": "https://github.com/advisories/GHSA-24pw-rf5p-mgp7"
-    },
-    {
-      "id": "GHSA-6pm8-6f34-9v3g",
-      "title": "Flyto2 Core: SSRF guard bypass via DNS rebinding (validate_url_ssrf resolves-then-connects without pinning)",
-      "published": "2026-11-20T00:11:24Z",
-      "ecosystem": "pip",
-      "summary": "# [MEDIUM] SSRF guard bypass via DNS rebinding — validate_url_ssrf resolves-then-connects without pinning\n\n- **CWE:** CWE-918 (SSRF) / CWE-367 (TOCTOU).\n- **CVSS v3.1:** `AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:N` = **6.8 Medium** (AC:H — needs attacker-controlled DNS with a low/zero TTL and to flip the a",
-      "link": "https://github.com/advisories/GHSA-6pm8-6f34-9v3g"
-    },
-    {
-      "id": "GHSA-2mr3-rxrq-238c",
-      "title": "Flyto2 Core: http.paginate follows server-supplied next-page URLs (Link header / cursor) without SSRF revalidation",
-      "published": "2026-11-20T00:10:14Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n`http.paginate` validates only the initial `base_url`, then follows server-supplied pagination targets (RFC 5988 `Link: rel=\"next\"` headers, cursor/offset URLs) in a loop **without revalidating each follow-up URL**. An attacker's first-page response can point `next` at an internal address",
-      "link": "https://github.com/advisories/GHSA-2mr3-rxrq-238c"
-    },
-    {
-      "id": "GHSA-pfg2-w999-497v",
-      "title": "Flyto2 Core: SSRF guard validates the resolved IP but connects by hostname, allowing DNS-rebinding TOCTOU",
-      "published": "2026-11-20T00:09:23Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n`validate_url_ssrf` resolves the hostname, checks the IP against private ranges, then **discards the IP and returns the hostname URL string**. aiohttp performs a fresh, independent DNS resolution at connect time. An attacker controlling DNS for a hostname (TTL 0, alternating public IP and",
-      "link": "https://github.com/advisories/GHSA-pfg2-w999-497v"
-    },
-    {
-      "id": "GHSA-p34x-fmph-9fjx",
-      "title": "Flyto2 Core: Arbitrary file write via unguarded data.*/file.* modules (incomplete fix of CVE-2026-67429)",
-      "published": "2026-11-20T00:09:02Z",
-      "ecosystem": "pip",
-      "summary": "# [CRITICAL] Arbitrary file write via unguarded `data.*` / `file.*` write modules — incomplete fix of GHSA-2956\n\n- **CWE:** CWE-22 (Path Traversal) / CWE-73 (External Control of File Name or Path); impact reaches CWE-94 (code execution via file overwrite).\n- **CVSS v3.1:** `AV:N/AC:L/PR:L/UI:N/S:C/C",
-      "link": "https://github.com/advisories/GHSA-p34x-fmph-9fjx"
-    },
-    {
-      "id": "GHSA-86mf-q4h5-69gp",
-      "title": "django-docutils unsafe Docutils defaults allow local file disclosure, SSRF, and stored XSS",
-      "published": "2026-11-20T00:08:12Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\ndjango-docutils before `0.30.0` rendered reStructuredText through Docutils without protected web-safe defaults. Public rendering paths, including `publish_doctree`, `publish_html_from_source`, `publish_html_from_doctree`, `publish_parts_from_doctree`, the `{% rst %}` template tag, the `r",
-      "link": "https://github.com/advisories/GHSA-86mf-q4h5-69gp"
-    },
-    {
-      "id": "GHSA-c3cj-3p6p-j822",
-      "title": "Jane: $ref resolution performs SSRF + LFI (path traversal) at code-generation time (jane-php)",
-      "published": "2026-11-20T00:07:32Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\njane-php resolves external `$ref` targets at code-generation time via `file_get_contents($ref)` (jane-php/json-schema-runtime/Reference.php::doResolve) with no scheme/path restriction. An attacker-controlled OpenAPI document can therefore cause: `$ref: 'http://attacker/x'` -> SSRF (HTTP ",
-      "link": "https://github.com/advisories/GHSA-c3cj-3p6p-j822"
-    },
-    {
-      "id": "GHSA-p32v-8v8j-j534",
-      "title": "Refitter allows arbitrary code execution through unescaped OpenAPI content-type values",
-      "published": "2026-11-20T00:06:52Z",
-      "ecosystem": "nuget",
-      "summary": "### Summary\n\nRefitter emits the spec's content-type key (content map key in requestBody/responses) verbatim into a Refit `[Headers(\"Accept: <ct>\", \"Content-Type: <ct>\")]` attribute string without escaping\n`\"`. A crafted value survives Refitter's default OpenAPI validation, breaks out of the attribut",
-      "link": "https://github.com/advisories/GHSA-p32v-8v8j-j534"
-    },
-    {
-      "id": "GHSA-58x9-vjvp-6mx8",
-      "title": "Refitter allows code execution through unescaped OpenAPI header parameter names",
-      "published": "2026-11-20T00:06:28Z",
-      "ecosystem": "nuget",
-      "summary": "### Summary\n\nRefitter emits the spec's header parameter name (parameters[].name with in: header) verbatim into a Refit `[Header(\"<name>\")]` attribute string without escaping\n`\"`. A crafted value survives Refitter's default OpenAPI validation, breaks out of the attribute and\nthe enclosing interface +",
-      "link": "https://github.com/advisories/GHSA-58x9-vjvp-6mx8"
-    },
-    {
-      "id": "GHSA-3fhm-p725-h3g3",
-      "title": "Refitter allows arbitrary code execution through unescaped OpenAPI paths",
-      "published": "2026-11-20T00:06:04Z",
-      "ecosystem": "nuget",
-      "summary": "### Summary\n\nRefitter emits each OpenAPI path (the paths-object key) verbatim into a Refit `[Get(\"<path>\")]`\nattribute string, without escaping `\"` or restricting characters. A crafted single-line, /-prefixed\npath survives Refitter's default OpenAPI validation yet closes the attribute string and the",
-      "link": "https://github.com/advisories/GHSA-3fhm-p725-h3g3"
-    },
-    {
-      "id": "GHSA-p957-7v2w-g93g",
-      "title": "NATS Server: MQTT-over-WebSocket Path Can Crash WebSocket-Only JetStream Servers Before MQTT Is Enabled",
-      "published": "2026-11-20T00:05:17Z",
-      "ecosystem": "go",
-      "summary": "### Background\n\nNATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing.\n\nThe NATS Server can accept client connections over WebSocket and can also support MQTT over WebSocket when MQTT is configured.\n\n### Proble",
-      "link": "https://github.com/advisories/GHSA-p957-7v2w-g93g"
-    },
-    {
-      "id": "GHSA-r72h-j7qq-v6qg",
-      "title": "NATS Server allows unauthenticated memory exhaustion through incomplete MQTT CONNECT packets",
-      "published": "2026-11-20T00:04:46Z",
-      "ecosystem": "go",
-      "summary": "### Background\n\nNATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing.\n\nThe NATS Server supports MQTT clients, including authentication and parsing of MQTT `CONNECT` packets.\n\n### Problem Description\n\nAn unauth",
-      "link": "https://github.com/advisories/GHSA-r72h-j7qq-v6qg"
-    },
-    {
-      "id": "GHSA-7qmq-8cc4-hxwg",
-      "title": "NATS Server MQTT retained messages and QoS replay bypass subscription deny rules",
-      "published": "2026-11-20T00:04:27Z",
-      "ecosystem": "go",
-      "summary": "### Background\n\nNATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing.\n\nThe NATS Server MQTT support includes retained messages and QoS1+ durable delivery. NATS subscription permissions can allow broad wildcard",
-      "link": "https://github.com/advisories/GHSA-7qmq-8cc4-hxwg"
-    },
-    {
-      "id": "GHSA-x26x-7f4v-cqx7",
-      "title": "snark-verifier: Halo 2 aggregation circuit mishandles point-at-infinity proof elements",
-      "published": "2026-11-20T00:01:59Z",
-      "ecosystem": "rust",
-      "summary": "### Summary\nThe Halo 2 aggregation circuit could mishandle proof elements encoded as the point at infinity.\n\nWhen an assigned proof point appeared in an MSM term with constant scalar one, the Halo 2 loader used a scalar-one shortcut that passed the assigned point directly into the EC sum helper. The",
-      "link": "https://github.com/advisories/GHSA-x26x-7f4v-cqx7"
-    },
-    {
-      "id": "GHSA-wr3g-j6qj-xpgh",
-      "title": "NLTK: ZIP package extraction follows in-root hardlinks and overwrites files outside the NLTK data root",
-      "published": "2026-11-19T23:59:15Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nNLTK ships a security wrapper, `nltk.pathsec.ZipFile`, that is meant to confine archive extraction to trusted data roots and to block link-based escapes. When `nltk.download()` installs a package, the extraction write opens each member's target path without checking whether that path is ",
-      "link": "https://github.com/advisories/GHSA-wr3g-j6qj-xpgh"
-    },
-    {
-      "id": "GHSA-c59x-vh6j-3w8v",
-      "title": "NLTK: AllowlistUnpickler does not deny numpy submodule-local file-I/O sinks",
-      "published": "2026-11-19T23:58:53Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\n\n`nltk.picklesec.allowlisted_pickle_load` keyed its denylist of dangerous globals by export name, so numpy's file-I/O callables that live in submodules and are not re-exported under `__module__ == \"numpy\"` were never matched. Under the broad `allowed_modules=(\"numpy\", \"scipy\", \"sklearn\")",
-      "link": "https://github.com/advisories/GHSA-c59x-vh6j-3w8v"
-    },
-    {
-      "id": "GHSA-g58v-j9g9-5gfg",
-      "title": "NLTK corpus-reader view methods bypass the scoped root sandbox via intermediate-directory symlinks",
-      "published": "2026-11-19T23:56:30Z",
-      "ecosystem": "pip",
-      "summary": "> **affected**: PyPI `nltk` `>= 3.9.4` — `CorpusReader.abspaths()`/`abspath()` and the `PlaintextCorpusReader` / `SyntaxCorpusReader` view methods\n> **dynamically reproduced**: `nltk` `3.9.4` (8/9, scoped-escape checks), `3.10.3` (wheel, 9/9 checks) and `master` `6818767b9` (9/9 checks)\n\n---\n\n_Sourc",
-      "link": "https://github.com/advisories/GHSA-g58v-j9g9-5gfg"
-    },
-    {
-      "id": "GHSA-x8q7-6c7m-52gw",
-      "title": "NLTK incomplete fix: additional JVM/JAR sandbox bypass through unvalidated launcher tokens in java() command arguments",
-      "published": "2026-11-19T23:55:54Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nNLTK 3.10.3 contains security hardening intended to close JVM argument-injection and untrusted JAR/classpath execution paths in `nltk.internals.java()`, including the issue published as GHSA-m4rf-3fr8-xwx3.\n\nThe patched `options` channel correctly rejects Java argument-file references su",
-      "link": "https://github.com/advisories/GHSA-x8q7-6c7m-52gw"
-    },
-    {
-      "id": "GHSA-j8g8-j4j7-8j54",
-      "title": "NLTK: XMLCorpusView comment and CDATA parsing permits quadratic CPU denial of service",
-      "published": "2026-11-19T23:54:59Z",
-      "ecosystem": "pip",
-      "summary": "> **affected**: PyPI `nltk` `>= 3.6` — `nltk.corpus.reader.xmldocs.XMLCorpusView` streaming read (and the `nps_chat` / `framenet` readers built on it)\n> **dynamically reproduced**: `3.6` (6/6 checks), `3.9.2` (6/6), `3.10.3` (6/6) and `develop` `6818767b9` (6/6)\n\n---\n\n_Source references (`nltk/corpu",
-      "link": "https://github.com/advisories/GHSA-j8g8-j4j7-8j54"
-    },
-    {
-      "id": "GHSA-pcm8-fqjx-rvx8",
-      "title": "NLTK: Downloader cyclic collection indices cause an infinite closure walk",
-      "published": "2026-11-19T23:54:33Z",
-      "ecosystem": "pip",
-      "summary": "> **affected**: PyPI `nltk` `>= 3.6.7` — `nltk.downloader` index parsing (`Downloader._update_index`)\n> **dynamically reproduced**: `nltk` `3.6.7` (4/4 checks), `3.9.2` (4/4), `3.10.3` (4/4), and `develop` `6818767b9` (4/4)\n\n---\n\n_Source references (`nltk/downloader.py:NNN`) are to commit `6818767b9",
-      "link": "https://github.com/advisories/GHSA-pcm8-fqjx-rvx8"
-    },
-    {
-      "id": "GHSA-9ffx-rrgx-mhgx",
-      "title": "NLTK: ARFF_Formatter Injects Weka ARFF Schema Directives via Attacker-Controlled Class Labels",
-      "published": "2026-11-19T23:54:17Z",
-      "ecosystem": "pip",
-      "summary": "## Description\n\n### Summary\n\n`nltk.classify.weka.ARFF_Formatter` writes class labels directly into the Weka ARFF `@ATTRIBUTE '-label-' {...}` declaration without any ARFF quoting or escaping. An attacker who can contribute class labels to a training dataset can include ARFF metacharacters such as `}",
-      "link": "https://github.com/advisories/GHSA-9ffx-rrgx-mhgx"
-    },
-    {
-      "id": "GHSA-rh8m-wqhc-qmrf",
-      "title": "Natural Language Toolkit (NLTK): Uncontrolled recursion (crash DoS) in DependencyGraph.tree()/triples()",
-      "published": "2026-11-19T23:53:41Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\nDependencyGraph.tree()/triples() walk the parsed dependency structure using plain, unbounded Python recursion — one stack frame per edge in the graph — and never use the class's own cycle detector. A crafted dependency-parse file with a few thousand chained tokens (an entirely ordinary-l",
-      "link": "https://github.com/advisories/GHSA-rh8m-wqhc-qmrf"
-    },
-    {
-      "id": "GHSA-8846-p9w9-5frf",
-      "title": "Natural Language Toolkit (NLTK): Uncontrolled recursion (crash DoS) in Synset.tree()/acyclic_tree() via WordNet relation traversal",
-      "published": "2026-11-19T23:53:18Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\nThe recursive traversal engines behind WordNetCorpusReader's Synset.tree() and Synset.acyclic_tree() have no maximum call-depth safeguard and default to unlimited depth. They guard against literal cycles, but not against a long, genuinely acyclic relation chain — which exhausts the Pytho",
-      "link": "https://github.com/advisories/GHSA-8846-p9w9-5frf"
     }
   ]
 }
