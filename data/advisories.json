@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:57:10Z",
+  "updated_at": "2026-11-30T21:12:01Z",
   "source": "Microsoft MSRC + Ubuntu Security Notices",
   "source_url": [
     "https://api.msrc.microsoft.com/update-guide/rss",
@@ -10,6 +10,38 @@
   "normalisation_failures": [],
   "partial": null,
   "items": [
+    {
+      "id": "USN-8228-2",
+      "vendor": "Ubuntu",
+      "title": "USN-8228-2: Exim regression",
+      "published": "2026-11-30T18:29:06Z",
+      "summary": "USN-8228-1 fixed vulnerabilities in Exim. Unfortunately, the fix for CVE-2026-40684 introduced an out-of-bounds read when Exim processed certain DNS data. This issue only affected Ubuntu 20.04 LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, and Ubuntu 26.04 LTS. Additionally, an SMTP client could expose he",
+      "link": "https://ubuntu.com/security/notices/USN-8228-2"
+    },
+    {
+      "id": "USN-9225-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9225-1: ca-certificates update",
+      "published": "2026-11-30T18:02:20Z",
+      "summary": "This update removes the remaining emSign CA certificates per the scheduled phase-out by browser root programs. In addition, the ca-certificates package contained outdated CA certificates. This update refreshes the included certificates to those contained in the 2.94 version of the Mozilla certificat",
+      "link": "https://ubuntu.com/security/notices/USN-9225-1"
+    },
+    {
+      "id": "USN-9221-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9221-1: Tesseract vulnerabilities",
+      "published": "2026-11-30T17:36:36Z",
+      "summary": "It was discovered that Tesseract incorrectly handled certain internal string operations during character recognition. An attacker could use a crafted input to cause a use-after-free and denial of service. This issue only affects Ubuntu 22.04 LTS. (CVE-2021-36081) It was discovered that Tesseract inc",
+      "link": "https://ubuntu.com/security/notices/USN-9221-1"
+    },
+    {
+      "id": "USN-9222-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9222-1: rsync vulnerabilities",
+      "published": "2026-11-30T16:12:56Z",
+      "summary": "It was discovered that rsync had a time-of-check to time-of-use race condition in the rrsync restricted shell wrapper. An authenticated attacker could possibly use this issue to escape enforced directory restrictions. (CVE-2026-53783) It was discovered that rsync had a path traversal vulnerability w",
+      "link": "https://ubuntu.com/security/notices/USN-9222-1"
+    },
     {
       "id": "CVE-2026-62840",
       "vendor": "Microsoft",
@@ -65,38 +97,6 @@
       "published": "2026-11-26T13:20:06Z",
       "summary": "Several security issues were discovered in the Linux kernel. An attacker could possibly use these to compromise the system. This update corrects flaws in the following subsystems: - S390 architecture; - x86 architecture; - Block layer subsystem; - Cryptographic API; - Compute Acceleration Framework;",
       "link": "https://ubuntu.com/security/notices/USN-9190-2"
-    },
-    {
-      "id": "USN-9208-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9208-1: alsa-lib vulnerabilities",
-      "published": "2026-11-26T09:37:19Z",
-      "summary": "It was discovered that the ALSA library incorrectly handled certain crafted topology files and control element identifiers. An attacker could possibly use these issues to cause a denial of service or expose sensitive information. These issues were only addressed in Ubuntu 22.04 LTS, Ubuntu 24.04 LTS",
-      "link": "https://ubuntu.com/security/notices/USN-9208-1"
-    },
-    {
-      "id": "USN-9209-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9209-1: Simple DirectMedia Layer vulnerability",
-      "published": "2026-11-26T09:14:33Z",
-      "summary": "It was discovered that Simple DirectMedia Layer incorrectly handled memory when encountering errors during OpenGL ES streaming texture creation. An attacker could possibly use this issue to cause applications using Simple DirectMedia Layer to consume resources, resulting in a denial of service.",
-      "link": "https://ubuntu.com/security/notices/USN-9209-1"
-    },
-    {
-      "id": "USN-9207-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9207-1: Apache Commons BCEL vulnerability",
-      "published": "2026-11-26T08:23:06Z",
-      "summary": "It was discovered that Apache Commons BCEL incorrectly cached classes under their self-declared names without validating them against the requested name. An attacker could possibly use this issue to cause BCEL to return or verify a different class than the one requested.",
-      "link": "https://ubuntu.com/security/notices/USN-9207-1"
-    },
-    {
-      "id": "USN-9206-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9206-1: Guava vulnerabilities",
-      "published": "2026-11-26T07:08:32Z",
-      "summary": "It was discovered that Guava did not correctly handle permissions for certain temporary directories. An attacker could possibly use this issue to read or modify sensitive information. This issue only affected Ubuntu 22.04 LTS. (CVE-2020-8908, CVE-2023-2976) Kaya Emre Arikan discovered that Guava did",
-      "link": "https://ubuntu.com/security/notices/USN-9206-1"
     },
     {
       "id": "CVE-2026-112732",
