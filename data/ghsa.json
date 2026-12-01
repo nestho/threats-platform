@@ -1,11 +1,347 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-01T10:39:15Z",
+  "updated_at": "2026-12-01T21:40:41Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-q8jq-xrf4-v5j8",
+      "title": "Symfony: HtmlSanitizer Does Not URL-Sanitize srcset and imagesrcset Leading to Media Scheme and Host Allow-List Bypass",
+      "published": "2026-12-01T21:33:51Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\n`W3CReference::ATTRIBUTES` marks `srcset` and `imagesrcset` as allowed attributes, but `UrlAttributeSanitizer::getSupportedAttributes()` does not list them, so no URL sanitizer is registered for either. The DOM visitor preserves an attribute value verbatim when no sanitizer handles ",
+      "link": "https://github.com/advisories/GHSA-q8jq-xrf4-v5j8"
+    },
+    {
+      "id": "GHSA-c76g-9c4c-gxrw",
+      "title": "Symfony: HtmlSanitizer allowLinkHosts() / allowMediaHosts() Bypass via URLs Without a Well-Formed Authority: Incomplete Fix for CVE-2026-45066",
+      "published": "2026-12-01T21:31:08Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\n`UrlSanitizer` parses URLs with `league/uri`, which follows RFC 3986. For a special scheme written with no authority slashes, such as `http:evil.example`, RFC 3986 yields scheme `http`, host `null` and path `evil.example`. The sanitizer then skips the host allow-list check because t",
+      "link": "https://github.com/advisories/GHSA-c76g-9c4c-gxrw"
+    },
+    {
+      "id": "GHSA-wm2w-4mgj-vw33",
+      "title": "Symfony: HtmlSanitizer MetaRefreshAttributeSanitizer Matches Only a Narrow Subset of the Browser Refresh Grammar: Incomplete Fix for CVE-2026-48761",
+      "published": "2026-12-01T21:30:04Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\nThe `MetaRefreshAttributeSanitizer` introduced for CVE-2026-48761 sanitizes the refresh URL only when the `content` attribute matches:\n\n```php\n/^(\\s*\\d+\\s*[;,]\\s*url\\s*=\\s*)([\"\\']?)(.+?)\\2(\\s*)$/i\n```\n\nThe browser grammar, the WHATWG shared declarative refresh steps, is broader: the",
+      "link": "https://github.com/advisories/GHSA-wm2w-4mgj-vw33"
+    },
+    {
+      "id": "GHSA-5w3m-mfwg-9f8r",
+      "title": "Symfony: X509Authenticator and X509AuthenticationListener Read Escaped RFC 2253 Commas and Bare Slashes Inside a DN Value as RDN Boundaries",
+      "published": "2026-12-01T21:28:47Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\n`X509Authenticator` extracts the user identifier from the Subject DN (Distinguished Name) that the web server passes in `$_SERVER['SSL_CLIENT_S_DN']`. The fix for CVE-2026-45063 anchored that extraction to an RDN (Relative Distinguished Name) boundary:\n\n```php\n'#(?:^|[,/])\\s*(?:emai",
+      "link": "https://github.com/advisories/GHSA-5w3m-mfwg-9f8r"
+    },
+    {
+      "id": "GHSA-4qpf-57w4-m3wc",
+      "title": "Symfony: Ip Constraint public/private Modes Accept IPv4-Mapped and IPv4-Compatible IPv6 Addresses: SSRF Filter Bypass",
+      "published": "2026-12-01T21:26:51Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\n`Symfony\\Component\\Validator\\Constraints\\IpValidator` decides the public, private and reserved classification for the `Ip` constraint's filtered modes solely from PHP's `FILTER_FLAG_NO_PRIV_RANGE` and `FILTER_FLAG_NO_RES_RANGE` flags, with no second check.\n\nThose flags are an incomp",
+      "link": "https://github.com/advisories/GHSA-4qpf-57w4-m3wc"
+    },
+    {
+      "id": "GHSA-gq53-v8w2-gjhj",
+      "title": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
+      "published": "2026-12-01T21:25:28Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\n`ScopingHttpClient` applies the options of a scope, such as `auth_bearer`, `auth_basic`, `headers` or `local_cert`, to the URLs that match that scope only. A relative URL is resolved against the `base_uri` of the default scope, and the options of that scope were merged before the UR",
+      "link": "https://github.com/advisories/GHSA-gq53-v8w2-gjhj"
+    },
+    {
+      "id": "GHSA-hqp2-7rr8-hf26",
+      "title": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects",
+      "published": "2026-12-01T21:24:11Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\n`ObjectNormalizer::isAllowedAttribute()` treats any attribute name containing `.` (and, from 6.4, `[`) as writable, and `setAttributeValue()` hands the name straight to `PropertyAccessor::setValue()`, which parses it as a property path and traverses into the nested object.\n\nA payloa",
+      "link": "https://github.com/advisories/GHSA-hqp2-7rr8-hf26"
+    },
+    {
+      "id": "GHSA-wg5q-m2ww-f3c9",
+      "title": "Symfony: Inline Fragments Let Untrusted Forwarded Headers Set the Host, Scheme and Port of the URLs Generated for the Main Request",
+      "published": "2026-12-01T21:22:18Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\nWhen a page renders an inline fragment, with `render()` in Twig or with an ESI tag rendered inline because no gateway cache is used, `SubRequestHandler` adds `127.0.0.1` to the trusted proxies while the sub-request runs, with the trusted header set of the application, so that the in",
+      "link": "https://github.com/advisories/GHSA-wg5q-m2ww-f3c9"
+    },
+    {
+      "id": "GHSA-c7hm-wqwp-f9v8",
+      "title": "Symfony: NoPrivateNetworkHttpClient Does Not Pin the Checked IP of Cached Hosts, Letting DNS Rebinding Enumerate Internal Ports: Incomplete Fix for CVE-2024-50342",
+      "published": "2026-12-01T21:21:00Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\n`NoPrivateNetworkHttpClient` resolves the host of each request and checks the IP before connecting. To make the decorated client connect to that same IP, it passes the IP with the `resolve` option. It also caches the IP of each host. But it passed the IP with `resolve` only when it ",
+      "link": "https://github.com/advisories/GHSA-c7hm-wqwp-f9v8"
+    },
+    {
+      "id": "GHSA-3g5q-cfh2-cq67",
+      "title": "NATS Server: Denial of service via repeated pre-authentication leafnode INFO messages",
+      "published": "2026-12-01T21:20:07Z",
+      "ecosystem": "go",
+      "summary": "### Background\n\nNATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing.\n\nThe NATS Server supports leafnode connections between servers.\n\n### Problem Description\n\nAn unauthenticated peer with network access to a ",
+      "link": "https://github.com/advisories/GHSA-3g5q-cfh2-cq67"
+    },
+    {
+      "id": "GHSA-h38r-xrmh-cwhr",
+      "title": "Symfony: The Serializer Builds UploadedFile Objects From Request Data, Letting a Client Point an Upload at Any Server File",
+      "published": "2026-12-01T21:17:23Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\n`DataUriNormalizer` builds `\\SplFileInfo`, `\\SplFileObject` and `Symfony\\Component\\HttpFoundation\\File\\File` objects from data URIs, for those exact types only. A property typed with a subclass of them, like `UploadedFile`, was left to `ObjectNormalizer`, which instantiated it throu",
+      "link": "https://github.com/advisories/GHSA-h38r-xrmh-cwhr"
+    },
+    {
+      "id": "GHSA-cjpr-jw2g-fw99",
+      "title": "Ruby JSON: Out of Bound Write in parser when `allow_control_characters: true` is enabled",
+      "published": "2026-12-01T21:15:43Z",
+      "ecosystem": "rubygems",
+      "summary": "### Summary\n\nParsing invalid JSON with the `allow_control_characters: true` option enabled can result in an out of bound write, potentially corrupting the heap, but more likely a VM crash.\n\n### Details\n\nIf an ASCI control character is preceded by a backslash, the bound checks can be defeated.\n\nOrigi",
+      "link": "https://github.com/advisories/GHSA-cjpr-jw2g-fw99"
+    },
+    {
+      "id": "GHSA-xqw3-x93m-887x",
+      "title": "Symfony: Host Placeholders Can Match the Start of the Path in Compiled URL Matchers, Bypassing Path-Based Access Control",
+      "published": "2026-12-01T21:13:26Z",
+      "ecosystem": "composer",
+      "summary": "### Description\n\nFor routes that have a host, `CompiledUrlMatcher` matches the string `$host.'.'.$pathinfo` against the host regexp followed by the path regexp. A host placeholder could match `/`, so it could eat the start of the path, while `UrlMatcher` matches the host and the path separately and ",
+      "link": "https://github.com/advisories/GHSA-xqw3-x93m-887x"
+    },
+    {
+      "id": "GHSA-25mm-r35j-6hgm",
+      "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+      "published": "2026-12-01T19:27:34Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nWhen node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any archive entry that fails, the stream never emits `end`, `finish`, or `close`. A single failing entry, for example a hardlink whos",
+      "link": "https://github.com/advisories/GHSA-25mm-r35j-6hgm"
+    },
+    {
+      "id": "GHSA-7c6x-34q5-4g2j",
+      "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
+      "published": "2026-12-01T19:12:57Z",
+      "ecosystem": "rubygems",
+      "summary": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection.\n\n### Details\n\nWhen u",
+      "link": "https://github.com/advisories/GHSA-7c6x-34q5-4g2j"
+    },
+    {
+      "id": "GHSA-7487-9gcw-9w8w",
+      "title": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
+      "published": "2026-12-01T19:12:33Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nA server accepting WebSocket connections using `websocket-driver` can be made to run out of memory by a client sending an indefinite stream of zero-length fragmented message frames.\n\n### Details\n\nThe WebSocket protocol allows messages to be delivered as a series of \"fragment\" frames. `w",
+      "link": "https://github.com/advisories/GHSA-7487-9gcw-9w8w"
+    },
+    {
+      "id": "GHSA-v674-7268-hvqh",
+      "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
+      "published": "2026-12-01T19:10:56Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection.\n\n### Details\n\nWhen u",
+      "link": "https://github.com/advisories/GHSA-v674-7268-hvqh"
+    },
+    {
+      "id": "GHSA-3qgw-g8j9-rcg4",
+      "title": "python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings",
+      "published": "2026-12-01T19:08:01Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n`python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines:\n\n```python\n_LAST_NUMBER = re.compile(r\"(?:[^\\d]*(\\d+)[^\\d]*)+\")\n```\n\nThe pattern is used by `bump_build()` to find and increment the last numeri",
+      "link": "https://github.com/advisories/GHSA-3qgw-g8j9-rcg4"
+    },
+    {
+      "id": "GHSA-qppr-rxr4-jjq2",
+      "title": "Vite [beta only]: files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`",
+      "published": "2026-12-01T19:02:48Z",
+      "ecosystem": "npm",
+      "summary": "> [!IMPORTANT]\n> **This advisory only affects beta versions.**\n\n### Summary\n\nWith 8.4.0-beta.1, the contents of files that are outside [`server.fs.allow`](https://vite.dev/config/server-options#server-fs-allow) and not included in [`server.fs.deny`](https://vite.dev/config/server-options#server-fs-d",
+      "link": "https://github.com/advisories/GHSA-qppr-rxr4-jjq2"
+    },
+    {
+      "id": "GHSA-8wcq-xq25-7fhm",
+      "title": "cookie: Private cookie nonces can repeat in processes that fork",
+      "published": "2026-12-01T19:00:12Z",
+      "ecosystem": "rust",
+      "summary": "## Who is affected\n\nOnly applications that call `fork()` and then add private (encrypted) cookies on the thread that forked, in more than one of the resulting processes. This is an uncommon way to deploy a Rust web application. In particular:\n\n * **Rocket is not affected.**\n * **axum is not affected",
+      "link": "https://github.com/advisories/GHSA-8wcq-xq25-7fhm"
+    },
+    {
+      "id": "GHSA-w73w-hhm4-q25p",
+      "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
+      "published": "2026-12-01T18:42:05Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\n`pki.privateKeyFromPem()` and `pki.privateKeyFromAsn1()` ignore the RSAPrivateKey version and the otherPrimeInfos field, so a multi-prime RSA key is read with only its first two primes. Signatures made with such a key are invalid, and each one reveals a factor of the modulus to anyone w",
+      "link": "https://github.com/advisories/GHSA-w73w-hhm4-q25p"
+    },
+    {
+      "id": "GHSA-hvp5-3mrg-q5hg",
+      "title": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
+      "published": "2026-12-01T18:41:09Z",
+      "ecosystem": "npm",
+      "summary": "### Proof of concept\n\n1. run `gateway.js`\n```js\nimport http from \"http\";\nimport { createProxyMiddleware } from \"http-proxy-middleware\";\n\nconst neverTrigger = () => console.log(\"neverTrigger\");\n\nconst proxy = createProxyMiddleware({\n  target: \"http://example.com\",\n  pathFilter: \"/ws\",\n  ws: true,\n  o",
+      "link": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg"
+    },
+    {
+      "id": "GHSA-955h-xwp6-26x3",
+      "title": "SiYuan Publish service exposes block memos to Readers",
+      "published": "2026-12-01T18:39:28Z",
+      "ecosystem": "go",
+      "summary": "### Impact\n\nThe SiYuan Publish service could include editor-authored block memos in rendered block responses sent to Readers. Visitors could also receive those memos when Publish authentication was disabled. This exposed private memo text associated with blocks the visitor could already read.\n\n### A",
+      "link": "https://github.com/advisories/GHSA-955h-xwp6-26x3"
+    },
+    {
+      "id": "GHSA-6jpm-p5cq-9q44",
+      "title": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
+      "published": "2026-12-01T18:35:11Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nLeakage of user source code, which may include comments, constants with secret tokens, etc.\n\nWhen using Terser with an input sourcemap (sourceMap.content), and this input sourcemap has original source information (`sourcesContent`), Terser leaks this `sourcesContent` into the output, eve",
+      "link": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44"
+    },
+    {
+      "id": "GHSA-x8j4-g9rr-8j87",
+      "title": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
+      "published": "2026-12-01T18:28:24Z",
+      "ecosystem": "npm",
+      "summary": "A vulnerability in React Router’s route matching may cause excessive CPU consumption when processing specially crafted paths, potentially resulting in denial of service.\n\n**Affected Modes:** Declarative, Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nImpact may occur in the bro",
+      "link": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87"
+    },
+    {
+      "id": "GHSA-8wpx-2pj4-ggvx",
+      "title": "React Router: Cross-scheme CSRF bypass in Origin validation",
+      "published": "2026-12-01T18:27:30Z",
+      "ecosystem": "npm",
+      "summary": "A flaw in React Router’s server-side origin validation may allow cross-site request forgery under certain deployment and session configurations, potentially enabling unauthorized actions on behalf of authenticated users.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstabl",
+      "link": "https://github.com/advisories/GHSA-8wpx-2pj4-ggvx"
+    },
+    {
+      "id": "GHSA-7m2v-44vx-v55w",
+      "title": "React Router: Open redirect via tab character in redirect() paths — bypass of the CVE-2026-53669 / CVE-2026-40181 normalization",
+      "published": "2026-12-01T18:25:22Z",
+      "ecosystem": "npm",
+      "summary": "Improper redirect URL handling in React Router may allow applications using untrusted redirect destinations to send users to attacker-controlled websites, potentially facilitating phishing attacks.\n\n**Affected Modes:** Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nExploitation",
+      "link": "https://github.com/advisories/GHSA-7m2v-44vx-v55w"
+    },
+    {
+      "id": "GHSA-c4gv-fww2-jp3r",
+      "title": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
+      "published": "2026-12-01T18:23:50Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nAn unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket draft76 handshake with specially crafted headers.\n\n### Details\n\nThe `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardi",
+      "link": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r"
+    },
+    {
+      "id": "GHSA-pf93-24xc-xgxc",
+      "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+      "published": "2026-12-01T18:21:15Z",
+      "ecosystem": "rubygems",
+      "summary": "### Summary\n\nAn unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash.\n\n### Details\n\nTh",
+      "link": "https://github.com/advisories/GHSA-pf93-24xc-xgxc"
+    },
+    {
+      "id": "GHSA-v36f-rjg3-3v46",
+      "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
+      "published": "2026-12-01T18:20:33Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nAn unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash.\n\n### Details\n\nTh",
+      "link": "https://github.com/advisories/GHSA-v36f-rjg3-3v46"
+    },
+    {
+      "id": "GHSA-9g4r-f5gq-qjrr",
+      "title": "websocket-driver: Denial of service triggered by client sending a single pong frame",
+      "published": "2026-12-01T18:19:11Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nAn unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket pong frame with specific content.\n\n### Details\n\nThis library lets a WebSocket connection send a ping frame to the remote peer and register a callback for when the corresponding pon",
+      "link": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr"
+    },
+    {
+      "id": "GHSA-5qm2-87xf-x3ff",
+      "title": "permessage-deflate-ruby: Memory exhaustion triggered by message decompression",
+      "published": "2026-12-01T18:18:31Z",
+      "ecosystem": "rubygems",
+      "summary": "### Summary\n\nAn unauthenticated remote client can cause a server to allocate memory with a much larger size than the message sent over the wire, potentially bypassing configured message size limits. This may cause the server to run out of memory and crash.\n\n### Details\n\n[permessage-deflate][pmd-ruby",
+      "link": "https://github.com/advisories/GHSA-5qm2-87xf-x3ff"
+    },
+    {
+      "id": "GHSA-vp89-2qrg-8fwc",
+      "title": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
+      "published": "2026-12-01T18:15:48Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\n`fixRequestBody` treats `req.readableLength === 0` as proof that a body parser consumed the request body. The same value is observed before any body byte has arrived. An unauthenticated client can therefore send the request headers first, wait one event-loop turn, and then send a body c",
+      "link": "https://github.com/advisories/GHSA-vp89-2qrg-8fwc"
+    },
+    {
+      "id": "GHSA-37g9-w4hg-h9qr",
+      "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+      "published": "2026-12-01T18:12:48Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nA malicious peer can flood the other peer with Ping frames while stopping reads, forcing it to buffer Pong frames that are automatically sent in response until memory is exhausted, leading to process termination due to OOM.\n\n### Proof of concept\n\n```js\nimport { WebSocket, WebSocketServer",
+      "link": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+      "published": "2026-12-01T18:06:47Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\n`minimatch.escape()` is documented to \"Escape all magic characters in a glob pattern, so that it will only ever match literal strings.\" (README, section `minimatch.escape(pattern, options = {})`). In minimatch 11.0.5 (latest release; `main` is at the `v11.0.5` tag, commit `ea0a4a6`) fou",
+      "link": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+    },
+    {
+      "id": "GHSA-hqmv-qgp3-jx75",
+      "title": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
+      "published": "2026-12-01T18:05:29Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nminimatch 11.0.3 through 11.0.7 retain the 256 most recent compiled `Minimatch` objects in a module-level cache. The cache is bounded only by entry count; each object can retain up to 100,000 expanded pattern rows. An application that passes untrusted, unique patterns to the top-level `m",
+      "link": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75"
+    },
+    {
+      "id": "GHSA-cf2h-pxjq-68xw",
+      "title": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
+      "published": "2026-12-01T18:00:15Z",
+      "ecosystem": "npm",
+      "summary": "**Summary.** `mergeRows()` (`src/index.ts` ~813-852, introduced in 2e1d896) iterates every part position and, for each row with a wildcard there, copies and joins the whole row to build a Map key. For a pattern made of many wildcard-only path parts this is quadratic in the number of parts, even with",
+      "link": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw"
+    },
+    {
+      "id": "GHSA-9wmg-23wv-h297",
+      "title": "HTML Minifier Next: Regular expressions in `minify()` cause O(n²) backtracking on ignored and custom-fragment content",
+      "published": "2026-12-01T17:56:57Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nhtml-minifier-next finds the last HTML tag inside htmlmin:ignore blocks with the expression /[\\s\\S]*<(\\/?[a-zA-Z][\\w:-]*)/. A large ignore block without a matching tag makes the greedy prefix rescan the content, so the public minify() API takes about 89 seconds for 256 KB.\n\nA second expr",
+      "link": "https://github.com/advisories/GHSA-9wmg-23wv-h297"
+    },
+    {
+      "id": "GHSA-2g46-22mc-6gwp",
+      "title": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
+      "published": "2026-12-01T17:53:12Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nRSASSA-PKCS1-v1_5 signature verification (`publicKey.verify()` with the default scheme, also used by X.509 certificate and PKCS#7 verification) ignored extra elements inside the nested DigestAlgorithm SEQUENCE of the DigestInfo. For RSA keys with a low public exponent (e=3) this allows s",
+      "link": "https://github.com/advisories/GHSA-2g46-22mc-6gwp"
+    },
+    {
+      "id": "GHSA-f858-585q-v7xp",
+      "title": "FlexViz: Cross-site scripting through a map style in a shared or imported dashboard spec",
+      "published": "2026-12-01T17:41:14Z",
+      "ecosystem": "pip",
+      "summary": "### Impact\n\nFlexViz 0.1.0b1 to 0.1.0b4 load plotly.js 3.0.0, which bundles maplibre-gl 4.7.1. This maplibre-gl version has CVE-2026-85061: its attribution sanitizer can let an HTML event handler through.\n\nFlexViz passes the layout of each figure in a spec to Plotly unchanged. A crafted spec with a m",
+      "link": "https://github.com/advisories/GHSA-f858-585q-v7xp"
+    },
+    {
+      "id": "GHSA-pmw7-2mfv-4592",
+      "title": "Bahmni-Core: Path traversal enables arbitrary file write via admin CSV import",
+      "published": "2026-12-01T17:30:00Z",
+      "ecosystem": "maven",
+      "summary": "### Impact\nInsufficient validation of input paths during the admin CSV import process allows for potential arbitrary file write.\n\n### Patches\nPatches should be applied to bahmnicore-omod versions 0.93 and above.\n\n### Workarounds\n1. On the ingress-controller or proxy block/restrict access to /openmrs",
+      "link": "https://github.com/advisories/GHSA-pmw7-2mfv-4592"
+    },
+    {
+      "id": "GHSA-cg9w-r5g6-cxq5",
+      "title": "Bahmni-Core: High Risk Patient Search is Vulnerable to SQL Injection",
+      "published": "2026-12-01T17:22:16Z",
+      "ecosystem": "maven",
+      "summary": "### Impact\nAn attacker with authenticated access could potentially exfiltrate sensitive data from the database. Attack demonstrates read-only access to sensitive data. Although no data is returned, attacker can use techniques like boolean blind and error based exfil to identify patient data.  \n\n\n###",
+      "link": "https://github.com/advisories/GHSA-cg9w-r5g6-cxq5"
+    },
     {
       "id": "GHSA-ghv9-86vm-4v8m",
       "title": "cross-spawn: Command injection on Windows when spawning batch files",
@@ -469,342 +805,6 @@
       "ecosystem": "composer",
       "summary": "## [Description]\n\nThe public Livewire property `sortDirection` is interpolated **verbatim** into a\nraw SQL `ORDER BY` clause and is not restricted to `asc`/`desc`, allowing arbitrary\nSQL injection through `POST /livewire/update`.\n\n**Data flow**\n\n- **Source** — `src/Concerns/Sorting.php`: `public str",
       "link": "https://github.com/advisories/GHSA-7fgc-3h6c-698r"
-    },
-    {
-      "id": "GHSA-h746-qpxh-ph7g",
-      "title": "laradocs  Command injection via unescaped Node.js binary path in KaTeX SSR",
-      "published": "2026-11-25T19:41:53Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\nLocal command injection (CWE-78) in server-side KaTeX rendering via an unescaped Node.js binary path in a `proc_open()` command string.\n\n### Affected versions\n>= 0.4.0, < 1.0.0\n\n### Patched versions\n>= 1.0.0 (fixed in commit `100cb1e`)\n\n### Impact\nWhen rendering KaTeX math **server-side*",
-      "link": "https://github.com/advisories/GHSA-h746-qpxh-ph7g"
-    },
-    {
-      "id": "GHSA-crj3-q72p-ggqm",
-      "title": "@waline/client vulnerable to stored XSS through unsanitized comment edit previews",
-      "published": "2026-11-25T15:26:23Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\n`@waline/client` renders the comment editor's live preview with `marked` and no sanitizer (`utils/markdown.ts`), and the preview is injected with `v-html`.\n\nWhen a comment is edited, the editor is seeded with the comment's raw, un-sanitized body (`orig`).\n\nOnly administrators and the co",
-      "link": "https://github.com/advisories/GHSA-crj3-q72p-ggqm"
-    },
-    {
-      "id": "GHSA-859w-52fx-hcm6",
-      "title": "soapbar: verify_envelope_bsp accepts an unauthenticated embedded certificate (signature forgery / authentication bypass)",
-      "published": "2026-11-24T22:41:44Z",
-      "ecosystem": "pip",
-      "summary": "### Impact\n\n`verify_envelope_bsp()` derived its trust anchor from the message it was\nverifying. It read the X.509 certificate out of the caller-untrusted\n`wsse:BinarySecurityToken`, validated **only** that certificate's not-before /\nnot-after dates, and then verified the signature against that same ",
-      "link": "https://github.com/advisories/GHSA-859w-52fx-hcm6"
-    },
-    {
-      "id": "GHSA-hq9r-72jq-2pxp",
-      "title": "TwigView FileLoader may allow arbitrary file reads through user-controlled template paths",
-      "published": "2026-11-24T22:39:23Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\nIf `FileLoader::findTemplate()` is supplied un-validated user controlled data, arbitrary files can be read.\n\n### Patches\n1.3.3 and 2.1.2 contain a fix for this issue.\n\n### Workarounds\nDon't supply user controlled data to `include` and `extends` tags.",
-      "link": "https://github.com/advisories/GHSA-hq9r-72jq-2pxp"
-    },
-    {
-      "id": "GHSA-8cg3-r6g9-fpg2",
-      "title": "GitHub CLI gh codespace jupyter may allow code execution via unvalidated URLs from malicious Codespaces",
-      "published": "2026-11-24T22:26:25Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nA security vulnerability has been identified in GitHub CLI that could allow remote code execution when users connect to a malicious Codespace using the `gh codespace jupyter` command. The command opens JupyterLab by launching a URL in the user's browser, but that URL is supplied by a pr",
-      "link": "https://github.com/advisories/GHSA-8cg3-r6g9-fpg2"
-    },
-    {
-      "id": "GHSA-jp3c-6v3g-mpxv",
-      "title": "github.com/insomniacslk/dhcp permits denial of service through a malformed IPv4 payload length",
-      "published": "2026-11-24T21:13:37Z",
-      "ecosystem": "go",
-      "summary": "In github.com/insomniacslk/dhcp/dhcpv4/nclient4, BroadcastRawUDPConn.ReadFrom does not validate that the IPv4 payload length is sufficient to hold a UDP header before calculating the DHCP payload length. A frame with an IPv4 total-length field specifying fewer than eight payload bytes results in a n",
-      "link": "https://github.com/advisories/GHSA-jp3c-6v3g-mpxv"
-    },
-    {
-      "id": "GHSA-3wh4-j44w-pg92",
-      "title": "etcd: CRL enforcement bypass on gRPC listener when `--listen-client-http-urls` is configured",
-      "published": "2026-11-24T21:09:38Z",
-      "ecosystem": "go",
-      "summary": "### Impact\n_What kind of vulnerability is it? Who is impacted?_\n\nWhen etcd is configured with `--listen-client-http-urls` to split the HTTP and gRPC client endpoints onto separate listeners, the `--client-crl-file` Certificate Revocation List is not enforced on the gRPC listener. A client presenting",
-      "link": "https://github.com/advisories/GHSA-3wh4-j44w-pg92"
-    },
-    {
-      "id": "GHSA-c4hm-4h84-2cf3",
-      "title": "ruflo MCP bridge allows unauthenticated remote code execution in default Docker Compose deployments",
-      "published": "2026-11-24T21:01:10Z",
-      "ecosystem": "npm",
-      "summary": "The MCP bridge shipping in ruflo/docker-compose.yml exposed POST /mcp with no authentication. The docker-compose defaults bound the bridge and MongoDB to all interfaces. Combined, an unauthenticated network attacker could invoke tools/call → terminal_execute inside the bridge container, obtain a she",
-      "link": "https://github.com/advisories/GHSA-c4hm-4h84-2cf3"
-    },
-    {
-      "id": "GHSA-g9x9-q7qj-6mv5",
-      "title": "AVideo API FFmpeg process permits OS command injection via notifyCode/callback",
-      "published": "2026-11-24T20:53:28Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\nThe standalone FFmpeg execution endpoint `plugin/API/standAlone/ffmpeg.json.php` builds a shell command string that is passed to `execAsync()` and run via `nohup sh -c \"<command>\"`. When the decrypted `codeToExec` payload produces a non-empty `avideoPath`, the endpoint appends a complet",
-      "link": "https://github.com/advisories/GHSA-g9x9-q7qj-6mv5"
-    },
-    {
-      "id": "GHSA-48qj-5wxh-m8hc",
-      "title": "Cakephp twig-view unserialize Twig filter allows arbitrary object deserialization",
-      "published": "2026-11-24T17:42:51Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\nThe `unserialize` filter has no restriction on which classes are allowed. This can be used as a deserialization remote-code-execution gadget.\n\n### Patches\n1.3.3 and 2.1.2 contain a fix for this issue. The fix may impact backwards compatibility if you are relying on deserializing PHP objec",
-      "link": "https://github.com/advisories/GHSA-48qj-5wxh-m8hc"
-    },
-    {
-      "id": "GHSA-j44m-77cc-p3cc",
-      "title": "AVideo API vulnerable to OS command injection through an unescaped FFmpeg process keyword",
-      "published": "2026-11-23T22:06:28Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\nThe helper `listFFmpegProcesses($keyword)` in `plugin/API/standAlone/functions.php` builds a shell pipeline by interpolating `$keyword` inside single quotes and running it with `exec()`:\n\n```php\n$command .= \" | grep '$keyword'\";\nexec($command, $output, $status);\n```\n\nThe two callers in ",
-      "link": "https://github.com/advisories/GHSA-j44m-77cc-p3cc"
-    },
-    {
-      "id": "GHSA-9x82-4j54-863h",
-      "title": "isomorphic-git allows unbounded memory allocation from attacker-controlled delta target size (DoS)",
-      "published": "2026-11-23T21:07:02Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nWhen applying a delta object from a packfile, isomorphic-git reads a **server-controlled** `targetSize` and calls `Buffer.alloc(targetSize)` with no upper bound. A single malicious HTTP response to `git.clone()`/`git.fetch()` can force a ~2 GB allocation → memory exhaustion / DoS (proces",
-      "link": "https://github.com/advisories/GHSA-9x82-4j54-863h"
-    },
-    {
-      "id": "GHSA-2v9w-34q6-wpqx",
-      "title": "jline3 leads to ReDoS in Built-in Less Viewer Search",
-      "published": "2026-11-23T21:02:03Z",
-      "ecosystem": "maven",
-      "summary": "### Summary\n\nThe JLine3 built-in `less` pager compiles user-supplied search patterns directly as\nJava regular expressions with no sanitization, timeout, or backtracking bound. A\nmalicious pattern such as `(a+)+b` can trigger catastrophic backtracking and hang the\nsession thread at 100% CPU. In deplo",
-      "link": "https://github.com/advisories/GHSA-2v9w-34q6-wpqx"
-    },
-    {
-      "id": "GHSA-vp2j-gqfm-r3cf",
-      "title": "secp256k1-native has a compiler-induced timing side channel in scalar multiplication",
-      "published": "2026-11-23T20:59:48Z",
-      "ecosystem": "rubygems",
-      "summary": "## Summary\n\n`Point#mul` — the default, constant-time scalar multiplication and the library's headline secret-scalar operation — could leak timing information about the secret scalar (a private key or ECDSA-style nonce in a downstream consumer) **not because of a source-level bug, but because the com",
-      "link": "https://github.com/advisories/GHSA-vp2j-gqfm-r3cf"
-    },
-    {
-      "id": "GHSA-f9h7-4mmq-vgcq",
-      "title": "Klever Go counts bitmap padding bits toward BLS quorum, allowing blocks with insufficient signatures",
-      "published": "2026-11-23T20:55:35Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nWhen validating an incoming block header, `HeaderSigVerifier.verifyConsensusSize` counts *every* set bit in `PubKeysBitmap` — including bits that correspond to no validator (the padding bits of the final byte, which exist whenever the consensus group size is not a multiple of 8). The sub",
-      "link": "https://github.com/advisories/GHSA-f9h7-4mmq-vgcq"
-    },
-    {
-      "id": "GHSA-6jcc-5g8w-32mx",
-      "title": "i18next deepExtend recurses into inherited built-ins, allowing corruption of shared built-in objects (DoS)",
-      "published": "2026-11-23T20:53:00Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\n`deepExtend` in `src/utils.js` (reached via the public `addResourceBundle(lng, ns, data, deep, overwrite)` API) checked key existence with the `in` operator, which walks the prototype chain. A source key matching an inherited built-in (e.g. `hasOwnProperty`, `toString`, `valueOf`) there",
-      "link": "https://github.com/advisories/GHSA-6jcc-5g8w-32mx"
-    },
-    {
-      "id": "GHSA-2r3w-c2vx-fv5g",
-      "title": "Xen Orchestra: Empty-object login token",
-      "published": "2026-11-23T17:29:29Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nREST cookie parsing turns `authenticationToken=j:%7B%7D` into `{}`. REST authentication passes that object to the XO token provider without requiring a string. The token collection treats `{}` as an unfiltered lookup and returns its first token; the provider authenticates as that token'",
-      "link": "https://github.com/advisories/GHSA-2r3w-c2vx-fv5g"
-    },
-    {
-      "id": "GHSA-mqwm-5m85-gmcv",
-      "title": "Gradle causes failure to disable repositories exposing builds to malicious artifacts",
-      "published": "2026-11-23T15:41:57Z",
-      "ecosystem": "maven",
-      "summary": "### Impact\n\nWhen resolving dependencies, Gradle searches repositories in declaration order. If it encounters connection errors, Gradle will disable the repository and fail dependency resolution. This is necessary for both reproducibility and security reasons to prevent dependencies from being resolv",
-      "link": "https://github.com/advisories/GHSA-mqwm-5m85-gmcv"
-    },
-    {
-      "id": "GHSA-w78c-w6vf-rw82",
-      "title": "Gradle causes Failure to disable repositories can expose builds to malicious artifacts",
-      "published": "2026-11-23T15:33:34Z",
-      "ecosystem": "maven",
-      "summary": "### Impact\n\nWhen resolving dependencies, Gradle searches repositories in declaration order. If it encounters connection errors, Gradle will disable the repository and fail dependency resolution. This is necessary for both reproducibility and security reasons to prevent dependencies from being resolv",
-      "link": "https://github.com/advisories/GHSA-w78c-w6vf-rw82"
-    },
-    {
-      "id": "GHSA-25qc-m4pw-2w8r",
-      "title": "Budibase: Unauthenticated global-admin & database creation via tenant-confusion bypass of the one-time init guard (`POST /api/global/users/init`)",
-      "published": "2026-11-20T23:50:01Z",
-      "ecosystem": "npm",
-      "summary": "## Description\n\n### Summary\n\nOn a self-hosted, single-tenant Budibase instance (`multiTenancy:false`), the public bootstrap endpoint `POST /api/global/users/init` remains fully exploitable **after** the instance has been provisioned. Its \"already initialised\" guard (`checkAnyUserExists()`) is evalua",
-      "link": "https://github.com/advisories/GHSA-25qc-m4pw-2w8r"
-    },
-    {
-      "id": "GHSA-r2q3-7m4h-63qg",
-      "title": "Budibase: Cross-privilege Stored XSS in the Budibase Builder via broken HTML-escaping in `jsonFormatter.format()` rendered through `{@html}` in the CSP-less Builder origin",
-      "published": "2026-11-20T23:49:47Z",
-      "ecosystem": "npm",
-      "summary": "## Description\n\n### Summary\n\nA **low-privileged application end-user** (role `BASIC` - **not** a builder or admin, and on a public data-collection form, an unauthenticated visitor) can store an HTML/JavaScript payload in ordinary row data. When a **builder or admin** later opens that table in the Bu",
-      "link": "https://github.com/advisories/GHSA-r2q3-7m4h-63qg"
-    },
-    {
-      "id": "GHSA-53pm-wgxf-c6qf",
-      "title": "wcmatch: Polynomial-time ReDoS when matching untrusted names against multi-star patterns (default flags)",
-      "published": "2026-11-20T23:49:18Z",
-      "ecosystem": "pip",
-      "summary": "# Summary\n\nWith default flags, a pattern that contains several `*` wildcards takes polynomial time, O(n^k) for k stars, to reject a crafted file name. The pattern is an ordinary developer constant such as `*_*_*_*_*.csv`; only the string being matched comes from the attacker. A 255-byte file name (t",
-      "link": "https://github.com/advisories/GHSA-53pm-wgxf-c6qf"
-    },
-    {
-      "id": "GHSA-q87h-c5m7-659j",
-      "title": "Inscriptis: Quadratic memory growth from sibling <table> elements in get_text()",
-      "published": "2026-11-20T23:48:51Z",
-      "ecosystem": "pip",
-      "summary": "# Summary\n\nEvery sibling `<table>` adds another level of the parent's indentation, so the size of `get_text()` output grows quadratically with the number of tables. In the measurements below, a 240 KB HTML document produces about 1 billion characters and uses about 1 GB of memory.\n\n# Details\n\n`table",
-      "link": "https://github.com/advisories/GHSA-q87h-c5m7-659j"
-    },
-    {
-      "id": "GHSA-555j-qj3j-c8jv",
-      "title": "svglib: Exponential resource consumption via nested <use> references in svg2rlg",
-      "published": "2026-11-20T23:47:58Z",
-      "ecosystem": "pip",
-      "summary": "# Summary\n\n`svg2rlg()` expands `<use>` references without any limit on the total number of expansions. Only direct cycles are rejected (`CircularRefError`). A group containing N `<use>` elements that point to another such group multiplies the work by N per nesting level, so an SVG of about 1.4 KB ma",
-      "link": "https://github.com/advisories/GHSA-555j-qj3j-c8jv"
-    },
-    {
-      "id": "GHSA-h57j-5f5m-789v",
-      "title": "contao/core-bundle: Cross-site scripting in the frontend search results",
-      "published": "2026-11-20T23:46:56Z",
-      "ecosystem": "composer",
-      "summary": "Commit `23e8cca3136a` hardened the search-result title against insert-tag/XSS by setting `$objTemplate->title = StringUtil::specialchars(StringUtil::stripInsertTags($arrResult[$i]['title']))`. But the legacy HTML5 template does not use that `title` variable - it prints the raw `link` variable, which",
-      "link": "https://github.com/advisories/GHSA-h57j-5f5m-789v"
-    },
-    {
-      "id": "GHSA-r9qp-pqx5-8369",
-      "title": "contao/core-bundle: Non-admin users can self-grant permissions that implicitly make them administrators",
-      "published": "2026-11-20T23:45:41Z",
-      "ecosystem": "composer",
-      "summary": "Commit `2b83a60f7763` (5.7.3) hardened the template editor: it added `TemplateEditorModuleVoter` + `CheckTemplateEditorSaveListener` so a non-admin cannot self-grant the `tpl_editor` backend module (editable PHP-capable templates permit server-side code execution). That voter supports only the `modu",
-      "link": "https://github.com/advisories/GHSA-r9qp-pqx5-8369"
-    },
-    {
-      "id": "GHSA-23w9-4pg3-xwm3",
-      "title": "contao/core-bundle: Improper access control in the CSV import wizard",
-      "published": "2026-11-20T23:44:33Z",
-      "ecosystem": "composer",
-      "summary": "Custom backend module \"key\" actions are dispatched in `Backend::getBackendModule()` (Backend.php:322-327) after only the module-level `USER_CAN_ACCESS_MODULE` check - no per-record voter runs.\n\n## Impact\n\nA non-admin editor scoped to certain pages/forms can overwrite the tableitems/listitems/options",
-      "link": "https://github.com/advisories/GHSA-23w9-4pg3-xwm3"
-    },
-    {
-      "id": "GHSA-3r9g-pfhv-3228",
-      "title": "contao/newsletter-bundle: Contao newsletter custom actions bypass channel-scoped authorization",
-      "published": "2026-11-20T23:43:26Z",
-      "ecosystem": "composer",
-      "summary": "Channel access is enforced only by the DataContainer voters (`NewsletterChannelAccessVoter` / `NewsletterRecipientsAccessVoter`, requiring USER_CAN_EDIT_CHANNEL), whose `supportsType()` fires exclusively for Create/Read/Update/DeleteAction subjects dispatched inside DC_Table's create/edit/delete met",
-      "link": "https://github.com/advisories/GHSA-3r9g-pfhv-3228"
-    },
-    {
-      "id": "GHSA-72jh-722p-rqr3",
-      "title": "memtomem-stm: Concurrent LTM recovery can duplicate reconnects or reuse a cancelled transport session",
-      "published": "2026-11-20T23:38:15Z",
-      "ecosystem": "pip",
-      "summary": "Concurrent surfacing RPC failures can trigger more than one reconnect for the same dirty session, and cancellation during a post-reconnect retry can leave the replacement session reusable despite an interrupted protocol exchange. The private fix introduces monotonic session generations, one shielded",
-      "link": "https://github.com/advisories/GHSA-72jh-722p-rqr3"
-    },
-    {
-      "id": "GHSA-43hx-xm7w-3mhj",
-      "title": "memtomem-stm: Surfaced memory data can escape the Markdown compatibility boundary",
-      "published": "2026-11-20T23:37:39Z",
-      "ecosystem": "pip",
-      "summary": "Untrusted long-term and working-memory fields can introduce Markdown or HTML-compatible structure into the surfaced-memory envelope. A crafted memory may create misleading structural boundaries or visually conceal content. The private fix serializes every untrusted field as inert single-line data, v",
-      "link": "https://github.com/advisories/GHSA-43hx-xm7w-3mhj"
-    },
-    {
-      "id": "GHSA-jrjx-9jjw-747m",
-      "title": "AIT-GUI route chain allows unauthenticated Python execution in server process",
-      "published": "2026-11-20T23:36:41Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\nA security issue exists where unauthenticated callers can instruct the AIT-GUI server to execute arbitrary Python scripts. The attack vector involves obtaining a session cookie through GET /, followed by a malicious POST /script/run request containing an absolute file path that bypasses t",
-      "link": "https://github.com/advisories/GHSA-jrjx-9jjw-747m"
-    },
-    {
-      "id": "GHSA-qh76-45cr-8xrc",
-      "title": "sevenz-rust2: decompress builds each output path as dest.join(entry.name()) with no traversal guard, allowing a crafted .7z to write files outside the destination (Zip-Slip)",
-      "published": "2026-11-20T23:33:14Z",
-      "ecosystem": "rust",
-      "summary": "### Summary\n\nExtracting an attacker-supplied 7z archive can write files outside the destination directory. The 7z header stores each entry's path as a UTF-16 name with nothing constraining it to a relative, in-tree path. The extractor joins that name onto the destination and writes to the result wit",
-      "link": "https://github.com/advisories/GHSA-qh76-45cr-8xrc"
-    },
-    {
-      "id": "GHSA-xxqp-5qx8-gj5q",
-      "title": "Aedes has Uncaught Exception and Uncontrolled Resource Consumption",
-      "published": "2026-11-20T23:32:35Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nA remote Denial of Service (DoS) vulnerability, allows any remote client to cause a complete crash of the Aedes MQTT broker process. This is achieved by sending a specially crafted MQTT message (via PUBLISH or SUBSCRIBE), or by setting a Will message with such a topic, containing a highl",
-      "link": "https://github.com/advisories/GHSA-xxqp-5qx8-gj5q"
-    },
-    {
-      "id": "GHSA-p3j5-5hrq-p75h",
-      "title": "nats-server Leaf node connections bypass Nats-Trace-Dest permission check",
-      "published": "2026-11-20T23:31:59Z",
-      "ecosystem": "go",
-      "summary": "### Background\n\nNATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing.\n\nThe NATS Server supports leafnode connections between servers and message tracing through NATS headers.\n\n### Problem Description\n\nMessage ",
-      "link": "https://github.com/advisories/GHSA-p3j5-5hrq-p75h"
-    },
-    {
-      "id": "GHSA-9rv8-9hvg-92mq",
-      "title": "chcon: recursive relabel not anchored to traversal dirfd (TOCTOU)",
-      "published": "2026-11-20T16:39:34Z",
-      "ecosystem": "rust",
-      "summary": "`chcon` resolved recursive targets from `fts_accpath` with a fresh path lookup, so traversal and the SELinux get/set were not bound to traversal directory state. A privileged recursive relabel can be redirected to unintended objects under rename/symlink races. Fix opens targets with `openat` against",
-      "link": "https://github.com/advisories/GHSA-9rv8-9hvg-92mq"
-    },
-    {
-      "id": "GHSA-xhrc-7f76-vh96",
-      "title": "uu_env incorrectly rejects backslashes within single-quoted strings accepted by GNU env",
-      "published": "2026-11-20T16:36:31Z",
-      "ecosystem": "rust",
-      "summary": "In `env -S`, GNU keeps backslashes literal inside single quotes (except `\\\\` and `\\'`); uutils errors on sequences like `\\a`. This is the backslash-handling issue of the broader `-S`/`--split-string` parsing divergence.\n```\nenv -S\"printf %s '\\''\\\\x'\\''\"   # GNU prints \\x ; uutils: invalid sequence '",
-      "link": "https://github.com/advisories/GHSA-xhrc-7f76-vh96"
-    },
-    {
-      "id": "GHSA-fjjq-8hw5-cf9f",
-      "title": "split: TOCTOU output-open allows truncating a swapped file",
-      "published": "2026-11-20T16:33:27Z",
-      "ecosystem": "rust",
-      "summary": "`split` checks input/output identity by path before opening the output, then opens with truncation, leaving a race window on mutable path components. GNU opens first and compares the opened output inode against the input before truncating. The race can cause `split` to truncate/write a file differen",
-      "link": "https://github.com/advisories/GHSA-fjjq-8hw5-cf9f"
-    },
-    {
-      "id": "GHSA-6499-jgj4-2wpf",
-      "title": "CKAN: Session Fixation in Registration View",
-      "published": "2026-11-20T16:25:26Z",
-      "ecosystem": "pip",
-      "summary": "## Description\n\nWeb user registration form is vulnerable to session fixation if the site is configured with server-side session storage (CKAN uses cookie-based session storage by default). The attacker would need to either set a cookie on the victim's browser or steal the victim's currently valid se",
-      "link": "https://github.com/advisories/GHSA-6499-jgj4-2wpf"
-    },
-    {
-      "id": "GHSA-cg26-4c6j-2x8h",
-      "title": "netty-incubator-codec-ohttp: OHTTP codecs retain consumed outer cumulation buffers after completed exchanges",
-      "published": "2026-11-20T16:22:09Z",
-      "ecosystem": "maven",
-      "summary": "## Summary:\n\nOHttpClientCodec and OHttpServerCodec retain the encrypted outer HttpContent in a handler-level cumulationBuffer. After a valid OHTTP exchange completes, the OHTTP request/response context is destroyed, but the outer cumulationBuffer is not released or reset. It remains referenced by th",
-      "link": "https://github.com/advisories/GHSA-cg26-4c6j-2x8h"
-    },
-    {
-      "id": "GHSA-x72p-hmqp-46hw",
-      "title": "Git LFS may execute arbitrary commands via crafted Git LFS configurations",
-      "published": "2026-11-20T14:59:40Z",
-      "ecosystem": "go",
-      "summary": "### Impact\n\nWhen fetching objects from a malicious repository, Git LFS may execute an arbitrary command or binary after failing to sufficiently restrict the set of configuration options defined in an `.lfsconfig` file in the repository.\n\nGit LFS permits a limited set of configuration options to be d",
-      "link": "https://github.com/advisories/GHSA-x72p-hmqp-46hw"
-    },
-    {
-      "id": "GHSA-xrgv-7vx6-5vx6",
-      "title": "Git LFS may execute arbitrary commands via crafted Git configurations",
-      "published": "2026-11-20T14:58:53Z",
-      "ecosystem": "go",
-      "summary": "### Impact\n\nWhen fetching objects from a malicious repository, Git LFS may execute an arbitrary command or binary after incorrectly parsing the Git configuration options defined for a submodule.\n\nGit LFS reads Git configuration options without checking for embedded line-ending control characters.  B",
-      "link": "https://github.com/advisories/GHSA-xrgv-7vx6-5vx6"
-    },
-    {
-      "id": "GHSA-3h6w-xcw3-9xjj",
-      "title": "OpenRemote: Cross-realm MQTT session disconnect without authorization",
-      "published": "2026-11-20T14:56:58Z",
-      "ecosystem": "maven",
-      "summary": "### Summary\n\nCross-realm MQTT session disconnect without authorization\n\n## Vulnerability\n\nThe `disconnectUserSession` endpoint in `UserResourceImpl.java` (line 443) accepts a `realm` path parameter but ignores it entirely, performing no authorization or realm-boundary check before force-disconnectin",
-      "link": "https://github.com/advisories/GHSA-3h6w-xcw3-9xjj"
     }
   ]
 }

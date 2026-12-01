@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T10:40:48Z",
+  "updated_at": "2026-12-01T21:42:15Z",
   "source": "Microsoft MSRC + Ubuntu Security Notices",
   "source_url": [
     "https://api.msrc.microsoft.com/update-guide/rss",
@@ -10,6 +10,86 @@
   "normalisation_failures": [],
   "partial": null,
   "items": [
+    {
+      "id": "USN-9347-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9347-1: XMedCon vulnerability",
+      "published": "2026-12-01T18:21:47Z",
+      "summary": "It was discovered that XMedCon incorrectly handled certain DICOM files, leading to an integer underflow. If a user or automated system were tricked into opening a specially crafted DICOM file, an attacker could possibly use this issue to cause XMedCon to crash, resulting in a denial of service.",
+      "link": "https://ubuntu.com/security/notices/USN-9347-1"
+    },
+    {
+      "id": "USN-9313-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9313-1: GStreamer Good Plugins vulnerabilities",
+      "published": "2026-12-01T17:42:49Z",
+      "summary": "It was discovered that GStreamer Good Plugins did not properly handle certain MP4 files. If a user were tricked into opening a specially crafted MP4 file, an attacker could possibly use this issue to disclose sensitive information. This issue only affected Ubuntu 24.04 LTS. (CVE-2026-46471) It was d",
+      "link": "https://ubuntu.com/security/notices/USN-9313-1"
+    },
+    {
+      "id": "USN-9345-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9345-1: xtrlock vulnerability",
+      "published": "2026-12-01T17:22:53Z",
+      "summary": "It was discovered that xtrlock did not block multitouch events. A local attacker could possibly use this issue to send input to and control applications while the screen was locked.",
+      "link": "https://ubuntu.com/security/notices/USN-9345-1"
+    },
+    {
+      "id": "USN-9344-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9344-1: proteus vulnerabilities",
+      "published": "2026-12-01T17:22:34Z",
+      "summary": "It was discovered that proteus incorrectly handled XML external entities. An attacker could possibly use this issue to obtain sensitive information. (CVE-2022-26661) It was discovered that proteus did not protect against XML entity expansion attacks when parsing XML-RPC messages. An attacker could p",
+      "link": "https://ubuntu.com/security/notices/USN-9344-1"
+    },
+    {
+      "id": "USN-9343-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9343-1: TNEF vulnerabilities",
+      "published": "2026-12-01T17:22:22Z",
+      "summary": "Paul Dreik discovered that TNEF incorrectly handled filenames. If a user were tricked into opening a specially crafted email attachment, an attacker could possibly use this issue to write arbitrary files to the file system or cause TNEF to crash, resulting in a denial of service. (CVE-2019-18849) It",
+      "link": "https://ubuntu.com/security/notices/USN-9343-1"
+    },
+    {
+      "id": "USN-9342-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9342-1: TZInfo vulnerability",
+      "published": "2026-12-01T17:22:12Z",
+      "summary": "It was discovered that TZInfo did not properly validate time zone identifiers, leading to a path traversal vulnerability. When TZInfo was used with the Ruby data source, an attacker could possibly use this issue to load unintended files and execute arbitrary code.",
+      "link": "https://ubuntu.com/security/notices/USN-9342-1"
+    },
+    {
+      "id": "USN-9341-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9341-1: rack-cors vulnerability",
+      "published": "2026-12-01T17:22:03Z",
+      "summary": "It was discovered that rack-cors did not properly handle relative file paths. An attacker could possibly use this issue to access arbitrary files.",
+      "link": "https://ubuntu.com/security/notices/USN-9341-1"
+    },
+    {
+      "id": "USN-9340-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9340-1: Kaminari vulnerability",
+      "published": "2026-12-01T17:21:57Z",
+      "summary": "It was discovered that Kaminari incorrectly handled certain request parameters when generating pagination links. A remote attacker could possibly use this issue to inject arbitrary code into pages that contained pagination links.",
+      "link": "https://ubuntu.com/security/notices/USN-9340-1"
+    },
+    {
+      "id": "USN-9339-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9339-1: json-jwt vulnerabilities",
+      "published": "2026-12-01T17:21:47Z",
+      "summary": "It was discovered that json-jwt did not properly verify the authentication tag when decrypting AES-GCM encrypted JSON Web Tokens. A remote attacker could possibly use this issue to forge encrypted tokens. (CVE-2018-1000539) It was discovered that json-jwt did not check the number of elements when sp",
+      "link": "https://ubuntu.com/security/notices/USN-9339-1"
+    },
+    {
+      "id": "USN-9338-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9338-1: Haml vulnerability",
+      "published": "2026-12-01T17:21:42Z",
+      "summary": "It was discovered that Haml did not properly escape the single quote character. If Haml were made to process specially crafted input, an attacker could possibly use this issue to inject arbitrary HTML attributes and perform cross-site scripting attacks.",
+      "link": "https://ubuntu.com/security/notices/USN-9338-1"
+    },
     {
       "id": "CVE-2026-87564",
       "vendor": "Microsoft",
@@ -33,86 +113,6 @@
       "published": "2026-12-01T09:06:39Z",
       "summary": "Information published.",
       "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-35737"
-    },
-    {
-      "id": "USN-9291-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9291-1: QtSvg vulnerability",
-      "published": "2026-12-01T04:41:44Z",
-      "summary": "It was discovered that QtSvg did not properly limit recursion when processing deeply nested SVG files. If a user or automated system were tricked into processing a specially crafted SVG file, an attacker could possibly use this issue to cause an application using QtSvg to crash, resulting in a denia",
-      "link": "https://ubuntu.com/security/notices/USN-9291-1"
-    },
-    {
-      "id": "USN-9210-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9210-1: ICU vulnerability",
-      "published": "2026-12-01T03:27:57Z",
-      "summary": "It was discovered that the genrb utility in ICU incorrectly handled fixed- size buffers when parsing resource bundle files. An attacker could possibly use this issue to cause a stack buffer overflow, resulting in memory corruption or a denial of service. The default compiler options for affected rel",
-      "link": "https://ubuntu.com/security/notices/USN-9210-1"
-    },
-    {
-      "id": "USN-8611-2",
-      "vendor": "Ubuntu",
-      "title": "USN-8611-2: GNU C Library vulnerability",
-      "published": "2026-12-01T00:49:23Z",
-      "summary": "USN-8611-1 fixed vulnerabilities in GNU C Library. This update provides the corresponding update for CVE-2026-4046 in Ubuntu 14.04 LTS, Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, and Ubuntu 20.04 LTS. Original advisory details: It was discovered that the GNU C Library iconv function incorrectly handled cer",
-      "link": "https://ubuntu.com/security/notices/USN-8611-2"
-    },
-    {
-      "id": "USN-9290-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9290-1: ZNC vulnerabilities",
-      "published": "2026-12-01T00:40:25Z",
-      "summary": "It was discovered that ZNC incorrectly handled certain invalid encodings. An authenticated remote user could use this issue to cause ZNC to crash, resulting in a denial of service, or possibly execute arbitrary code. This issue only affected Ubuntu 16.04 LTS and Ubuntu 18.04 LTS. (CVE-2019-9917) It ",
-      "link": "https://ubuntu.com/security/notices/USN-9290-1"
-    },
-    {
-      "id": "USN-9289-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9289-1: zip vulnerability",
-      "published": "2026-12-01T00:38:57Z",
-      "summary": "It was discovered that zip did not properly quote archive names when running a command to test archives with the -T option. If a user or automated system were tricked into testing an archive with a specially crafted name, an attacker could possibly use this issue to execute arbitrary commands.",
-      "link": "https://ubuntu.com/security/notices/USN-9289-1"
-    },
-    {
-      "id": "USN-9287-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9287-1: XMLBeans vulnerability",
-      "published": "2026-12-01T00:37:51Z",
-      "summary": "It was discovered that XMLBeans did not configure its XML parsers to protect against malicious XML input, allowing XML entity expansion attacks. An attacker could possibly use this issue to cause XMLBeans to consume excessive resources, leading to a denial of service.",
-      "link": "https://ubuntu.com/security/notices/USN-9287-1"
-    },
-    {
-      "id": "USN-9286-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9286-1: phpPgAdmin vulnerability",
-      "published": "2026-12-01T00:37:43Z",
-      "summary": "It was discovered that phpPgAdmin incorrectly handled the deserialization of untrusted data. An attacker could possibly use this issue to execute arbitrary code.",
-      "link": "https://ubuntu.com/security/notices/USN-9286-1"
-    },
-    {
-      "id": "USN-9285-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9285-1: Pgpool-II vulnerabilities",
-      "published": "2026-12-01T00:37:22Z",
-      "summary": "It was discovered that Pgpool-II exposed the authentication information of certain database users to other database users. An authenticated attacker could possibly use this issue to obtain the credentials of another database user. This issue only affected Ubuntu 16.04 LTS, Ubuntu 20.04 LTS, and Ubun",
-      "link": "https://ubuntu.com/security/notices/USN-9285-1"
-    },
-    {
-      "id": "USN-8228-2",
-      "vendor": "Ubuntu",
-      "title": "USN-8228-2: Exim regression",
-      "published": "2026-12-01T00:37:00Z",
-      "summary": "USN-8228-1 fixed vulnerabilities in Exim. Unfortunately, the fix for CVE-2026-40684 introduced an out-of-bounds read when Exim processed certain DNS data. This issue only affected Ubuntu 20.04 LTS, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, and Ubuntu 26.04 LTS. Additionally, an SMTP client could expose he",
-      "link": "https://ubuntu.com/security/notices/USN-8228-2"
-    },
-    {
-      "id": "USN-9283-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9283-1: OpenRazer vulnerabilities",
-      "published": "2026-12-01T00:36:46Z",
-      "summary": "It was discovered that the OpenRazer kernel driver did not properly validate the size of certain data returned by devices. An attacker with a specially crafted USB device could possibly use this issue to obtain sensitive information, such as kernel stack addresses. This issue only affected Ubuntu 20",
-      "link": "https://ubuntu.com/security/notices/USN-9283-1"
     },
     {
       "id": "CVE-2026-62840",
