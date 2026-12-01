@@ -1,11 +1,35 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-01T02:47:13Z",
+  "updated_at": "2026-12-01T10:39:15Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-ghv9-86vm-4v8m",
+      "title": "cross-spawn: Command injection on Windows when spawning batch files",
+      "published": "2026-12-01T02:58:48Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nOn Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it.\n\nA batch file that forwards its arguments, e.g. with `%*`, makes `cmd.exe` parse them a second ",
+      "link": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+    },
+    {
+      "id": "GHSA-v775-f652-7rv6",
+      "title": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
+      "published": "2026-12-01T02:56:43Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nA Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unhandled socket errors** when processing invalid upgrade requests. If a client sends an upgrade request to a non-Engine.IO path and disconnects abruptly (e.g., via `ECONNRESET`) before the destruction timeout f",
+      "link": "https://github.com/advisories/GHSA-v775-f652-7rv6"
+    },
+    {
+      "id": "GHSA-637h-v79h-mvqf",
+      "title": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
+      "published": "2026-12-01T02:54:09Z",
+      "ecosystem": "go",
+      "summary": "In OpenFGA, the Check or BatchCheck APIs, as well as ListObjects or StreamedListObjects with `--listObjects-pipeline-enabled=false`, could return incorrect results.\n\n### Preconditions\n\nThis applies if all of the following are true:\n\n1. An application uses Check, BatchCheck, or ListObjects/StreamedLi",
+      "link": "https://github.com/advisories/GHSA-637h-v79h-mvqf"
+    },
     {
       "id": "GHSA-2rq8-3rm6-2w8f",
       "title": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
@@ -781,30 +805,6 @@
       "ecosystem": "maven",
       "summary": "### Summary\n\nCross-realm MQTT session disconnect without authorization\n\n## Vulnerability\n\nThe `disconnectUserSession` endpoint in `UserResourceImpl.java` (line 443) accepts a `realm` path parameter but ignores it entirely, performing no authorization or realm-boundary check before force-disconnectin",
       "link": "https://github.com/advisories/GHSA-3h6w-xcw3-9xjj"
-    },
-    {
-      "id": "GHSA-prhx-9q2h-ph2x",
-      "title": "Paymenter: Unauthenticated arbitrary method invocation in Livewire components",
-      "published": "2026-11-20T14:56:03Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\nA Livewire function allowed attackers to call any public function, allowing attackers to call any public method on the component. Because an attacker can call any function, they can also overwrite locked data.\n\n### Technical Details\n\n`app/Livewire/Traits/HasConfirmation.php` exposed a p",
-      "link": "https://github.com/advisories/GHSA-prhx-9q2h-ph2x"
-    },
-    {
-      "id": "GHSA-vcx7-pfrh-mcfg",
-      "title": "storyblok-backup: Stored path traversal via unsanitized Storyblok component names in backup output",
-      "published": "2026-11-20T14:55:18Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nstoryblok-backup writes files using unsanitized names for Storyblok components, which are content type or schema definitions. This allows a component name containing path traversal sequences to cause backup files to be written outside the intended backup directory. Anyone with component ",
-      "link": "https://github.com/advisories/GHSA-vcx7-pfrh-mcfg"
-    },
-    {
-      "id": "GHSA-wcqj-wx85-c75p",
-      "title": "aMQTT: Denial of Service (DoS) via Memory Leak in Unmanaged QoS 2 Session Handshakes",
-      "published": "2026-11-20T14:54:50Z",
-      "ecosystem": "pip",
-      "summary": "### Impact\n\n`amqtt` is vulnerable to a remote denial of service caused by incomplete MQTT QoS 2 transactions remaining allocated after the associated client disconnects.\n\nMQTT QoS 2 uses a four-step handshake to provide exactly-once delivery. If a client begins a QoS 2 transaction but disconnects be",
-      "link": "https://github.com/advisories/GHSA-wcqj-wx85-c75p"
     }
   ]
 }
