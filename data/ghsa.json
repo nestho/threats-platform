@@ -1,11 +1,195 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-11-30T21:11:58Z",
+  "updated_at": "2026-12-01T02:47:13Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-2rq8-3rm6-2w8f",
+      "title": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+      "published": "2026-12-01T02:39:03Z",
+      "ecosystem": "npm",
+      "summary": "React Router applications performing server-side route discovery may consume excessive server resources when processing specially crafted requests, potentially resulting in denial of service.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nIn Framework Mode, expos",
+      "link": "https://github.com/advisories/GHSA-2rq8-3rm6-2w8f"
+    },
+    {
+      "id": "GHSA-qhgm-jj2j-75wj",
+      "title": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
+      "published": "2026-12-01T02:36:18Z",
+      "ecosystem": "npm",
+      "summary": "A prototype pollution vulnerability in React Router’s data deserialization may allow attacker-controlled serialized data to interfere with application behavior, potentially compromising application integrity or availability.\n\n**Affected Modes:** Framework.\n\nExploitation requires attacker influence o",
+      "link": "https://github.com/advisories/GHSA-qhgm-jj2j-75wj"
+    },
+    {
+      "id": "GHSA-mjj8-rxh9-q8f5",
+      "title": "React Router: Cross-site Scripting due to escapeHtml use in meta refresh HTML attributes",
+      "published": "2026-12-01T02:31:25Z",
+      "ecosystem": "npm",
+      "summary": "React Router’s unstable React Server Components support contains a cross-site scripting vulnerability when rendering redirects containing untrusted input, potentially allowing JavaScript execution in the application’s origin.\n\n**Affected Modes:** RSC Data (unstable) and RSC Framework (unstable).\n\nEx",
+      "link": "https://github.com/advisories/GHSA-mjj8-rxh9-q8f5"
+    },
+    {
+      "id": "GHSA-4whp-jx7j-xvrm",
+      "title": "Hugo highlight wrapperClass option allows stored cross-site scripting",
+      "published": "2026-12-01T02:24:46Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nThe `wrapperClass` option of the built-in `highlight` shortcode (and the `transform.Highlight` template function) was written unescaped into the wrapping `<div class=\"...\">`, allowing a content author to inject arbitrary HTML/JavaScript into the rendered page.\n\n### Details\n\n`markup/high",
+      "link": "https://github.com/advisories/GHSA-4whp-jx7j-xvrm"
+    },
+    {
+      "id": "GHSA-r48v-r4vw-h9v8",
+      "title": "Hugo: Build-host file disclosure through path traversal in vendored module metadata",
+      "published": "2026-12-01T02:23:54Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nA theme or module can ship a `_vendor/modules.txt` with an import path containing `..` segments. Hugo used this path as the module's root directory without checking that it stays inside `_vendor`, so a malicious theme can make Hugo treat any directory on the build host (up to `/`) as it",
+      "link": "https://github.com/advisories/GHSA-r48v-r4vw-h9v8"
+    },
+    {
+      "id": "GHSA-cx3c-rmcx-ff35",
+      "title": "OpenTelemetry Collector: exporterhelper metadata partition-key collisions allow cross-tenant telemetry mixture",
+      "published": "2026-12-01T01:59:32Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nThe exporter queue-batching code builds its per-tenant partition key without clear boundaries between values. Two different sets of client metadata can therefore produce the same key. Their telemetry is then batched together and exported under the first request's metadata. This can misat",
+      "link": "https://github.com/advisories/GHSA-cx3c-rmcx-ff35"
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+      "published": "2026-12-01T01:39:39Z",
+      "ecosystem": "npm",
+      "summary": "`glob` sets `braceExpandMax: 10_000` when it parses *pattern* patterns, but the `Ignore` class builds its own `minimatch` options and omits `braceExpandMax` entirely, so ignore patterns fall back to minimatch's default of `100_000`. Both paths force `optimizationLevel: 2`, which is the exact precond",
+      "link": "https://github.com/advisories/GHSA-qxr8-q827-836c"
+    },
+    {
+      "id": "GHSA-p79r-mf8q-r78h",
+      "title": "Vite+: Shell Command Injection via an Unvalidated Registry Version String",
+      "published": "2026-12-01T01:35:46Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\n`vp env use` changes the active runtime for the current terminal by printing shell statements that a wrapper in the user's profile evaluates, so anything in that output is shell code. With no project file selecting a version, Vite+ asks the registry for the latest one, the registry comes",
+      "link": "https://github.com/advisories/GHSA-p79r-mf8q-r78h"
+    },
+    {
+      "id": "GHSA-5qr3-w62x-jmwx",
+      "title": "Vite+: Code Execution via an Unverified Package Manager Download from a Repository-Named Registry",
+      "published": "2026-12-01T01:31:44Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nA newly installed or upgraded Vite+ downloads the pnpm build it pins for internal use and executes it without comparing any digest (CWE-494). That happens before anything else, because Vite+ installs its own dependencies first, and it takes its registry from configuration inside the proj",
+      "link": "https://github.com/advisories/GHSA-5qr3-w62x-jmwx"
+    },
+    {
+      "id": "GHSA-8r27-mm5g-38ww",
+      "title": "blakesmith/ar: Denial of service through negative archive-member size",
+      "published": "2026-12-01T01:27:06Z",
+      "ecosystem": "go",
+      "summary": "Reader.Next parses the 10-byte decimal size field of an archive member header with strconv.ParseInt without rejecting negative values. A header with a negative size leaves the reader with a negative remaining byte count, causing the subsequent call to Reader.Read to panic with a slice bounds out of ",
+      "link": "https://github.com/advisories/GHSA-8r27-mm5g-38ww"
+    },
+    {
+      "id": "GHSA-q8r2-h7c5-29vp",
+      "title": "Go Event Log: Denial of service through unknown event types",
+      "published": "2026-12-01T01:24:13Z",
+      "ecosystem": "go",
+      "summary": "In github.com/google/go-eventlog/tcg, Event exposes UntrustedType, which returns the raw event type header from the TCG event log without verifying that the event data matches its digest. Callers that dispatch on Event.UntrustedType after ParseAndReplay can be tricked by a modified event type field ",
+      "link": "https://github.com/advisories/GHSA-q8r2-h7c5-29vp"
+    },
+    {
+      "id": "GHSA-r32g-3hfv-h4jj",
+      "title": "PinePaper MCP: Server-side request forgery in URL fetching",
+      "published": "2026-12-01T01:14:38Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nIn @pinepaper.studio/mcp-server 1.6.13 through 1.6.21, tools that fetch a URL taken from their arguments did so from the MCP server process without checking the destination. Internal, loopback and link-local addresses were not refused, redirects were followed without re-checking each ho",
+      "link": "https://github.com/advisories/GHSA-r32g-3hfv-h4jj"
+    },
+    {
+      "id": "GHSA-5xhm-p3jx-2fmc",
+      "title": "@zereight/mcp-gitlab gitlab_api_request: Project allowlist is silently skipped for any GitLab API path that has no parseable project ID",
+      "published": "2026-12-01T00:53:25Z",
+      "ecosystem": "npm",
+      "summary": "gitlab_api_request (tools/gitlab-api-request.ts) is gated by an operator-configured per-project allowlist (allowedProjectIds) intended to restrict which GitLab projects this MCP server's caller can reach via arbitrary /api/v4 paths.\n\nassertProjectAllowlist (tools/gitlab-api-request.ts:184-204) calls",
+      "link": "https://github.com/advisories/GHSA-5xhm-p3jx-2fmc"
+    },
+    {
+      "id": "GHSA-cjhf-76h2-4hwg",
+      "title": "codebase-memory-mcp: Catastrophic backtracking in .gitignore glob matching lets a repository stall the indexer",
+      "published": "2026-12-01T00:49:36Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThe indexer's own `.gitignore` matcher implemented `*` and `**` by backtracking without a bound. A pattern crafted with many wildcards, matched against a long path, made the matcher's work grow exponentially, so a repository could stall discovery indefinitely with a single ignore rule.\n",
+      "link": "https://github.com/advisories/GHSA-cjhf-76h2-4hwg"
+    },
+    {
+      "id": "GHSA-r2qv-x3rg-p49m",
+      "title": "codebase-memory-mcp: UI process-kill route skipped the ownership check on Windows, allowing termination of arbitrary processes",
+      "published": "2026-12-01T00:47:36Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThe optional graph UI exposed a `POST /api/process-kill` route to stop indexing jobs it had spawned. On POSIX the handler verified that the target PID belonged to one of its own jobs; on Windows that check was compiled out, so any PID could be passed to `TerminateProcess`.\n\n### Impact\n\n",
+      "link": "https://github.com/advisories/GHSA-r2qv-x3rg-p49m"
+    },
+    {
+      "id": "GHSA-2vj2-hwgx-6f23",
+      "title": "codebase-memory-mcp: git option injection through base_branch in detect_changes allows writing a file outside the project",
+      "published": "2026-12-01T00:41:55Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nBefore 0.9.0 the `base_branch` argument of the `detect_changes` tool was checked for shell metacharacters but not for a leading dash. The value was placed in the revision position of a `git diff` invocation, so a value shaped like a git option was honoured by git. An option such as `--o",
+      "link": "https://github.com/advisories/GHSA-2vj2-hwgx-6f23"
+    },
+    {
+      "id": "GHSA-8xwq-xv2x-853r",
+      "title": "codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity",
+      "published": "2026-12-01T00:39:56Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nWhen a repository contains a `.codebase-memory/` artifact, indexing it imports the artifact automatically. Before 0.9.0 the decompression buffer was allocated with the 64-bit `original_size` from the attacker-controlled `artifact.json`, but the capacity handed to the Zstandard decompres",
+      "link": "https://github.com/advisories/GHSA-8xwq-xv2x-853r"
+    },
+    {
+      "id": "GHSA-vpgh-g3jg-ggx9",
+      "title": "codebase-memory-mcp: Stack out-of-bounds write in query_graph via a RETURN or WITH clause with more than 32 items",
+      "published": "2026-12-01T00:37:12Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nBefore 0.9.0 the Cypher parser did not bound the number of projection items in a `RETURN` or `WITH` clause, while the projection executors indexed fixed 32-element stack arrays with a loop bounded by the parsed count. A query with more than 32 projection items written through the `query",
+      "link": "https://github.com/advisories/GHSA-vpgh-g3jg-ggx9"
+    },
+    {
+      "id": "GHSA-hrpp-p4fc-wwf8",
+      "title": "Traefik: ForwardAuth authentication-server connection reuse allows cross-client NTLM/Negotiate impersonation",
+      "published": "2026-11-30T23:26:38Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nThere is a high severity authentication vulnerability in Traefik's ForwardAuth middleware when the authentication server uses a connection-bound scheme such as NTLM or SPNEGO/Kerberos \"Negotiate\" (for example IIS Windows Authentication). ForwardAuth sends its authentication subrequests t",
+      "link": "https://github.com/advisories/GHSA-hrpp-p4fc-wwf8"
+    },
+    {
+      "id": "GHSA-7c2r-jhm9-43vf",
+      "title": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation",
+      "published": "2026-11-30T21:51:12Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nPion DTLS did not consistently validate that a handshake signature scheme matched the certificate's public key type and required hash algorithm. An attacker could exploit this mismatch to bypass proof of possession of a certificate's private key and impersonate that certificate's owner.",
+      "link": "https://github.com/advisories/GHSA-7c2r-jhm9-43vf"
+    },
+    {
+      "id": "GHSA-r73q-gwx2-fpxm",
+      "title": "Hugo theme-defined module replacements bypass mount restrictions and widen the Node.js read sandbox",
+      "published": "2026-11-30T21:49:32Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nA theme or module could define its own `module.replacements` and mount directories anywhere on the host.\n\n### Details\n\nA theme or module could define its own `module.replacements`. If the project didn't set any replacements, Hugo applied the theme's replacements as if the project had se",
+      "link": "https://github.com/advisories/GHSA-r73q-gwx2-fpxm"
+    },
+    {
+      "id": "GHSA-3r7g-mq96-7hhc",
+      "title": "PyTables: Remote code execution via auto-unpickled HDF5 attributes",
+      "published": "2026-11-30T21:47:58Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\nPyTables stores non-primitive Python objects as pickled HDF5 attributes and, on read, auto-unpickles them using a heuristic (a `numpy.bytes_` scalar whose value ends in `b'.'` is treated as a pickle) with no allowlist and no safe unpickler. As a result, merely opening a malicious `.h5` f",
+      "link": "https://github.com/advisories/GHSA-3r7g-mq96-7hhc"
+    },
+    {
+      "id": "GHSA-3q6c-wfxw-7hj6",
+      "title": "NukeViet CMS: Reflected XSS in news module search via double URL decoding of the q parameter",
+      "published": "2026-11-30T21:13:33Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nThis is a reflected Cross-Site Scripting (XSS) vulnerability in the search function of the `news` module.\nIt is caused by the search keyword being URL-decoded after it has already been sanitized (CWE-174: Double Decoding of the Same Data).\n\nThe `q` parameter is read with `$nv_Request->ge",
+      "link": "https://github.com/advisories/GHSA-3q6c-wfxw-7hj6"
+    },
     {
       "id": "GHSA-p7cw-whjw-crcm",
       "title": "NukeViet CMS: Stored XSS via internal marker injection in iframe srcdoc sanitization",
@@ -621,190 +805,6 @@
       "ecosystem": "pip",
       "summary": "### Impact\n\n`amqtt` is vulnerable to a remote denial of service caused by incomplete MQTT QoS 2 transactions remaining allocated after the associated client disconnects.\n\nMQTT QoS 2 uses a four-step handshake to provide exactly-once delivery. If a client begins a QoS 2 transaction but disconnects be",
       "link": "https://github.com/advisories/GHSA-wcqj-wx85-c75p"
-    },
-    {
-      "id": "GHSA-9657-8vc2-7g2p",
-      "title": "Poweradmin: The email second factor is an mt_rand() six-digit code verified with no attempt limit or lockout, so an attacker holding the password can brute-force it within the validity window",
-      "published": "2026-11-20T14:52:33Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\nThe email second factor is an mt_rand() six-digit code verified with no attempt limit or lockout\n\nThe email second factor is a six-digit code drawn from `mt_rand()` and verified with no attempt limit, so an attacker who already has the password can brute-force it inside its validity win",
-      "link": "https://github.com/advisories/GHSA-9657-8vc2-7g2p"
-    },
-    {
-      "id": "GHSA-4hrh-34w3-5ww8",
-      "title": "Fabio: Access-control bypass through unnormalized request paths",
-      "published": "2026-11-20T14:51:25Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nRoute selection uses the raw un-normalized request path, and the per-route ACL and basic-auth gates hang off that selection, so a dot-segment, encoded-dot, or double-slash variant of a protected path selects a different route, skips both gates, and is forwarded to the backend which norma",
-      "link": "https://github.com/advisories/GHSA-4hrh-34w3-5ww8"
-    },
-    {
-      "id": "GHSA-x7xj-4j4f-88xr",
-      "title": "Git LFS may leak HTTP headers after redirections",
-      "published": "2026-11-20T14:49:47Z",
-      "ecosystem": "go",
-      "summary": "### Impact\n\nAfter receiving an HTTP redirection, Git LFS may forward certain HTTP headers to a host other than the one for which they were intended.  While `Authorization` headers are never forwarded to inappropriate hosts, `Cookie` headers may be forwarded incorrectly.\n\nGit LFS has resolved this is",
-      "link": "https://github.com/advisories/GHSA-x7xj-4j4f-88xr"
-    },
-    {
-      "id": "GHSA-w3f2-pr6x-wwjc",
-      "title": "Git LFS may attempt arbitrary remote commands via crafted SSH URLs",
-      "published": "2026-11-20T14:47:01Z",
-      "ecosystem": "go",
-      "summary": "### Impact\n\nWhen Git LFS makes object transfer or authentication requests to a remote host via SSH, it passes the path component of the remote's SSH URL as part of a command to be executed, but does not properly format the URL's path component as a single argument.  By inserting shell meta-character",
-      "link": "https://github.com/advisories/GHSA-w3f2-pr6x-wwjc"
-    },
-    {
-      "id": "GHSA-66q9-mxf2-xqw6",
-      "title": "TeamPass folder re-parenting authorization bypass",
-      "published": "2026-11-20T14:45:04Z",
-      "ecosystem": "composer",
-      "summary": "## Summary\n\nMissing authorization in the update_folder action: any authenticated non-read-only user can rename, re-parent and convert to personal any folder in the instance, moving another team's credential subtree into their own personal space and removing it from the organization. Confirmed at HEA",
-      "link": "https://github.com/advisories/GHSA-66q9-mxf2-xqw6"
-    },
-    {
-      "id": "GHSA-2hjf-7455-w946",
-      "title": "aMQTT: Inefficient Regular Expression Complexity and Uncontrolled Resource Consumption and Improper Input Validation",
-      "published": "2026-11-20T14:43:41Z",
-      "ecosystem": "pip",
-      "summary": "### Impact\n\n`amqtt` is vulnerable to a remote denial of service caused by improper MQTT topic-filter validation combined with catastrophic regular-expression backtracking.\n\nA single client can freeze the entire broker by sending one specially crafted `SUBSCRIBE` packet followed by one `PUBLISH` pack",
-      "link": "https://github.com/advisories/GHSA-2hjf-7455-w946"
-    },
-    {
-      "id": "GHSA-hghq-53p7-c582",
-      "title": "go-guerrilla crashes on a bare XCLIENT command (7-byte slice off-by-one panic)",
-      "published": "2026-11-20T14:42:18Z",
-      "ecosystem": "go",
-      "summary": "The defect\n----------\nConfirmed at HEAD. server.go: cmdXCLIENT = []byte(\"XCLIENT\") is 7 bytes (line 78), so the dispatch match cmdXCLIENT.match(cmd) only guarantees len(input) >= 7. The handler then slices input[8:] (line 586):\n\n    case sc.XClientOn && cmdXCLIENT.match(cmd):\n        if toks := byte",
-      "link": "https://github.com/advisories/GHSA-hghq-53p7-c582"
-    },
-    {
-      "id": "GHSA-v9v2-98xq-627c",
-      "title": "pREST _groupby function-expression SQL injection (incomplete fix of CVE-2025-58450)",
-      "published": "2026-11-20T14:41:42Z",
-      "ecosystem": "go",
-      "summary": "What the fix did and the gap\n----------------------------\nThe v2.3.0 fix (commit e88dabb) routed the _select field through a strict new gate, sanitizeSelectField (postgres.go:947/1003/2097). The sibling _groupby path was left on the far weaker isSafeSQLExpression. adapters/postgres/postgres.go, Grou",
-      "link": "https://github.com/advisories/GHSA-v9v2-98xq-627c"
-    },
-    {
-      "id": "GHSA-3g82-77xr-68x5",
-      "title": "js-toml allows uncontrolled recursion in `load()` leading `RangeError` (stack exhaustion) on deeply nested input",
-      "published": "2026-11-20T14:40:45Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\n`load()` parses untrusted TOML using a recursive-descent parser (Chevrotain) and a\nrecursive tree-walking interpreter. Neither the parser nor the interpreter enforces a\nmaximum nesting / key depth. A small, attacker-controlled document with deep nesting\n(arrays, inline tables) or a long ",
-      "link": "https://github.com/advisories/GHSA-3g82-77xr-68x5"
-    },
-    {
-      "id": "GHSA-x6w4-f264-3vvr",
-      "title": "Refitter: Unrestricted OpenAPI references permit build-host SSRF and file inclusion",
-      "published": "2026-11-20T14:35:29Z",
-      "ecosystem": "nuget",
-      "summary": "### Summary\n\nRefitter (the `refitter` dotnet tool, built on NJsonSchema for `$ref` resolution) fetches remote\n`http(s)` URLs and reads local files (including absolute paths and `../` traversal outside the input\ndirectory), inlining the referenced schema into the generated Refit interface/contracts. ",
-      "link": "https://github.com/advisories/GHSA-x6w4-f264-3vvr"
-    },
-    {
-      "id": "GHSA-jwgx-mp9m-jwcr",
-      "title": "appium allows unauthenticated arbitrary file/directory deletion in @appium/storage-plugin",
-      "published": "2026-11-20T14:34:30Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nThe Appium storage plugin exposes an HTTP endpoint `POST /storage/delete` that takes a user-supplied `name` and deletes it from the server storage folder. The handler passes `name` straight into `path.join(storageRoot, name)` and then `fs.rimraf()` **without any path sanitization**. By s",
-      "link": "https://github.com/advisories/GHSA-jwgx-mp9m-jwcr"
-    },
-    {
-      "id": "GHSA-mc8w-wjhw-45x5",
-      "title": "Etherpad: Pre-auth arbitrary file read",
-      "published": "2026-11-20T00:23:45Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nAn unauthenticated path‑traversal / arbitrary file read vulnerability in Etherpad's /static/* handler allows any remote, unauthenticated user to read any file on the server's filesystem (e.g. GET /static/plugins/ep_etherpad-lite/static/..%5C..%5C..%5C..%5C..%5C..%5C..%5Cetc/passwd retur",
-      "link": "https://github.com/advisories/GHSA-mc8w-wjhw-45x5"
-    },
-    {
-      "id": "GHSA-gfwj-45pc-w6r5",
-      "title": "ALTCHA: Nil-map panic (pre-verification DoS) in v1 parseServerSignature on malformed VerificationData",
-      "published": "2026-11-20T00:21:19Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\n`parseServerSignature` in the v1 module only initializes `ServerSignatureVerificationData.Extra` inside the `if err == nil` branch after `url.ParseQuery(parsedPayload.VerificationData)`. Go's `url.ParseQuery` returns the successfully-parsed pairs together with a non-nil error when the q",
-      "link": "https://github.com/advisories/GHSA-gfwj-45pc-w6r5"
-    },
-    {
-      "id": "GHSA-7hvw-3c2q-45qg",
-      "title": "bep/imagemeta: Unbounded memory allocation decoding PNG `zTXt` \"Raw profile type iptc\" chunks",
-      "published": "2026-11-20T00:20:52Z",
-      "ecosystem": "go",
-      "summary": "A crafted PNG can make `imagemeta.Decode` allocate memory far in excess of the input file's size, leading to memory exhaustion. Two separate paths in the `zTXt` \"Raw profile type iptc\" branch are affected: the declared chunk length drives an allocation directly, and the embedded zlib stream is decom",
-      "link": "https://github.com/advisories/GHSA-7hvw-3c2q-45qg"
-    },
-    {
-      "id": "GHSA-v6w5-38cf-pcv8",
-      "title": "Aether Project amf: panic on an unrecovered NGAP goroutine",
-      "published": "2026-11-20T00:20:38Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nHandlePathSwitchRequest guards the UESecurityCapabilities IE for presence but never for length, and the extensible APER type silently yields an empty bit string, so six unguarded index-zero reads panic on an unrecovered goroutine and terminate the AMF. The AMF is the control-plane entry ",
-      "link": "https://github.com/advisories/GHSA-v6w5-38cf-pcv8"
-    },
-    {
-      "id": "GHSA-wgvx-x5g3-9v29",
-      "title": "baserCMS administrative API authorization bypass through session fallback",
-      "published": "2026-11-20T00:18:35Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\nAn authorization bypass occurs against the API endpoint `/baser/api/admin/` by abusing the session authentication fallback.\n\n### Details\n\nThe mail settings are used here as an example.\n\nAdmin side:\n\nhttps://github.com/baserproject/basercms/blob/master/plugins/baser-core/config/permissio",
-      "link": "https://github.com/advisories/GHSA-wgvx-x5g3-9v29"
-    },
-    {
-      "id": "GHSA-2pj4-v76f-wjvx",
-      "title": "baserCMS: Path Traversal Bypass via realpath() in BcThemeFileService (CVE-2026-30940 Patch Bypass)",
-      "published": "2026-11-20T00:17:47Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\nThe security patch introduced in baserCMS 5.2.3 to address CVE-2026-30940 / [GHSA-c5c6-37vq-pjcq](https://github.com/baserproject/basercms/security/advisories/GHSA-c5c6-37vq-pjcq) is **incomplete**. The patch added a `realpath()`-based directory traversal check in `BcThemeFileService::g",
-      "link": "https://github.com/advisories/GHSA-2pj4-v76f-wjvx"
-    },
-    {
-      "id": "GHSA-25rm-9wvm-m38v",
-      "title": "falcon-rust: Discrete-Gaussian sampler runs at 2^-33 precision, far below Falcon's requirement (reference KAT vectors no longer pass)",
-      "published": "2026-11-20T00:17:04Z",
-      "ecosystem": "rust",
-      "summary": "**Reporter:** Connor Webber\n**Package:** `falcon-rust` (crates.io), repository `github.com/aszepieniec/falcon-rust`\n**Affected:** v0.1.3 and the current `master` (HEAD `cfa1b35`). Regression introduced in commit `bf2cf00`.\n**Component:** discrete-Gaussian sampler, `src/samplerz.rs` (`approx_exp`, `b",
-      "link": "https://github.com/advisories/GHSA-25rm-9wvm-m38v"
-    },
-    {
-      "id": "GHSA-r7h9-qx4h-77j5",
-      "title": "Bolt ListFormatHelper SQL injection",
-      "published": "2026-11-20T00:15:55Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nSQL Injection in ListFormatHelper allows authenticated users with the upload permission to execute arbitrary SQL queries and exfiltrate sensitive database contents through the /async/select-options endpoint when general/caching/list_format is enabled.\n\n### Patches\n\nThis has been patched ",
-      "link": "https://github.com/advisories/GHSA-r7h9-qx4h-77j5"
-    },
-    {
-      "id": "GHSA-3xjf-9q55-vxw4",
-      "title": "Bolt: Prevent SSRF due to unchecked followed redirects",
-      "published": "2026-11-20T00:15:44Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nThe `/bolt/async/upload-url` and `/bolt/async/embed` endpoints validated only the **submitted** URL before fetching it server-side, but the fetch then **followed redirects to destinations that were never re-validated**. This allowed an authenticated user to bypass the SSRF guard (`UrlSaf",
-      "link": "https://github.com/advisories/GHSA-3xjf-9q55-vxw4"
-    },
-    {
-      "id": "GHSA-6358-jg5p-hmjj",
-      "title": "Bolt: Information disclosure through unfiltered public relation API endpoint",
-      "published": "2026-11-20T00:15:23Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nA missing access-control filter in the public Relation API allowed unauthenticated users to discover metadata about unpublished, draft, and viewless content through REST and GraphQL endpoints.\n\n### Patches\n\nThis has been patched in Bolt 6.1.4.",
-      "link": "https://github.com/advisories/GHSA-6358-jg5p-hmjj"
-    },
-    {
-      "id": "GHSA-2535-j2pq-qq4r",
-      "title": "Bolt: Server-Side Request Forgery (SSRF) in URL-upload and embed endpoints",
-      "published": "2026-11-20T00:14:42Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nTwo authenticated backend endpoints fetched a user-supplied URL server-side with no protection against internal targets.\n\n### Patches\n\nThis has been patched in Bolt 6.1.4.",
-      "link": "https://github.com/advisories/GHSA-2535-j2pq-qq4r"
-    },
-    {
-      "id": "GHSA-xr6g-7g83-j865",
-      "title": "Bolt: Open redirect enables post-authentication redirection to arbitrary domains",
-      "published": "2026-11-20T00:14:31Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nOpen redirect vulnerabilities in LoginFormAuthenticator allow attackers to redirect users to attacker-controlled domains after login success or login failure, enabling phishing attacks and potential token theft.\n\n### Patches\n\nThis has been patched in Bolt 6.1.4.",
-      "link": "https://github.com/advisories/GHSA-xr6g-7g83-j865"
     }
   ]
 }
