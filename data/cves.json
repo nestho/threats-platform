@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-02T00:24:23Z",
+  "updated_at": "2026-12-02T08:45:17Z",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -8,11 +8,1441 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 2581,
-    "items_available": 2581,
+    "total": 2690,
+    "items_available": 2690,
     "normalisation_failures": [],
-    "items_parsed": 2581,
+    "items_parsed": 2690,
     "items": [
+      {
+        "id": "CVE-2026-59443",
+        "published": "2026-12-02T08:17:48Z",
+        "description": "By default, the FluxAggregatorMessageHandler derives the window size for a correlation group from the sequenceSize message header and passes it to the Reactor Flux.window(int) operator without any validation.\nA remote sender whose messages reach a default-configured FluxAggregatorMessageHandler can ",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59443",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59444",
+        "published": "2026-12-02T08:17:48Z",
+        "description": "Spring Integration Redis queue endpoints use unrestricted Java deserialization by default. RedisQueueMessageDrivenEndpoint and RedisQueueInboundGateway deserialize data read from Redis lists, while RedisQueueOutboundGateway deserializes replies, using JdkSerializationRedisSerializer unless an applic",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59444",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59433",
+        "published": "2026-12-02T08:17:47Z",
+        "description": "The Eureka Server dashboard in Spring Cloud Netflix renders the URLs of peer replicas in its HTML.\nCredentials embedded in peer service URLs can be exposed in the dashboard to anyone who can view it.\n\n Applications are affected when they run Eureka Server with the dashboard enabled (the default), ha",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59433",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59434",
+        "published": "2026-12-02T08:17:47Z",
+        "description": "Spring Cloud Kubernetes parses ConfigMap and Secret entries ending in .yaml with a SnakeYAML Yaml instance created without a SafeConstructor or any type restrictions.\n\n If the application's classpath contains a SnakeYAML version earlier than 2.0, an attacker with write access to a ConfigMap or Secre",
+        "severity": "MEDIUM",
+        "score": 4.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59434",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59435",
+        "published": "2026-12-02T08:17:47Z",
+        "description": "Spring Cloud Config Server includes the full URI of its backend repository in the name of every property source it returns. When the Git or SVN repository URI contains credentials in its userinfo section, those credentials are returned in clear text in the response body of every successful configura",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59435",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59436",
+        "published": "2026-12-02T08:17:47Z",
+        "description": "Spring Cloud Config Server can be configured to use property-based SSH settings for its Git repositories by setting spring.cloud.config.server.git.ignoreLocalSshSettings to true . The startup validators that check the host key and host key algorithm settings decide whether to run based on the top-le",
+        "severity": "MEDIUM",
+        "score": 4.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59436",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59437",
+        "published": "2026-12-02T08:17:47Z",
+        "description": "When Spring Cloud Config Server uses property-based SSH settings ( spring.cloud.config.server.git.ignoreLocalSshSettings=true ) for a Git repository and no spring.cloud.config.server.git.hostKey is configured, it disables strict host key checking even if spring.cloud.config.server.git.strictHostKeyC",
+        "severity": "MEDIUM",
+        "score": 4.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59437",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59438",
+        "published": "2026-12-02T08:17:47Z",
+        "description": "MongoDbMessageStore exposes an addAllowedPatterns() API that restricts which classes may be deserialized from stored ErrorMessage payloads. Its Javadoc does not state that it must be called before the store is initialized. The allow-list is copied by value into the internal converter only once, when",
+        "severity": "MEDIUM",
+        "score": 6.6,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59438",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59439",
+        "published": "2026-12-02T08:17:47Z",
+        "description": "When an inbound Message payload is a JSON array, framework provides no control over its size. This could lead to OOM errors.",
+        "severity": "LOW",
+        "score": 3.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59439",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59440",
+        "published": "2026-12-02T08:17:47Z",
+        "description": "As a feature, Spring Cloud Function provides ability specify type via ‘type’ parameter of the content type. However it does not provide any guards against specifying system/platform classes.",
+        "severity": "LOW",
+        "score": 3.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59440",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59441",
+        "published": "2026-12-02T08:17:47Z",
+        "description": "Trusted-Package Prefix Match allows subpackage deserialization in Spring Cloud Stream's Kafka Binder",
+        "severity": "LOW",
+        "score": 3.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59441",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59425",
+        "published": "2026-12-02T08:17:46Z",
+        "description": "Spring Cloud Gateway's JsonToGrpc filter creates a new Netty-backed gRPC ManagedChannel for every HTTP request that matches a route using the filter. The channel is never shut down or reused, so its socket and channel resources remain open after the request completes.\n\n An unauthenticated attacker w",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59425",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59426",
+        "published": "2026-12-02T08:17:46Z",
+        "description": "Spring Cloud Gateway's global LocalResponseCache filter uses a single cache shared by every route that does not configure the route-level LocalResponseCache filter. The cache key is built from the request URI, the Authorization header, the request cookies, and any request headers named in the respon",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59426",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59427",
+        "published": "2026-12-02T08:17:46Z",
+        "description": "Spring Cloud Gateway's LocalResponseCache decides whether an upstream response may be stored by comparing each complete Cache-Control header value with the strings private and no-store , instead of parsing the comma-separated directives. A protected upstream response with a combined value, such as p",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59427",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59428",
+        "published": "2026-12-02T08:17:46Z",
+        "description": "Spring Cloud Gateway's WebsocketRoutingFilter accepts WebSocket handshakes without checking the Origin header. Browsers do not apply the same-origin policy or CORS to WebSocket handshakes. They only send the Origin header and rely on the server to accept or reject the request. Because the gateway do",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59428",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59429",
+        "published": "2026-12-02T08:17:46Z",
+        "description": "Applications may be vulnerable to a Regular Expression Denial of Service (ReDoS) attack\nif they use PathPattern with a pattern that contains a {name:regex} variable,\nand that regular expression is prone to excessive backtracking.\n\n This applies to request mappings in Spring MVC and Spring WebFlux ap",
+        "severity": "LOW",
+        "score": 3.7,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59429",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59430",
+        "published": "2026-12-02T08:17:46Z",
+        "description": "Applications which accept user-supplied Spring Expression Language (SpEL) expressions\nand evaluate them with a SimpleEvaluationContext may be vulnerable to the invocation of\nconstructors or methods through implicit type conversion, bypassing the restrictions on\nconstructor and method invocations.\n\n ",
+        "severity": "MEDIUM",
+        "score": 5.6,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59430",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59431",
+        "published": "2026-12-02T08:17:46Z",
+        "description": "Applications which accept user-supplied Spring Expression Language (SpEL) expressions may\nbe vulnerable to a Denial of Service (DoS) attack.\n\n Specifically, an application is vulnerable when the following condition is met:\n\n \n The application accepts and evaluates untrusted or user-controlled SpEL e",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59431",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59432",
+        "published": "2026-12-02T08:17:46Z",
+        "description": "When mapping inbound record headers, JsonKafkaHeaderMapper and DefaultKafkaHeaderMapper (used by the default message converters) deserialize each header value into the type named for it in the producer-controlled spring_json_header_types header, provided that type's package is trusted. Because java.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59432",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59411",
+        "published": "2026-12-02T08:17:45Z",
+        "description": "When a Servlet-based web application that uses Actuator is deployed to Cloud Foundry, Spring Boot's default web security is disabled.\nReactive web applications or Servlet-based applications with custom security configuration are not affected.",
+        "severity": "CRITICAL",
+        "score": 9.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59411",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59412",
+        "published": "2026-12-02T08:17:45Z",
+        "description": "When an InetAddressFilter is has a '0 bits' mask it matches both IPv4 and IPv6 addresses.\nA filter of 0.0.0.0/0 should have only matched IPv4 address, likewise a filter of ::0/0 should have only matched IPv6 address.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59412",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59413",
+        "published": "2026-12-02T08:17:45Z",
+        "description": "When accessing an actuator endpoint over HTTP that includes a @Selector method parameter it possible to set the value using a query parameter rather than the path.\nThis may allow security matching rules to be bypassed.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59413",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59414",
+        "published": "2026-12-02T08:17:45Z",
+        "description": "Request matchers created by EndpointRequest and PathRequest may not correctly handle paths with trailing slashes.\nThis may prevent security matching rules from having the intended effect and leave a path unintentionally unsecured.",
+        "severity": "CRITICAL",
+        "score": 9.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59414",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59416",
+        "published": "2026-12-02T08:17:45Z",
+        "description": "Spring Integration FTP/FTPS outbound components ( FtpMessageHandler and FtpOutboundGateway ) build a textual FTP SITE chmod command by concatenating the remote file path into the command argument. If chmod is enabled and the remote filename or directory is derived from untrusted message data (for ex",
+        "severity": "HIGH",
+        "score": 7.0,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59416",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59417",
+        "published": "2026-12-02T08:17:45Z",
+        "description": "Applications using spring-ai-redis-semantic-cache with a SemanticCacheAdvisor shared by more than one end user are vulnerable to cross-user information disclosure and cache poisoning. Cached responses were isolated only by the hash of the system prompt, with no user, session, or tenant dimension, so",
+        "severity": "CRITICAL",
+        "score": 9.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59417",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59418",
+        "published": "2026-12-02T08:17:45Z",
+        "description": "Spring WebFlux applications that decode a request body as a stream of text lines\nmay be vulnerable to a denial of service attack.\n\n Specifically, an application is vulnerable when all the following conditions are met:\n\n \n The application is using Spring WebFlux on Reactor Netty \n The application dec",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59418",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59419",
+        "published": "2026-12-02T08:17:45Z",
+        "description": "Spring applications that send HTTP client requests with an HTTP method derived from untrusted input\nmay be vulnerable to a denial of service attack.\n\n Specifically, an application is vulnerable when all the following conditions are met:\n\n \n The application is using RestClient , RestTemplate or WebCl",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59419",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59403",
+        "published": "2026-12-02T08:17:44Z",
+        "description": "Every reply produced by an @AmqpListener method opens a new AMQP 1.0 sender link on the shared connection and never closes it.\nA peer able to publish request messages with a reply-to property to the listened address can drive the consumer to exhaust the session's link-handle limit (and heap).\nOnce t",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59403",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59404",
+        "published": "2026-12-02T08:17:44Z",
+        "description": "DefaultMessagePropertiesConverter recurses into nested List and Map header values when converting LongString instances, without any depth limit.\nAMQP 0-9-1 field-arrays and field-tables may nest arbitrarily, so a single crafted message with deeply nested headers (a few tens of KB on the wire) trigge",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59404",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59405",
+        "published": "2026-12-02T08:17:44Z",
+        "description": "The XmppConnectionFactoryBean in Spring Integration XMPP builds an XMPPTCPConnectionConfiguration without setting a security mode, so Smack's default of SecurityMode.ifpossible applies. TLS is then negotiated only if the server advertises STARTTLS. Because the STARTTLS feature is advertised in the c",
+        "severity": "LOW",
+        "score": 2.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59405",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59406",
+        "published": "2026-12-02T08:17:44Z",
+        "description": "When mapping inbound record headers, JsonKafkaHeaderMapper and DefaultKafkaHeaderMapper (used by the default message converters) deserialize each header value into the type named for it in the producer-controlled spring_json_header_types header, provided that type's package is trusted. Because org.s",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59406",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59407",
+        "published": "2026-12-02T08:17:44Z",
+        "description": "When building a container image on a POSIX platform using Buildpacks, layers in excess of approximately 4KB in size are written to a temporary file that can be read by other users.",
+        "severity": "MEDIUM",
+        "score": 5.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59407",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59408",
+        "published": "2026-12-02T08:17:44Z",
+        "description": "The start goal of Spring Boot's Maven plugin launches the application under test with JMX enabled.\nJMX is configured to accept remote connections without authentication.\nThis makes the application under test vulnerable to JMX-based remote code execution.",
+        "severity": "MEDIUM",
+        "score": 5.0,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59408",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59409",
+        "published": "2026-12-02T08:17:44Z",
+        "description": "When running on a HotSpot JVM, calling the Actuator's heapdump endpoint causes it to write the JVM's heap to a temporary file that can be read by other users.",
+        "severity": "MEDIUM",
+        "score": 5.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59409",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59410",
+        "published": "2026-12-02T08:17:44Z",
+        "description": "When an InetAddressFilter is used with the JDK HttpClient factory filtering only applies to the initial request.\nRedirect targets are never filtered and one request to an attacker-supplied URL that answers 302 to an internal address returns the internal response body to the caller.",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59410",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59391",
+        "published": "2026-12-02T08:17:43Z",
+        "description": "Spring Framework's STOMP broker relay can allow an authenticated user to bypass message\nauthorization rules when an external STOMP broker is used.\n\n An application is affected if it uses the STOMP broker relay with an external broker and\nrelies on Spring Security message authorization to restrict ac",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59391",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59392",
+        "published": "2026-12-02T08:17:43Z",
+        "description": "Spring Framework's STOMP over SockJS support can expose messages intended for\none user to another user.\n\n An application is affected if it uses STOMP messaging with the SockJS transport\nand sends messages to specific users, for example, with\n SimpMessagingTemplate.convertAndSendToUser . In that case",
+        "severity": "MEDIUM",
+        "score": 5.7,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59392",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59393",
+        "published": "2026-12-02T08:17:43Z",
+        "description": "Spring Framework's WebFlux XML decoding can exceed the configured maxInMemorySize limit.\nThis is a follow-up to CVE-2026-47891.\n\n An application is affected if it decodes XML request or response bodies with WebFlux\nusing the Aalto XML parser. In that case, a specially crafted XML payload can cause m",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59393",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59394",
+        "published": "2026-12-02T08:17:43Z",
+        "description": "Spring Framework's UrlHandlerFilter can be used to issue redirects that send users\nto an unintended, attacker-chosen location. This is a follow-up to CVE-2026-47883.\n\n An application is affected if it uses UrlHandlerFilter to redirect requests to remove\ntrailing slashes. In that case, a specially cr",
+        "severity": "MEDIUM",
+        "score": 5.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59394",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59395",
+        "published": "2026-12-02T08:17:43Z",
+        "description": "SimpleAmqpHeaderMapper.toHeaders() first populates the Spring Messaging headers with framework-derived values from the received MessageProperties (such as amqp_receivedUserId , amqp_consumerQueue , amqp_deliveryTag and amqp_redelivered ) and then copies the raw AMQP message headers, which are fully ",
+        "severity": "MEDIUM",
+        "score": 4.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59395",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59398",
+        "published": "2026-12-02T08:17:43Z",
+        "description": "Spring MVC and Spring WebFlux applications that resolve the requested media type from a query parameter\nmay be vulnerable to a denial of service attack.\n\n Specifically, an application is vulnerable when all the following conditions are met:\n\n \n The application is using Spring MVC or Spring WebFlux \n",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59398",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59399",
+        "published": "2026-12-02T08:17:43Z",
+        "description": "DelegatingDeserializer selects the delegate deserializer for each record from the spring.kafka.serialization.selector (value) or spring.kafka.key.serialization.selector (key) header. When the selector matched no configured delegate, it loaded the class named in the header, without any restriction, a",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59399",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59400",
+        "published": "2026-12-02T08:17:43Z",
+        "description": "ClientRegistration , Spring Security's representation of an OAuth2/OpenID Connect client registration, includes the confidential client secret in the plaintext output of its toString() method.\n\n Because toString() is invoked implicitly by common application and framework behaviors (parameterized log",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59400",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59401",
+        "published": "2026-12-02T08:17:43Z",
+        "description": "JsonKafkaHeaderMapper and the deprecated DefaultKafkaHeaderMapper check the header type requested in the spring_json_header_types header against the mapper's trusted packages before deserializing a header value. Because java.lang is trusted by default, the type java.lang.Class passes this check. Des",
+        "severity": "LOW",
+        "score": 3.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59401",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59376",
+        "published": "2026-12-02T08:17:42Z",
+        "description": "Spring HATEOAS does not honour Jackson's @JsonProperty(access = Access.READ_ONLY) declaration when deserializing Collection+JSON ( application/vnd.collection+json ) and UBER ( application/vnd.uber+json ) request bodies.\n\n Both media types reconstruct the domain object from the name/value pairs of th",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59376",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59377",
+        "published": "2026-12-02T08:17:42Z",
+        "description": "Spring Data REST can be configured to make an aggregate read-only by excluding the repository's save(…) method from export, for example via @RestResource(exported = false) .\nIn that case, the PUT , PATCH and DELETE methods on the aggregate's association resources are correctly withheld.\n\n However, t",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59377",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59378",
+        "published": "2026-12-02T08:17:42Z",
+        "description": "Spring Boot applications with Actuator can be vulnerable to an \"Authentication Bypass\" vulnerability when an application\nresource that requires authentication is mapped under the same path used by the health endpoint.\n\n More precisely, an application can be vulnerable when all the following are true",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59378",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59379",
+        "published": "2026-12-02T08:17:42Z",
+        "description": "Spring WS added destination checks to each WebServiceMessageSender , see CVE-2026-40999 .\n\n Screening a peer-supplied destination for reachability this way cannot be made correct.\nA remote attacker who controls a wsa:ReplyTo or wsa:FaultTo address can still craft a destination that passes these chec",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59379",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59381",
+        "published": "2026-12-02T08:17:42Z",
+        "description": "The fix for CVE-2026-40987 validates only the file name against the local directory. For the remote file outbound gateway MGET command, the local directory itself can be derived from the server-controlled listing entry via the documented #remoteDirectory SpEL variable in a local-directory-expression",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59381",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59382",
+        "published": "2026-12-02T08:17:42Z",
+        "description": "The symbolic link guard in AbstractZipTransformer.onInit() protects an explicitly configured workDirectory , but not the default one.\nThe default work directory, ${java.io.tmpdir}/ziptransformer , is canonicalized when the transformer is constructed, so any symbolic link at that location is already ",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59382",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59383",
+        "published": "2026-12-02T08:17:42Z",
+        "description": "The fix for CVE-2026-59307 introduced a regression in JdbcMessageStore . When the store is configured as a <bean> or via @Bean , the Spring container populates properties (including addAllowedPatterns() ) before invoking the BeanClassLoaderAware callback. setBeanClassLoader() then replaces the deser",
+        "severity": "HIGH",
+        "score": 8.0,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59383",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59389",
+        "published": "2026-12-02T08:17:42Z",
+        "description": "Spring WebFlux applications that parse multipart request are vulnerable to part smuggling when relaying multipart to downstream services.\n\n Specifically, an application is vulnerable when all the following conditions are met:\n\n \n The application is using Spring WebFlux \n The application is receiving",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59389",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59390",
+        "published": "2026-12-02T08:17:42Z",
+        "description": "Spring Framework's WebSocket support does not validate the Origin header by\ndefault if WebSocketHttpRequestHandler is configured directly by the application, rather\nthan through the WebSocket config via WebSocketHandlerRegistry .\n\n An application is affected if it configures WebSocket handling this ",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59390",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59365",
+        "published": "2026-12-02T08:17:41Z",
+        "description": "With its default inbound request header pattern of * , DefaultAmqpHeaderMapper.inboundMapper() copies all AMQP application headers into the Spring Integration message headers, including the framework-significant replyChannel and errorChannel headers.\nThis mapper is used by default by all AMQP inboun",
+        "severity": "MEDIUM",
+        "score": 6.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59365",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59367",
+        "published": "2026-12-02T08:17:41Z",
+        "description": "The embedded LDAP server provided by the spring-ldap-test artifact listens on every network interface of the host and accepts a fixed, publicly known administrative credential.\n\n EmbeddedLdapServer is intended as a test fixture for the machine that runs it. However, its listener is not restricted to",
+        "severity": "CRITICAL",
+        "score": 9.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59367",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59368",
+        "published": "2026-12-02T08:17:41Z",
+        "description": "LdapQueryBuilder can lose a search filter that an application expects to be enforced, causing an LDAP search to run with broader criteria than intended.\n\n When a builder is created from an existing query, the filter carried over from that query is not treated as established. A later call that specif",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59368",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59369",
+        "published": "2026-12-02T08:17:41Z",
+        "description": "TypesenseVectorStore is vulnerable to a filter expression injection that can bypass application-enforced metadata filters.\n\n TypesenseFilterExpressionConverter escapes user-controlled filter values only as JSON string literals before embedding them in the filter_by string sent to Typesense. Typesens",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59369",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59370",
+        "published": "2026-12-02T08:17:41Z",
+        "description": "When validation of an inbound WS-Security header failed, the SOAP fault returned to the sender used the message of the underlying exception as its fault string, telling an unauthenticated sender which check failed and why.\nBecause that message varies with the cause, a sender can also distinguish the",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59370",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59371",
+        "published": "2026-12-02T08:17:41Z",
+        "description": "A client that sets validateResponse on PayloadValidatingInterceptor did not reject a response that failed schema validation.\nThe errors were logged and the response was returned to the application anyway, and the rest of the interceptor chain was skipped, including any interceptor declared before th",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59371",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59372",
+        "published": "2026-12-02T08:17:41Z",
+        "description": "Spring Boot Actuator's sanitization mishandles certain characters when running in a Turkish or Azerbaijani locale.",
+        "severity": "LOW",
+        "score": 2.7,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59372",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59373",
+        "published": "2026-12-02T08:17:41Z",
+        "description": "Spring Boot's Redis auto-configuration does not perform hostname verification when\nestablishing an SSL connection to Redis.",
+        "severity": "MEDIUM",
+        "score": 5.0,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59373",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59374",
+        "published": "2026-12-02T08:17:41Z",
+        "description": "Spring Framework applications that use DataBinder 's allowedFields / disallowedFields \nmechanism to restrict which properties may be set through data binding may be vulnerable to\na data binding rules bypass when targeting indexed data types.\n\n Specifically, an application is vulnerable when all the ",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59374",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59351",
+        "published": "2026-12-02T08:17:40Z",
+        "description": "MailSenderConnection correlates a SOAP response to its request solely by matching the request's JavaMail Message-ID against the In-Reply-To header of messages in the store mailbox.\nThe default Message-ID generated by JavaMail is predictable, so an attacker who can deliver mail to the client's config",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59351",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59352",
+        "published": "2026-12-02T08:17:40Z",
+        "description": "Wss4jSecurityInterceptor.verifyCertificateTrust() is the only place inbound WS-Security signing certificates are checked for revocation, but it only validated the first SIGN result found in the message.\nWhen an inbound message carries more than one XML signature, the certificates behind any addition",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59352",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59353",
+        "published": "2026-12-02T08:17:40Z",
+        "description": "The client-side XMPP transport ( XmppSenderConnection ) accepts any incoming message stanza whose type and thread match the outbound request, without checking which JID sent it.\nSince the thread identifier travels in cleartext, an attacker able to observe or inject stanzas on the XMPP connection can",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59353",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59356",
+        "published": "2026-12-02T08:17:40Z",
+        "description": "Spring GraphQL's Apollo Federation support has default exception handling that includes\nthe full message of any exception that the application does not handle through an\n @EntityMapping method or through a global GraphQlExceptionHandler method.",
+        "severity": "LOW",
+        "score": 3.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59356",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59361",
+        "published": "2026-12-02T08:17:40Z",
+        "description": "RedisVectorStore is vulnerable to RediSearch query injection when metadata filter expressions are built from untrusted values.\n\n RedisFilterExpressionConverter translates Spring AI filter expressions into RediSearch query clauses, but escapes only a subset of the characters that RediSearch treats as",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59361",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59362",
+        "published": "2026-12-02T08:17:40Z",
+        "description": "If an administrator marks a compromised SFTP server key as @revoked in the known_hosts resource but the original (non-revoked) line for that key is still present, Spring Integration continues to accept the compromised key. An attacker who has stolen that server's private key can therefore continue t",
+        "severity": "MEDIUM",
+        "score": 4.7,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59362",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59363",
+        "published": "2026-12-02T08:17:40Z",
+        "description": "MQTT v5 PUBLISH packets carry arbitrary user properties supplied by the publisher.\nWith its default inboundHeaderNames of * , MqttHeaderMapper maps every user property into the message headers without excluding framework-significant names such as replyChannel and errorChannel , and Mqttv5PahoMessage",
+        "severity": "MEDIUM",
+        "score": 5.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59363",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59364",
+        "published": "2026-12-02T08:17:40Z",
+        "description": "When no TrustManager is explicitly configured, DefaultFtpsSessionFactory relies on the Apache Commons Net FTPSClient default trust manager, which only checks each certificate's validity dates and does not verify the certificate chain against a trust anchor.\nIn addition, the factory does not enable h",
+        "severity": "MEDIUM",
+        "score": 5.6,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59364",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59336",
+        "published": "2026-12-02T08:17:39Z",
+        "description": "Applications using spring-ai-bedrock-converse to build multi-modal chat requests for Amazon Bedrock are vulnerable to a Server-Side Request Forgery (SSRF)\nattack via media URLs. This is due to an incomplete blocklist in URLValidator.isBlockedAddress(InetAddress) , the shared predicate used by every ",
+        "severity": "LOW",
+        "score": 3.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59336",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59337",
+        "published": "2026-12-02T08:17:39Z",
+        "description": "The full Prompt, that may contain end-user PII, proprietary system prompts is written to the WARN log and shipped to centralized log stores with broader read access than the originating tenant.",
+        "severity": "LOW",
+        "score": 3.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59337",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59338",
+        "published": "2026-12-02T08:17:39Z",
+        "description": "TikaDocumentReader in Spring AI uses Apache Tika to extract text from documents. Its default configuration disables\nTika's built-in content-size limit, so the extracted text of a parsed document is buffered in memory with no absolute bound.\nApache Tika still aborts a parse when the extracted text is",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59338",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59339",
+        "published": "2026-12-02T08:17:39Z",
+        "description": "FilterExpressionTextParser, the vector store filter expression parser, is vulnerable to a denial of service when parsing untrusted filter expressions.\n\n The parser is a recursive-descent ANTLR4 parser with no limit on nesting depth, and parse() only catches ParseCancellationException .\nA filter expr",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59339",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59342",
+        "published": "2026-12-02T08:17:39Z",
+        "description": "Spring Data MongoDB's parameter binding mechanism for JSON-based query and aggregation using\nplaceholder syntax did not contextually escape bound String argument values when those placeholders appeared inside a quoted string literal.\n\n The application is vulnerable if all of the following are true:\n",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59342",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59344",
+        "published": "2026-12-02T08:17:39Z",
+        "description": "CoherenceVectorStore is vulnerable to a metadata filter bypass when evaluating filter expressions against an Oracle Coherence backend.\n\n CoherenceFilterExpressionConverter builds its underlying Coherence extractor directly from a quoted key in the Spring AI filter DSL, without validating that the ke",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59344",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59345",
+        "published": "2026-12-02T08:17:39Z",
+        "description": "ExtractedTextFormatter is vulnerable to a denial of service when processing untrusted text extracted from documents.\n\n trimAdjacentBlankLines() and alignToLeft() collapse runs of blank lines using regular expressions with a quantified group, and Java's backtracking regex engine recurses one stack fr",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59345",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59348",
+        "published": "2026-12-02T08:17:39Z",
+        "description": "RedisChatMemoryRepository is vulnerable to RediSearch query injection when processing untrusted input.\n\n The repository builds RediSearch queries from caller-supplied conversation content and metadata values. A prior fix added escaping to one of these query-building paths, but other paths that const",
+        "severity": "MEDIUM",
+        "score": 4.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59348",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59350",
+        "published": "2026-12-02T08:17:39Z",
+        "description": "When a WebServiceMessageSender is configured on an addressing endpoint mapping to send out-of-band replies, and a response-securing interceptor (such as Wss4jSecurityInterceptor ) is registered as a pre-interceptor, WS-Addressing responses sent to a non-anonymous ReplyTo / FaultTo address are transm",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59350",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136355",
+        "published": "2026-12-02T08:17:38Z",
+        "description": "Joomla Extension - joomshaper.com - CSRF and missing authorization in media temporary file cleanup in Easy Store extension 1.0.0-3.1.1 - The administrator media temporary file cleanup task accepted GET requests without CSRF token or permission checks and deleted a folder built from an unvalidated re",
+        "severity": "MEDIUM",
+        "score": 5.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136355",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136356",
+        "published": "2026-12-02T08:17:38Z",
+        "description": "Joomla Extension - joomshaper.com - CSRF and missing authorization in migration tool allowing to disable components in Easy Store extension 1.0.0-3.1.1 - The migration tool disabled a request-supplied installed component without CSRF token or administrative permission checks, allowing attackers to d",
+        "severity": "HIGH",
+        "score": 7.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136356",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136357",
+        "published": "2026-12-02T08:17:38Z",
+        "description": "Joomla Extension - joomshaper.com - CSRF and missing authorization in customer CSV import in Easy Store extension 1.0.0-3.1.1 - The customer CSV import of the Pro version lacked CSRF token, permission and upload validation checks, allowing attackers to create customer accounts through a crafted page",
+        "severity": "MEDIUM",
+        "score": 5.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136357",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136666",
+        "published": "2026-12-02T08:17:38Z",
+        "description": "WTW-NEKO provided by Wireless Tsukamoto CO., LTD. uses hard-coded credentials, which may allow an attacker to obtain administrative privileges on the affected product.",
+        "severity": "CRITICAL",
+        "score": 9.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136666",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59329",
+        "published": "2026-12-02T08:17:38Z",
+        "description": "Spring Security's reactive authentication support, AbstractUserDetailsReactiveAuthenticationManager and UserDetailsRepositoryReactiveAuthenticationManager , do not invoke the configured PasswordEncoder when a submitted username cannot be found, unlike its blocking counterpart DaoAuthenticationProvid",
+        "severity": "LOW",
+        "score": 3.7,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59329",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59330",
+        "published": "2026-12-02T08:17:38Z",
+        "description": "Spring Security's WebAuthn relying-party support, Webauthn4JRelyingPartyOperations , does not effectively enforce its authenticator signature-counter check.\n\n WebAuthn authenticators are expected to increment a per-credential signature counter on every use, and a relying party is expected to reject ",
+        "severity": "HIGH",
+        "score": 7.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59330",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59331",
+        "published": "2026-12-02T08:17:38Z",
+        "description": "Spring Security's RSocket support includes BasicAuthenticationPayloadExchangeConverter , which decodes username and password metadata from a non-standard RSocket Basic Authentication frame.\n\n The decoder read a length field from the incoming metadata and used it directly to size a memory allocation,",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59331",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59333",
+        "published": "2026-12-02T08:17:38Z",
+        "description": "Spring Security's IP address matching support, including IpAddressMatcher , IpAddressServerWebExchangeMatcher , and the InetAddressMatchers factory introduced in 7.1, matches a remote address against a configured IP address or CIDR range.\n\n When comparing addresses, the matcher compared only the lea",
+        "severity": "HIGH",
+        "score": 7.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59333",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136348",
+        "published": "2026-12-02T08:17:37Z",
+        "description": "Joomla Extension - joomshaper.com - Stored XSS in checkout and customer address fields in Easy Store extension 1.0.0-3.1.1 - Checkout and customer address fields were stored without sanitization and rendered without escaping in order, invoice and order email layouts, allowing anyone who can place an",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136348",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136349",
+        "published": "2026-12-02T08:17:37Z",
+        "description": "Joomla Extension - joomshaper.com - XSS in checkout contact layout in Easy Store extension 1.0.0-3.1.1 - The checkout contact layout output the customer's name and email address without escaping.",
+        "severity": "LOW",
+        "score": 2.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136349",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136350",
+        "published": "2026-12-02T08:17:37Z",
+        "description": "Joomla Extension - joomshaper.com - XSS in order, invoice and PayPal direct checkout layouts in Easy Store extension 1.0.0-3.1.1 - Several front-end layouts, including the order page, order and invoice notes and the PayPal direct checkout page, output values without escaping, allowing script injecti",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136350",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136351",
+        "published": "2026-12-02T08:17:37Z",
+        "description": "Joomla Extension - joomshaper.com - Unauthenticated disclosure of guest order details in payment success task in Easy Store extension 1.0.0-3.1.1 - The payment success task returned the access token of any guest order for a request-supplied order ID, allowing unauthenticated users to read the guest ",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136351",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136352",
+        "published": "2026-12-02T08:17:37Z",
+        "description": "Joomla Extension - joomshaper.com - Guest orders linked to new accounts without email verification in Easy Store extension 1.0.0-3.1.1 - Accounts created during checkout were linked to all earlier guest orders placed with the same email address without verifying the ownership of that address, allowi",
+        "severity": "MEDIUM",
+        "score": 6.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136352",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136353",
+        "published": "2026-12-02T08:17:37Z",
+        "description": "Joomla Extension - joomshaper.com - Reflected XSS in product search in Easy Store extension 1.0.0-3.1.1 - The search layout output query string parameters into HTML attributes without escaping, allowing reflected cross-site scripting through a crafted link.",
+        "severity": "MEDIUM",
+        "score": 5.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136353",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136354",
+        "published": "2026-12-02T08:17:37Z",
+        "description": "Joomla Extension - joomshaper.com - Product access levels not enforced on single product page in Easy Store extension 1.0.0-3.1.1 - The single product page and quick view did not check the product's access level, allowing any visitor to view products restricted to specific access levels.",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136354",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136331",
+        "published": "2026-12-02T08:17:36Z",
+        "description": "Joomla Extension - joomshaper.com - Path traversal leading to arbitrary file read and deletion in export download in Easy Store extension 1.0.0-3.1.1 - The export download tasks for products, customers and orders only checked a string prefix of a user-supplied path, allowing backend users to read ar",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136331",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136332",
+        "published": "2026-12-02T08:17:36Z",
+        "description": "Joomla Extension - joomshaper.com - CSRF token check bypass in administrator API controller in Easy Store extension 3.0.1-3.1.1 - The CSRF token check of the administrator API controller relied on a request-supplied method override, allowing attackers to bypass the check and trigger state-changing A",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136332",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136333",
+        "published": "2026-12-02T08:17:36Z",
+        "description": "Joomla Extension - joomshaper.com - Missing authorization in user and order read endpoints in Easy Store extension 1.0.0-3.1.1 - Several read endpoints of the administrator API controller lacked permission checks, allowing backend users without access to the component to read customer, user and orde",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136333",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136334",
+        "published": "2026-12-02T08:17:36Z",
+        "description": "Joomla Extension - joomshaper.com - Missing component access check in administrator dispatcher in Easy Store extension 1.0.0-3.1.1 - The administrator dispatcher did not check the core.manage permission, allowing backend users without access to the component to reach its administrator views and task",
+        "severity": "LOW",
+        "score": 2.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136334",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136347",
+        "published": "2026-12-02T08:17:36Z",
+        "description": "Joomla Extension - joomshaper.com - SSRF and signature verification bypass in PayPal webhook in Easy Store extension 1.0.0-3.1.1 - The PayPal webhook fetched the signing certificate from a request-supplied URL without restricting the host and treated signature verification errors as a valid signatur",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136347",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-41698",
+        "published": "2026-12-02T07:17:17Z",
+        "description": "Spring Vault's Key/Value accessors perform no validation or normalization of the entity identifier argument before incorporating it into a Vault API URL.\n\n\n\nA caller-supplied value containing path traversal sequences is not rejected or sanitized and can cause Spring Vault to access or overwrite secr",
+        "severity": "LOW",
+        "score": 3.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-41698",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-59273",
+        "published": "2026-12-02T07:17:17Z",
+        "description": "ELRequestMatcher evaluates a provided SpEL expression against an unrestricted evaluation context that grants full reflection, type references, and arbitrary method invocation, rather than a context limited to its documented request-matching operations.\n\n\n\n Because Spring Framework's data binding aut",
+        "severity": "MEDIUM",
+        "score": 6.6,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-59273",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-82966",
+        "published": "2026-12-02T07:17:17Z",
+        "description": "The Categories Images plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the plugin's 'default' shortcode attribute in all versions up to, and including, 3.3.3 due to insufficient input sanitization and output escaping on user supplied attributes. This makes it possible for authen",
+        "severity": "MEDIUM",
+        "score": 6.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-82966",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-115220",
+        "published": "2026-12-02T07:17:16Z",
+        "description": "A flaw was found in insights-core. This vulnerability allows information disclosure when the collection process improperly follows symbolic links in temporary directories. A local attacker with write access to the report upload directory can create a symbolic link pointing to sensitive system files.",
+        "severity": "MEDIUM",
+        "score": 4.7,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115220",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-131965",
+        "published": "2026-12-02T06:17:25Z",
+        "description": "The ActivityPub WordPress plugin before 9.4.4 does not properly validate the remote media it caches when displaying comments, allowing unauthenticated users to get PHP files stored in the uploads directory, which could lead to RCE on servers executing PHP files from there.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131965",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-129346",
+        "published": "2026-12-02T06:17:24Z",
+        "description": "EasyCTF Improved provided by pmakino contains a missing authorization vulnerability. The questions may be leaked before the competition begins.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129346",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-105418",
+        "published": "2026-12-02T06:17:21Z",
+        "description": "The SocketCAN socket layer in subsys/net/lib/sockets/sockets_can.c dereferences a NULL device pointer when a NET_SOL_CAN_RAW socket option is read or written on a CAN socket that has not yet been bound. A freshly created CAN socket has interface index -1. net_context_get_iface() therefore returns NU",
+        "severity": "MEDIUM",
+        "score": 5.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105418",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-135643",
+        "published": "2026-12-02T04:17:22Z",
+        "description": "The Video Gallery – Vimeo and YouTube Gallery plugin for WordPress is vulnerable to time-based SQL Injection via the 'HTTP_CLIENT_IP (fallback HTTP_X_FORWARDED_FOR)' parameter in all versions up to, and including, 1.1.7 due to insufficient escaping on the user supplied parameter and lack of sufficie",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135643",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136486",
+        "published": "2026-12-02T04:17:22Z",
+        "description": "The Widgetize Pages Light plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'sbm_title' parameter in all versions up to, and including, 3.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136486",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-123449",
+        "published": "2026-12-02T04:17:21Z",
+        "description": "Velociraptor uses a DOM sanitizer to protect against XSS attacks. Vulnerable versions of Velociraptor used a weaker regular expression to permit certain HTML attributes, which matched the right click handler (`oncontextmenu`). This allowed a stored XSS attack by permitting Javascript to be attached ",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123449",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-130319",
+        "published": "2026-12-02T04:17:21Z",
+        "description": "Velociraptor users usually need various permissions to call VQL plugins on the server from VQL notebooks. However several VQL plugins were missing these checks allowing users with NOTEBOOK_EDIT permissions to performs actions they may not have permissions for.\n\n\n\nThe affected VQL functions are:\n\n\n\n-",
+        "severity": "HIGH",
+        "score": 8.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130319",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-131841",
+        "published": "2026-12-02T04:17:21Z",
+        "description": "The Blog Floating Button plugin for WordPress is vulnerable to time-based SQL Injection via the 'data (array keys)' parameter in all versions up to, and including, 1.4.21 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This ma",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131841",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-132201",
+        "published": "2026-12-02T04:17:21Z",
+        "description": "The Tooltips for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'author' parameter in all versions up to, and including, 10.9.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary we",
+        "severity": "MEDIUM",
+        "score": 5.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132201",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-132797",
+        "published": "2026-12-02T04:17:21Z",
+        "description": "Velociraptor uses managed secrets to allow VQL queries to share credentials without revealing those credentials to users. The root org admin can create secrets, control their org visibility and assign the secrets to users to allow them to use the credentials in VQL queries.\n\n\n\nVulnerable versions of",
+        "severity": "MEDIUM",
+        "score": 4.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132797",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-110709",
+        "published": "2026-12-02T04:17:20Z",
+        "description": "The Contact Form 7 Connector plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'name / email (any CF7 form field mapped to the MailChimp/MailerLite 'name' or 'email' setting)' parameter in all versions up to, and including, 1.2.8 due to insufficient input sanitization and out",
+        "severity": "MEDIUM",
+        "score": 5.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-110709",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-111319",
+        "published": "2026-12-02T04:17:20Z",
+        "description": "The AForms — Form Builder for Price Calculator & Cost Estimation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'attrs.<text_attr_id>.name' parameter in all versions up to, and including, 2.2.8 due to insufficient input sanitization and output escaping. This makes it possi",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-111319",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-120036",
+        "published": "2026-12-02T04:17:20Z",
+        "description": "The Twenty Eleven Theme Extensions plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'custom-css, headline-text (plus action=save & embed-custom-css=on / headline=on)' parameter in all versions up to, and including, 1.2 due to insufficient input sanitization and output escapi",
+        "severity": "MEDIUM",
+        "score": 6.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120036",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-3019",
+        "published": "2026-12-02T03:16:48Z",
+        "description": "The MyAnalytics plugin for WordPress is vulnerable to Stored Cross-Site Scripting via admin settings in all versions up to, and including, 7.0.1 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with administrator-level permissions and ab",
+        "severity": "MEDIUM",
+        "score": 4.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-3019",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-120569",
+        "published": "2026-12-02T03:16:47Z",
+        "description": "The Immersive Shopping and Videos plugin for WordPress is vulnerable to Authentication Bypass in versions 1.15 through 1.16. This is due to missing requester validation in isv_cron_login_admin function. This makes it possible for unauthenticated attackers to receive the cookies and log in as an admi",
+        "severity": "HIGH",
+        "score": 7.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120569",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136546",
+        "published": "2026-12-02T03:16:47Z",
+        "description": "The WP-HTML-Compression plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'url (comment_author_url) and anchor href inside comment' parameter in all versions up to, and including, 0.5.8 due to insufficient input sanitization and output escaping. This makes it possible for una",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136546",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136657",
+        "published": "2026-12-02T03:16:47Z",
+        "description": "IBM ContextForge MCP Gateway could allow an authenticated user to conduct server-side request forgery (SSRF) attacks, caused by improper pinning of resolved addresses for user-supplied MCP server URLs. An attacker could exploit this vulnerability to list and invoke tools on internal MCP servers reac",
+        "severity": "MEDIUM",
+        "score": 4.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136657",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-21205",
+        "published": "2026-12-02T03:16:47Z",
+        "description": "Out-of-bounds write in converting NAL units in libsmkvextractor.so prior to SMR Nov-2026 Release 1 allows local attackers to write out-of-bounds memory.",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-21205",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-2816",
+        "published": "2026-12-02T03:16:47Z",
+        "description": "The WP-Reservation booking system plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via multiple parameters in all versions up to, and including, 1.5.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitr",
+        "severity": "MEDIUM",
+        "score": 6.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-2816",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-116526",
+        "published": "2026-12-02T03:16:46Z",
+        "description": "The Open Links In New Tab plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment_content (href attribute of an <a> tag)' parameter in all versions up to, and including, 1.2.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenti",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-116526",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-116529",
+        "published": "2026-12-02T03:16:46Z",
+        "description": "The WP Typograph Lite plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.3.5 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access",
+        "severity": "MEDIUM",
+        "score": 6.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-116529",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-119067",
+        "published": "2026-12-02T03:16:46Z",
+        "description": "The Uploadcare File Uploader and Adaptive Delivery plugin for WordPress is vulnerable to Arbitrary File Upload in versions up to, and including, 3.1.0. This is due to missing capability checks on the Uploadcare attachment-registration and cloud-to-local transfer actions. This makes it possible for a",
+        "severity": "HIGH",
+        "score": 8.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-119067",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-120118",
+        "published": "2026-12-02T03:16:46Z",
+        "description": "The Email Tracker plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'message / subject' parameter in all versions up to, and including, 5.3.17 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary ",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120118",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-109591",
+        "published": "2026-12-02T03:16:45Z",
+        "description": "The Ultimate WordPress Auction plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'wdm-image-1' parameter in all versions up to, and including, 4.3.5 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with ",
+        "severity": "MEDIUM",
+        "score": 6.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-109591",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141597",
+        "published": "2026-12-02T02:17:43Z",
+        "description": "Typemill 2.24.0 before 2.28.1 contains a stored cross-site scripting vulnerability that allows users with the manager role to inject script through the authpagerightcontent setting rendered unsafely by the markdown() Twig function. Attackers can submit markdown link attribute blocks with event-handl",
+        "severity": "MEDIUM",
+        "score": 4.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141597",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141598",
+        "published": "2026-12-02T02:17:43Z",
+        "description": "wcmatch before 13.0 contains a regular expression denial of service vulnerability that allows attackers to exhaust CPU by matching paths against patterns with three or more globstar segments. Attackers can supply a few KB of non-matching path to glob.globmatch, glob.globfilter, glob.compile matchers",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141598",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141599",
+        "published": "2026-12-02T02:17:43Z",
+        "description": "Trigger.dev 4.5.1 before 4.8.10 contains an improper authorization vulnerability in the /resources/taskruns/:runParam/debug loader that discloses plaintext environment API keys to organization members. Members who know a run ID can obtain root and parent environment API keys, including other members",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141599",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141600",
+        "published": "2026-12-02T02:17:43Z",
+        "description": "CyberPanel 2.4.2 before 3.0.12 contains an OS command injection vulnerability in the AI Scanner worker file API in aiScanner/api.py that allows holders of a scan file-access token or scanner API key to execute shell commands. Attackers can supply a path containing double quotes and command substitut",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141600",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141601",
+        "published": "2026-12-02T02:17:43Z",
+        "description": "Snarkdown through 2.0.0 contains a denial of service vulnerability in parse() in src/index.js that rescans the entire accumulated HTML output for each link. Attackers can supply crafted Markdown with many links or deeply nested '[' brackets to cause quadratic processing time, blocking the JavaScript",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141601",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-16688",
+        "published": "2026-12-02T02:17:43Z",
+        "description": "Missing\nAuthentication for Critical Function in certain ASUS router firmware allows an\nunauthenticated adjacent attacker to modify internal router files via an HTTP\nrequest, which can cause device names to be displayed incorrectly.\nRefer to the ' Security Update for ASUS Router Firmware ' section on",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-16688",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141591",
+        "published": "2026-12-02T02:17:42Z",
+        "description": "mcp-fetch-server 1.1.0 before 1.2.0 contains a server-side request forgery vulnerability in validateUrl and validateResolvedIp that fails to block IPv4-mapped IPv6 addresses. Attackers controlling URLs passed to fetch tools can use hex-form IPv6 literals, trailing-dot localhost, or *.localhost names",
+        "severity": "CRITICAL",
+        "score": 9.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141591",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141592",
+        "published": "2026-12-02T02:17:42Z",
+        "description": "Kangas before 2.4.12 contains an eval injection vulnerability that allows attackers to execute Python code by embedding malicious .show() arguments in DataGrid About text. Attackers can distribute crafted .datagrid files whose About text or filter expressions escape the replaced __builtins__ sandbox",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141592",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141593",
+        "published": "2026-12-02T02:17:42Z",
+        "description": "HENDRICS 6.0 through 8.5.1 contains an eval injection vulnerability in read_from_netcdf() in hendrics/io.py that passes NetCDF boolean string values to eval(). Attackers can craft a .nc file whose variable value is \"__bool__\" followed by a Python expression to execute code when users load it via loa",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141593",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141594",
+        "published": "2026-12-02T02:17:42Z",
+        "description": "kafe2 through 2.11.0 contains an unsafe deserialization vulnerability in YamlReaderMixin that allows attackers to execute Python code by supplying crafted YAML fit or data files. Attackers can embed python/object/apply tags parsed by yaml.load() via kafe2go or from_file() to run code with the victim",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141594",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141595",
+        "published": "2026-12-02T02:17:42Z",
+        "description": "libexpat through 2.11.0 contains a denial of service vulnerability in storeAtts() in lib/xmlparse.c that scans valueless default attribute declarations for every start tag. Attackers can supply XML with an internal DTD declaring many #IMPLIED attributes for one element followed by many start tags, c",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141595",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141596",
+        "published": "2026-12-02T02:17:42Z",
+        "description": "libexpat through 2.11.0 contains a NULL pointer dereference vulnerability in doContent() in lib/xmlparse.c that mishandles parser suspension inside CDATA sections within internal general entities. Attackers can supply a crafted XML document to applications whose handlers suspend the parser inside th",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141596",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-122998",
+        "published": "2026-12-02T02:17:41Z",
+        "description": "An improper verification of source of a communication channel vulnerability in ASUS System Control Interface v3 and System Control Interface  , allows a local, low-privileged user to be accepted as a trusted caller and gain access to restricted RPC commands. Through this trusted channel, the user ca",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-122998",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-124614",
+        "published": "2026-12-02T02:17:41Z",
+        "description": "Stack-based Buffer Overflow in ASUS Router firmware allows an unauthenticated user on the adjacent network to cause a denial of service via a crafted UDP packet sent to a specific port.  \nRefer to the ' Security Update for ASUS Router Firmware ' section on the ASUS Security Advisory for more informa",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124614",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141590",
+        "published": "2026-12-02T02:17:41Z",
+        "description": "LimeSurvey 6.16.0 before 7.10.0 contains an authorization bypass vulnerability in the participant table restore function of Tokens.php that allows authenticated users to copy other surveys' participant tables. Attackers can post restoretable=Y with oldtable set to tokens_<victim survey id> to steal ",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141590",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-122995",
+        "published": "2026-12-02T02:17:39Z",
+        "description": "Use of hard-coded cryptographic key in ASUS Tinker Board 3N firmware: cryptographic key material used for the device’s SSH server identity is embedded in the firmware and is shared by devices running this firmware. An attacker who obtains this key material can impersonate the device’s SSH server to ",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-122995",
+        "kev": false
+      },
       {
         "id": "CVE-2026-132799",
         "published": "2026-12-01T23:17:39Z",
@@ -25481,346 +26911,6 @@
         "score": 1.9,
         "cvss_version": "40",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138207",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138205",
-        "published": "2026-11-29T08:17:01Z",
-        "description": "A security vulnerability has been detected in shareAI-lab Kode-CLI up to 2.2.1. This affects the function readSettingsFile of the file packages/config/src/files.ts of the component Permission Settings Loader. The manipulation leads to improper authorization. The attack must be carried out locally. T",
-        "severity": "LOW",
-        "score": 1.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138205",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138206",
-        "published": "2026-11-29T08:17:01Z",
-        "description": "A vulnerability was detected in Neovateai neovate-code up to 0.28.5. This vulnerability affects the function createTaskTool of the file src/tools/task.ts of the component Subagent Tool Approval Callback. The manipulation results in improper authorization. The attack must be initiated from a local po",
-        "severity": "LOW",
-        "score": 1.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138206",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138203",
-        "published": "2026-11-29T08:17:00Z",
-        "description": "A weakness has been identified in itsourcecode Event Management System 1.0. Affected by this issue is some unknown functionality of the file registration.php of the component Registration Endpoint. Executing a manipulation of the argument event_id can lead to cross site scripting. The attack can be ",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138203",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138346",
-        "published": "2026-11-29T07:18:00Z",
-        "description": "In Y Soft SAFEQ Cloud PC Client for Windows and macOS before 2026.09.03.4, under specific conditions, an attacker who already has access to a workstation running the PC Client, and who has specific knowledge of the customer's environment and the targeted workstation, could access files on another wo",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138346",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138201",
-        "published": "2026-11-29T07:17:59Z",
-        "description": "A vulnerability was identified in D-Link DIR-629 1.03.B01_CN. Affected is an unknown function of the file /etc/services/DEVICE.TIME.php of the component NTP Time Service. Such manipulation of the argument server leads to os command injection. It is possible to launch the attack remotely. The exploit",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138201",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138202",
-        "published": "2026-11-29T07:17:59Z",
-        "description": "A security flaw has been discovered in Marmotedu iam up to 1.6.3. Affected by this vulnerability is the function newJWTAuth of the file configs/iam-apiserver.yaml of the component iam-apiserver. Performing a manipulation of the argument jwt.key results in use of hard-coded cryptographic key\r . The a",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138202",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138200",
-        "published": "2026-11-29T07:17:52Z",
-        "description": "A vulnerability was determined in D-Link DIR-629 1.03.B01. This impacts the function hedwigcgi_main of the file hedwig.cgi of the component Router Firmware. This manipulation causes code injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be uti",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138200",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138170",
-        "published": "2026-11-29T06:17:52Z",
-        "description": "A security flaw has been discovered in itsourcecode Event Management System 1.0. This issue affects some unknown processing of the file /admin/view_event.php. Performing a manipulation of the argument ID results in sql injection. The attack may be initiated remotely. The exploit has been released to",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138170",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138199",
-        "published": "2026-11-29T06:17:52Z",
-        "description": "A vulnerability was found in D-Link DIR-629 1.03.B01 CN. This affects the function dhcps4start of the file /etc/services/DHCPS/dhcpserver.php of the component DHCP Server. The manipulation of the argument domain results in os command injection. The attack may be performed from remote. The exploit ha",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138199",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138345",
-        "published": "2026-11-29T06:17:52Z",
-        "description": "Y Soft SAFEQ Cloud PC Client for Windows before 2026.09.03.4, when installed or reinstalled with the /USESERVICEACCOUNT or /RESETCONFIG option, assigns overly permissive permissions to its local data folder under C:\\ProgramData, granting all local users read and write access. On multi-user systems s",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138345",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138169",
-        "published": "2026-11-29T06:17:51Z",
-        "description": "A vulnerability was identified in itsourcecode Insurance Management System 1.0. This vulnerability affects unknown code of the file updateNominee.php. Such manipulation of the argument nominee_id leads to sql injection. The attack can be launched remotely. The exploit is publicly available and might",
-        "severity": "LOW",
-        "score": 2.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138169",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138168",
-        "published": "2026-11-29T06:17:50Z",
-        "description": "A vulnerability was determined in itsourcecode Insurance Management System 1.0. This affects an unknown part of the file updateClient.php. This manipulation of the argument client_id causes sql injection. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utiliz",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138168",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138340",
-        "published": "2026-11-29T05:18:12Z",
-        "description": "KDE Smb4K before 4.0.8 mishandles '.' as the name of a share, a different vulnerability than CVE-2025-66003.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138340",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138341",
-        "published": "2026-11-29T05:18:12Z",
-        "description": "In KDE Smb4K before 4.0.7, the mount helper allows mounting shares with an SMB protocol version before 2.1 (e.g., version 1). NOTE: this issue exists because of an incomplete fix for CVE-2025-66003.",
-        "severity": "HIGH",
-        "score": 7.0,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138341",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138167",
-        "published": "2026-11-29T05:18:10Z",
-        "description": "A vulnerability was found in OpenHands software-agent-sdk up to 1.64.1. Affected by this issue is the function FileSettingsStore.load of the file openhands/agent_server/persistence/store.py of the component agent_server. The manipulation results in incorrect authorization. Attacking locally is a req",
-        "severity": "LOW",
-        "score": 1.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138167",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138166",
-        "published": "2026-11-29T05:18:09Z",
-        "description": "A vulnerability has been found in wxiaoqi Spring-Cloud-Platform up to 3.0. Affected by this vulnerability is the function RsaKeyHelper.generateKey of the file ace-modules/ace-admin/src/main/resources/application.yml of the component JWT Authentication. The manipulation of the argument rsa-secret lea",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138166",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138165",
-        "published": "2026-11-29T05:18:07Z",
-        "description": "A flaw has been found in D-Link R15 up to 1.22. Affected is an unknown function of the file /flupl/nodered of the component Upload Handler. Executing a manipulation of the argument filename can lead to os command injection. The attack may be performed from remote. The exploit has been published and ",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138165",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138113",
-        "published": "2026-11-29T05:18:02Z",
-        "description": "A flaw has been found in metadist synaplan up to 5.6.6. This vulnerability affects the function getUserIdFromRequest of the file backend/src/Controller/LegacyApiController.php of the component Legacy Api PHP WordPress-compatibility Endpoint. Executing a manipulation of the argument user_id can lead ",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138113",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138110",
-        "published": "2026-11-29T04:17:10Z",
-        "description": "A weakness has been identified in VXControl PentAGI up to 2.2.0. Affected by this vulnerability is the function parseSandboxReport of the file backend/pkg/docker/sandbox.go of the component Docker API. This manipulation causes not failing securely. The attack is restricted to local execution. The ex",
-        "severity": "LOW",
-        "score": 1.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138110",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138111",
-        "published": "2026-11-29T04:17:10Z",
-        "description": "A security vulnerability has been detected in Armur-Ai Pentest-Swarm-AI up to 0.3.7. Affected by this issue is the function executeWithVars of the file internal/agent/exploit/executor.go of the component Exploit Executor. Such manipulation leads to improper authorization. The attack may be performed",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138111",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138112",
-        "published": "2026-11-29T04:17:10Z",
-        "description": "A vulnerability was detected in metadist synaplan up to 5.6.6. This affects the function createApiKey of the file backend/src/Controller/LegacyApiController.php of the component Legacy API Endpoint. Performing a manipulation results in missing authorization. It is possible to initiate the attack rem",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138112",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138109",
-        "published": "2026-11-29T04:17:09Z",
-        "description": "A security flaw has been discovered in davenardella snap7 up to 1.4.3. Affected is the function TS7Worker::PerformFunctionWrite of the file src/core/s7_server.cpp of the component S7 Server WriteVar Request Handler. The manipulation of the argument ItemsCount results in stack-based buffer overflow. ",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138109",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138108",
-        "published": "2026-11-29T03:17:10Z",
-        "description": "A vulnerability was identified in plexand-ai plandex up to 2.2.1. This impacts the function GetPlanSettings of the file app/server/db/settings_helpers.go of the component Server. The manipulation leads to not failing securely. Remote exploitation of the attack is possible. The exploit is publicly av",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138108",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138107",
-        "published": "2026-11-29T03:17:07Z",
-        "description": "A vulnerability was determined in nextlevelbuilder GoClaw up to 3.15.0-beta.233. This affects the function setupToolRegistry of the file cmd/gateway_setup.go of the component Gateway Sandbox. Executing a manipulation can lead to not failing securely. The attack may be launched remotely. The exploit ",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138107",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138106",
-        "published": "2026-11-29T03:17:06Z",
-        "description": "A vulnerability was found in Sipeed PicoClaw up to 0.5.3. The impacted element is the function ReloadProviderAndConfig of the file pkg/agent/agent.go of the component Process Approval Hook. Performing a manipulation results in improper authorization. The attack may be initiated remotely. The exploit",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138106",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138105",
-        "published": "2026-11-29T03:17:05Z",
-        "description": "A vulnerability has been found in ssssssss-team magic-api 2.2.2. The affected element is an unknown function of the file /magic/web/datasource/jdbc/test of the component Datasource JDBC Test Endpoint. Such manipulation of the argument driverClassName leads to code injection. The attack can be launch",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138105",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138101",
-        "published": "2026-11-29T02:18:08Z",
-        "description": "A weakness has been identified in MassGen up to 0.1.97. This affects the function _generate_subagent_yaml_config of the file massgen/subagent/manager.py of the component Subagent Delegation System. Executing a manipulation can lead to improper authorization. The attack may be performed from remote. ",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138101",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138102",
-        "published": "2026-11-29T02:18:08Z",
-        "description": "A security vulnerability has been detected in D-Link DIR-620S 4.0.2. This vulnerability affects unknown code of the file /usr/sbin/anweb of the component Diagnostic Handler. The manipulation of the argument I leads to os command injection. It is possible to initiate the attack remotely. The exploit ",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138102",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138103",
-        "published": "2026-11-29T02:18:08Z",
-        "description": "A vulnerability was detected in ssssssss-team magic-api up to 2.2.2. This issue affects the function saveFile of the file MagicResourceController.java of the component magic-api-core resource save API. The manipulation results in code injection. It is possible to launch the attack remotely. The expl",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138103",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138104",
-        "published": "2026-11-29T02:18:08Z",
-        "description": "A flaw has been found in ssssssss-team magic-api up to 2.2.2. Impacted is the function push of the file magic-api/src/main/java/org/ssssssss/magicapi/core/web/MagicWorkbenchController.java of the component Workbench Push Interface. This manipulation of the argument magic-push-target causes server-si",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138104",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138099",
-        "published": "2026-11-29T01:16:58Z",
-        "description": "A vulnerability was identified in Tenda AC10U 1.18.6. Affected by this vulnerability is the function readUsb of the component ATE Service. Such manipulation leads to out-of-bounds write. The attack can be executed remotely. The exploit is publicly available and might be used.",
-        "severity": "HIGH",
-        "score": 7.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138099",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138100",
-        "published": "2026-11-29T01:16:58Z",
-        "description": "A security flaw has been discovered in MassGen up to 0.1.97. Affected by this issue is the function __init__ of the file massgen/filesystem_manager/_filesystem_manager.py. Performing a manipulation results in protection mechanism failure. The attack is possible to be carried out remotely. The exploi",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138100",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138097",
-        "published": "2026-11-29T01:16:57Z",
-        "description": "A vulnerability was found in weison-tech yii2-cms up to 1.0.2. This impacts the function isActive of the file AccessControl.php of the component RBAC Admin Module. The manipulation results in missing authorization. The attack may be launched remotely.",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138097",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138098",
-        "published": "2026-11-29T01:16:57Z",
-        "description": "A vulnerability was determined in weison-tech yii2-cms up to 1.0.2. Affected is an unknown function of the file protected/core/config/common.php of the component RBAC Authorization. This manipulation causes improper authorization. Remote exploitation of the attack is possible.",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138098",
         "kev": false
       }
     ]
