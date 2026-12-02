@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T17:41:25Z",
+  "updated_at": "2026-12-02T22:07:52Z",
   "source": "Microsoft MSRC + Ubuntu Security Notices",
   "source_url": [
     "https://api.msrc.microsoft.com/update-guide/rss",
@@ -10,6 +10,14 @@
   "normalisation_failures": [],
   "partial": null,
   "items": [
+    {
+      "id": "USN-9444-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9444-1: util-linux vulnerabilities",
+      "published": "2026-12-02T20:09:21Z",
+      "summary": "It was discovered that libmount in util-linux did not properly handle the failure of an external mount helper. A local attacker could possibly use this issue to escalate privileges. (CVE-2026-76642) It was discovered that the nsenter utility in util-linux leaked a file descriptor when using the --jo",
+      "link": "https://ubuntu.com/security/notices/USN-9444-1"
+    },
     {
       "id": "CVE-2026-112732",
       "vendor": "Microsoft",
@@ -25,6 +33,14 @@
       "published": "2026-12-02T15:21:22Z",
       "summary": "USN-8495-1 fixed a vulnerability in nghttp2. The update introduced a regression which caused certain connections to stall. This update fixes the problem. We apologize for the inconvenience. Original advisory details: It was discovered that the nghttp2 nghttpx proxy incorrectly handled HTTP/1.1 Upgra",
       "link": "https://ubuntu.com/security/notices/USN-8495-2"
+    },
+    {
+      "id": "USN-9415-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9415-1: GPGME vulnerability",
+      "published": "2026-12-02T14:44:18Z",
+      "summary": "Johan Carlsson discovered that GPGME incorrectly handled memory reallocation when reading status and colon-delimited lines. An attacker could possibly use this issue to cause applications using GPGME to crash, resulting in a denial of service, or execute arbitrary code.",
+      "link": "https://ubuntu.com/security/notices/USN-9415-1"
     },
     {
       "id": "USN-9414-1",
@@ -81,22 +97,6 @@
       "published": "2026-12-02T04:24:32Z",
       "summary": "Radim Hatlapatka discovered that Undertow permitted invalid characters when parsing the HTTP request line. When Undertow was used with a proxy that interpreted these characters differently, a remote attacker could possibly use this issue to inject data into HTTP responses, which could be used to poi",
       "link": "https://ubuntu.com/security/notices/USN-9404-1"
-    },
-    {
-      "id": "USN-9403-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9403-1: trapperkeeper-authorization vulnerability",
-      "published": "2026-12-02T04:24:19Z",
-      "summary": "It was discovered that trapperkeeper-authorization incorrectly matched certificate names against authorization rules, allowing a certificate whose name extended or shortened an authorized hostname to be treated as that host. A remote attacker with such a certificate signed by the certificate authori",
-      "link": "https://ubuntu.com/security/notices/USN-9403-1"
-    },
-    {
-      "id": "USN-9402-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9402-1: tinc vulnerabilities",
-      "published": "2026-12-02T04:24:09Z",
-      "summary": "It was discovered that the tinc authentication protocol was vulnerable to oracle attacks. A remote attacker could possibly use this issue to bypass authentication. (CVE-2018-16737, CVE-2018-16738) It was discovered that tinc did not authenticate certain meta-protocol messages. An attacker able to pe",
-      "link": "https://ubuntu.com/security/notices/USN-9402-1"
     },
     {
       "id": "CVE-2026-87564",
