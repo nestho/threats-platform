@@ -1,11 +1,187 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-03T11:16:43Z",
+  "updated_at": "2026-12-03T19:45:49Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-h2hg-mfj4-rg7q",
+      "title": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
+      "published": "2026-12-03T18:54:45Z",
+      "ecosystem": "composer",
+      "summary": "## Summary\n\nThe `in` validation rule (and `Rule::in`, and `not_in` via the same code) compares\nthe scalar input to the allowlist with a **non-strict** `in_array()`. PHP 8 then\ncompares numeric strings numerically, so many values that are **not literally in\nthe list** pass validation — including whit",
+      "link": "https://github.com/advisories/GHSA-h2hg-mfj4-rg7q"
+    },
+    {
+      "id": "GHSA-wwq3-m3j5-wv66",
+      "title": "Laravel: Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
+      "published": "2026-12-03T18:54:21Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nThe `exists` and `unique` validation rules passed integer and boolean values from the request unchanged to the database query. On MySQL and MariaDB, comparing a string column with an integer casts the column to a number. As a result, JSON input such as `0`, `false` or `[0]` could satisfy",
+      "link": "https://github.com/advisories/GHSA-wwq3-m3j5-wv66"
+    },
+    {
+      "id": "GHSA-f3ph-5p6j-34xr",
+      "title": "Laravel: Nested sometimes validation rules skipped when value is __missing__",
+      "published": "2026-12-03T18:53:55Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nWhen an attribute is nested or uses a wildcard (for example `profile.age` or `items.*.quantity`) and is validated with the `sometimes` rule, submitting the literal string `__missing__` as its value causes the attribute to be treated as absent. All of its rules are skipped, the request pa",
+      "link": "https://github.com/advisories/GHSA-f3ph-5p6j-34xr"
+    },
+    {
+      "id": "GHSA-cgwv-q695-mj8g",
+      "title": "Laravel: Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
+      "published": "2026-12-03T18:53:09Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\n`Illuminate\\JsonSchema\\Deserializer` resolved chained local `$ref` pointers recursively without limiting the depth of the chain. Applications that pass attacker-influenced JSON Schema data to `JsonSchema::fromArray()` or `Deserializer::deserialize()` could be sent a crafted schema contai",
+      "link": "https://github.com/advisories/GHSA-cgwv-q695-mj8g"
+    },
+    {
+      "id": "GHSA-hv67-wfqj-w9xv",
+      "title": "Laravel: XSS via unescaped Stringable values in Blade component attribute bag",
+      "published": "2026-12-03T18:52:18Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nBlade component attribute bags did not HTML-escape non-`Htmlable` object values, such as `Illuminate\\Support\\Stringable`, passed to `ComponentAttributeBag::merge()` or `prepends()`. Applications that place user-controlled `Stringable` values (for example, the result of `request()->string",
+      "link": "https://github.com/advisories/GHSA-hv67-wfqj-w9xv"
+    },
+    {
+      "id": "GHSA-hxc4-wvjf-r59p",
+      "title": "Laravel: File validation bypass via empty input field colliding with an upload in Request::all()",
+      "published": "2026-12-03T18:50:55Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nIn Laravel 13.x, `Request::all()` let a text input with the same name as an uploaded file take precedence over the file. If an attacker submitted an empty value alongside the file, request validation (including `FormRequest` validation) saw the empty value instead of the upload. Rules su",
+      "link": "https://github.com/advisories/GHSA-hxc4-wvjf-r59p"
+    },
+    {
+      "id": "GHSA-9966-43cq-4mpr",
+      "title": "Laravel: Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
+      "published": "2026-12-03T18:45:06Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nBlade's `<x-dynamic-component>` did not HTML-escape bound attributes (`:attr=\"$value\"`) when the target resolved to a class-based component. If user-controlled data was bound to an attribute that is not a constructor parameter and the component outputs `{{ $attributes }}`, the value coul",
+      "link": "https://github.com/advisories/GHSA-9966-43cq-4mpr"
+    },
+    {
+      "id": "GHSA-gvpq-g4gw-8p4x",
+      "title": "Laravel: Storage Signed URL Mode Confusion",
+      "published": "2026-12-03T18:42:12Z",
+      "ecosystem": "composer",
+      "summary": "A temporary signed read URL for a private local-storage object can be replayed as a `PUT` upload to the same URL path. The route signature authenticates only the URL and query string, while the read/write mode is determined later from request input. \n\n### Impact\nThis vulnerability allows overwrite o",
+      "link": "https://github.com/advisories/GHSA-gvpq-g4gw-8p4x"
+    },
+    {
+      "id": "GHSA-cvfq-f547-rv2g",
+      "title": "Laravel: Denial of service in email validation via oversized Unicode domains",
+      "published": "2026-12-03T18:20:42Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nApplications using the default Laravel email validation rule on untrusted input can be exposed to excessive CPU and memory consumption when validating oversized email addresses with specially crafted non-ASCII domains. The reported attack triggers expensive Unicode normalization during n",
+      "link": "https://github.com/advisories/GHSA-cvfq-f547-rv2g"
+    },
+    {
+      "id": "GHSA-hmj2-jgmw-v4m4",
+      "title": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
+      "published": "2026-12-03T18:19:30Z",
+      "ecosystem": "composer",
+      "summary": "Laravel's PostgreSQL Query Grammar does not escape embedded single quotes in JSON path attributes when compiling non-raw Query Builder APIs.\n\nA user-influenced JSON path / identifier segment can break out of the single-quoted SQL string literal context used by PostgreSQL JSON operators. \n\n### Impact",
+      "link": "https://github.com/advisories/GHSA-hmj2-jgmw-v4m4"
+    },
+    {
+      "id": "GHSA-559m-v249-7qw2",
+      "title": "Laravel: IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
+      "published": "2026-12-03T18:17:54Z",
+      "ecosystem": "composer",
+      "summary": "### Summary\n\nOn applications with no trusted proxies configured, Laravel could treat a request as coming through a trusted Forge or Vapor proxy based on a header the visitor controls. An attacker could use this to fake their IP address and make an insecure request look like HTTPS.\n\nThis can let an a",
+      "link": "https://github.com/advisories/GHSA-559m-v249-7qw2"
+    },
+    {
+      "id": "GHSA-5xc4-gpwg-p8wq",
+      "title": "Laravel: Markdown secured encoding bypassed when Blade views are cached",
+      "published": "2026-12-03T18:16:35Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nApplications that enable `Markdown::withSecuredEncoding()` to escape user-controlled data in Markdown mail and mail notifications may not get that protection when views have been precompiled with `php artisan view:cache` or `php artisan optimize`. The cached view, compiled with the defau",
+      "link": "https://github.com/advisories/GHSA-5xc4-gpwg-p8wq"
+    },
+    {
+      "id": "GHSA-6pxv-c29g-cc5h",
+      "title": "Laravel: Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
+      "published": "2026-12-03T18:09:33Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nEloquent's `$guarded` protection can be bypassed with an alternate spelling of a guarded attribute name, such as a hyphen or whitespace variant of `is_admin`. The guard check compared the raw key, while set-mutator resolution normalized it with `Str::studly()` or `Str::camel()`. Applicat",
+      "link": "https://github.com/advisories/GHSA-6pxv-c29g-cc5h"
+    },
+    {
+      "id": "GHSA-vfxr-r8f8-gfmp",
+      "title": "Laravel: Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition",
+      "published": "2026-12-03T18:08:58Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nWhen an authenticated user is first resolved while Eloquent is initializing an eager-loaded relation, Eloquent's relation constraints are temporarily disabled. A lazy key-constrained lookup made during that window, such as Sanctum's token owner lookup, runs without its key restriction. T",
+      "link": "https://github.com/advisories/GHSA-vfxr-r8f8-gfmp"
+    },
+    {
+      "id": "GHSA-qm7q-q8h9-jg8q",
+      "title": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)",
+      "published": "2026-12-03T18:07:54Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.17 returns strings that contain no `{{` or `}}`, but which turn into a live `{{…}}` expression as soon as the string is assigned to `innerHTML`. A template engine that then compiles that DOM (verified with Vue 3 in-DOM templates and Angular",
+      "link": "https://github.com/advisories/GHSA-qm7q-q8h9-jg8q"
+    },
+    {
+      "id": "GHSA-v5ch-g375-82r6",
+      "title": "Laravel: Temporary signed URL expiration bypass",
+      "published": "2026-12-03T18:06:34Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nWhen PHP's `max_input_vars` limit causes the `expires` query parameter to be dropped from the parsed query, Laravel's signed URL validation can still verify the signature against the raw query string. `signatureHasNotExpired()` then treats the URL as non-expiring, so an expired temporary",
+      "link": "https://github.com/advisories/GHSA-v5ch-g375-82r6"
+    },
+    {
+      "id": "GHSA-6rv8-qj5v-p8ch",
+      "title": "Laravel: Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
+      "published": "2026-12-03T18:00:58Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nWhen an application passes attacker-influenced, numeric-keyed parameters (for example a request's query array) to `temporarySignedRoute()` or `signedRoute()`, and those parameters do not fill a route placeholder, Laravel appended their values to the query string without URL encoding. An ",
+      "link": "https://github.com/advisories/GHSA-6rv8-qj5v-p8ch"
+    },
+    {
+      "id": "GHSA-96p7-33vc-xgf2",
+      "title": "Agenta: SQL injection in tracing full-text content filter",
+      "published": "2026-12-03T17:59:37Z",
+      "ecosystem": "pip",
+      "summary": "### Impact\n\nThe full-text `content` filter used by the span query endpoint (`POST /api/spans/query`) inserted the user-supplied search term into the SQL query without parameter binding or escaping. A single quote in the search term ends the SQL string literal, and the rest of the term runs as SQL.\n\n",
+      "link": "https://github.com/advisories/GHSA-96p7-33vc-xgf2"
+    },
+    {
+      "id": "GHSA-2mwr-p8j5-rm33",
+      "title": "WhoDB: Unauthenticated host file read through forged profile trust",
+      "published": "2026-12-03T17:52:26Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nWhoDB accepted a client-controlled `IsProfile` flag from legacy Bearer and `Token` cookie credentials. Setting this flag to `true` allowed an unauthenticated requester to pass arbitrary advanced MySQL connection options, including `allowAllFiles=true`, to `go-sql-driver/mysql`.\n\nAn attac",
+      "link": "https://github.com/advisories/GHSA-2mwr-p8j5-rm33"
+    },
+    {
+      "id": "GHSA-8f3c-h6mw-83ch",
+      "title": "silverstripe/userforms allows server-side template injection in email subjects",
+      "published": "2026-12-03T17:41:03Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\nThe email subject of a user-defined form email recipient was rendered as a template when the form was submitted. A CMS author who can edit user defined forms could use template code in this field to run code on the server.\n\n### Patches\nThis vulnerability has no commit of its own to resolv",
+      "link": "https://github.com/advisories/GHSA-8f3c-h6mw-83ch"
+    },
+    {
+      "id": "GHSA-32cf-mp5x-gv7j",
+      "title": "symbiote/silverstripe-advancedworkflow allows server-side code execution through Notify Users email templates",
+      "published": "2026-12-03T17:32:34Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\nThe email template of an advanced workflow \"Notify Users\" action was rendered as a template when the action ran. A CMS user who can edit workflow definitions could use template code in this field to run code on the server.\n\n### Patches\nThis vulnerability has no commit of its own to resolv",
+      "link": "https://github.com/advisories/GHSA-32cf-mp5x-gv7j"
+    },
+    {
+      "id": "GHSA-vxjw-gv4f-vq58",
+      "title": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
+      "published": "2026-12-03T17:24:13Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nIn multi-tenant mode (`HOST_MODE=multi`), an attacker can use an email verification key issued by Tenant A to authenticate as the same email address on Tenant B. This completely bypasses tenant isolation and allows unauthorized account takeover across tenants.\n\n**Single-host deployments ",
+      "link": "https://github.com/advisories/GHSA-vxjw-gv4f-vq58"
+    },
     {
       "id": "GHSA-j7r2-xppq-m353",
       "title": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
@@ -629,182 +805,6 @@
       "ecosystem": "composer",
       "summary": "### Description\n\n`UrlSanitizer` parses URLs with `league/uri`, which follows RFC 3986. For a special scheme written with no authority slashes, such as `http:evil.example`, RFC 3986 yields scheme `http`, host `null` and path `evil.example`. The sanitizer then skips the host allow-list check because t",
       "link": "https://github.com/advisories/GHSA-c76g-9c4c-gxrw"
-    },
-    {
-      "id": "GHSA-wm2w-4mgj-vw33",
-      "title": "Symfony: HtmlSanitizer MetaRefreshAttributeSanitizer Matches Only a Narrow Subset of the Browser Refresh Grammar: Incomplete Fix for CVE-2026-48761",
-      "published": "2026-12-01T21:30:04Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\nThe `MetaRefreshAttributeSanitizer` introduced for CVE-2026-48761 sanitizes the refresh URL only when the `content` attribute matches:\n\n```php\n/^(\\s*\\d+\\s*[;,]\\s*url\\s*=\\s*)([\"\\']?)(.+?)\\2(\\s*)$/i\n```\n\nThe browser grammar, the WHATWG shared declarative refresh steps, is broader: the",
-      "link": "https://github.com/advisories/GHSA-wm2w-4mgj-vw33"
-    },
-    {
-      "id": "GHSA-5w3m-mfwg-9f8r",
-      "title": "Symfony: X509Authenticator and X509AuthenticationListener Read Escaped RFC 2253 Commas and Bare Slashes Inside a DN Value as RDN Boundaries",
-      "published": "2026-12-01T21:28:47Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\n`X509Authenticator` extracts the user identifier from the Subject DN (Distinguished Name) that the web server passes in `$_SERVER['SSL_CLIENT_S_DN']`. The fix for CVE-2026-45063 anchored that extraction to an RDN (Relative Distinguished Name) boundary:\n\n```php\n'#(?:^|[,/])\\s*(?:emai",
-      "link": "https://github.com/advisories/GHSA-5w3m-mfwg-9f8r"
-    },
-    {
-      "id": "GHSA-4qpf-57w4-m3wc",
-      "title": "Symfony: Ip Constraint public/private Modes Accept IPv4-Mapped and IPv4-Compatible IPv6 Addresses: SSRF Filter Bypass",
-      "published": "2026-12-01T21:26:51Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\n`Symfony\\Component\\Validator\\Constraints\\IpValidator` decides the public, private and reserved classification for the `Ip` constraint's filtered modes solely from PHP's `FILTER_FLAG_NO_PRIV_RANGE` and `FILTER_FLAG_NO_RES_RANGE` flags, with no second check.\n\nThose flags are an incomp",
-      "link": "https://github.com/advisories/GHSA-4qpf-57w4-m3wc"
-    },
-    {
-      "id": "GHSA-gq53-v8w2-gjhj",
-      "title": "Symfony: ScopingHttpClient Sends the Credentials of Its Default Scope to Other Origins Through Network-Path References",
-      "published": "2026-12-01T21:25:28Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\n`ScopingHttpClient` applies the options of a scope, such as `auth_bearer`, `auth_basic`, `headers` or `local_cert`, to the URLs that match that scope only. A relative URL is resolved against the `base_uri` of the default scope, and the options of that scope were merged before the UR",
-      "link": "https://github.com/advisories/GHSA-gq53-v8w2-gjhj"
-    },
-    {
-      "id": "GHSA-hqp2-7rr8-hf26",
-      "title": "Symfony: ObjectNormalizer Dotted-Key Property-Path Traversal Bypasses #[Ignore] on Nested Objects",
-      "published": "2026-12-01T21:24:11Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\n`ObjectNormalizer::isAllowedAttribute()` treats any attribute name containing `.` (and, from 6.4, `[`) as writable, and `setAttributeValue()` hands the name straight to `PropertyAccessor::setValue()`, which parses it as a property path and traverses into the nested object.\n\nA payloa",
-      "link": "https://github.com/advisories/GHSA-hqp2-7rr8-hf26"
-    },
-    {
-      "id": "GHSA-wg5q-m2ww-f3c9",
-      "title": "Symfony: Inline Fragments Let Untrusted Forwarded Headers Set the Host, Scheme and Port of the URLs Generated for the Main Request",
-      "published": "2026-12-01T21:22:18Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\nWhen a page renders an inline fragment, with `render()` in Twig or with an ESI tag rendered inline because no gateway cache is used, `SubRequestHandler` adds `127.0.0.1` to the trusted proxies while the sub-request runs, with the trusted header set of the application, so that the in",
-      "link": "https://github.com/advisories/GHSA-wg5q-m2ww-f3c9"
-    },
-    {
-      "id": "GHSA-c7hm-wqwp-f9v8",
-      "title": "Symfony: NoPrivateNetworkHttpClient Does Not Pin the Checked IP of Cached Hosts, Letting DNS Rebinding Enumerate Internal Ports: Incomplete Fix for CVE-2024-50342",
-      "published": "2026-12-01T21:21:00Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\n`NoPrivateNetworkHttpClient` resolves the host of each request and checks the IP before connecting. To make the decorated client connect to that same IP, it passes the IP with the `resolve` option. It also caches the IP of each host. But it passed the IP with `resolve` only when it ",
-      "link": "https://github.com/advisories/GHSA-c7hm-wqwp-f9v8"
-    },
-    {
-      "id": "GHSA-3g5q-cfh2-cq67",
-      "title": "NATS Server: Denial of service via repeated pre-authentication leafnode INFO messages",
-      "published": "2026-12-01T21:20:07Z",
-      "ecosystem": "go",
-      "summary": "### Background\n\nNATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing.\n\nThe NATS Server supports leafnode connections between servers.\n\n### Problem Description\n\nAn unauthenticated peer with network access to a ",
-      "link": "https://github.com/advisories/GHSA-3g5q-cfh2-cq67"
-    },
-    {
-      "id": "GHSA-h38r-xrmh-cwhr",
-      "title": "Symfony: The Serializer Builds UploadedFile Objects From Request Data, Letting a Client Point an Upload at Any Server File",
-      "published": "2026-12-01T21:17:23Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\n`DataUriNormalizer` builds `\\SplFileInfo`, `\\SplFileObject` and `Symfony\\Component\\HttpFoundation\\File\\File` objects from data URIs, for those exact types only. A property typed with a subclass of them, like `UploadedFile`, was left to `ObjectNormalizer`, which instantiated it throu",
-      "link": "https://github.com/advisories/GHSA-h38r-xrmh-cwhr"
-    },
-    {
-      "id": "GHSA-cjpr-jw2g-fw99",
-      "title": "Ruby JSON: Out of Bound Write in parser when `allow_control_characters: true` is enabled",
-      "published": "2026-12-01T21:15:43Z",
-      "ecosystem": "rubygems",
-      "summary": "### Summary\n\nParsing invalid JSON with the `allow_control_characters: true` option enabled can result in an out of bound write, potentially corrupting the heap, but more likely a VM crash.\n\n### Details\n\nIf an ASCI control character is preceded by a backslash, the bound checks can be defeated.\n\nOrigi",
-      "link": "https://github.com/advisories/GHSA-cjpr-jw2g-fw99"
-    },
-    {
-      "id": "GHSA-xqw3-x93m-887x",
-      "title": "Symfony: Host Placeholders Can Match the Start of the Path in Compiled URL Matchers, Bypassing Path-Based Access Control",
-      "published": "2026-12-01T21:13:26Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\nFor routes that have a host, `CompiledUrlMatcher` matches the string `$host.'.'.$pathinfo` against the host regexp followed by the path regexp. A host placeholder could match `/`, so it could eat the start of the path, while `UrlMatcher` matches the host and the path separately and ",
-      "link": "https://github.com/advisories/GHSA-xqw3-x93m-887x"
-    },
-    {
-      "id": "GHSA-25mm-r35j-6hgm",
-      "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
-      "published": "2026-12-01T19:27:34Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nWhen node-tar's synchronous stream extraction (`tar.x({ sync: true })` without the `file` option, or a directly-constructed `UnpackSync` stream) processes any archive entry that fails, the stream never emits `end`, `finish`, or `close`. A single failing entry, for example a hardlink whos",
-      "link": "https://github.com/advisories/GHSA-25mm-r35j-6hgm"
-    },
-    {
-      "id": "GHSA-7c6x-34q5-4g2j",
-      "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
-      "published": "2026-12-01T19:12:57Z",
-      "ecosystem": "rubygems",
-      "summary": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection.\n\n### Details\n\nWhen u",
-      "link": "https://github.com/advisories/GHSA-7c6x-34q5-4g2j"
-    },
-    {
-      "id": "GHSA-7487-9gcw-9w8w",
-      "title": "websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames",
-      "published": "2026-12-01T19:12:33Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nA server accepting WebSocket connections using `websocket-driver` can be made to run out of memory by a client sending an indefinite stream of zero-length fragmented message frames.\n\n### Details\n\nThe WebSocket protocol allows messages to be delivered as a series of \"fragment\" frames. `w",
-      "link": "https://github.com/advisories/GHSA-7487-9gcw-9w8w"
-    },
-    {
-      "id": "GHSA-v674-7268-hvqh",
-      "title": "websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed",
-      "published": "2026-12-01T19:10:56Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to buffer data in memory indefinitely by a client that connects, sends a single close frame, and then leaves its side of the connection open while it continues to send more data over the connection.\n\n### Details\n\nWhen u",
-      "link": "https://github.com/advisories/GHSA-v674-7268-hvqh"
-    },
-    {
-      "id": "GHSA-3qgw-g8j9-rcg4",
-      "title": "python-semver: Super-quadratic ReDoS in _LAST_NUMBER via attacker-controlled version strings",
-      "published": "2026-12-01T19:08:01Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n`python-semver/python-semver` is the Python Semantic Versioning library published on PyPI as `semver`. At `src/semver/version.py:95` it defines:\n\n```python\n_LAST_NUMBER = re.compile(r\"(?:[^\\d]*(\\d+)[^\\d]*)+\")\n```\n\nThe pattern is used by `bump_build()` to find and increment the last numeri",
-      "link": "https://github.com/advisories/GHSA-3qgw-g8j9-rcg4"
-    },
-    {
-      "id": "GHSA-qppr-rxr4-jjq2",
-      "title": "Vite [beta only]: files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`",
-      "published": "2026-12-01T19:02:48Z",
-      "ecosystem": "npm",
-      "summary": "> [!IMPORTANT]\n> **This advisory only affects beta versions.**\n\n### Summary\n\nWith 8.4.0-beta.1, the contents of files that are outside [`server.fs.allow`](https://vite.dev/config/server-options#server-fs-allow) and not included in [`server.fs.deny`](https://vite.dev/config/server-options#server-fs-d",
-      "link": "https://github.com/advisories/GHSA-qppr-rxr4-jjq2"
-    },
-    {
-      "id": "GHSA-8wcq-xq25-7fhm",
-      "title": "cookie: Private cookie nonces can repeat in processes that fork",
-      "published": "2026-12-01T19:00:12Z",
-      "ecosystem": "rust",
-      "summary": "## Who is affected\n\nOnly applications that call `fork()` and then add private (encrypted) cookies on the thread that forked, in more than one of the resulting processes. This is an uncommon way to deploy a Rust web application. In particular:\n\n * **Rocket is not affected.**\n * **axum is not affected",
-      "link": "https://github.com/advisories/GHSA-8wcq-xq25-7fhm"
-    },
-    {
-      "id": "GHSA-w73w-hhm4-q25p",
-      "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
-      "published": "2026-12-01T18:42:05Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\n`pki.privateKeyFromPem()` and `pki.privateKeyFromAsn1()` ignore the RSAPrivateKey version and the otherPrimeInfos field, so a multi-prime RSA key is read with only its first two primes. Signatures made with such a key are invalid, and each one reveals a factor of the modulus to anyone w",
-      "link": "https://github.com/advisories/GHSA-w73w-hhm4-q25p"
-    },
-    {
-      "id": "GHSA-hvp5-3mrg-q5hg",
-      "title": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)",
-      "published": "2026-12-01T18:41:09Z",
-      "ecosystem": "npm",
-      "summary": "### Proof of concept\n\n1. run `gateway.js`\n```js\nimport http from \"http\";\nimport { createProxyMiddleware } from \"http-proxy-middleware\";\n\nconst neverTrigger = () => console.log(\"neverTrigger\");\n\nconst proxy = createProxyMiddleware({\n  target: \"http://example.com\",\n  pathFilter: \"/ws\",\n  ws: true,\n  o",
-      "link": "https://github.com/advisories/GHSA-hvp5-3mrg-q5hg"
-    },
-    {
-      "id": "GHSA-955h-xwp6-26x3",
-      "title": "SiYuan Publish service exposes block memos to Readers",
-      "published": "2026-12-01T18:39:28Z",
-      "ecosystem": "go",
-      "summary": "### Impact\n\nThe SiYuan Publish service could include editor-authored block memos in rendered block responses sent to Readers. Visitors could also receive those memos when Publish authentication was disabled. This exposed private memo text associated with blocks the visitor could already read.\n\n### A",
-      "link": "https://github.com/advisories/GHSA-955h-xwp6-26x3"
-    },
-    {
-      "id": "GHSA-6jpm-p5cq-9q44",
-      "title": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
-      "published": "2026-12-01T18:35:11Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nLeakage of user source code, which may include comments, constants with secret tokens, etc.\n\nWhen using Terser with an input sourcemap (sourceMap.content), and this input sourcemap has original source information (`sourcesContent`), Terser leaks this `sourcesContent` into the output, eve",
-      "link": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44"
     }
   ]
 }
