@@ -1,11 +1,227 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-02T22:04:49Z",
+  "updated_at": "2026-12-03T11:16:43Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-j7r2-xppq-m353",
+      "title": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
+      "published": "2026-12-03T02:45:03Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nWith the default configuration options, an unauthenticated remote client is able to force the server to retain large `Buffer` objects in memory far longer than necessary, by sending it a series of small fragment frames embedded in larger chunks of TCP input. This can cause substantial m",
+      "link": "https://github.com/advisories/GHSA-j7r2-xppq-m353"
+    },
+    {
+      "id": "GHSA-5gvf-7wqf-r4cv",
+      "title": "lxml_html_clean: Cleaner(safe_attrs_only=False) keeps javascript: in iframe srcdoc and SVG animation values",
+      "published": "2026-12-03T02:41:48Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nWhen `safe_attrs_only=False`, the Cleaner still tries to remove JavaScript (`javascript=True` is the default): it deletes `on*` attributes (`lxml_html_clean/clean.py:381-389` in 0.4.6) and blanks `javascript:` URLs through `doc.rewrite_links(self._remove_javascript_link)` (`clean.py:390`",
+      "link": "https://github.com/advisories/GHSA-5gvf-7wqf-r4cv"
+    },
+    {
+      "id": "GHSA-vfhw-gfwp-vxfj",
+      "title": "lxml_html_clean: Cleaner(comments=False) keeps a comment that closes <noscript> in the browser, which allows XSS",
+      "published": "2026-12-03T02:40:18Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nWith `comments=False`, the Cleaner removes only IE conditional comments (`lxml_html_clean/clean.py:363-366`, `kill_conditional_comments` at `599-607`) and keeps every other comment (`421-422`, `511-513`). libxml2 parses the content of `<noscript>` as markup, so `<!--</noscript><img src=x",
+      "link": "https://github.com/advisories/GHSA-vfhw-gfwp-vxfj"
+    },
+    {
+      "id": "GHSA-m6fh-58r7-x697",
+      "title": "Fickling safety checks can miss dangerous standard-library imports",
+      "published": "2026-12-03T02:37:49Z",
+      "ecosystem": "pip",
+      "summary": "# Analysis\n\nThe fix adds `_posixsubprocess`, `site` and `atexit` to the blocklist (https://github.com/trailofbits/fickling/commit/e8408615b63adf034f891f653692ab9b51f0f5af).\n\n# Original report\n\n_posixsubprocess, site, and atexit are missing from UNSAFE_IMPORTS in fickle.py. This shares the same root ",
+      "link": "https://github.com/advisories/GHSA-m6fh-58r7-x697"
+    },
+    {
+      "id": "GHSA-x9x8-xcv7-5x5g",
+      "title": "termux-sync: Restore extracts archive members outside the backed-up directory because the extraction jail is the parent of each backup root",
+      "published": "2026-12-03T02:36:05Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\n`termux-sync restore` extracts each archive into the parent of the directory that archive is supposed to hold. The containment check then compares members against that wider directory, so an archive declared as `usr_etc` or `usr_lib` can write anywhere under `$PREFIX`, including `$PREFIX",
+      "link": "https://github.com/advisories/GHSA-x9x8-xcv7-5x5g"
+    },
+    {
+      "id": "GHSA-wfmg-598x-58c5",
+      "title": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments",
+      "published": "2026-12-03T02:28:48Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nThe three variant export tools build their output path by joining an unvalidated tool argument onto the output directory, so the write lands wherever that argument points. `KICAD_MCP_WORKSPACE_ROOT` does not contain it.\n\nBoth `variant` and `output_name` work. `variant` has a suffix appen",
+      "link": "https://github.com/advisories/GHSA-wfmg-598x-58c5"
+    },
+    {
+      "id": "GHSA-cqhp-ggp7-58qj",
+      "title": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
+      "published": "2026-12-03T01:53:00Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nPion DTLS does not distinguish sessions created by a client from sessions created by a server. When an application shares a SessionStore between its outbound connections and its listener, a malicious server previously contacted by the application can reuse the outbound session to bypass",
+      "link": "https://github.com/advisories/GHSA-cqhp-ggp7-58qj"
+    },
+    {
+      "id": "GHSA-hhpj-h56m-9f2p",
+      "title": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
+      "published": "2026-12-03T01:50:44Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nPion DTLS saves resumable sessions before the original handshake has completed client authentication. An unauthenticated attacker can create an unfinished session and then resume it to bypass required client-certificate authentication. This doesn't affect webrtc users.\n\nDiscovered by An",
+      "link": "https://github.com/advisories/GHSA-hhpj-h56m-9f2p"
+    },
+    {
+      "id": "GHSA-6m9p-4h64-m6vh",
+      "title": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
+      "published": "2026-12-03T01:24:21Z",
+      "ecosystem": "go",
+      "summary": "The firewall rules which mark VXLAN datagrams for encryption indiscriminately match both authentic VXLAN datagrams sent from the kernel and forged datagrams sent by user processes. Any packet sent from the host network namespace of a Linux Swarm node is encrypted with the overlay-network IPsec param",
+      "link": "https://github.com/advisories/GHSA-6m9p-4h64-m6vh"
+    },
+    {
+      "id": "GHSA-q5pw-pp6j-mvfc",
+      "title": "CredSweeper GitHub Action argument injection allows arbitrary command execution via --log_config",
+      "published": "2026-12-03T01:22:37Z",
+      "ecosystem": "actions",
+      "summary": "### Summary\n\nThe CredSweeper GitHub Action passes user-controlled inputs into the CredSweeper CLI as raw arguments. An attacker who can influence those action inputs can inject `--log_config <malicious.yml>`, which makes CredSweeper load attacker-chosen logging configuration and pass it into Python'",
+      "link": "https://github.com/advisories/GHSA-q5pw-pp6j-mvfc"
+    },
+    {
+      "id": "GHSA-2m57-xxmh-v696",
+      "title": "Eclipse Theia: SSRF and internal response disclosure via request-service RPC",
+      "published": "2026-12-03T01:14:23Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\nA client that can reach the standard browser-facing `/services` messaging endpoint can invoke the `/services/request-service` RPC with an attacker-controlled URL. The Theia backend performs the HTTP request server-side via `BackendRequestFacade` (`packages/core/src/node/request/backend-re",
+      "link": "https://github.com/advisories/GHSA-2m57-xxmh-v696"
+    },
+    {
+      "id": "GHSA-78g8-vm3p-97c6",
+      "title": "Theia WebSocket Origin Validation Bypass Enables Terminal Command Execution",
+      "published": "2026-12-03T01:03:58Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nThe Theia browser backend exposes privileged terminal RPC services over WebSocket (`/services/shell-terminal`, `/services/terminals/:id`) without service-level authentication or authorization. WebSocket origin validation in `@theia/core` is fail-open: connections are accepted when the `O",
+      "link": "https://github.com/advisories/GHSA-78g8-vm3p-97c6"
+    },
+    {
+      "id": "GHSA-x5pg-547h-6r2p",
+      "title": "TYPO3 CMS backend exposes restricted page information through the localization wizard",
+      "published": "2026-12-03T00:49:40Z",
+      "ecosystem": "composer",
+      "summary": "### Problem\nIt has been discovered that several AJAX routes used for the backend localization wizard failed to perform authorization checks. This allowed authenticated, low-privileged backend users to access information about records and content elements that fall outside of their permitted range.\n\n",
+      "link": "https://github.com/advisories/GHSA-x5pg-547h-6r2p"
+    },
+    {
+      "id": "GHSA-v7c9-gjc9-fv7g",
+      "title": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment",
+      "published": "2026-12-03T00:38:15Z",
+      "ecosystem": "composer",
+      "summary": "# Security Advisory: Forged Webhook Payload Leads to Order Fraud Without Payment\n\n## Summary\n\n| Field | Details |\n|---|---|\n| **Package** | `tastyigniter/ti-ext-payregister` |\n| **Affected File** | `src/Payments/Stripe.php` — `getWebhookPayload()` (lines 741–754) |\n| **Affected Versions** | All curr",
+      "link": "https://github.com/advisories/GHSA-v7c9-gjc9-fv7g"
+    },
+    {
+      "id": "GHSA-cffv-grgg-g429",
+      "title": "Fickling MLAllowlist analysis can miss non-allowlisted imports",
+      "published": "2026-12-03T00:34:32Z",
+      "ecosystem": "pip",
+      "summary": "# Analysis\n\nThe issue was confirmed and resolved in https://github.com/trailofbits/fickling/commit/41ce7cb01edd97072994039574a2301ebb3f463d. Users are affected when running the `MLAllowlist` analysis pass _after_ another pass within the same analysis context, in which case it would fail to flag non-",
+      "link": "https://github.com/advisories/GHSA-cffv-grgg-g429"
+    },
+    {
+      "id": "GHSA-rxm2-55pg-68q6",
+      "title": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command",
+      "published": "2026-12-03T00:29:57Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nFrom 6.3.5-6.13.12, Mongoose 6 decides whether a value is a BSON type by checking only its _bsontype property. A plain object such as {\"_bsontype\":\"ObjectID\",\"id\":\"\"} therefore passes the ObjectId cast. bson 4.x then writes no id bytes but still advances 12 bytes in its serialization bu",
+      "link": "https://github.com/advisories/GHSA-rxm2-55pg-68q6"
+    },
+    {
+      "id": "GHSA-cq3g-fj94-c8p3",
+      "title": "Laravel: Empty array key validation bypass",
+      "published": "2026-12-03T00:16:13Z",
+      "ecosystem": "composer",
+      "summary": "When validated input contains an array element whose key is an empty string, such as `{\"items\": {\"\": {\"name\": \"...\"}}}` in a JSON request, the rules attached to `items.*` are never applied to that element. `ValidationRuleParser` already matches empty segments with `[^\\.]*`, but `ValidationData::extr",
+      "link": "https://github.com/advisories/GHSA-cq3g-fj94-c8p3"
+    },
+    {
+      "id": "GHSA-8h64-cpq2-9h2g",
+      "title": "Laravel: Denial of service via crafted JSON request body",
+      "published": "2026-12-03T00:09:18Z",
+      "ecosystem": "composer",
+      "summary": "A specially crafted JSON request of ordinary size can make a Laravel application use far too much CPU and memory while it handles the request. An unauthenticated attacker can send a small number of these requests at once to use up every PHP worker and take the application offline.",
+      "link": "https://github.com/advisories/GHSA-8h64-cpq2-9h2g"
+    },
+    {
+      "id": "GHSA-r243-pfwh-7rpx",
+      "title": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass",
+      "published": "2026-12-03T00:08:43Z",
+      "ecosystem": "rubygems",
+      "summary": "## Summary\n\n`Rack::Multipart::Parser.parse_boundary` locates the multipart boundary by matching `boundary=` anywhere in the `Content-Type` header with a regular expression, rather than parsing the header's parameters. The matched value is also cut at the first `\"`, `;`, or `,` even inside a quoted-s",
+      "link": "https://github.com/advisories/GHSA-r243-pfwh-7rpx"
+    },
+    {
+      "id": "GHSA-xhqj-2fcc-8vf7",
+      "title": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode",
+      "published": "2026-12-02T23:55:12Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\n`SandboxShellTool(ignore=[...])` refuses a command when a path written in the command matches an ignore pattern. It does not look at files a program finds by itself. `readonly=True` allows `grep` and `diff`, and with `-r` they open every file under a directory, so `grep -r KEY .` prints",
+      "link": "https://github.com/advisories/GHSA-xhqj-2fcc-8vf7"
+    },
+    {
+      "id": "GHSA-frgv-948x-h96g",
+      "title": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)",
+      "published": "2026-12-02T23:38:48Z",
+      "ecosystem": "rubygems",
+      "summary": "## Summary\n\nThe fix for CVE-2026-26962 was incomplete. `Rack::Multipart::Parser` can still place a raw carriage return or line feed from a multipart part header into a parameter name in the application's params hash:\n\n* In Rack 3.1.16+ and 3.2, the parser unfolds folded (obs-fold) `Content-Type` and",
+      "link": "https://github.com/advisories/GHSA-frgv-948x-h96g"
+    },
+    {
+      "id": "GHSA-qpgj-64qg-5m4r",
+      "title": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
+      "published": "2026-12-02T23:35:08Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nPion DTLS could repeatedly process a client's certificate flight while waiting for the client's Finished message.\nA malicious client could withhold Finished and send additional handshake traffic, causing the server to repeat certificate processing and cryptographic verification for the ",
+      "link": "https://github.com/advisories/GHSA-qpgj-64qg-5m4r"
+    },
+    {
+      "id": "GHSA-jp25-wc3w-p9xp",
+      "title": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
+      "published": "2026-12-02T22:40:03Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nPion DTLS did not limit the size of RSA public keys in peer certificates before performing signature verification. A remote peer could provide a certificate containing an unusually large RSA modulus and trigger expensive cryptographic operations, causing excessive CPU consumption.\n\nDisc",
+      "link": "https://github.com/advisories/GHSA-jp25-wc3w-p9xp"
+    },
+    {
+      "id": "GHSA-7w94-hxwm-gg99",
+      "title": "Waline: UserList stored XSS via unescaped commenter fields",
+      "published": "2026-12-02T22:34:40Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThe `@waline/client` `UserList` widget builds its DOM by concatenating server-returned commenter fields directly into `root.innerHTML` with no HTML escaping.\n\nThe commenter `nick` and `link` are stored and returned verbatim by the server (only the comment body is sanitized), and the `li",
+      "link": "https://github.com/advisories/GHSA-7w94-hxwm-gg99"
+    },
+    {
+      "id": "GHSA-vf52-ppm4-c35w",
+      "title": "OpenTelemetry Collector gRPC zstd decoder permits pre-authentication memory exhaustion",
+      "published": "2026-12-02T22:26:24Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nThe OTLP/HTTP and OTLP/gRPC receive paths decode zstd-compressed requests without limiting the decoder's history window. A sender declares that window in a single header byte, and the decoder allocates it before producing any output. A tiny (about 10-byte) request can therefore make the ",
+      "link": "https://github.com/advisories/GHSA-vf52-ppm4-c35w"
+    },
+    {
+      "id": "GHSA-hfm2-66rr-3mcf",
+      "title": "JWTKit: Unauthenticated denial of service when parsing malicious JWT headers",
+      "published": "2026-12-02T22:08:55Z",
+      "ecosystem": "swift",
+      "summary": "### Summary\nJWTKit can crash while parsing a JWT header containing an extremely large integer value.\n\nWhen decoding header fields, the library parses JSON numbers as Double and converts integral values to Int without checking whether the value fits into the valid Int range. A header containing a val",
+      "link": "https://github.com/advisories/GHSA-hfm2-66rr-3mcf"
+    },
+    {
+      "id": "GHSA-pfgx-7g34-46fm",
+      "title": "JWTKit: X.509 validation time controlled by unauthenticated JWT payload (certificate expiration bypass)",
+      "published": "2026-12-02T22:05:14Z",
+      "ecosystem": "swift",
+      "summary": "### Summary\n X5CVerifier.verifyJWS() decodes ValidationTimePayload.signedDate before verifying the JWS signature and uses it as fixedExpiryValidationTime during X.509 certificate validation.\n\nSince signedDate originates from an unauthenticated payload, an attacker can backdate certificate validation",
+      "link": "https://github.com/advisories/GHSA-pfgx-7g34-46fm"
+    },
     {
       "id": "GHSA-gxx9-vxm7-hgrq",
       "title": "JWTKit: Missing aud validation in Apple/Google/Microsoft identity tokens can enable cross-client authentication bypass",
@@ -589,222 +805,6 @@
       "ecosystem": "npm",
       "summary": "### Impact\n\nLeakage of user source code, which may include comments, constants with secret tokens, etc.\n\nWhen using Terser with an input sourcemap (sourceMap.content), and this input sourcemap has original source information (`sourcesContent`), Terser leaks this `sourcesContent` into the output, eve",
       "link": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44"
-    },
-    {
-      "id": "GHSA-x8j4-g9rr-8j87",
-      "title": "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling",
-      "published": "2026-12-01T18:28:24Z",
-      "ecosystem": "npm",
-      "summary": "A vulnerability in React Router’s route matching may cause excessive CPU consumption when processing specially crafted paths, potentially resulting in denial of service.\n\n**Affected Modes:** Declarative, Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nImpact may occur in the bro",
-      "link": "https://github.com/advisories/GHSA-x8j4-g9rr-8j87"
-    },
-    {
-      "id": "GHSA-8wpx-2pj4-ggvx",
-      "title": "React Router: Cross-scheme CSRF bypass in Origin validation",
-      "published": "2026-12-01T18:27:30Z",
-      "ecosystem": "npm",
-      "summary": "A flaw in React Router’s server-side origin validation may allow cross-site request forgery under certain deployment and session configurations, potentially enabling unauthorized actions on behalf of authenticated users.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstabl",
-      "link": "https://github.com/advisories/GHSA-8wpx-2pj4-ggvx"
-    },
-    {
-      "id": "GHSA-7m2v-44vx-v55w",
-      "title": "React Router: Open redirect via tab character in redirect() paths — bypass of the CVE-2026-53669 / CVE-2026-40181 normalization",
-      "published": "2026-12-01T18:25:22Z",
-      "ecosystem": "npm",
-      "summary": "Improper redirect URL handling in React Router may allow applications using untrusted redirect destinations to send users to attacker-controlled websites, potentially facilitating phishing attacks.\n\n**Affected Modes:** Data, Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nExploitation",
-      "link": "https://github.com/advisories/GHSA-7m2v-44vx-v55w"
-    },
-    {
-      "id": "GHSA-c4gv-fww2-jp3r",
-      "title": "websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header",
-      "published": "2026-12-01T18:23:50Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nAn unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket draft76 handshake with specially crafted headers.\n\n### Details\n\nThe `websocket-driver` library supports earlier versions of the WebSocket protocol from before the RFC was standardi",
-      "link": "https://github.com/advisories/GHSA-c4gv-fww2-jp3r"
-    },
-    {
-      "id": "GHSA-pf93-24xc-xgxc",
-      "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
-      "published": "2026-12-01T18:21:15Z",
-      "ecosystem": "rubygems",
-      "summary": "### Summary\n\nAn unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash.\n\n### Details\n\nTh",
-      "link": "https://github.com/advisories/GHSA-pf93-24xc-xgxc"
-    },
-    {
-      "id": "GHSA-v36f-rjg3-3v46",
-      "title": "websocket-driver: Message corruption and denial of service triggered by crafted client message",
-      "published": "2026-12-01T18:20:33Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nAn unauthenticated remote client can trigger message corruption and denial of service by starting a draft75 or draft76 WebSocket connection and sending a brief sequence of bytes. The byte sequence is parsed incorrectly and can lead to duplicate messages or server crash.\n\n### Details\n\nTh",
-      "link": "https://github.com/advisories/GHSA-v36f-rjg3-3v46"
-    },
-    {
-      "id": "GHSA-9g4r-f5gq-qjrr",
-      "title": "websocket-driver: Denial of service triggered by client sending a single pong frame",
-      "published": "2026-12-01T18:19:11Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nAn unauthenticated remote client can trigger an instant crash and denial of service by sending a WebSocket pong frame with specific content.\n\n### Details\n\nThis library lets a WebSocket connection send a ping frame to the remote peer and register a callback for when the corresponding pon",
-      "link": "https://github.com/advisories/GHSA-9g4r-f5gq-qjrr"
-    },
-    {
-      "id": "GHSA-5qm2-87xf-x3ff",
-      "title": "permessage-deflate-ruby: Memory exhaustion triggered by message decompression",
-      "published": "2026-12-01T18:18:31Z",
-      "ecosystem": "rubygems",
-      "summary": "### Summary\n\nAn unauthenticated remote client can cause a server to allocate memory with a much larger size than the message sent over the wire, potentially bypassing configured message size limits. This may cause the server to run out of memory and crash.\n\n### Details\n\n[permessage-deflate][pmd-ruby",
-      "link": "https://github.com/advisories/GHSA-5qm2-87xf-x3ff"
-    },
-    {
-      "id": "GHSA-vp89-2qrg-8fwc",
-      "title": "http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival",
-      "published": "2026-12-01T18:15:48Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\n`fixRequestBody` treats `req.readableLength === 0` as proof that a body parser consumed the request body. The same value is observed before any body byte has arrived. An unauthenticated client can therefore send the request headers first, wait one event-loop turn, and then send a body c",
-      "link": "https://github.com/advisories/GHSA-vp89-2qrg-8fwc"
-    },
-    {
-      "id": "GHSA-37g9-w4hg-h9qr",
-      "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
-      "published": "2026-12-01T18:12:48Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nA malicious peer can flood the other peer with Ping frames while stopping reads, forcing it to buffer Pong frames that are automatically sent in response until memory is exhausted, leading to process termination due to OOM.\n\n### Proof of concept\n\n```js\nimport { WebSocket, WebSocketServer",
-      "link": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
-    },
-    {
-      "id": "GHSA-c859-jr93-m5j4",
-      "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
-      "published": "2026-12-01T18:06:47Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\n`minimatch.escape()` is documented to \"Escape all magic characters in a glob pattern, so that it will only ever match literal strings.\" (README, section `minimatch.escape(pattern, options = {})`). In minimatch 11.0.5 (latest release; `main` is at the `v11.0.5` tag, commit `ea0a4a6`) fou",
-      "link": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
-    },
-    {
-      "id": "GHSA-hqmv-qgp3-jx75",
-      "title": "minimatch: Global pattern cache retains large expansions, enabling memory exhaustion",
-      "published": "2026-12-01T18:05:29Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nminimatch 11.0.3 through 11.0.7 retain the 256 most recent compiled `Minimatch` objects in a module-level cache. The cache is bounded only by entry count; each object can retain up to 100,000 expanded pattern rows. An application that passes untrusted, unique patterns to the top-level `m",
-      "link": "https://github.com/advisories/GHSA-hqmv-qgp3-jx75"
-    },
-    {
-      "id": "GHSA-cf2h-pxjq-68xw",
-      "title": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
-      "published": "2026-12-01T18:00:15Z",
-      "ecosystem": "npm",
-      "summary": "**Summary.** `mergeRows()` (`src/index.ts` ~813-852, introduced in 2e1d896) iterates every part position and, for each row with a wildcard there, copies and joins the whole row to build a Map key. For a pattern made of many wildcard-only path parts this is quadratic in the number of parts, even with",
-      "link": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw"
-    },
-    {
-      "id": "GHSA-9wmg-23wv-h297",
-      "title": "HTML Minifier Next: Regular expressions in `minify()` cause O(n²) backtracking on ignored and custom-fragment content",
-      "published": "2026-12-01T17:56:57Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nhtml-minifier-next finds the last HTML tag inside htmlmin:ignore blocks with the expression /[\\s\\S]*<(\\/?[a-zA-Z][\\w:-]*)/. A large ignore block without a matching tag makes the greedy prefix rescan the content, so the public minify() API takes about 89 seconds for 256 KB.\n\nA second expr",
-      "link": "https://github.com/advisories/GHSA-9wmg-23wv-h297"
-    },
-    {
-      "id": "GHSA-2g46-22mc-6gwp",
-      "title": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
-      "published": "2026-12-01T17:53:12Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nRSASSA-PKCS1-v1_5 signature verification (`publicKey.verify()` with the default scheme, also used by X.509 certificate and PKCS#7 verification) ignored extra elements inside the nested DigestAlgorithm SEQUENCE of the DigestInfo. For RSA keys with a low public exponent (e=3) this allows s",
-      "link": "https://github.com/advisories/GHSA-2g46-22mc-6gwp"
-    },
-    {
-      "id": "GHSA-f858-585q-v7xp",
-      "title": "FlexViz: Cross-site scripting through a map style in a shared or imported dashboard spec",
-      "published": "2026-12-01T17:41:14Z",
-      "ecosystem": "pip",
-      "summary": "### Impact\n\nFlexViz 0.1.0b1 to 0.1.0b4 load plotly.js 3.0.0, which bundles maplibre-gl 4.7.1. This maplibre-gl version has CVE-2026-85061: its attribution sanitizer can let an HTML event handler through.\n\nFlexViz passes the layout of each figure in a spec to Plotly unchanged. A crafted spec with a m",
-      "link": "https://github.com/advisories/GHSA-f858-585q-v7xp"
-    },
-    {
-      "id": "GHSA-pmw7-2mfv-4592",
-      "title": "Bahmni-Core: Path traversal enables arbitrary file write via admin CSV import",
-      "published": "2026-12-01T17:30:00Z",
-      "ecosystem": "maven",
-      "summary": "### Impact\nInsufficient validation of input paths during the admin CSV import process allows for potential arbitrary file write.\n\n### Patches\nPatches should be applied to bahmnicore-omod versions 0.93 and above.\n\n### Workarounds\n1. On the ingress-controller or proxy block/restrict access to /openmrs",
-      "link": "https://github.com/advisories/GHSA-pmw7-2mfv-4592"
-    },
-    {
-      "id": "GHSA-cg9w-r5g6-cxq5",
-      "title": "Bahmni-Core: High Risk Patient Search is Vulnerable to SQL Injection",
-      "published": "2026-12-01T17:22:16Z",
-      "ecosystem": "maven",
-      "summary": "### Impact\nAn attacker with authenticated access could potentially exfiltrate sensitive data from the database. Attack demonstrates read-only access to sensitive data. Although no data is returned, attacker can use techniques like boolean blind and error based exfil to identify patient data.  \n\n\n###",
-      "link": "https://github.com/advisories/GHSA-cg9w-r5g6-cxq5"
-    },
-    {
-      "id": "GHSA-ghv9-86vm-4v8m",
-      "title": "cross-spawn: Command injection on Windows when spawning batch files",
-      "published": "2026-12-01T02:58:48Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nOn Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its arguments for it.\n\nA batch file that forwards its arguments, e.g. with `%*`, makes `cmd.exe` parse them a second ",
-      "link": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
-    },
-    {
-      "id": "GHSA-v775-f652-7rv6",
-      "title": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
-      "published": "2026-12-01T02:56:43Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nA Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unhandled socket errors** when processing invalid upgrade requests. If a client sends an upgrade request to a non-Engine.IO path and disconnects abruptly (e.g., via `ECONNRESET`) before the destruction timeout f",
-      "link": "https://github.com/advisories/GHSA-v775-f652-7rv6"
-    },
-    {
-      "id": "GHSA-637h-v79h-mvqf",
-      "title": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
-      "published": "2026-12-01T02:54:09Z",
-      "ecosystem": "go",
-      "summary": "In OpenFGA, the Check or BatchCheck APIs, as well as ListObjects or StreamedListObjects with `--listObjects-pipeline-enabled=false`, could return incorrect results.\n\n### Preconditions\n\nThis applies if all of the following are true:\n\n1. An application uses Check, BatchCheck, or ListObjects/StreamedLi",
-      "link": "https://github.com/advisories/GHSA-637h-v79h-mvqf"
-    },
-    {
-      "id": "GHSA-2rq8-3rm6-2w8f",
-      "title": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
-      "published": "2026-12-01T02:39:03Z",
-      "ecosystem": "npm",
-      "summary": "React Router applications performing server-side route discovery may consume excessive server resources when processing specially crafted requests, potentially resulting in denial of service.\n\n**Affected Modes:** Framework, RSC Data (unstable), and RSC Framework (unstable).\n\nIn Framework Mode, expos",
-      "link": "https://github.com/advisories/GHSA-2rq8-3rm6-2w8f"
-    },
-    {
-      "id": "GHSA-qhgm-jj2j-75wj",
-      "title": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
-      "published": "2026-12-01T02:36:18Z",
-      "ecosystem": "npm",
-      "summary": "A prototype pollution vulnerability in React Router’s data deserialization may allow attacker-controlled serialized data to interfere with application behavior, potentially compromising application integrity or availability.\n\n**Affected Modes:** Framework.\n\nExploitation requires attacker influence o",
-      "link": "https://github.com/advisories/GHSA-qhgm-jj2j-75wj"
-    },
-    {
-      "id": "GHSA-mjj8-rxh9-q8f5",
-      "title": "React Router: Cross-site Scripting due to escapeHtml use in meta refresh HTML attributes",
-      "published": "2026-12-01T02:31:25Z",
-      "ecosystem": "npm",
-      "summary": "React Router’s unstable React Server Components support contains a cross-site scripting vulnerability when rendering redirects containing untrusted input, potentially allowing JavaScript execution in the application’s origin.\n\n**Affected Modes:** RSC Data (unstable) and RSC Framework (unstable).\n\nEx",
-      "link": "https://github.com/advisories/GHSA-mjj8-rxh9-q8f5"
-    },
-    {
-      "id": "GHSA-4whp-jx7j-xvrm",
-      "title": "Hugo highlight wrapperClass option allows stored cross-site scripting",
-      "published": "2026-12-01T02:24:46Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nThe `wrapperClass` option of the built-in `highlight` shortcode (and the `transform.Highlight` template function) was written unescaped into the wrapping `<div class=\"...\">`, allowing a content author to inject arbitrary HTML/JavaScript into the rendered page.\n\n### Details\n\n`markup/high",
-      "link": "https://github.com/advisories/GHSA-4whp-jx7j-xvrm"
-    },
-    {
-      "id": "GHSA-r48v-r4vw-h9v8",
-      "title": "Hugo: Build-host file disclosure through path traversal in vendored module metadata",
-      "published": "2026-12-01T02:23:54Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nA theme or module can ship a `_vendor/modules.txt` with an import path containing `..` segments. Hugo used this path as the module's root directory without checking that it stays inside `_vendor`, so a malicious theme can make Hugo treat any directory on the build host (up to `/`) as it",
-      "link": "https://github.com/advisories/GHSA-r48v-r4vw-h9v8"
-    },
-    {
-      "id": "GHSA-cx3c-rmcx-ff35",
-      "title": "OpenTelemetry Collector: exporterhelper metadata partition-key collisions allow cross-tenant telemetry mixture",
-      "published": "2026-12-01T01:59:32Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nThe exporter queue-batching code builds its per-tenant partition key without clear boundaries between values. Two different sets of client metadata can therefore produce the same key. Their telemetry is then batched together and exported under the first request's metadata. This can misat",
-      "link": "https://github.com/advisories/GHSA-cx3c-rmcx-ff35"
     }
   ]
 }
