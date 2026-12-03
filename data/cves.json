@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-03T19:45:48Z",
+  "updated_at": "2026-12-03T21:50:31Z",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -8,11 +8,711 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 2657,
-    "items_available": 2657,
+    "total": 2694,
+    "items_available": 2694,
     "normalisation_failures": [],
-    "items_parsed": 2657,
+    "items_parsed": 2694,
     "items": [
+      {
+        "id": "CVE-2026-84216",
+        "published": "2026-12-03T21:18:14Z",
+        "description": "IBM Guardium Data Protection 12.1 and 12.2 could allow a remote authenticated attacker to cause a denial of service due to improper neutralization of argument delimiters in a command.",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-84216",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-91207",
+        "published": "2026-12-03T21:18:14Z",
+        "description": "IBM i 7.3, 7.4, 7.5, and 7.6 is vulnerable to an authenticated attacker gaining elevated privileges on the system due to incorrect authority checking.",
+        "severity": "MEDIUM",
+        "score": 6.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-91207",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144438",
+        "published": "2026-12-03T21:18:13Z",
+        "description": "PAPPL 1.2.0 through 1.4.13 contains an integer overflow vulnerability in papplJobFilterImage() in pappl/job-filter.c when computing source rows for fill-scaled images. Unauthenticated remote attackers can submit an IPP Print-Job with a crafted tall, narrow PNG or JPEG and print-scaling=fill to trigg",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144438",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144440",
+        "published": "2026-12-03T21:18:13Z",
+        "description": "Medusa 2.0.0 before 2.22.5 contains a prototype pollution vulnerability in remoteQueryObjectFromString() in packages/core/utils/src/common/remote-query-object-from-string.ts that walks each dot-separated segment of a requested field with the ??= operator without rejecting __proto__, constructor or p",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144440",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144441",
+        "published": "2026-12-03T21:18:13Z",
+        "description": "Medusa 2.0.0 before 2.18.0 contains a prototype pollution vulnerability in buildOrder() in packages/core/utils/src/common/build-query.ts that splits the order query parameter on dots and walks the segments with the ??= operator, so a value such as __proto__.polluted resolves to Object.prototype and ",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144441",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144425",
+        "published": "2026-12-03T21:18:12Z",
+        "description": "In melange versions 0.46.0 through 0.66.0, melange initramfs can log credentials embedded in APK repository and keyring URLs at the default log level. Starting in 0.46.1, melange source get can also log credentials embedded in Git checkout URLs and expose credentials in clone error messages. Anyone ",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144425",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144437",
+        "published": "2026-12-03T21:18:12Z",
+        "description": "PAPPL through 1.4.13 contains a divide-by-zero vulnerability in papplJobFilterImage() in pappl/job-filter.c that allows unauthenticated remote attackers to crash the printer application. Attackers can submit an IPP Print-Job with a tiny image declaring very high resolution, yielding a zero scaled di",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144437",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144272",
+        "published": "2026-12-03T21:18:08Z",
+        "description": "osTicket before 1.17.9 and 1.18.x before 1.18.5 contains an incorrect authorization vulnerability in Ticket::manageMerge() that allows authenticated agents to merge and delete tickets from inaccessible departments. Attackers can submit a referred foreign ticket number in the tids parameter of the me",
+        "severity": "MEDIUM",
+        "score": 6.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144272",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144226",
+        "published": "2026-12-03T21:18:06Z",
+        "description": "Incorrect default permissions in the local data stores in Kiro Crew before 0.9.0 on macOS and Linux might allow a local user on the same host to read another user's agent session transcripts, memory and knowledge databases, logs, and configuration, including any credentials or source code they conta",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144226",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-143935",
+        "published": "2026-12-03T21:18:04Z",
+        "description": "A vulnerability has been found in Edimax BR-6208AC 1.03. This affects the function formWlbasic of the file /goform/formWlbasic of the component Web-based Configuration Interface. Such manipulation of the argument rootAPmac leads to os command injection. The attack may be launched remotely. The explo",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143935",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141356",
+        "published": "2026-12-03T21:18:00Z",
+        "description": "apko versions before 1.5.6 and melange versions before 0.66.1 can expose HTTP Basic Authentication credentials embedded in APK repository URLs. Affected builds can write usernames and passwords in cleartext to logs and error messages, including at the default log level. apko can also expose these cr",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141356",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-111268",
+        "published": "2026-12-03T21:17:53Z",
+        "description": "Insufficient validation of Z-Wave SUC Node ID notifications in Silicon Labs Z-Wave SDK VERSION 8.1.1 and earlier may allow an attacker within Z-Wave radio range to cause a device to accept incorrect Static Update Controller (SUC) information. The attacker does not need to be included in the Z-Wave n",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-111268",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-112767",
+        "published": "2026-12-03T21:17:53Z",
+        "description": "A privileged executable search-path vulnerability in the UpdateParam.bat script included with Silicon Labs CP210x Universal Windows Driver version 11.6.0 allows a local attacker with sufficient filesystem access to execute arbitrary code with elevated privileges when an administrator runs the script",
+        "severity": "HIGH",
+        "score": 7.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-112767",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-108183",
+        "published": "2026-12-03T21:17:52Z",
+        "description": "IBM i 7.3, 7.4, 7.5, and 7.6 could allow an unauthenticated remote attacker to execute arbitrary commands in Advanced Job Scheduler for i. By sending specially crafted network requests to the service, a bad actor could exploit this vulnerability to execute arbitrary operating system commands.",
+        "severity": "CRITICAL",
+        "score": 9.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-108183",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-86092",
+        "published": "2026-12-03T20:17:51Z",
+        "description": "The user-mode verifier for the I2S configure system call, z_vrfy_i2s_configure() in drivers/i2s/i2s_handlers.c, validated the caller-supplied struct k_mem_slab * with K_SYSCALL_OBJ(). That is a point-in-time check: it confirms the object type, that the object is initialized, and that the calling thr",
+        "severity": "HIGH",
+        "score": 7.0,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-86092",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-18160",
+        "published": "2026-12-03T20:17:49Z",
+        "description": "IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0, and 4.0.11.0 through 4.0.11.1 could allow a remote attacker to execute arbitrary code due to missing authentication for critical functions.",
+        "severity": "CRITICAL",
+        "score": 9.6,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-18160",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-18168",
+        "published": "2026-12-03T20:17:49Z",
+        "description": "IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0,  and 4.0.11.0 through 4.0.11.1 could allow a remote attacker to execute arbitrary code due to improper neutralization of user-controlled input during JavaScript evaluation.",
+        "severity": "CRITICAL",
+        "score": 9.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-18168",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144408",
+        "published": "2026-12-03T20:17:48Z",
+        "description": "Vue I18n is the internationalization plugin for Vue.js. In versions 9.14.5 and 10.0.8, and from 11.1.10 until 11.4.19 and 12.0.0-alpha.4 until 12.0.0-alpha.10, sanitizeTranslatedHtml() in packages/shared/src/sanitize.ts fails to inspect a javascript: URL when escapeParameter is enabled and an attack",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144408",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144409",
+        "published": "2026-12-03T20:17:48Z",
+        "description": "Vue I18n is the internationalization plugin for Vue.js. From 7.0.0 until 11.4.14 and from 12.0.0-alpha.1 until 12.0.0-alpha.5, locale-indexed merge and setter APIs use attacker-controlled locale names without requiring own properties or rejecting names inherited from Object.prototype. In modern rele",
+        "severity": "HIGH",
+        "score": 7.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144409",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-18155",
+        "published": "2026-12-03T20:17:48Z",
+        "description": "IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0, and 4.0.11.0 through 4.0.11.1 and could allow a remote attacker to execute arbitrary code due to deserialization of untrusted data.",
+        "severity": "CRITICAL",
+        "score": 9.6,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-18155",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-18158",
+        "published": "2026-12-03T20:17:48Z",
+        "description": "IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0, and 4.0.11.0 through 4.0.11.1  could allow a remote attacker to execute arbitrary code due to deserialization of untrusted data.",
+        "severity": "CRITICAL",
+        "score": 9.6,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-18158",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144403",
+        "published": "2026-12-03T20:17:47Z",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3.0, on POSIX, a StrictSoftFileLock holder and a soft-lock client using the same path could both enter their critical sections if another account owned the sentinel in a shared sticky directory. This compromises mutual exclusion dur",
+        "severity": "LOW",
+        "score": 2.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144403",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144404",
+        "published": "2026-12-03T20:17:47Z",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3.0, on Windows, a process with read access to strict-lock claims can cause StrictSoftFileLock.release() to fail. A published claim can continue blocking later acquisitions after the reader closes its handle. The handle behavior was",
+        "severity": "LOW",
+        "score": 3.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144404",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144405",
+        "published": "2026-12-03T20:17:47Z",
+        "description": "filelock is a platform-independent file lock for Python. From 3.13.2 until 4.2.12, on Unix, FileLock locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as /tmp that account owns the file and may remove it while a proc",
+        "severity": "LOW",
+        "score": 2.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144405",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144406",
+        "published": "2026-12-03T20:17:47Z",
+        "description": "Vue I18n is the internationalization plugin for Vue.js. In versions 9.14.5 and 10.0.8, and from 11.1.10 until 11.4.22 and 12.0.0-alpha.4 until 12.0.0-alpha.13, sanitizeTranslatedHtml() in packages/shared/src/sanitize.ts does not track the HTML element stack when escapeParameter is enabled. During SS",
+        "severity": "MEDIUM",
+        "score": 5.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144406",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144407",
+        "published": "2026-12-03T20:17:47Z",
+        "description": "Vue I18n is the internationalization plugin for Vue.js. In versions 9.14.5 and 10.0.8, and from 11.1.10 until 11.4.19 and 12.0.0-alpha.4 until 12.0.0-alpha.10, sanitizeTranslatedHtml() in packages/shared/src/sanitize.ts parses attributes with regular expressions that disagree with the browser tokeni",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144407",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144389",
+        "published": "2026-12-03T20:17:46Z",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3.0, on Windows, a local account with read access to a stale soft-lock marker can delay recovery beyond the caller’s acquisition timeout. This affects SoftFileLock, MarkerSoftFileLock and SoftFileLease when another process holds a r",
+        "severity": "LOW",
+        "score": 2.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144389",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144391",
+        "published": "2026-12-03T20:17:46Z",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3.0, on POSIX, a new StrictSoftFileLock sentinel can inherit group or other write permission. An account with that access can change the sentinel so that a SoftFileLock client enters the protected section while the strict lock remai",
+        "severity": "LOW",
+        "score": 3.6,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144391",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144392",
+        "published": "2026-12-03T20:17:46Z",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3.0, on Windows, a local account with read access to an idle StrictSoftFileLock sentinel can delay acquisition beyond the requested timeout. A Windows opportunistic lock (oplock) on the sentinel can keep the caller’s thread waiting ",
+        "severity": "LOW",
+        "score": 3.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144392",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144393",
+        "published": "2026-12-03T20:17:46Z",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3.0, on POSIX, SoftReadWriteLock can accept a protocol directory whose owner it trusts but whose permissions allow another account to write. In a shared sticky lock location, an account with control over such a directory can cause t",
+        "severity": "LOW",
+        "score": 2.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144393",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144394",
+        "published": "2026-12-03T20:17:46Z",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3.0, on Linux, two processes can both hold a SoftReadWriteLock write lock after its protocol directory is removed while a lock instance remains alive. This requires another account able to replace directories in the shared location ",
+        "severity": "LOW",
+        "score": 2.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144394",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144395",
+        "published": "2026-12-03T20:17:46Z",
+        "description": "filelock is a platform-independent file lock for Python. Prior to 4.3.0, on POSIX, another account with rename access in a shared, non-sticky lock directory can redirect a SQLite-backed ReadWriteLock operation to a file writable by the locking process. A cross-account overwrite was confirmed on Linu",
+        "severity": "MEDIUM",
+        "score": 4.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144395",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-143882",
+        "published": "2026-12-03T20:17:45Z",
+        "description": "A weakness has been identified in Edimax BR-6208AC 1.03. This issue affects some unknown processing of the file /bin/webs of the component Web Management Server. Executing a manipulation can lead to out-of-bounds read. It is possible to launch the attack remotely. The exploit has been made available",
+        "severity": "HIGH",
+        "score": 7.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143882",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-143883",
+        "published": "2026-12-03T20:17:45Z",
+        "description": "A flaw has been found in Edimax BR-6208AC 1.03. The impacted element is the function formAccept of the file /goform/formAccept of the component Web-based Configuration Interface. This manipulation of the argument submit-url causes os command injection. The attack may be initiated remotely. The explo",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143883",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-143960",
+        "published": "2026-12-03T20:17:45Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') in the URL parameter check of the request control filter in Apache OFBiz 24.09.03 before 24.09.08 on all platforms allows a remote unauthenticated attacker to perform the reflected cross-site scripting that CVE-2025",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143960",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-143869",
+        "published": "2026-12-03T20:17:44Z",
+        "description": "A weakness has been identified in OpenBMB Internet of Agents up to 9d78e88e47160eb42ee1ee8538c05e1c2c47877a. Impacted is the function websocket_chatlist of the file im_server/app.py of the component Frontend WebSocket Handler. Executing a manipulation can lead to missing authentication. The attack m",
+        "severity": "MEDIUM",
+        "score": 5.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143869",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-143870",
+        "published": "2026-12-03T20:17:44Z",
+        "description": "A security vulnerability has been detected in OpenBMB Internet of Agents up to 9d78e88e47160eb42ee1ee8538c05e1c2c47877a. The affected element is the function websocket_endpoint of the file im_server/app.py of the component WebSocket Message Handler. The manipulation leads to handling of exceptional ",
+        "severity": "MEDIUM",
+        "score": 5.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143870",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137325",
+        "published": "2026-12-03T20:17:40Z",
+        "description": "Rejected reason: ** REJECT ** DO NOT USE THIS CANDIDATE NUMBER. This candidate is a reservation duplicate of an unpublished CVE. All references and descriptions in this candidate have been removed to prevent accidental usage.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137325",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137442",
+        "published": "2026-12-03T20:17:40Z",
+        "description": "Direct Request ('Forced Browsing') in the order manager confirmation email request in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated back-office user with order manager view access to set arbitrary JVM system properties, send email with arbitrary sender and content",
+        "severity": "MEDIUM",
+        "score": 5.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137442",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136804",
+        "published": "2026-12-03T20:17:39Z",
+        "description": "Missing Critical Step in Authentication in the PayPal payment notification handler in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote unauthenticated attacker to approve unpaid orders and record forged payments for them via forged requests to the payPalNotify endpoint. Users are ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136804",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136819",
+        "published": "2026-12-03T20:17:39Z",
+        "description": "Authorization Bypass Through User-Controlled Key in the payment method address service in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user, including an ecommerce customer, to attach an address of their choosing to another party's stored payment method via the p",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136819",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136820",
+        "published": "2026-12-03T20:17:39Z",
+        "description": "Direct Request ('Forced Browsing') in the customer request services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user with only order manager view access to change the status of any customer request, modify or remove its parties, and add notes and content to i",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136820",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136826",
+        "published": "2026-12-03T20:17:39Z",
+        "description": "Direct Request ('Forced Browsing') in the order requirement services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote user with only order manager view access to update, approve or delete any requirement via direct requests to updateRequirement, approveRequirement and deleteReq",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136826",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136827",
+        "published": "2026-12-03T20:17:39Z",
+        "description": "Direct Request ('Forced Browsing') in the manufacturing production run services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote user with only manufacturing view access to create, update, schedule, cancel and run any production run, issue materials to it and declare its output",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136827",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136828",
+        "published": "2026-12-03T20:17:39Z",
+        "description": "Authorization Bypass Through User-Controlled Key in the work effort association services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user with the work effort role permission to associate work efforts they do not own, and so expose other users' private tasks ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136828",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136829",
+        "published": "2026-12-03T20:17:39Z",
+        "description": "Use of Non-Canonical URL Paths for Authorization Decisions in the password-reset session check in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an attacker holding a valid password-reset token for an account to render other views with that account's permissions, without changing its pas",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136829",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-135074",
+        "published": "2026-12-03T20:17:38Z",
+        "description": "Authorization Bypass Through User-Controlled Key in order checkout in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user, including an ecommerce customer, to have their own order authorized against another party's stored payment method, financial account or billin",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135074",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-135076",
+        "published": "2026-12-03T20:17:38Z",
+        "description": "Direct Request ('Forced Browsing') in the catalog image management services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user with only catalog view permission to approve pending product images and make their private data resources public via the updateStatusI",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135076",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-135077",
+        "published": "2026-12-03T20:17:38Z",
+        "description": "Direct Request ('Forced Browsing') in the accounting party GL account services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user without general ledger permissions to create, update or delete the GL account mapping of any party, redirecting that party's financ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135077",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-135085",
+        "published": "2026-12-03T20:17:38Z",
+        "description": "Direct Request ('Forced Browsing') in the accounting GL account mapping services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user without general ledger permissions to assign GL accounts to financial account types and inventory variance reasons, affecting whe",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135085",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-135086",
+        "published": "2026-12-03T20:17:38Z",
+        "description": "Direct Request ('Forced Browsing') in the accounting financial account role services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user without accounting update or delete permissions to modify, expire or delete the party roles of any financial account via the ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135086",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-135093",
+        "published": "2026-12-03T20:17:38Z",
+        "description": "Direct Request ('Forced Browsing') in the accounting financial account authorization service in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote authenticated user without accounting permissions to expire any financial account authorization, releasing funds held for pending paymen",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135093",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136802",
+        "published": "2026-12-03T20:17:38Z",
+        "description": "Missing Authentication for Critical Function in the WorldPay payment notification handler in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a remote unauthenticated attacker to approve unpaid orders or cancel other customers' orders via forged requests to the worldPayNotify endpoint. Use",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136802",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133679",
+        "published": "2026-12-03T20:17:37Z",
+        "description": "External Control of File Name or Path in SurveyWrapper in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user with catalog create and content upload permissions to execute an uploaded FreeMarker template on the server, with write access to the entity layer ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133679",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133711",
+        "published": "2026-12-03T20:17:37Z",
+        "description": "Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') in the Human Resources training approvals form in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user with Human Resources view and create access to execute arbitrary cod",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133711",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133731",
+        "published": "2026-12-03T20:17:37Z",
+        "description": "External Control of File Name or Path in MimeTypeHtmlTemplate in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user with Content Manager view access to read arbitrary local files, or with Content Manager create access to execute an uploaded FreeMarker temp",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133731",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133732",
+        "published": "2026-12-03T20:17:37Z",
+        "description": "Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') in the product feature services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user with catalog view access to execute arbitrary code ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133732",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133741",
+        "published": "2026-12-03T20:17:37Z",
+        "description": "Missing Critical Step in Authentication in LoginServices in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a user who is already authenticated by the servlet container, on installations that enable Tomcat single sign-on (security.login.tomcat.sso=true, off by default) behind a container ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133741",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-134928",
+        "published": "2026-12-03T20:17:37Z",
+        "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') in the catalog URL filters in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an unauthenticated remote attacker to read files under a web application's WEB-INF directory, such as its deployment descriptor and ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134928",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-135072",
+        "published": "2026-12-03T20:17:37Z",
+        "description": "Authorization Bypass Through User-Controlled Key in the ecommerce forum and blog content views in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an unauthenticated remote attacker to read any content record, including unpublished content, via the content id parameter of the ViewForumMess",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135072",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-129910",
+        "published": "2026-12-03T20:17:36Z",
+        "description": "Direct Request ('Forced Browsing') in the payment gateway services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with view access to the accounting application to authorize, capture, release or refund the payments of arbitrary orders and invoices via direct requ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129910",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-129917",
+        "published": "2026-12-03T20:17:36Z",
+        "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') in the image frame feature of the Catalog Manager in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with view access to the catalog application to read image files from, and write generat",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129917",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-129918",
+        "published": "2026-12-03T20:17:36Z",
+        "description": "Direct Request ('Forced Browsing') in the service credit feature of the Party Manager in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with view access to the party manager application to issue spendable store credit to any party via the createServiceCredit service",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129918",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133677",
+        "published": "2026-12-03T20:17:36Z",
+        "description": "External Control of File Name or Path in ScreenFactory in Apache OFBiz 24.09 before 24.09.09 on all platforms allows a low-privileged authenticated user who can upload a file, for example through the Content Manager, and who has view access to Order Manager or update access to Marketing, to execute ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133677",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-129793",
+        "published": "2026-12-03T20:17:35Z",
+        "description": "Incorrect Behavior Order vulnerability in the catalog image upload screens in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with only catalog view permission to replace the images of products, product categories and product configuration items, and the image URLs s",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129793",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-129819",
+        "published": "2026-12-03T20:17:35Z",
+        "description": "Authorization Bypass Through User-Controlled Key in the timesheet and time entry services of Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with low-privilege access to the WorkEffort application, or to the Project Manager or Scrum plugins, to modify or delete other",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129819",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-129828",
+        "published": "2026-12-03T20:17:35Z",
+        "description": "Incorrect Privilege Assignment in the Order Manager return services in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated back-office user with only view access to the Order Manager to modify the amounts of return adjustments via the updateReturnItems request. Users are reco",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129828",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-129841",
+        "published": "2026-12-03T20:17:35Z",
+        "description": "Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') in portal page menu rendering in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with access to an application that lists portal pages in its menu, ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129841",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-129901",
+        "published": "2026-12-03T20:17:35Z",
+        "description": "Use of Incorrect Operator in the WorkEffort delete permission check in Apache OFBiz 24.09 before 24.09.09 on all platforms allows an authenticated user with view access to the work effort application to delete arbitrary work efforts, including tasks, projects, calendar events and production runs, vi",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129901",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-129475",
+        "published": "2026-12-03T20:17:34Z",
+        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') in the entity engine date filter used by the performFind service in Apache OFBiz 24.09.08 on all platforms allows an authenticated user with access to a find or lookup screen to inject SQL into database queries via ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129475",
+        "kev": false
+      },
       {
         "id": "CVE-2026-93025",
         "published": "2026-12-03T19:17:38Z",
@@ -26251,336 +26951,6 @@
         "score": 6.8,
         "cvss_version": "31",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126783",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-92440",
-        "published": "2026-11-30T21:17:33Z",
-        "description": "Incorrect route priority calculation in Kong Gateway Enterprise and Kong AI Gateway, when route_match_calculation is original (the default) with the traditional_compatible or expressions router, can select an unintended Route so that route-scoped authentication and authorization plugins do not run. ",
-        "severity": "HIGH",
-        "score": 7.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-92440",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-93329",
-        "published": "2026-11-30T21:17:33Z",
-        "description": "A Confused Deputy and Server-Side Request Forgery (SSRF) vulnerability in the /api-proxy endpoint in Google Cloud Gemini Enterprise Agent Platform — Agent Studio App Builder versions prior to 2026-09-02 on Cloud Run allows an attacker with access to a deployed application to read private Cloud Stora",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-93329",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-139996",
-        "published": "2026-11-30T21:17:31Z",
-        "description": "React Router is a router for React. From 7.0.0 until 7.18.5 and 8.5.1, React Router Framework mode contains a prototype pollution vulnerability in data deserialization. Processing attacker-controlled serialized data through the affected decoder may interfere with application behavior, potentially co",
-        "severity": "HIGH",
-        "score": 7.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139996",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-139856",
-        "published": "2026-11-30T21:17:30Z",
-        "description": "A security vulnerability has been detected in Dromara Jpom up to 2.11.13. Impacted is the function listPage of the file BaseDbService.java. The manipulation of the argument order_field leads to sql injection. The attack may be initiated remotely. The exploit has been disclosed publicly and may be us",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139856",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-139857",
-        "published": "2026-11-30T21:17:30Z",
-        "description": "A vulnerability was detected in Dromara Jpom up to 2.11.14. The affected element is the function toIndex of the file modules/server/src/main/java/org/dromara/jpom/controller/IndexControl.java of the component Web Console. The manipulation of the argument provide results in cross site scripting. The ",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139857",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-139994",
-        "published": "2026-11-30T21:17:30Z",
-        "description": "React Router is a router for React. From 7.11.0 until 7.18.4 and 8.4.0, react Router's unstable RSC Data mode and RSC Framework mode render redirects containing an attacker-controlled redirect destination into server-generated HTML without safely escaping the value. During server-side HTML rendering",
-        "severity": "MEDIUM",
-        "score": 4.7,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139994",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137930",
-        "published": "2026-11-30T21:17:26Z",
-        "description": "Improper removal of sensitive information before transfer in the redirect handling of the http_request tool in Strands Agents Tools before 0.8.8 might allow a remote unauthenticated actor to obtain API keys that HTTP_REQUEST_TOKEN_CONFIG restricts to allowlisted hosts via a crafted prompt that trigg",
-        "severity": "MEDIUM",
-        "score": 5.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137930",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137196",
-        "published": "2026-11-30T21:17:25Z",
-        "description": "Glob matches files using patterns the shell uses. From 13.0.5 until 14.0.6, the Ignore class in src/ignore.ts does not pass braceExpandMax to minimatch while using optimizationLevel: 2, so attacker-influenced ignore patterns can amplify into more globparts than the regular pattern path permits and c",
-        "severity": "MEDIUM",
-        "score": 6.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137196",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137197",
-        "published": "2026-11-30T21:17:25Z",
-        "description": "cross-spawn is a cross-platform solution for Node.js spawn and spawnSync. Prior to 6.0.8 and 7.1.1, applications running on Windows that pass untrusted arguments can be vulnerable when a command sent through cmd.exe is not written as a plain program name or path. Commands containing quotes, command-",
-        "severity": "HIGH",
-        "score": 8.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137197",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137198",
-        "published": "2026-11-30T21:17:25Z",
-        "description": "cross-spawn is a cross-platform solution for Node.js spawn and spawnSync. From 6.0.6 until 6.0.7 and from 7.0.4 until 7.1.0, Windows applications that pass untrusted arguments to commands routed through cmd.exe can be vulnerable because cross-spawn did not correctly double runs of backslashes before",
-        "severity": "HIGH",
-        "score": 8.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137198",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137199",
-        "published": "2026-11-30T21:17:25Z",
-        "description": "cross-spawn is a cross-platform solution for Node.js spawn and spawnSync. Prior to 6.0.7 and 7.1.0, Windows applications that pass untrusted arguments to commands routed through cmd.exe can be vulnerable because cross-spawn did not account for the second cmd.exe parse performed when a batch file out",
-        "severity": "CRITICAL",
-        "score": 9.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137199",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137200",
-        "published": "2026-11-30T21:17:25Z",
-        "description": "Socket.IO enables bidirectional and low-latency communication for every platform. Prior to Engine.IO 6.6.12, a remote unauthenticated client can send an upgrade request to a non-Engine.IO path and disconnect before the destruction timeout fires. The socket can emit an ECONNRESET error before Engine.",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137200",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137190",
-        "published": "2026-11-30T21:17:24Z",
-        "description": "Vite+ is a unified toolchain and entry point for web development. From 0.3.3 until 1.5.1, the global vp command line interface's vp env use path can place an unvalidated package-manager version from a repository-selected registry into generated shell export statements. When no project file selects a",
-        "severity": "HIGH",
-        "score": 7.0,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137190",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137191",
-        "published": "2026-11-30T21:17:24Z",
-        "description": "Vite+ is a unified toolchain and entry point for web development. From 0.2.9 until 1.5.1, the global vp setup path downloads the pinned pnpm package manager through download_package_manager and executes it without comparing the bytes to a trusted digest. A cloned repository's .npmrc can select an at",
-        "severity": "HIGH",
-        "score": 7.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137191",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-128967",
-        "published": "2026-11-30T21:17:18Z",
-        "description": "The ldap-auth and ldap-auth-advanced plugins in Kong Gateway Enterprise and Kong AI Gateway key their credential cache without the TLS settings, allowing a man-in-the-middle attacker to have credentials validated against a spoofed LDAP server despite certificate verification being enabled.",
-        "severity": "HIGH",
-        "score": 7.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-128967",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-125088",
-        "published": "2026-11-30T21:17:17Z",
-        "description": "Incorrect authorization in the Admins API of Kong Gateway Enterprise and Kong AI Gateway allows a workspace-scoped administrator to modify administrator accounts outside its workspace via wildcard scoping, obtaining access to configuration in every workspace.",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125088",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-125089",
-        "published": "2026-11-30T21:17:17Z",
-        "description": "The graphql-proxy-cache-advanced plugin in Kong Gateway Enterprise and Kong AI Gateway can serve a cached response to a GraphQL mutation without forwarding it to the upstream, so the write is not executed and the caller may receive a response generated for a different request.",
-        "severity": "HIGH",
-        "score": 8.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125089",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-125092",
-        "published": "2026-11-30T21:17:17Z",
-        "description": "Kong Gateway Enterprise and Kong AI Gateway match Routes using the raw request target including a URI fragment, allowing a crafted request to be matched to a Route whose plugins allow it while the upstream serves a different, protected path.",
-        "severity": "HIGH",
-        "score": 7.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125092",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-125019",
-        "published": "2026-11-30T21:17:16Z",
-        "description": "Improper privilege management in the Admins API of Kong Gateway Enterprise and Kong AI Gateway allows a delegated, non-super-admin administrator with write access to the /admins endpoints to obtain full Admin API access when RBAC is enforced.",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125019",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-125083",
-        "published": "2026-11-30T21:17:16Z",
-        "description": "The vault-auth plugin in Kong Gateway Enterprise and Kong AI Gateway does not escape the access token in the HashiCorp Vault KV request URL, allowing a Consumer to read older secret versions and authenticate with rotated, revoked or reassigned credentials.",
-        "severity": "HIGH",
-        "score": 7.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125083",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-5202",
-        "published": "2026-11-30T20:17:58Z",
-        "description": "LibreOffice documents can link to external content, such as images, objects, sounds and database data, and ask the user before updating those links. Some of this content was loaded while the document was opening, before the user was asked, so a crafted document could make requests to web addresses a",
-        "severity": "MEDIUM",
-        "score": 6.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-5202",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-63271",
-        "published": "2026-11-30T20:17:58Z",
-        "description": "LibreOffice presentations can link to sounds, and SVG images and XHTML documents can link to images and objects. A crafted document could link to a local file in one of these ways and have that file's content put into the document, for example when the document was exported to ppt or pptx or an SVG ",
-        "severity": "MEDIUM",
-        "score": 6.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-63271",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140034",
-        "published": "2026-11-30T20:17:57Z",
-        "description": "Fraunhofer HHI VVdeC 3.3.0 contains a NULL pointer dereference vulnerability in DecLibParser::xDecodeSliceHead() that allows attackers to crash the decoder by supplying crafted VVC bitstreams. Attackers can leave a picture incomplete then start a new slice at CTU address 0 without a picture header, ",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140034",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140035",
-        "published": "2026-11-30T20:17:57Z",
-        "description": "Fraunhofer HHI VVdeC 3.3.0 contains a NULL pointer dereference vulnerability in Picture::getSubPicBuf() that allows attackers to crash the decoder via broken reference pictures. Attackers can supply a crafted multi-layer VVC bitstream whose failed first slice leaves an empty subPictures vector, caus",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140035",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140036",
-        "published": "2026-11-30T20:17:57Z",
-        "description": "GPAC through 26.07.0 contains a NULL pointer dereference vulnerability in gf_scene_ns_new() in src/compositor/scene_ns.c that passes unchecked gf_url_concatenate() results to strchr(). Attackers can supply a crafted XMT scene whose Background2D node references a media object with an unresolvable or ",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140036",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140037",
-        "published": "2026-11-30T20:17:57Z",
-        "description": "GPAC through 26.07.0 contains a stack-based buffer overflow in SDP_IsDynamicPayload() in src/ietf/sdp.c that allows attackers to overflow a 10-byte stack buffer via out-of-range rtpmap payload types. Attackers can supply a crafted SDP file or malicious RTSP DESCRIBE response with an oversized a=rtpm",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140037",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-139855",
-        "published": "2026-11-30T20:17:56Z",
-        "description": "A weakness has been identified in SourceCodester Student Grading System 1.0. This issue affects some unknown processing of the file report_card.php of the component Report Card. Executing a manipulation of the argument student_id can lead to authorization bypass. The attack can be launched remotely.",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139855",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140025",
-        "published": "2026-11-30T20:17:56Z",
-        "description": "Improper Resolution of Path Equivalence (CWE-41) in the active content confirmation of PeaZip from 10.5.0 before 11.3.0 on Windows allows a party who supplies an archive to have an entry opened without the warning the product shows before a file type with active content is handed to the system handl",
-        "severity": "MEDIUM",
-        "score": 4.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140025",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140033",
-        "published": "2026-11-30T20:17:56Z",
-        "description": "Shift Crypto BitBox02 firmware before 9.26.2 and bootloader before 1.2.0 contain an out-of-bounds write in hid_req() that ignores buffer size for HID SET_REPORT requests. Malicious host software can send a SET_REPORT request with wLength above 64 bytes to overwrite memory adjacent to the control buf",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140033",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-126796",
-        "published": "2026-11-30T20:17:46Z",
-        "description": "A LibreOffice Writer document can contain its own database. When the document was opened, that database was registered in the user's settings under a name the document chose, replacing any database the user had registered under that name. Checks that trust registered databases then trusted it. In fi",
-        "severity": "MEDIUM",
-        "score": 6.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126796",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-116770",
-        "published": "2026-11-30T20:17:45Z",
-        "description": "The Host Group Updater, a standalone tool available with Secure Access prior to 14.10, has a security vulnerability that discloses protected information. An adversary in a privileged position can use this to impact the Secure Access system. This tool is EOL, Absolute has not released a new version t",
-        "severity": "CRITICAL",
-        "score": 9.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-116770",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-125628",
-        "published": "2026-11-30T20:17:45Z",
-        "description": "A **type confusion** has been found in the ldapsrv_do_call() function in ldap_backend.c of the LDAP server in the **Samba** package. The function reads an extended response as an extended request while checking a connection that has not authenticated. A network attacker or user sends an extended res",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125628",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-104815",
-        "published": "2026-11-30T20:17:43Z",
-        "description": "LibreOffice Calc can take the data of a pivot table or a database range from a database that the document names by address. A crafted document could name a local folder of text files this way, so that the content of a local file reached the document and its exports, such as PDF. In fixed versions su",
-        "severity": "MEDIUM",
-        "score": 6.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104815",
         "kev": false
       }
     ]
