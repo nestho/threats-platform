@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T22:07:52Z",
+  "updated_at": "2026-12-03T11:16:47Z",
   "source": "Microsoft MSRC + Ubuntu Security Notices",
   "source_url": [
     "https://api.msrc.microsoft.com/update-guide/rss",
@@ -11,12 +11,84 @@
   "partial": null,
   "items": [
     {
-      "id": "USN-9444-1",
+      "id": "USN-9467-1",
       "vendor": "Ubuntu",
-      "title": "USN-9444-1: util-linux vulnerabilities",
-      "published": "2026-12-02T20:09:21Z",
-      "summary": "It was discovered that libmount in util-linux did not properly handle the failure of an external mount helper. A local attacker could possibly use this issue to escalate privileges. (CVE-2026-76642) It was discovered that the nsenter utility in util-linux leaked a file descriptor when using the --jo",
-      "link": "https://ubuntu.com/security/notices/USN-9444-1"
+      "title": "USN-9467-1: Emacs vulnerability",
+      "published": "2026-12-03T01:13:04Z",
+      "summary": "It was discovered that Emacs incorrectly handled symbol shorthands set by files it opened. If a user were tricked into opening a specially crafted file, an attacker could possibly use this issue to execute arbitrary code.",
+      "link": "https://ubuntu.com/security/notices/USN-9467-1"
+    },
+    {
+      "id": "USN-9466-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9466-1: OpenSSL vulnerabilities",
+      "published": "2026-12-03T00:59:31Z",
+      "summary": "Filipe Casal discovered that OpenSSL did not correctly handle certain memory operations. An attacker could possibly use this issue to cause a denial of service or execute arbitrary code. (CVE-2026-107493) Duc Anh Luu discovered that OpenSSL did not correctly handle queueing certain RETIRE_CONNECTION",
+      "link": "https://ubuntu.com/security/notices/USN-9466-1"
+    },
+    {
+      "id": "USN-9465-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9465-1: spice-gtk vulnerabilities",
+      "published": "2026-12-02T23:39:23Z",
+      "summary": "It was discovered that spice-gtk did not properly validate message sizes when demarshalling data received from a server. A malicious server, after authentication, could possibly use this issue to cause spice-gtk to crash, resulting in a denial of service, or possibly have other impacts. This issue o",
+      "link": "https://ubuntu.com/security/notices/USN-9465-1"
+    },
+    {
+      "id": "USN-9450-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9450-1: matio vulnerabilities",
+      "published": "2026-12-02T22:37:57Z",
+      "summary": "It was discovered that matio did not properly manage memory when processing certain MAT files. If a user or automated system were tricked into opening a specially crafted file, an attacker could possibly use this issue to cause matio to use excessive resources, leading to a denial of service. This i",
+      "link": "https://ubuntu.com/security/notices/USN-9450-1"
+    },
+    {
+      "id": "USN-9451-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9451-1: NASM vulnerabilities",
+      "published": "2026-12-02T22:08:23Z",
+      "summary": "It was discovered that NASM incorrectly handled segment definitions when generating IEEE object output, leading to a NULL pointer dereference. An attacker could possibly use this issue to cause NASM to crash, resulting in a denial of service. This issue only affected Ubuntu 22.04 LTS. (CVE-2020-2152",
+      "link": "https://ubuntu.com/security/notices/USN-9451-1"
+    },
+    {
+      "id": "USN-9464-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9464-1: Puma vulnerabilities",
+      "published": "2026-12-02T21:27:55Z",
+      "summary": "It was discovered that Puma did not properly limit memory usage when PROXY protocol support was enabled. A remote attacker could possibly use this issue to cause Puma to use excessive resources, leading to a denial of service. (CVE-2026-47736) It was discovered that Puma incorrectly handled PROXY pr",
+      "link": "https://ubuntu.com/security/notices/USN-9464-1"
+    },
+    {
+      "id": "USN-9463-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9463-1: Cyrus SASL vulnerability",
+      "published": "2026-12-02T21:27:31Z",
+      "summary": "It was discovered that Cyrus SASL incorrectly handled certain channel binding data during SCRAM authentication. A remote attacker could possibly use this issue to cause Cyrus SASL to crash, resulting in a denial of service.",
+      "link": "https://ubuntu.com/security/notices/USN-9463-1"
+    },
+    {
+      "id": "USN-9462-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9462-1: alsa-lib vulnerability",
+      "published": "2026-12-02T21:26:23Z",
+      "summary": "It was discovered that ALSA did not properly validate certain configuration data. If a user or automated system were tricked into using a specially crafted ALSA configuration file, an attacker could possibly use this issue to cause ALSA to crash, resulting in a denial of service.",
+      "link": "https://ubuntu.com/security/notices/USN-9462-1"
+    },
+    {
+      "id": "USN-9461-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9461-1: ZoneMinder vulnerabilities",
+      "published": "2026-12-02T21:17:26Z",
+      "summary": "It was discovered that the Apache HTTP Server configuration bundled with ZoneMinder did not properly restrict access to directories. A remote attacker could possibly use this issue to browse directories and view camera images without authentication. (CVE-2016-10140) It was discovered that ZoneMinder",
+      "link": "https://ubuntu.com/security/notices/USN-9461-1"
+    },
+    {
+      "id": "USN-9460-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9460-1: xterm vulnerability",
+      "published": "2026-12-02T21:17:15Z",
+      "summary": "It was discovered that xterm incorrectly handled certain graphics sequences when Sixel support was enabled. An attacker could possibly use this issue to cause xterm to crash, resulting in a denial of service, or possibly execute arbitrary code.",
+      "link": "https://ubuntu.com/security/notices/USN-9460-1"
     },
     {
       "id": "CVE-2026-112732",
@@ -25,78 +97,6 @@
       "published": "2026-12-02T16:00:00Z",
       "summary": "Updated FAQ information. This is an informational change only.",
       "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112732"
-    },
-    {
-      "id": "USN-8495-2",
-      "vendor": "Ubuntu",
-      "title": "USN-8495-2: nghttp2 regression",
-      "published": "2026-12-02T15:21:22Z",
-      "summary": "USN-8495-1 fixed a vulnerability in nghttp2. The update introduced a regression which caused certain connections to stall. This update fixes the problem. We apologize for the inconvenience. Original advisory details: It was discovered that the nghttp2 nghttpx proxy incorrectly handled HTTP/1.1 Upgra",
-      "link": "https://ubuntu.com/security/notices/USN-8495-2"
-    },
-    {
-      "id": "USN-9415-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9415-1: GPGME vulnerability",
-      "published": "2026-12-02T14:44:18Z",
-      "summary": "Johan Carlsson discovered that GPGME incorrectly handled memory reallocation when reading status and colon-delimited lines. An attacker could possibly use this issue to cause applications using GPGME to crash, resulting in a denial of service, or execute arbitrary code.",
-      "link": "https://ubuntu.com/security/notices/USN-9415-1"
-    },
-    {
-      "id": "USN-9414-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9414-1: FreeRDP vulnerabilities",
-      "published": "2026-12-02T13:57:29Z",
-      "summary": "It was discovered that FreeRDP contained multiple security issues. An attacker could possibly use these issues to obtain sensitive information, cause FreeRDP to crash, resulting in a denial of service, or execute arbitrary code.",
-      "link": "https://ubuntu.com/security/notices/USN-9414-1"
-    },
-    {
-      "id": "USN-9413-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9413-1: Evolution vulnerability",
-      "published": "2026-12-02T11:49:13Z",
-      "summary": "Hanno Böck and Marcus Brinkmann discovered that Evolution did not properly indicate the OpenPGP signature and encryption status of email messages that contained signed or encrypted parts or attachments. A remote attacker could possibly use this issue to spoof OpenPGP signatures, or make unencrypted ",
-      "link": "https://ubuntu.com/security/notices/USN-9413-1"
-    },
-    {
-      "id": "USN-9389-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9389-1: OpenDKIM vulnerabilities",
-      "published": "2026-12-02T04:26:14Z",
-      "summary": "It was discovered that the OpenDKIM library test suite used a predictable temporary file name. If the test suite were run, a local attacker could possibly use this issue to perform a symlink attack and escalate privileges. (CVE-2020-35766) It was discovered that OpenDKIM did not properly remove forg",
-      "link": "https://ubuntu.com/security/notices/USN-9389-1"
-    },
-    {
-      "id": "USN-9407-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9407-1: Xymon vulnerabilities",
-      "published": "2026-12-02T04:25:39Z",
-      "summary": "It was discovered that several Xymon CGI programs did not properly handle certain input, leading to buffer overflows. A remote attacker could possibly use these issues to cause Xymon to crash, resulting in a denial of service, or possibly execute arbitrary code. (CVE-2019-13273, CVE-2019-13451, CVE-",
-      "link": "https://ubuntu.com/security/notices/USN-9407-1"
-    },
-    {
-      "id": "USN-9406-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9406-1: xfpt vulnerability",
-      "published": "2026-12-02T04:25:22Z",
-      "summary": "It was discovered that xfpt did not properly manage memory under certain circumstances. If a user were tricked into opening a specially crafted file, an attacker could possibly use this issue to cause the application to crash or execute arbitrary code.",
-      "link": "https://ubuntu.com/security/notices/USN-9406-1"
-    },
-    {
-      "id": "USN-9405-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9405-1: Xfig vulnerability",
-      "published": "2026-12-02T04:24:57Z",
-      "summary": "It was discovered that Xfig did not properly handle the LANG environment variable under certain circumstances, leading to a buffer overflow. An attacker could possibly use this issue to cause Xfig to crash, resulting in a denial of service, or possibly execute arbitrary code.",
-      "link": "https://ubuntu.com/security/notices/USN-9405-1"
-    },
-    {
-      "id": "USN-9404-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9404-1: Undertow vulnerabilities",
-      "published": "2026-12-02T04:24:32Z",
-      "summary": "Radim Hatlapatka discovered that Undertow permitted invalid characters when parsing the HTTP request line. When Undertow was used with a proxy that interpreted these characters differently, a remote attacker could possibly use this issue to inject data into HTTP responses, which could be used to poi",
-      "link": "https://ubuntu.com/security/notices/USN-9404-1"
     },
     {
       "id": "CVE-2026-87564",
