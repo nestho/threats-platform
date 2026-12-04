@@ -1,11 +1,19 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-04T16:51:45Z",
+  "updated_at": "2026-12-04T19:54:16Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-w3gc-668g-rf8f",
+      "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+      "published": "2026-12-04T19:52:52Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nOn Windows, cross-spawn runs commands that aren't executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping",
+      "link": "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
+    },
     {
       "id": "GHSA-m6qr-m48x-3xhh",
       "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
@@ -797,14 +805,6 @@
       "ecosystem": "rubygems",
       "summary": "### Impact\n\n`Addressable::URI#origin=` extracts the host from the assigned origin with a pattern that stops at the first `:`. When the assigned value contains userinfo with a colon, the host is taken from the userinfo instead of the authority. `Addressable::URI.parse` reads the same string correctly",
       "link": "https://github.com/advisories/GHSA-cwmp-x65r-27fv"
-    },
-    {
-      "id": "GHSA-qg8x-qm93-fw27",
-      "title": "Addressable URI#request_uri returns control characters unencoded with possible HTTP request splitting",
-      "published": "2026-12-01T23:55:58Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\n`Addressable::URI#request_uri` returns the path and query as stored, including carriage returns, line feeds, other control characters and spaces. `#request_uri` was designed to be written into an HTTP request line, so a client that does that with a URI built from untrusted input could ha",
-      "link": "https://github.com/advisories/GHSA-qg8x-qm93-fw27"
     }
   ]
 }
