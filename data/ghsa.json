@@ -1,11 +1,531 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-04T19:54:16Z",
+  "updated_at": "2026-12-04T23:46:30Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-jjv7-h974-mjch",
+      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "published": "2026-12-04T23:01:14Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nA URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone, ignoring the ASN.1 class and the constru",
+      "link": "https://github.com/advisories/GHSA-jjv7-h974-mjch"
+    },
+    {
+      "id": "GHSA-2crx-44xc-8wq7",
+      "title": "Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions",
+      "published": "2026-12-04T23:00:04Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nIn ambient mode, `istiod` does not correctly convert the `trustDomains` and `notTrustDomains` source fields, or the `source.trustDomain` condition, of an `AuthorizationPolicy` into the policy that ztunnel enforces. As a result, a `DENY` rule that relies on them can have no effect, and a",
+      "link": "https://github.com/advisories/GHSA-2crx-44xc-8wq7"
+    },
+    {
+      "id": "GHSA-g435-phf9-7g5m",
+      "title": "Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint",
+      "published": "2026-12-04T22:59:18Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nIn ambient mode, a DNS or DNS_ROUND_ROBIN ServiceEntry that is enrolled in a waypoint but resolves to no endpoints makes istiod panic with a nil pointer dereference while generating the waypoint's inbound clusters. Any user who can create a ServiceEntry in a namespace that uses a waypoi",
+      "link": "https://github.com/advisories/GHSA-g435-phf9-7g5m"
+    },
+    {
+      "id": "GHSA-r567-vfff-9c27",
+      "title": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+      "published": "2026-12-04T22:57:53Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nA discovery request with error_detail set (an xDS NACK) for a resource type the stream never subscribed to makes istiod dereference a nil pointer and exit. Both the state-of-the-world and delta ADS paths are affected. The plaintext xDS port 15010 requires no authentication, so any workl",
+      "link": "https://github.com/advisories/GHSA-r567-vfff-9c27"
+    },
+    {
+      "id": "GHSA-vwc3-94w5-r373",
+      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "published": "2026-12-04T22:54:05Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nWhen Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths:\n\n1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating t",
+      "link": "https://github.com/advisories/GHSA-vwc3-94w5-r373"
+    },
+    {
+      "id": "GHSA-94hp-7c48-x2x3",
+      "title": "Istio Gateway can bypass strict gateway merging via internal annotations",
+      "published": "2026-12-04T22:53:30Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nIstio validation rejects the internal annotations `internal.istio.io/parent-namespace` and `internal.istio.io/parents` when users set them, but it does not reject `internal.istio.io/gateway-semantics` and `internal.istio.io/service-account-name`. A user who can create an Istio `Gateway`",
+      "link": "https://github.com/advisories/GHSA-94hp-7c48-x2x3"
+    },
+    {
+      "id": "GHSA-7vw6-2xxx-fch6",
+      "title": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
+      "published": "2026-12-04T22:52:55Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nistiod's JWKS resolver reads remote JWKS and OpenID discovery HTTP responses with no size limit. A principal able to create or update a `RequestAuthentication` can point `jwksUri` (or `issuer`, for OpenID discovery) at an endpoint that returns an arbitrarily large response, causing isti",
+      "link": "https://github.com/advisories/GHSA-7vw6-2xxx-fch6"
+    },
+    {
+      "id": "GHSA-jcqr-c9r9-vgjh",
+      "title": "filelock: Read-only local account can stall strict lock acquisition on Windows",
+      "published": "2026-12-04T22:52:20Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn Windows, a local account with read access to a shared strict-lock claims directory can delay a later `StrictSoftFileLock` acquisition beyond its timeout. This requires an aged private record left by an interrupted acquisition. The observed effect was a delayed acquisition.\n\n## Affected",
+      "link": "https://github.com/advisories/GHSA-jcqr-c9r9-vgjh"
+    },
+    {
+      "id": "GHSA-5qxg-3g64-7g62",
+      "title": "filelock: Shared-directory entries delay read-write locks beyond timeout",
+      "published": "2026-12-04T22:51:58Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn POSIX, another account with write access to the parent directory of a SQLite lock database can make `ReadWriteLock` initialization and acquisition run past their requested timeout, even when the lock is free. `AsyncReadWriteLock` constructs the same backend on the event-loop thread, so",
+      "link": "https://github.com/advisories/GHSA-5qxg-3g64-7g62"
+    },
+    {
+      "id": "GHSA-fmp2-7mgr-gp5h",
+      "title": "filelock: Planted Windows path prevents private soft-lock recovery",
+      "published": "2026-12-04T22:51:31Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn Windows, a local account allowed to create drive-root directories can influence the owner identity recorded by `SoftFileLock` and `MarkerSoftFileLock`, including for locks in a private directory. If the holder dies, later processes can mistake the dead owner's marker for a remote hold ",
+      "link": "https://github.com/advisories/GHSA-fmp2-7mgr-gp5h"
+    },
+    {
+      "id": "GHSA-x9cq-qqfm-8972",
+      "title": "filelock: Readable database oplock delays async cancellation on Windows",
+      "published": "2026-12-04T22:51:01Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn Windows, another local account with read access to a SQLite lock database can delay cancellation of an `AsyncReadWriteLock` acquisition. The task and application shutdown can wait past the task deadline, up to the lock's own timeout. Older databases and deliberately shared databases ma",
+      "link": "https://github.com/advisories/GHSA-x9cq-qqfm-8972"
+    },
+    {
+      "id": "GHSA-7mx6-8qvh-pvc4",
+      "title": "filelock: Linux overflow UID can admit attacker-owned lock trees",
+      "published": "2026-12-04T22:50:36Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nA Linux user namespace can report the same overflow UID for unrelated host accounts. When the namespace shares a sticky lock directory with the host, `SoftReadWriteLock` can accept another account's protocol tree as trusted and admit a reader while a writer holds the lock.\n\n## Affected ve",
+      "link": "https://github.com/advisories/GHSA-7mx6-8qvh-pvc4"
+    },
+    {
+      "id": "GHSA-gqj6-5294-r46r",
+      "title": "filelock: Strict soft lock can chmod unrelated directory",
+      "published": "2026-12-04T22:50:04Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nIn a group-writable directory without the sticky bit, `StrictSoftFileLock` can mistake an unrelated directory owned by the locking account for its coordination directory. It can change that directory's permissions and create a claims directory inside it, disrupting access for other users.",
+      "link": "https://github.com/advisories/GHSA-gqj6-5294-r46r"
+    },
+    {
+      "id": "GHSA-hjx8-83j4-9x3q",
+      "title": "filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+      "published": "2026-12-04T22:44:03Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nA `ReadWriteLock` database can retain an untrusted SQLite journal after its directory changes from shared to private. Opening the database can delete an unrelated file that the locking account has permission to read and remove. Changing directory permissions does not remove existing journ",
+      "link": "https://github.com/advisories/GHSA-hjx8-83j4-9x3q"
+    },
+    {
+      "id": "GHSA-x3f4-g3q6-f985",
+      "title": "filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+      "published": "2026-12-04T22:43:14Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nA `SoftReadWriteLock` heartbeat can overwrite the beginning of an unrelated file with holder-record data. This requires a shared directory where another account can rename entries and a filesystem that reuses inode numbers. The overwrite was confirmed on ext4.\n\n## Affected versions and fi",
+      "link": "https://github.com/advisories/GHSA-x3f4-g3q6-f985"
+    },
+    {
+      "id": "GHSA-69rv-9gxw-r2jh",
+      "title": "filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
+      "published": "2026-12-04T22:42:51Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nDuring stale-marker recovery, `SoftFileLock` can admit two holders if another account can create entries in a shared sticky lock directory. This requires a POSIX filesystem that supports atomic name exchange. An affected caller can enter a critical section while its peer still holds the l",
+      "link": "https://github.com/advisories/GHSA-69rv-9gxw-r2jh"
+    },
+    {
+      "id": "GHSA-gvhc-qmqx-22pq",
+      "title": "filelock: SoftFileLock recovery can admit two holders through a live break name",
+      "published": "2026-12-04T22:42:12Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn POSIX filesystems with atomic name exchange, `SoftFileLock` can misidentify an active recovery record as abandoned. If another local account can create markers in the shared sticky lock directory, racing recoveries can let two holders enter the same critical section.\n\n## Affected versi",
+      "link": "https://github.com/advisories/GHSA-gvhc-qmqx-22pq"
+    },
+    {
+      "id": "GHSA-vggp-mrgc-7g8j",
+      "title": "filelock: ReadWriteLock write holds overlap after WAL header race",
+      "published": "2026-12-04T22:41:08Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both enter write critical sections if another account can modify their shared SQLite lock database. The overlap can occur when the database changes to write-ahead logging (WAL) while acquisition is waiting.\n\n## Affected versions and fix\n\nThe confirmed affec",
+      "link": "https://github.com/advisories/GHSA-vggp-mrgc-7g8j"
+    },
+    {
+      "id": "GHSA-j77v-qg7h-37qr",
+      "title": "filelock: SoftReadWriteLock timeout overrun on growing generation log",
+      "published": "2026-12-04T22:40:47Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nAn account with write access to a `SoftReadWriteLock` generation directory can keep an acquisition scanning beyond its timeout and consume CPU. The overrun was confirmed during write acquisition.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock ",
+      "link": "https://github.com/advisories/GHSA-j77v-qg7h-37qr"
+    },
+    {
+      "id": "GHSA-v72p-9mx4-gh3c",
+      "title": "filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+      "published": "2026-12-04T22:40:23Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both acquire a write lock if the shared SQLite database advertises a write format that SQLite treats as read-only. Another account needs write access to the lock database.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to f",
+      "link": "https://github.com/advisories/GHSA-v72p-9mx4-gh3c"
+    },
+    {
+      "id": "GHSA-h4mc-mqxc-5vrm",
+      "title": "filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+      "published": "2026-12-04T22:39:17Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn Linux, a soft lock can mistake a live holder for a stale one when the locking processes see a `/proc` mount from a different PID namespace. If the same numeric PID identifies an unrelated process in that namespace, changes to that process can allow two holders into the protected sectio",
+      "link": "https://github.com/advisories/GHSA-h4mc-mqxc-5vrm"
+    },
+    {
+      "id": "GHSA-6hxh-7x44-pwfg",
+      "title": "filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+      "published": "2026-12-04T22:38:32Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn Windows, a local account with read access to a stale soft-lock marker can delay recovery beyond the caller’s acquisition timeout. This affects `SoftFileLock`, `MarkerSoftFileLock` and `SoftFileLease` when another process holds a read-handle opportunistic lock on the stale marker.\n\n## A",
+      "link": "https://github.com/advisories/GHSA-6hxh-7x44-pwfg"
+    },
+    {
+      "id": "GHSA-8f2v-28m2-26xx",
+      "title": "filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+      "published": "2026-12-04T22:22:32Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn Unix, temporary-directory exhaustion during filelock import can disable a safeguard in `StrictSoftFileLock` publication. A local account with rename access to entries in a shared, non-sticky lock directory can gain read access to a file on the same filesystem. The confirmed case involv",
+      "link": "https://github.com/advisories/GHSA-8f2v-28m2-26xx"
+    },
+    {
+      "id": "GHSA-f37p-fqrx-f498",
+      "title": "filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+      "published": "2026-12-04T22:22:02Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn Windows, a local account with read access to an idle `StrictSoftFileLock` sentinel can delay acquisition beyond the requested timeout. A Windows opportunistic lock (oplock) on the sentinel can keep the caller’s thread waiting inside the operating system, including during a nonblocking ",
+      "link": "https://github.com/advisories/GHSA-f37p-fqrx-f498"
+    },
+    {
+      "id": "GHSA-q5j8-xrw5-8mhf",
+      "title": "filelock: Writable strict sentinel can admit a soft lock beside its holder",
+      "published": "2026-12-04T22:21:35Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn POSIX, a new `StrictSoftFileLock` sentinel can inherit group or other write permission. An account with that access can change the sentinel so that a `SoftFileLock` client enters the protected section while the strict lock remains held. This affects applications sharing a path between ",
+      "link": "https://github.com/advisories/GHSA-q5j8-xrw5-8mhf"
+    },
+    {
+      "id": "GHSA-8gxc-gmm5-cjc4",
+      "title": "filelock: Failed async release can unlock under a later holder",
+      "published": "2026-12-04T22:21:11Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nAn async lock can lose mutual exclusion after executor submission raises during release. A thread pool may already have queued the release. If the application reuses the same lock instance, that release can run during a later hold and allow another process to enter. On Linux, a local acco",
+      "link": "https://github.com/advisories/GHSA-8gxc-gmm5-cjc4"
+    },
+    {
+      "id": "GHSA-jw9g-h6rh-jp8v",
+      "title": "filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+      "published": "2026-12-04T22:20:30Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn POSIX, `SoftReadWriteLock` can accept a protocol directory whose owner it trusts but whose permissions allow another account to write. In a shared sticky lock location, an account with control over such a directory can cause two processes to hold write locks concurrently without a comp",
+      "link": "https://github.com/advisories/GHSA-jw9g-h6rh-jp8v"
+    },
+    {
+      "id": "GHSA-6w8w-m5rc-xhvp",
+      "title": "filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+      "published": "2026-12-04T22:20:00Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn POSIX, a `StrictSoftFileLock` holder and a soft-lock client using the same path could both enter their critical sections if another account owned the sentinel in a shared sticky directory. This compromises mutual exclusion during a mixed-client migration. The report established overlap",
+      "link": "https://github.com/advisories/GHSA-6w8w-m5rc-xhvp"
+    },
+    {
+      "id": "GHSA-fff3-xpx8-wvvv",
+      "title": "filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+      "published": "2026-12-04T22:19:41Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn Linux, two processes can both hold a `SoftReadWriteLock` write lock after its protocol directory is removed while a lock instance remains alive. This requires another account able to replace directories in the shared location and filesystem reuse of a previously trusted inode number. T",
+      "link": "https://github.com/advisories/GHSA-fff3-xpx8-wvvv"
+    },
+    {
+      "id": "GHSA-22wc-j8c9-7gxg",
+      "title": "filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+      "published": "2026-12-04T22:19:18Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn POSIX, another account with rename access in a shared, non-sticky lock directory can redirect a SQLite-backed `ReadWriteLock` operation to a file writable by the locking process. A cross-account overwrite was confirmed on Linux. The affected setup also required a victim-owned directory",
+      "link": "https://github.com/advisories/GHSA-22wc-j8c9-7gxg"
+    },
+    {
+      "id": "GHSA-qhq2-c99f-cqjv",
+      "title": "filelock: Read-only handles can strand strict lock claims on Windows",
+      "published": "2026-12-04T22:18:54Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn Windows, a process with read access to strict-lock claims can cause `StrictSoftFileLock.release()` to fail. A published claim can continue blocking later acquisitions after the reader closes its handle. The handle behavior was confirmed on Windows 11.\n\n## Affected version and mitigatio",
+      "link": "https://github.com/advisories/GHSA-qhq2-c99f-cqjv"
+    },
+    {
+      "id": "GHSA-386w-3w6q-9c53",
+      "title": "FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+      "published": "2026-12-04T22:16:18Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nOn Unix, `FileLock` locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as `/tmp` that account owns the file and may remove it while a process holds the lock. The next process to acquire the lock creates an",
+      "link": "https://github.com/advisories/GHSA-386w-3w6q-9c53"
+    },
+    {
+      "id": "GHSA-786j-gfwp-vhm5",
+      "title": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "published": "2026-12-04T22:15:28Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n sanitizes the translated HTML with `sanitizeTranslatedHtml()`. The sanitizer reads tags in the same way as the HTML tokenizer, but it does not follow how elements open and close. An element that a tran",
+      "link": "https://github.com/advisories/GHSA-786j-gfwp-vhm5"
+    },
+    {
+      "id": "GHSA-9qc3-h48f-7h96",
+      "title": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "published": "2026-12-04T22:14:08Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank` — but only for attributes it can recognize. Both recognition",
+      "link": "https://github.com/advisories/GHSA-9qc3-h48f-7h96"
+    },
+    {
+      "id": "GHSA-9gqj-583v-mpqp",
+      "title": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound",
+      "published": "2026-12-04T22:11:59Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\n`AuthorizationPolicy` `source.ipBlocks`, `source.notIpBlocks` and the `source.ip` condition on ambient waypoints, and on sidecars receiving HBONE traffic, match the Envoy internal listener address, not the client IP. `DENY` rules on `ipBlocks` fail open, `notIpBlocks` rules match every ",
+      "link": "https://github.com/advisories/GHSA-9gqj-583v-mpqp"
+    },
+    {
+      "id": "GHSA-7m6f-j3gp-2r53",
+      "title": "Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
+      "published": "2026-12-04T22:11:32Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nAn AuthorizationPolicy `when` condition on `request.headers[:authority]` (or `request.headers[host]`) is matched case-sensitively, so a request with a differently-cased host bypasses it.\n\n### Details\n\n`to.operation.hosts` has been matched case-insensitively since CVE-2021-39155, and GHS",
+      "link": "https://github.com/advisories/GHSA-7m6f-j3gp-2r53"
+    },
+    {
+      "id": "GHSA-cxwg-46mx-q8hf",
+      "title": "Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
+      "published": "2026-12-04T22:10:42Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nIstio TPROXY mode: mTLS/AuthorizationPolicy bypass via conntrack ESTABLISHED fast path on ephemeral port reuse\n\n### Details\n\nIn Istio sidecars using TPROXY interception mode, the inbound iptables chain  ISTIO_INBOUND  contains the rule  -p tcp -m conntrack --ctstate RELATED,ESTABLISHED ",
+      "link": "https://github.com/advisories/GHSA-cxwg-46mx-q8hf"
+    },
+    {
+      "id": "GHSA-635j-qv98-9275",
+      "title": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
+      "published": "2026-12-04T22:09:53Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nAny workload with a mesh identity can crash istiod with a single `istio.io/debug` XDS request whose resource name fails URL parsing, and istiod crash-loops while the request is repeated.\n\n### Details\n\nistiod serves debug information over XDS on port 15012 (type `istio.io/debug`, used by",
+      "link": "https://github.com/advisories/GHSA-635j-qv98-9275"
+    },
+    {
+      "id": "GHSA-fc57-wfhg-7c2w",
+      "title": "GotaTun: Oversized UDP datagram can stop default Windows Device reception",
+      "published": "2026-12-04T22:09:24Z",
+      "ecosystem": "rust",
+      "summary": "### Summary\n\nAn unauthenticated sender able to deliver a UDP datagram larger than 4096 bytes to a Windows Device using the built-in transport without `windows-gro` can stop inbound processing for all peers on that Device. Source inspection indicates that the outage lasts until the application rebuil",
+      "link": "https://github.com/advisories/GHSA-fc57-wfhg-7c2w"
+    },
+    {
+      "id": "GHSA-cxjx-4v5m-2vfx",
+      "title": "JimuReport password-less shares expose unauthenticated SQL injection in /jmreport/qurestSql",
+      "published": "2026-12-04T22:08:39Z",
+      "ecosystem": "maven",
+      "summary": "### Summary\n\nThe dataset-preview endpoint `POST /jmreport/qurestSql` substitutes request parameters into the dataset SQL (`jimu_report_db.db_dyn_sql`, e.g. `select * from rep_demo_order_product where order_fk_id = '${orderId}'`) using **raw string replacement — no binding, no escaping — in current j",
+      "link": "https://github.com/advisories/GHSA-cxjx-4v5m-2vfx"
+    },
+    {
+      "id": "GHSA-rr2c-p22p-6r9r",
+      "title": "Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
+      "published": "2026-12-04T22:07:09Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nA boolean operator-precedence bug in `convertPeerAuthentication()` (`pilot/pkg/serviceregistry/ambient/authorization.go`) makes Istio ambient mode silently drop per-port STRICT mTLS enforcement. The mesh-level check is missing the \"workload-level policy is unset\" guard, so the port is w",
+      "link": "https://github.com/advisories/GHSA-rr2c-p22p-6r9r"
+    },
+    {
+      "id": "GHSA-q3c8-h5pg-2836",
+      "title": "websocket-driver: Excessive memory use caused by draft-75/76 buffering",
+      "published": "2026-12-04T22:05:42Z",
+      "ecosystem": "rubygems",
+      "summary": "### Summary\n\nA server running `websocket-driver` can be made to buffer data in excess of `max_length` and potentially run out of memory by a client sending a non-terminated stream of message data.\n\n### Details\n\nWhen configured using `allow_drafts: true`, the `websocket-driver` library continues to s",
+      "link": "https://github.com/advisories/GHSA-q3c8-h5pg-2836"
+    },
+    {
+      "id": "GHSA-xr87-hm5c-qpwp",
+      "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "published": "2026-12-04T22:05:10Z",
+      "ecosystem": "rubygems",
+      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `max_length`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-dri",
+      "link": "https://github.com/advisories/GHSA-xr87-hm5c-qpwp"
+    },
+    {
+      "id": "GHSA-mxfr-rg9v-vp3c",
+      "title": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+      "published": "2026-12-04T21:54:48Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers.\n\n### Details\n\nThe `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` e",
+      "link": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c"
+    },
+    {
+      "id": "GHSA-pgmr-8h6h-x8vv",
+      "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "published": "2026-12-04T21:54:20Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driv",
+      "link": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv"
+    },
+    {
+      "id": "GHSA-c8pq-854x-25q2",
+      "title": "Socket.IO: Engine.IO DoS via memory exhaustion",
+      "published": "2026-12-04T21:53:24Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nA Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unbounded chunk buffering** when processing polling POST requests.\n\n**This vulnerability primarily affects direct connections to the Engine.IO server** (without a reverse proxy), as most reverse proxies (Nginx, ",
+      "link": "https://github.com/advisories/GHSA-c8pq-854x-25q2"
+    },
+    {
+      "id": "GHSA-3924-r96c-gp9w",
+      "title": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+      "published": "2026-12-04T21:52:16Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype inst",
+      "link": "https://github.com/advisories/GHSA-3924-r96c-gp9w"
+    },
+    {
+      "id": "GHSA-q7gf-2v9f-xq2p",
+      "title": "pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
+      "published": "2026-12-04T21:51:37Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nOn builds where `size_t` is 32 bits, `argon2i_32()` computes the size of the Argon2 work area as `nb_blocks * 1024` in `size_t`, and the product wraps for `nb_blocks >= 2**22`. `malloc` is then asked for a much smaller buffer (8 KiB for `nb_blocks = 2**22 + 8`), while `crypto_argon2()` s",
+      "link": "https://github.com/advisories/GHSA-q7gf-2v9f-xq2p"
+    },
+    {
+      "id": "GHSA-hh7f-fmp2-c679",
+      "title": "Potato: SSRF protection in /api/web_agent/proxy can be bypassed with a redirect or a backslash in the URL",
+      "published": "2026-12-04T21:51:09Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\nWhen a task config uses the `web_agent_trace` or `web_agent_recorder` display type, Potato registers a web proxy at `/api/web_agent/proxy/<url>` for logged-in annotators. The proxy is meant to refuse private and loopback addresses, and it does return 403 for `http://127.0.0.1:8080/`. Tw",
+      "link": "https://github.com/advisories/GHSA-hh7f-fmp2-c679"
+    },
+    {
+      "id": "GHSA-fv38-chg5-6pg2",
+      "title": "PDM: A project pdm.toml can still set cache_dir, which brings back project-controlled plugin code at pdm startup",
+      "published": "2026-12-04T21:49:17Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nGHSA-qq6c-99pv-prvf was fixed by moving the per-project plugin library out of the project, to `<cache_dir>/plugins/<project name>-<hash>`. `cache_dir` is declared global-only, but that is checked only when a value is written. A `pdm.toml` committed to a repository (the docs recommend com",
+      "link": "https://github.com/advisories/GHSA-fv38-chg5-6pg2"
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+      "published": "2026-12-04T21:47:55Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\n`glob`'s `ignore` option composes an absolute ignore pattern by pasting the\nresolved `root`/`cwd` path into a glob *string*, then re-parsing that string\nwith `minimatch`. The path is escaped with `minimatch`'s `escape()`, but\n`escape()` only escapes `{` and `}` when `magicalBraces` is e",
+      "link": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g"
+    },
+    {
+      "id": "GHSA-qg3h-xpfc-449f",
+      "title": "filelock: Crafted lock database delays free ReadWriteLock acquisition",
+      "published": "2026-12-04T21:42:10Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nIf another local account can create or modify a SQLite lock database, loading its schema can consume CPU past the acquisition timeout even when the lock is free. Both `ReadWriteLock` and `AsyncReadWriteLock` load the schema. Tests confirmed a finite timeout overrun.\n\n## Affected versions ",
+      "link": "https://github.com/advisories/GHSA-qg3h-xpfc-449f"
+    },
+    {
+      "id": "GHSA-cx2x-xp53-fq3w",
+      "title": "filelock: Failed async lock construction disables fork resets for other locks",
+      "published": "2026-12-04T21:41:46Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn POSIX, an `AsyncReadWriteLock` constructor failure could prevent a forked child from resetting unrelated locks, including locks in private directories. The process had to retain the failed construction and then fork. A local account able to populate an optional lock path could cause th",
+      "link": "https://github.com/advisories/GHSA-cx2x-xp53-fq3w"
+    },
+    {
+      "id": "GHSA-f65c-c2qh-wf3m",
+      "title": "filelock: Planted claims delay bounded StrictSoftFileLock acquires",
+      "published": "2026-12-04T21:41:17Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nIf another local account can write to a `StrictSoftFileLock` claims directory, a crowded directory can delay nonblocking and timed acquisitions and increase the caller's memory use. The effect concerns availability of that shared lock.\n\n## Affected versions and mitigation\n\nConfirmed affec",
+      "link": "https://github.com/advisories/GHSA-f65c-c2qh-wf3m"
+    },
+    {
+      "id": "GHSA-c7vg-7rqj-fjhq",
+      "title": "filelock: Untrusted lock waits can stall release of private async locks",
+      "published": "2026-12-04T21:39:17Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nConcurrent `AsyncSoftReadWriteLock` waits could occupy every worker in the default executor and delay the release of an unrelated private lock in the same process. This requires enough simultaneous waits and a workload that uses lock paths another account can influence, such as a group-wr",
+      "link": "https://github.com/advisories/GHSA-c7vg-7rqj-fjhq"
+    },
+    {
+      "id": "GHSA-57mc-wxv7-332q",
+      "title": "filelock: Read-handle oplock stalls unrelated async tasks on Windows",
+      "published": "2026-12-04T21:38:39Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn Windows, a local account with read access to a native lock file can delay a nonblocking or short-timeout `FileLock` acquisition. With `AsyncFileLock(run_in_executor=False)`, the delay also blocks unrelated tasks on the event loop. The default executor keeps the loop responsive but an a",
+      "link": "https://github.com/advisories/GHSA-57mc-wxv7-332q"
+    },
+    {
+      "id": "GHSA-jcf5-mpj4-xfg8",
+      "title": "filelock: ReadWriteLock can remove unrelated empty directories",
+      "published": "2026-12-04T21:37:56Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nOn POSIX, `ReadWriteLock` can remove empty directories from an unrelated directory owned by the locking account. This requires a shared parent without the sticky bit where another local account can rename directories. The confirmed impact is confined to empty directories.\n\n## Affected ver",
+      "link": "https://github.com/advisories/GHSA-jcf5-mpj4-xfg8"
+    },
+    {
+      "id": "GHSA-8jw7-82jp-wr2c",
+      "title": "Istio: istiod crash via AuthorizationPolicy with empty to or from entry in ambient mode",
+      "published": "2026-12-04T21:29:02Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nAn AuthorizationPolicy with an empty `to` or `from` entry crashes istiod mesh-wide in ambient mode, and istiod crash-loops until the policy is removed.\n\n### Details\n\nIn ambient mode istiod converts each AuthorizationPolicy for ztunnel in handleRule (pilot/pkg/serviceregistry/ambient/aut",
+      "link": "https://github.com/advisories/GHSA-8jw7-82jp-wr2c"
+    },
+    {
+      "id": "GHSA-gf6w-6mxv-5fj4",
+      "title": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
+      "published": "2026-12-04T21:28:18Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nIn multicluster installations, a proxy can report a different cluster in its node metadata than the one its token was validated against, and istiod serves it secrets from the claimed cluster.\n\n### Details\n\nistiod validates an XDS client's Kubernetes token against the cluster named in th",
+      "link": "https://github.com/advisories/GHSA-gf6w-6mxv-5fj4"
+    },
+    {
+      "id": "GHSA-w44g-8m76-8gc5",
+      "title": "Istio: AuthorizationPolicy method rules are bypassed over HTTP/2 by changing the method case",
+      "published": "2026-12-04T21:27:29Z",
+      "ecosystem": "go",
+      "summary": "### Impact\nAn `AuthorizationPolicy` `DENY` rule with `methods` (or an `ALLOW` rule with `notMethods`) is compiled to a case-sensitive `:method` matcher. Over HTTP/2 a request whose method differs only in case (e.g. `post` instead of `POST`) does not match the rule and is forwarded to the workload, b",
+      "link": "https://github.com/advisories/GHSA-w44g-8m76-8gc5"
+    },
+    {
+      "id": "GHSA-7p2q-4xvg-vxc6",
+      "title": "Istio: istiod crash (DoS) when a ServiceEntry claims an IP-addressed waypoint's address",
+      "published": "2026-12-04T21:25:58Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nA ServiceEntry that claims an IP-addressed waypoint's address crashes istiod mesh-wide (ambient mode) and it crash-loops until the ServiceEntry is removed.\n\n\n### Details\n\nIn ambient mode istiod resolves an IP-addressed waypoint's owning service by (network, IP), with no namespace in the",
+      "link": "https://github.com/advisories/GHSA-7p2q-4xvg-vxc6"
+    },
+    {
+      "id": "GHSA-mp7h-j8pr-w35w",
+      "title": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
+      "published": "2026-12-04T21:24:58Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nIn vue-i18n v9 and later, `mergeLocaleMessage()`, `mergeDateTimeFormat()` and `mergeNumberFormat()` look up the entry to merge into with `container[locale]`. When the locale is the name of a property inherited from `Object.prototype`, this lookup returns a built-in object, and the metho",
+      "link": "https://github.com/advisories/GHSA-mp7h-j8pr-w35w"
+    },
+    {
+      "id": "GHSA-qm8v-g4f9-qhjx",
+      "title": "Istio: BackendTLSPolicy fails open to plaintext on sidecars when its CA reference is unresolved",
+      "published": "2026-12-04T21:16:11Z",
+      "ecosystem": "go",
+      "summary": "### Impact\nWhen a BackendTLSPolicy's `caCertificateRefs` cannot be resolved, sidecar proxies drop the upstream TLS transport socket and send traffic in **plaintext** instead of blocking it (fail open), defeating the encryption and CA validation the policy required. An on-path attacker can read or mo",
+      "link": "https://github.com/advisories/GHSA-qm8v-g4f9-qhjx"
+    },
+    {
+      "id": "GHSA-vm84-8c4p-64hx",
+      "title": "Algernon: Authorization bypass on case-insensitive filesystems",
+      "published": "2026-12-04T21:14:58Z",
+      "ecosystem": "go",
+      "summary": "## Summary\nAlgernon's URL-prefix authorization gate matches its protected prefixes (`/admin`, `/repo`, `/data`) with **case-sensitive** `strings.HasPrefix`, while the exact same raw `req.URL.Path` is later resolved against the filesystem. On case-insensitive filesystems (Windows NTFS — always; macOS",
+      "link": "https://github.com/advisories/GHSA-vm84-8c4p-64hx"
+    },
+    {
+      "id": "GHSA-395p-pj7r-jm42",
+      "title": "Fulgur is vulnerable to denial of service via unbounded CSS counters() expansion",
+      "published": "2026-12-04T21:13:48Z",
+      "ecosystem": "rust",
+      "summary": "`fulgur` converts untrusted HTML/CSS into PDF, commonly on a server that processes input supplied by many tenants. In versions from 0.15.0 up to (but not including) the patched release, resolving the CSS `counters(name, sep)` function in generated content was bounded neither in the size of a single ",
+      "link": "https://github.com/advisories/GHSA-395p-pj7r-jm42"
+    },
     {
       "id": "GHSA-w3gc-668g-rf8f",
       "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
@@ -285,526 +805,6 @@
       "ecosystem": "npm",
       "summary": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.17 returns strings that contain no `{{` or `}}`, but which turn into a live `{{…}}` expression as soon as the string is assigned to `innerHTML`. A template engine that then compiles that DOM (verified with Vue 3 in-DOM templates and Angular",
       "link": "https://github.com/advisories/GHSA-qm7q-q8h9-jg8q"
-    },
-    {
-      "id": "GHSA-v5ch-g375-82r6",
-      "title": "Laravel: Temporary signed URL expiration bypass",
-      "published": "2026-12-03T18:06:34Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nWhen PHP's `max_input_vars` limit causes the `expires` query parameter to be dropped from the parsed query, Laravel's signed URL validation can still verify the signature against the raw query string. `signatureHasNotExpired()` then treats the URL as non-expiring, so an expired temporary",
-      "link": "https://github.com/advisories/GHSA-v5ch-g375-82r6"
-    },
-    {
-      "id": "GHSA-6rv8-qj5v-p8ch",
-      "title": "Laravel: Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
-      "published": "2026-12-03T18:00:58Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nWhen an application passes attacker-influenced, numeric-keyed parameters (for example a request's query array) to `temporarySignedRoute()` or `signedRoute()`, and those parameters do not fill a route placeholder, Laravel appended their values to the query string without URL encoding. An ",
-      "link": "https://github.com/advisories/GHSA-6rv8-qj5v-p8ch"
-    },
-    {
-      "id": "GHSA-96p7-33vc-xgf2",
-      "title": "Agenta: SQL injection in tracing full-text content filter",
-      "published": "2026-12-03T17:59:37Z",
-      "ecosystem": "pip",
-      "summary": "### Impact\n\nThe full-text `content` filter used by the span query endpoint (`POST /api/spans/query`) inserted the user-supplied search term into the SQL query without parameter binding or escaping. A single quote in the search term ends the SQL string literal, and the rest of the term runs as SQL.\n\n",
-      "link": "https://github.com/advisories/GHSA-96p7-33vc-xgf2"
-    },
-    {
-      "id": "GHSA-2mwr-p8j5-rm33",
-      "title": "WhoDB: Unauthenticated host file read through forged profile trust",
-      "published": "2026-12-03T17:52:26Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nWhoDB accepted a client-controlled `IsProfile` flag from legacy Bearer and `Token` cookie credentials. Setting this flag to `true` allowed an unauthenticated requester to pass arbitrary advanced MySQL connection options, including `allowAllFiles=true`, to `go-sql-driver/mysql`.\n\nAn attac",
-      "link": "https://github.com/advisories/GHSA-2mwr-p8j5-rm33"
-    },
-    {
-      "id": "GHSA-8f3c-h6mw-83ch",
-      "title": "silverstripe/userforms allows server-side template injection in email subjects",
-      "published": "2026-12-03T17:41:03Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\nThe email subject of a user-defined form email recipient was rendered as a template when the form was submitted. A CMS author who can edit user defined forms could use template code in this field to run code on the server.\n\n### Patches\nThis vulnerability has no commit of its own to resolv",
-      "link": "https://github.com/advisories/GHSA-8f3c-h6mw-83ch"
-    },
-    {
-      "id": "GHSA-32cf-mp5x-gv7j",
-      "title": "symbiote/silverstripe-advancedworkflow allows server-side code execution through Notify Users email templates",
-      "published": "2026-12-03T17:32:34Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\nThe email template of an advanced workflow \"Notify Users\" action was rendered as a template when the action ran. A CMS user who can edit workflow definitions could use template code in this field to run code on the server.\n\n### Patches\nThis vulnerability has no commit of its own to resolv",
-      "link": "https://github.com/advisories/GHSA-32cf-mp5x-gv7j"
-    },
-    {
-      "id": "GHSA-vxjw-gv4f-vq58",
-      "title": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
-      "published": "2026-12-03T17:24:13Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nIn multi-tenant mode (`HOST_MODE=multi`), an attacker can use an email verification key issued by Tenant A to authenticate as the same email address on Tenant B. This completely bypasses tenant isolation and allows unauthorized account takeover across tenants.\n\n**Single-host deployments ",
-      "link": "https://github.com/advisories/GHSA-vxjw-gv4f-vq58"
-    },
-    {
-      "id": "GHSA-j7r2-xppq-m353",
-      "title": "websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
-      "published": "2026-12-03T02:45:03Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nWith the default configuration options, an unauthenticated remote client is able to force the server to retain large `Buffer` objects in memory far longer than necessary, by sending it a series of small fragment frames embedded in larger chunks of TCP input. This can cause substantial m",
-      "link": "https://github.com/advisories/GHSA-j7r2-xppq-m353"
-    },
-    {
-      "id": "GHSA-5gvf-7wqf-r4cv",
-      "title": "lxml_html_clean: Cleaner(safe_attrs_only=False) keeps javascript: in iframe srcdoc and SVG animation values",
-      "published": "2026-12-03T02:41:48Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nWhen `safe_attrs_only=False`, the Cleaner still tries to remove JavaScript (`javascript=True` is the default): it deletes `on*` attributes (`lxml_html_clean/clean.py:381-389` in 0.4.6) and blanks `javascript:` URLs through `doc.rewrite_links(self._remove_javascript_link)` (`clean.py:390`",
-      "link": "https://github.com/advisories/GHSA-5gvf-7wqf-r4cv"
-    },
-    {
-      "id": "GHSA-vfhw-gfwp-vxfj",
-      "title": "lxml_html_clean: Cleaner(comments=False) keeps a comment that closes <noscript> in the browser, which allows XSS",
-      "published": "2026-12-03T02:40:18Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nWith `comments=False`, the Cleaner removes only IE conditional comments (`lxml_html_clean/clean.py:363-366`, `kill_conditional_comments` at `599-607`) and keeps every other comment (`421-422`, `511-513`). libxml2 parses the content of `<noscript>` as markup, so `<!--</noscript><img src=x",
-      "link": "https://github.com/advisories/GHSA-vfhw-gfwp-vxfj"
-    },
-    {
-      "id": "GHSA-m6fh-58r7-x697",
-      "title": "Fickling safety checks can miss dangerous standard-library imports",
-      "published": "2026-12-03T02:37:49Z",
-      "ecosystem": "pip",
-      "summary": "# Analysis\n\nThe fix adds `_posixsubprocess`, `site` and `atexit` to the blocklist (https://github.com/trailofbits/fickling/commit/e8408615b63adf034f891f653692ab9b51f0f5af).\n\n# Original report\n\n_posixsubprocess, site, and atexit are missing from UNSAFE_IMPORTS in fickle.py. This shares the same root ",
-      "link": "https://github.com/advisories/GHSA-m6fh-58r7-x697"
-    },
-    {
-      "id": "GHSA-x9x8-xcv7-5x5g",
-      "title": "termux-sync: Restore extracts archive members outside the backed-up directory because the extraction jail is the parent of each backup root",
-      "published": "2026-12-03T02:36:05Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\n`termux-sync restore` extracts each archive into the parent of the directory that archive is supposed to hold. The containment check then compares members against that wider directory, so an archive declared as `usr_etc` or `usr_lib` can write anywhere under `$PREFIX`, including `$PREFIX",
-      "link": "https://github.com/advisories/GHSA-x9x8-xcv7-5x5g"
-    },
-    {
-      "id": "GHSA-wfmg-598x-58c5",
-      "title": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments",
-      "published": "2026-12-03T02:28:48Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nThe three variant export tools build their output path by joining an unvalidated tool argument onto the output directory, so the write lands wherever that argument points. `KICAD_MCP_WORKSPACE_ROOT` does not contain it.\n\nBoth `variant` and `output_name` work. `variant` has a suffix appen",
-      "link": "https://github.com/advisories/GHSA-wfmg-598x-58c5"
-    },
-    {
-      "id": "GHSA-cqhp-ggp7-58qj",
-      "title": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
-      "published": "2026-12-03T01:53:00Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nPion DTLS does not distinguish sessions created by a client from sessions created by a server. When an application shares a SessionStore between its outbound connections and its listener, a malicious server previously contacted by the application can reuse the outbound session to bypass",
-      "link": "https://github.com/advisories/GHSA-cqhp-ggp7-58qj"
-    },
-    {
-      "id": "GHSA-hhpj-h56m-9f2p",
-      "title": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
-      "published": "2026-12-03T01:50:44Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nPion DTLS saves resumable sessions before the original handshake has completed client authentication. An unauthenticated attacker can create an unfinished session and then resume it to bypass required client-certificate authentication. This doesn't affect webrtc users.\n\nDiscovered by An",
-      "link": "https://github.com/advisories/GHSA-hhpj-h56m-9f2p"
-    },
-    {
-      "id": "GHSA-6m9p-4h64-m6vh",
-      "title": "Moby allows unprivileged local users to inject frames into encrypted Swarm overlay networks",
-      "published": "2026-12-03T01:24:21Z",
-      "ecosystem": "go",
-      "summary": "The firewall rules which mark VXLAN datagrams for encryption indiscriminately match both authentic VXLAN datagrams sent from the kernel and forged datagrams sent by user processes. Any packet sent from the host network namespace of a Linux Swarm node is encrypted with the overlay-network IPsec param",
-      "link": "https://github.com/advisories/GHSA-6m9p-4h64-m6vh"
-    },
-    {
-      "id": "GHSA-q5pw-pp6j-mvfc",
-      "title": "CredSweeper GitHub Action argument injection allows arbitrary command execution via --log_config",
-      "published": "2026-12-03T01:22:37Z",
-      "ecosystem": "actions",
-      "summary": "### Summary\n\nThe CredSweeper GitHub Action passes user-controlled inputs into the CredSweeper CLI as raw arguments. An attacker who can influence those action inputs can inject `--log_config <malicious.yml>`, which makes CredSweeper load attacker-chosen logging configuration and pass it into Python'",
-      "link": "https://github.com/advisories/GHSA-q5pw-pp6j-mvfc"
-    },
-    {
-      "id": "GHSA-2m57-xxmh-v696",
-      "title": "Eclipse Theia: SSRF and internal response disclosure via request-service RPC",
-      "published": "2026-12-03T01:14:23Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\nA client that can reach the standard browser-facing `/services` messaging endpoint can invoke the `/services/request-service` RPC with an attacker-controlled URL. The Theia backend performs the HTTP request server-side via `BackendRequestFacade` (`packages/core/src/node/request/backend-re",
-      "link": "https://github.com/advisories/GHSA-2m57-xxmh-v696"
-    },
-    {
-      "id": "GHSA-78g8-vm3p-97c6",
-      "title": "Theia WebSocket Origin Validation Bypass Enables Terminal Command Execution",
-      "published": "2026-12-03T01:03:58Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nThe Theia browser backend exposes privileged terminal RPC services over WebSocket (`/services/shell-terminal`, `/services/terminals/:id`) without service-level authentication or authorization. WebSocket origin validation in `@theia/core` is fail-open: connections are accepted when the `O",
-      "link": "https://github.com/advisories/GHSA-78g8-vm3p-97c6"
-    },
-    {
-      "id": "GHSA-x5pg-547h-6r2p",
-      "title": "TYPO3 CMS backend exposes restricted page information through the localization wizard",
-      "published": "2026-12-03T00:49:40Z",
-      "ecosystem": "composer",
-      "summary": "### Problem\nIt has been discovered that several AJAX routes used for the backend localization wizard failed to perform authorization checks. This allowed authenticated, low-privileged backend users to access information about records and content elements that fall outside of their permitted range.\n\n",
-      "link": "https://github.com/advisories/GHSA-x5pg-547h-6r2p"
-    },
-    {
-      "id": "GHSA-v7c9-gjc9-fv7g",
-      "title": "TastyIgniter: Forged Webhook Payload Leads to Order Fraud Without Payment",
-      "published": "2026-12-03T00:38:15Z",
-      "ecosystem": "composer",
-      "summary": "# Security Advisory: Forged Webhook Payload Leads to Order Fraud Without Payment\n\n## Summary\n\n| Field | Details |\n|---|---|\n| **Package** | `tastyigniter/ti-ext-payregister` |\n| **Affected File** | `src/Payments/Stripe.php` — `getWebhookPayload()` (lines 741–754) |\n| **Affected Versions** | All curr",
-      "link": "https://github.com/advisories/GHSA-v7c9-gjc9-fv7g"
-    },
-    {
-      "id": "GHSA-cffv-grgg-g429",
-      "title": "Fickling MLAllowlist analysis can miss non-allowlisted imports",
-      "published": "2026-12-03T00:34:32Z",
-      "ecosystem": "pip",
-      "summary": "# Analysis\n\nThe issue was confirmed and resolved in https://github.com/trailofbits/fickling/commit/41ce7cb01edd97072994039574a2301ebb3f463d. Users are affected when running the `MLAllowlist` analysis pass _after_ another pass within the same analysis context, in which case it would fail to flag non-",
-      "link": "https://github.com/advisories/GHSA-cffv-grgg-g429"
-    },
-    {
-      "id": "GHSA-rxm2-55pg-68q6",
-      "title": "Mongoose: Plain objects with a forged _bsontype bypass ObjectId and String casting, leaking and replaying data from other command",
-      "published": "2026-12-03T00:29:57Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nFrom 6.3.5-6.13.12, Mongoose 6 decides whether a value is a BSON type by checking only its _bsontype property. A plain object such as {\"_bsontype\":\"ObjectID\",\"id\":\"\"} therefore passes the ObjectId cast. bson 4.x then writes no id bytes but still advances 12 bytes in its serialization bu",
-      "link": "https://github.com/advisories/GHSA-rxm2-55pg-68q6"
-    },
-    {
-      "id": "GHSA-cq3g-fj94-c8p3",
-      "title": "Laravel: Empty array key validation bypass",
-      "published": "2026-12-03T00:16:13Z",
-      "ecosystem": "composer",
-      "summary": "When validated input contains an array element whose key is an empty string, such as `{\"items\": {\"\": {\"name\": \"...\"}}}` in a JSON request, the rules attached to `items.*` are never applied to that element. `ValidationRuleParser` already matches empty segments with `[^\\.]*`, but `ValidationData::extr",
-      "link": "https://github.com/advisories/GHSA-cq3g-fj94-c8p3"
-    },
-    {
-      "id": "GHSA-8h64-cpq2-9h2g",
-      "title": "Laravel: Denial of service via crafted JSON request body",
-      "published": "2026-12-03T00:09:18Z",
-      "ecosystem": "composer",
-      "summary": "A specially crafted JSON request of ordinary size can make a Laravel application use far too much CPU and memory while it handles the request. An unauthenticated attacker can send a small number of these requests at once to use up every PHP worker and take the application offline.",
-      "link": "https://github.com/advisories/GHSA-8h64-cpq2-9h2g"
-    },
-    {
-      "id": "GHSA-r243-pfwh-7rpx",
-      "title": "Rack: `Rack::Multipart` extracts the boundary by substring match rather than parameter parsing, allowing parser differentials and WAF bypass",
-      "published": "2026-12-03T00:08:43Z",
-      "ecosystem": "rubygems",
-      "summary": "## Summary\n\n`Rack::Multipart::Parser.parse_boundary` locates the multipart boundary by matching `boundary=` anywhere in the `Content-Type` header with a regular expression, rather than parsing the header's parameters. The matched value is also cut at the first `\"`, `;`, or `,` even inside a quoted-s",
-      "link": "https://github.com/advisories/GHSA-r243-pfwh-7rpx"
-    },
-    {
-      "id": "GHSA-xhqj-2fcc-8vf7",
-      "title": "AG2 SandboxShellTool: files hidden with `ignore` are still readable through recursive `grep` / `diff` in readonly mode",
-      "published": "2026-12-02T23:55:12Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\n\n`SandboxShellTool(ignore=[...])` refuses a command when a path written in the command matches an ignore pattern. It does not look at files a program finds by itself. `readonly=True` allows `grep` and `diff`, and with `-r` they open every file under a directory, so `grep -r KEY .` prints",
-      "link": "https://github.com/advisories/GHSA-xhqj-2fcc-8vf7"
-    },
-    {
-      "id": "GHSA-frgv-948x-h96g",
-      "title": "Rack: `Rack::Multipart::Parser` preserves CRLF from multipart part headers in parsed parameter names (incomplete fix for CVE-2026-26962)",
-      "published": "2026-12-02T23:38:48Z",
-      "ecosystem": "rubygems",
-      "summary": "## Summary\n\nThe fix for CVE-2026-26962 was incomplete. `Rack::Multipart::Parser` can still place a raw carriage return or line feed from a multipart part header into a parameter name in the application's params hash:\n\n* In Rack 3.1.16+ and 3.2, the parser unfolds folded (obs-fold) `Content-Type` and",
-      "link": "https://github.com/advisories/GHSA-frgv-948x-h96g"
-    },
-    {
-      "id": "GHSA-qpgj-64qg-5m4r",
-      "title": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
-      "published": "2026-12-02T23:35:08Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nPion DTLS could repeatedly process a client's certificate flight while waiting for the client's Finished message.\nA malicious client could withhold Finished and send additional handshake traffic, causing the server to repeat certificate processing and cryptographic verification for the ",
-      "link": "https://github.com/advisories/GHSA-qpgj-64qg-5m4r"
-    },
-    {
-      "id": "GHSA-jp25-wc3w-p9xp",
-      "title": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
-      "published": "2026-12-02T22:40:03Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nPion DTLS did not limit the size of RSA public keys in peer certificates before performing signature verification. A remote peer could provide a certificate containing an unusually large RSA modulus and trigger expensive cryptographic operations, causing excessive CPU consumption.\n\nDisc",
-      "link": "https://github.com/advisories/GHSA-jp25-wc3w-p9xp"
-    },
-    {
-      "id": "GHSA-7w94-hxwm-gg99",
-      "title": "Waline: UserList stored XSS via unescaped commenter fields",
-      "published": "2026-12-02T22:34:40Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nThe `@waline/client` `UserList` widget builds its DOM by concatenating server-returned commenter fields directly into `root.innerHTML` with no HTML escaping.\n\nThe commenter `nick` and `link` are stored and returned verbatim by the server (only the comment body is sanitized), and the `li",
-      "link": "https://github.com/advisories/GHSA-7w94-hxwm-gg99"
-    },
-    {
-      "id": "GHSA-vf52-ppm4-c35w",
-      "title": "OpenTelemetry Collector gRPC zstd decoder permits pre-authentication memory exhaustion",
-      "published": "2026-12-02T22:26:24Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nThe OTLP/HTTP and OTLP/gRPC receive paths decode zstd-compressed requests without limiting the decoder's history window. A sender declares that window in a single header byte, and the decoder allocates it before producing any output. A tiny (about 10-byte) request can therefore make the ",
-      "link": "https://github.com/advisories/GHSA-vf52-ppm4-c35w"
-    },
-    {
-      "id": "GHSA-hfm2-66rr-3mcf",
-      "title": "JWTKit: Unauthenticated denial of service when parsing malicious JWT headers",
-      "published": "2026-12-02T22:08:55Z",
-      "ecosystem": "swift",
-      "summary": "### Summary\nJWTKit can crash while parsing a JWT header containing an extremely large integer value.\n\nWhen decoding header fields, the library parses JSON numbers as Double and converts integral values to Int without checking whether the value fits into the valid Int range. A header containing a val",
-      "link": "https://github.com/advisories/GHSA-hfm2-66rr-3mcf"
-    },
-    {
-      "id": "GHSA-pfgx-7g34-46fm",
-      "title": "JWTKit: X.509 validation time controlled by unauthenticated JWT payload (certificate expiration bypass)",
-      "published": "2026-12-02T22:05:14Z",
-      "ecosystem": "swift",
-      "summary": "### Summary\n X5CVerifier.verifyJWS() decodes ValidationTimePayload.signedDate before verifying the JWS signature and uses it as fixedExpiryValidationTime during X.509 certificate validation.\n\nSince signedDate originates from an unauthenticated payload, an attacker can backdate certificate validation",
-      "link": "https://github.com/advisories/GHSA-pfgx-7g34-46fm"
-    },
-    {
-      "id": "GHSA-gxx9-vxm7-hgrq",
-      "title": "JWTKit: Missing aud validation in Apple/Google/Microsoft identity tokens can enable cross-client authentication bypass",
-      "published": "2026-12-02T21:55:43Z",
-      "ecosystem": "swift",
-      "summary": "### Summary\n\n`AppleIdentityToken`, `GoogleIdentityToken`, and `MicrosoftIdentityToken` validate a signed ID token's issuer and expiry, but do not validate that the `aud` claim is intended for the current application.\n\nThis allows cross-client ID token reuse when an application relies on JWTKit's bui",
-      "link": "https://github.com/advisories/GHSA-gxx9-vxm7-hgrq"
-    },
-    {
-      "id": "GHSA-jm57-r6vj-mwg9",
-      "title": "Pion DTLS: Unbounded handshake cache allows remote memory exhaustion",
-      "published": "2026-12-02T21:41:08Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nPion DTLS retained handshake messages in an append-only cache without a limit on entry count or total memory consumption. The cache continued accepting entries after handshake completion.\n\nDiscovered by Anthropic's OSS Scanner, tracking ID `AMMUN4CQ`.\n\n### Details\n\nThe handshake cache c",
-      "link": "https://github.com/advisories/GHSA-jm57-r6vj-mwg9"
-    },
-    {
-      "id": "GHSA-8jw7-8qw5-gqr3",
-      "title": "TYPO3 CMS Lowlevel permits unauthorized configuration changes through Scheduler",
-      "published": "2026-12-02T21:21:36Z",
-      "ecosystem": "composer",
-      "summary": "### Problem\nBackend administrators without system maintainer privileges were able to schedule any of the configuration:remove, configuration:set, and configuration:show commands. This allowed them to modify arbitrary system configuration, which is normally limited to system maintainers. As a consequ",
-      "link": "https://github.com/advisories/GHSA-8jw7-8qw5-gqr3"
-    },
-    {
-      "id": "GHSA-c3rg-jwq9-3233",
-      "title": "Convex Auth: Sign-in rate limiting bypass allows verification code brute force",
-      "published": "2026-12-02T21:14:18Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\nApps using an Email or Phone OTP provider could allow an unauthenticated caller unlimited attempts at guessing a verification code.\n\nExposure depends on the length of the code the provider generates. Short numeric codes (fewer than 8 digits) are reachable by brute force within their lifet",
-      "link": "https://github.com/advisories/GHSA-c3rg-jwq9-3233"
-    },
-    {
-      "id": "GHSA-h359-45mw-f872",
-      "title": "BBOT workflow downloads can write outside of the configured output directory",
-      "published": "2026-12-02T21:11:20Z",
-      "ecosystem": "pip",
-      "summary": "BBOT's `github_workflows` module could be induced to write a downloaded artifact outside its configured output directory: its path-containment check did not resolve `..`, so a crafted `CODE_REPOSITORY` URL could traverse out of the intended folder. The write is bounded to two directory levels above ",
-      "link": "https://github.com/advisories/GHSA-h359-45mw-f872"
-    },
-    {
-      "id": "GHSA-6v6c-4cxg-cc93",
-      "title": "vulnerability-operator IDOR exposes vulnerability reports via unauthenticated Report Handler",
-      "published": "2026-12-02T21:07:09Z",
-      "ecosystem": "go",
-      "summary": "### Summary\nAn unauthenticated information-disclosure vulnerability exposes all vulnerability scan reports served by the operator. The /report/ HTTP endpoint mounts a raw http.FileServer over the reports directory (default /reports) with no authentication, authorization, or middleware. Any client th",
-      "link": "https://github.com/advisories/GHSA-6v6c-4cxg-cc93"
-    },
-    {
-      "id": "GHSA-m6xr-c2x3-g93f",
-      "title": "Malicious code in mrbios (PyPI)",
-      "published": "2026-12-02T21:05:44Z",
-      "ecosystem": "pip",
-      "summary": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of mrbios were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and attem",
-      "link": "https://github.com/advisories/GHSA-m6xr-c2x3-g93f"
-    },
-    {
-      "id": "GHSA-298x-3jqf-3wvc",
-      "title": "Malicious code in magique-ai (PyPI)",
-      "published": "2026-12-02T21:04:40Z",
-      "ecosystem": "pip",
-      "summary": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of magique-ai were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and a",
-      "link": "https://github.com/advisories/GHSA-298x-3jqf-3wvc"
-    },
-    {
-      "id": "GHSA-qmjc-65wp-7v34",
-      "title": "Malicious code in magique (PyPI)",
-      "published": "2026-12-02T20:48:19Z",
-      "ecosystem": "pip",
-      "summary": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of magique were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and atte",
-      "link": "https://github.com/advisories/GHSA-qmjc-65wp-7v34"
-    },
-    {
-      "id": "GHSA-xm6h-2993-3ch9",
-      "title": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
-      "published": "2026-12-02T18:33:13Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nnode-tar's PathReservations.getDirs() materializes every parent-directory prefix of a given path as individual strings — an O(N²) operation. The existing maxDepth guard applies only to entry.path, not to entry.linkpath. A crafted archive with a shallow entry.path and a deeply-nested lin",
-      "link": "https://github.com/advisories/GHSA-xm6h-2993-3ch9"
-    },
-    {
-      "id": "GHSA-9hmx-4f52-v64x",
-      "title": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
-      "published": "2026-12-02T18:28:28Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nThe GHSA-23hp-3jrh-7fp fix (7.5.19, commit 2812e93) aborts when the total decompressed size exceeds `maxDecompressionRatio` times the compressed size. That limits total work, not how much is held in memory at once. When reading from a file, each read chunk is inflated synchronously and ",
-      "link": "https://github.com/advisories/GHSA-9hmx-4f52-v64x"
-    },
-    {
-      "id": "GHSA-wpwg-r92p-fjjh",
-      "title": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
-      "published": "2026-12-02T01:45:20Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nNames are cut at the first NUL with `.replace(/\\0.*/, '')`. Without the `s` flag, `.` doesn't match `\\n`, `\\r`, U+2028 or U+2029. If one of these follows the NUL, only part of the name is removed, and the NUL remains. The GHSA-gvwx-54wh-qm9j fix (7.5.17, commit 7a635c2) added this regex",
-      "link": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh"
-    },
-    {
-      "id": "GHSA-rgjp-p5j7-w36x",
-      "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
-      "published": "2026-12-02T01:38:49Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nnode-tar parses POSIX pax extended headers by splitting the header body on every newline and validating each resulting line's length prefix, instead of consuming length-delimited records as the format specifies. A record whose value contains a newline (which occurs legitimately whenever ",
-      "link": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x"
-    },
-    {
-      "id": "GHSA-qv2w-fc3h-pm27",
-      "title": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
-      "published": "2026-12-02T01:38:09Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nThe GHSA-vmf3 fix (7.5.16, commit 21a8220) stopped `Header.decode` from applying extended-header values to non-file blocks. `ReadEntry`, however, still copies the PAX `size` onto meta entries (GNU long-name/long-link and PAX headers), and the parser uses that value to decide how many by",
-      "link": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27"
-    },
-    {
-      "id": "GHSA-p96f-8xj2-g85p",
-      "title": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling",
-      "published": "2026-12-02T01:33:14Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nA crafted tar archive containing consecutive PAX headers can make node-tar interpret a block inside a PAX metadata body as a real filesystem entry. Under default options, both `tar.list()` and `tar.extract()` expose the hidden entry, and extraction can truncate an existing file inside t",
-      "link": "https://github.com/advisories/GHSA-p96f-8xj2-g85p"
-    },
-    {
-      "id": "GHSA-mpg7-vg3p-wc3m",
-      "title": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
-      "published": "2026-12-02T01:26:18Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nnode-tar's PAX extended-header **record framing is not enforced by byte length**, so a newline embedded in any PAX value is reinterpreted on extraction as a record boundary. This lets an attacker forge arbitrary PAX records (`path`, `linkpath`, `size`, `uid`, ...) for an entry, overridi",
-      "link": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m"
-    },
-    {
-      "id": "GHSA-ffhw-4r4q-5cwv",
-      "title": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
-      "published": "2026-12-02T01:25:07Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nA tar archive with a **Global Extended Header** (PAX type `g`) with a `linkpath` field injects that value into every entry returned by `tar.Parser` , including plain `File` and `Directory` entries, with **zero warnings under `strict: true`**. This happens because `header.js`'s `#slurp()`",
-      "link": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv"
-    },
-    {
-      "id": "GHSA-7c32-79xj-j3jp",
-      "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
-      "published": "2026-12-02T01:23:10Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nThe GHSA-f5x3-32g6-xq36 fix bounded the depth (component count) of `entry.path` with `maxDepth`. The path-reservation code still computes every ancestor prefix of each reserved path, and its cost grows with the number of components multiplied by the path length. That bound doesn't apply",
-      "link": "https://github.com/advisories/GHSA-7c32-79xj-j3jp"
-    },
-    {
-      "id": "GHSA-72fp-85cc-g945",
-      "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
-      "published": "2026-12-02T01:15:55Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nAn unauthenticated remote-input denial of service allows a four-byte file to crash any process that lists or extracts it with node-tar's asynchronous file API, on any Node runtime without native zlib zstd support (Node 18.x, 20.x, 21.x, 22.0-22.14, 23.0-23.7, all of which satisfy the pac",
-      "link": "https://github.com/advisories/GHSA-72fp-85cc-g945"
-    },
-    {
-      "id": "GHSA-ph3c-p786-j4rp",
-      "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
-      "published": "2026-12-02T01:14:32Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\n`tar` (node-tar) does not validate that a numeric `size` value supplied through a PAX extended header (typeflag `x`) is finite before it is applied to the following archive entry. A PAX record such as `17 size=Infinity\\n` is coerced to the JavaScript number `Infinity` and accepted, becau",
-      "link": "https://github.com/advisories/GHSA-ph3c-p786-j4rp"
-    },
-    {
-      "id": "GHSA-mhqm-9wj8-w7r4",
-      "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
-      "published": "2026-12-02T01:10:55Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nnode-tar checks that a symlink's target stays inside `cwd`, but the check is lexical. It runs `path.resolve(dirname, linkpath)`, which collapses `..` without following symlinks. Entry 1 `s1 -> .` is accepted because its target is cwd. Entry 2 `s2 -> s1/../secret.txt` resolves lexically ",
-      "link": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4"
-    },
-    {
-      "id": "GHSA-jmj2-9c5q-vw73",
-      "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
-      "published": "2026-12-02T01:09:38Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nA relative symlink linkpath is validated against path.posix.dirname(entry.path) but created at path.resolve(cwd, entry.path). An entry named 'x/.' shifts the check's base one level shallower, so one '..' is absorbed by the check and the link still escapes the extraction directory, with ",
-      "link": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73"
-    },
-    {
-      "id": "GHSA-hqgx-p3r3-2cfg",
-      "title": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
-      "published": "2026-12-02T01:09:07Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nOn a non-Windows host, extracting a crafted tar with default options makes node-tar (<= 7.5.22, current latest) create a SymbolicLink whose target resolves OUTSIDE the extraction directory, breaking the documented guarantee that \"Link and SymbolicLink entries are not allowed to target l",
-      "link": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg"
-    },
-    {
-      "id": "GHSA-gvrf-jx37-rjv5",
-      "title": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
-      "published": "2026-12-02T01:01:59Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\nWith default options, `tar.x()` / `Unpack` / `UnpackSync` can be made to create `SymbolicLink` entries whose targets resolve outside the extraction directory, although the README states that \"`Link` and `SymbolicLink` entries are not allowed to target locations outside of the extraction f",
-      "link": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5"
-    },
-    {
-      "id": "GHSA-6wwr-g865-f46r",
-      "title": "node-tar: Nested symlink target can escape node-tar extraction root",
-      "published": "2026-12-02T00:58:18Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nWith default `preservePaths: false`, `tar` 7.5.22 can extract a symbolic link whose effective target is outside the extraction directory. A crafted archive first creates one in-root symlink and then a second symlink whose target contains that symlink followed by `..`. The containment che",
-      "link": "https://github.com/advisories/GHSA-6wwr-g865-f46r"
-    },
-    {
-      "id": "GHSA-4pf9-5fpx-xmr6",
-      "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
-      "published": "2026-12-02T00:57:44Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nSummary\nWith default options, tar.x() in tar 7.5.5 through 7.5.23 (the latest release) creates a symbolic link that points outside the extraction directory, and raises no warning. The archive needs only a directory and two symlinks. This breaks the README's listed protection that \"Link ",
-      "link": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6"
-    },
-    {
-      "id": "GHSA-3wwj-8j6r-q339",
-      "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
-      "published": "2026-12-02T00:54:08Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nWith default options, `tar.x()` in `tar@7.5.22` (and every release since 7.5.5) extracts a symbolic link that resolves outside the extraction directory when the link target passes through another symlink from the same archive and then uses `..` — for example `sub/up -> ..` followed by `",
-      "link": "https://github.com/advisories/GHSA-3wwj-8j6r-q339"
-    },
-    {
-      "id": "GHSA-98v3-7xjr-fg83",
-      "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
-      "published": "2026-12-02T00:50:20Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nAn unauthenticated remote-input denial of service allows a crafted tar archive of about 1.5 KB to permanently and silently hang node-tar's default asynchronous extraction. When a `Link` or `SymbolicLink` entry has a `linkpath` that is an ancestor (or descendant) directory of the entry's ",
-      "link": "https://github.com/advisories/GHSA-98v3-7xjr-fg83"
-    },
-    {
-      "id": "GHSA-pj28-6c95-2682",
-      "title": "Bootstrap: The Toggler plugin turns sanitizer-approved `data-*` attributes into an executable inline event handler",
-      "published": "2026-12-02T00:48:17Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\n[Bootstrap](https://github.com/twbs/bootstrap)'s new Toggler plugin (Bootstrap 6) rejects only the attribute name `id` and then calls `setAttribute(attribute, value)` for any other attribute named by `data-bs-attribute`, with the value taken from `data-bs-value`.\nAn application that rend",
-      "link": "https://github.com/advisories/GHSA-pj28-6c95-2682"
-    },
-    {
-      "id": "GHSA-hhp5-vh47-5858",
-      "title": "Bootstrap: Datepicker data API turns a sanitizer-preserved `data-bs-vcp-options` attribute into executable calendar HTML",
-      "published": "2026-12-02T00:30:38Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\n[Bootstrap](https://github.com/twbs/bootstrap)'s new Datepicker plugin (Bootstrap 6) is documented to take any Vanilla Calendar Pro setting through the data attribute `data-bs-vcp-options`, holding a JSON object.\nBootstrap's data API JSON-decodes that attribute, and the Datepicker spread",
-      "link": "https://github.com/advisories/GHSA-hhp5-vh47-5858"
-    },
-    {
-      "id": "GHSA-cwmp-x65r-27fv",
-      "title": "Addressable URI#origin= takes the host from the userinfo",
-      "published": "2026-12-02T00:28:21Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\n`Addressable::URI#origin=` extracts the host from the assigned origin with a pattern that stops at the first `:`. When the assigned value contains userinfo with a colon, the host is taken from the userinfo instead of the authority. `Addressable::URI.parse` reads the same string correctly",
-      "link": "https://github.com/advisories/GHSA-cwmp-x65r-27fv"
     }
   ]
 }
