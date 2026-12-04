@@ -1,11 +1,163 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-03T19:45:49Z",
+  "updated_at": "2026-12-04T07:45:22Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-m6qr-m48x-3xhh",
+      "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+      "published": "2026-12-04T00:14:09Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nOn Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote.\n\nSince `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular exp",
+      "link": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh"
+    },
+    {
+      "id": "GHSA-c25c-x5r7-2v5m",
+      "title": "Laravel: Numeric validation can exhaust resources via extreme exponent input",
+      "published": "2026-12-04T00:07:19Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nThe `multiple_of` validation rule, and the `gt`, `gte`, `lt` and `lte` rules when they compare against another numeric field, expand numeric input using arbitrary-precision arithmetic without bounding its exponent. A request containing a very small or very large exponent value, such as o",
+      "link": "https://github.com/advisories/GHSA-c25c-x5r7-2v5m"
+    },
+    {
+      "id": "GHSA-25v4-hrwm-qj9f",
+      "title": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
+      "published": "2026-12-04T00:05:04Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nMongoose's `sanitizeFilter` option is meant to block query selector injection. Before this fix, it only refused four top-level operators by name: `$jsonSchema`, `$where`, `$expr` and `$text`. Any other top-level `$` operator was passed to MongoDB unchanged. That includes undocumented in",
+      "link": "https://github.com/advisories/GHSA-25v4-hrwm-qj9f"
+    },
+    {
+      "id": "GHSA-xfcm-rmv3-crmq",
+      "title": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
+      "published": "2026-12-04T00:02:36Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nSince Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still r",
+      "link": "https://github.com/advisories/GHSA-xfcm-rmv3-crmq"
+    },
+    {
+      "id": "GHSA-hrxw-jjj6-2g2j",
+      "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
+      "published": "2026-12-03T23:56:52Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.18 returns a string that contains no `{{` or `}}`, yet becomes a live `{{…}}` expression as soon as it is assigned to `innerHTML`. A template engine that compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates",
+      "link": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j"
+    },
+    {
+      "id": "GHSA-58mf-c3jj-277p",
+      "title": "Rack: Multipart parser searches the load path for every unknown part `charset`, allowing denial of service via CPU exhaustion",
+      "published": "2026-12-03T23:55:28Z",
+      "ecosystem": "rubygems",
+      "summary": "## Summary\n\n`Rack::Multipart::Parser#tag_multipart_encoding` calls `Encoding.find` once for every `charset` parameter in the `Content-Type` header of a multipart part. When the name is not a known encoding, Ruby's `Encoding.find` attempts to load an encoding library of that name, which searches ever",
+      "link": "https://github.com/advisories/GHSA-58mf-c3jj-277p"
+    },
+    {
+      "id": "GHSA-f7cc-57h7-qrcg",
+      "title": "Rack: `Rack::QueryParser` separator pattern allocates ~48 bytes per space after `&`, allowing denial of service via memory amplification",
+      "published": "2026-12-03T23:54:47Z",
+      "ecosystem": "rubygems",
+      "summary": "## Summary\n\n`Rack::QueryParser` splits query strings and `application/x-www-form-urlencoded` bodies on the regular expression `/& */n`, which also consumes spaces following each `&`. Matching a long run of spaces with this pattern makes Ruby's regular expression engine allocate about 48 bytes of bac",
+      "link": "https://github.com/advisories/GHSA-f7cc-57h7-qrcg"
+    },
+    {
+      "id": "GHSA-xj2x-f8qw-37mr",
+      "title": "bcrypt: Non-ASCII hash input can cause verification panic",
+      "published": "2026-12-03T23:53:37Z",
+      "ecosystem": "rust",
+      "summary": "`bcrypt::verify(password, hash)` and `HashParts::from_str(hash)` panic in `str::slice_error_fail` when given a 60-byte `&str` containing a multi-byte UTF-8 character at certain byte positions.\n\n## Impact\n\nAny Rust code that calls `bcrypt::verify` (or `HashParts::from_str`) with an attacker-controlle",
+      "link": "https://github.com/advisories/GHSA-xj2x-f8qw-37mr"
+    },
+    {
+      "id": "GHSA-mhj6-xc86-54m8",
+      "title": "Rack: `Rack::Directory` lists directories outside the root when `..` follows a symbolic link",
+      "published": "2026-12-03T23:44:42Z",
+      "ecosystem": "rubygems",
+      "summary": "## Summary\n\n`Rack::Directory#get` decides whether a request path containing `..` stays inside the root by expanding it lexically with `File.expand_path`, but then joins the original, unnormalized path onto the root and passes it to `File.stat` and `Dir.foreach`. The operating system resolves a symbo",
+      "link": "https://github.com/advisories/GHSA-mhj6-xc86-54m8"
+    },
+    {
+      "id": "GHSA-ww2c-pqp9-rvrq",
+      "title": "Laravel: Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback",
+      "published": "2026-12-03T23:03:14Z",
+      "ecosystem": "composer",
+      "summary": "### Summary\n\nThe Pusher and Reverb broadcasters answered the `/broadcasting/auth` endpoint with a JSONP response when a `callback` parameter was present. The endpoint also accepts GET requests without CSRF protection. A malicious page could therefore load the endpoint as a script and read the channe",
+      "link": "https://github.com/advisories/GHSA-ww2c-pqp9-rvrq"
+    },
+    {
+      "id": "GHSA-ch34-gjmh-c4hp",
+      "title": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
+      "published": "2026-12-03T23:00:40Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nWhen `Rule::exists()` or `Rule::unique()` is scoped with the fluent `where()` method, the condition is serialized into the string rule format and parsed again. A scalar value of `NULL`, `NOT_NULL`, or one starting with `!` could be evaluated as an IS NULL, IS NOT NULL, or not-equal predi",
+      "link": "https://github.com/advisories/GHSA-ch34-gjmh-c4hp"
+    },
+    {
+      "id": "GHSA-p9g8-wvh4-2jmx",
+      "title": "openssl-encrypt HSM diagnostics and debug logging expose hardware-derived data",
+      "published": "2026-12-03T22:59:52Z",
+      "ecosystem": "pip",
+      "summary": "The 'openssl-encrypt hsm fido2-test' and 'hsm onlykey-test' diagnostic commands unconditionally print the full derived hardware pepper as hex to the terminal (openssl_encrypt/modules/crypt_cli.py, handle_hsm_command). An earlier fix for this finding (H1 [HSM-1], 2026-07-07) landed in modules/hsm_cli",
+      "link": "https://github.com/advisories/GHSA-p9g8-wvh4-2jmx"
+    },
+    {
+      "id": "GHSA-vxf9-vwp6-2w43",
+      "title": "openssl-encrypt sequential XOR cancels the last key-derivation stage",
+      "published": "2026-12-03T22:52:57Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nFiles encrypted in **sequential XOR** composition mode (`--xor` / `--use-xor-composition`, on-disk `format_version` 8 or 10) derive a key in which the **last stage cancels out**. The weakness is only security-relevant for a **specific, non-default configuration** (see Exploitability belo",
+      "link": "https://github.com/advisories/GHSA-vxf9-vwp6-2w43"
+    },
+    {
+      "id": "GHSA-xp2r-69xx-wgx3",
+      "title": "silverstripe/userforms allows cross-site scripting through uploaded XML-based files",
+      "published": "2026-12-03T22:32:00Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\nA file containing script could be uploaded through a user-defined form file-upload field under an XML-based file extension. The file was served inline, so the script ran in the browser of a CMS user who opened the uploaded file.\n\n### Reported by\nJack Wallace from Bastion Security",
+      "link": "https://github.com/advisories/GHSA-xp2r-69xx-wgx3"
+    },
+    {
+      "id": "GHSA-m5w3-5gq7-2crg",
+      "title": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
+      "published": "2026-12-03T22:25:48Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\nThe HTML sanitiser did not remove javascript: URLs preceded by certain control bytes. A CMS author could store content that runs JavaScript in the browser of another user who views it.\n\n### Reported by\nJack Wallace from Bastion Security",
+      "link": "https://github.com/advisories/GHSA-m5w3-5gq7-2crg"
+    },
+    {
+      "id": "GHSA-c7hh-3mcg-3rjx",
+      "title": "silverstripe/userforms exposes restricted uploaded files through CSV export",
+      "published": "2026-12-03T22:05:47Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\nExporting user-defined form submissions to CSV gave the exporting user access to uploaded files that they did not have permission to view.\n\n### Reported by\nWill Frame (wpf.nz)",
+      "link": "https://github.com/advisories/GHSA-c7hh-3mcg-3rjx"
+    },
+    {
+      "id": "GHSA-6ppq-9x26-5r92",
+      "title": "OTS Expire override allows creation of non-expiring secrets despite configured maximum TTL",
+      "published": "2026-12-03T21:32:59Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nOTS allows clients to override the configured secret expiry through the `expire` query parameter on the secret creation endpoint. When a server is configured with a positive `SECRET_EXPIRY` value, sending `expire=0` bypasses the configured maximum TTL and creates a secret without an exp",
+      "link": "https://github.com/advisories/GHSA-6ppq-9x26-5r92"
+    },
+    {
+      "id": "GHSA-92r4-rpw3-7cwm",
+      "title": "OTS Redis storage backend allows non-atomic one-time secret retrieval under concurrent requests",
+      "published": "2026-12-03T21:31:42Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nThe Redis storage backend performs secret retrieval and deletion as two separate operations (`GET` followed by `DEL`). Under highly concurrent access to the same secret ID, more than one request may read the secret before it is deleted. This can violate the intended one-time-read proper",
+      "link": "https://github.com/advisories/GHSA-92r4-rpw3-7cwm"
+    },
+    {
+      "id": "GHSA-h84h-g58v-xg2h",
+      "title": "Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service",
+      "published": "2026-12-03T21:08:03Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nThe `decimal` validation rule counts decimal places with a regular expression that backtracks quadratically on certain input. A very long run of digits followed by an exponent (for example, a value ending in `e5`) passes the rule's `is_numeric()` check and then forces excessive regex bac",
+      "link": "https://github.com/advisories/GHSA-h84h-g58v-xg2h"
+    },
     {
       "id": "GHSA-h2hg-mfj4-rg7q",
       "title": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
@@ -653,158 +805,6 @@
       "ecosystem": "rubygems",
       "summary": "### Impact\n\n`Addressable::URI#request_uri` returns the path and query as stored, including carriage returns, line feeds, other control characters and spaces. `#request_uri` was designed to be written into an HTTP request line, so a client that does that with a URI built from untrusted input could ha",
       "link": "https://github.com/advisories/GHSA-qg8x-qm93-fw27"
-    },
-    {
-      "id": "GHSA-c7j3-jq7p-v3pr",
-      "title": "Addressable URI#hostname strips brackets from hosts that aren't IP literals",
-      "published": "2026-12-01T23:55:10Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\n`Addressable::URI.parse` accepts a host in brackets even when the text inside isn't an IPv6 address or an IPvFuture literal, such as `http://[127.0.0.1]/` or `http://[localhost]/`. `#host` keeps the brackets, but `#hostname` strips them, so code that checks `host` and connects to `hostna",
-      "link": "https://github.com/advisories/GHSA-c7j3-jq7p-v3pr"
-    },
-    {
-      "id": "GHSA-v6hg-69pc-4f3f",
-      "title": "Addressable URI normalization takes quadratic time on long runs of combining marks",
-      "published": "2026-12-01T23:53:53Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\nNormalizing a URI that contains a long run of combining marks takes time quadratic in the length of the run. A 16 kB path takes about 2 seconds of CPU time. The marks can also be pct-encoded, so a URI with only ASCII characters triggers it. An attacker who can submit a URI that an applic",
-      "link": "https://github.com/advisories/GHSA-v6hg-69pc-4f3f"
-    },
-    {
-      "id": "GHSA-qrq6-rcpx-pmm6",
-      "title": "Addressable URI userinfo setters store delimiters raw, so the serialized URI names a different host",
-      "published": "2026-12-01T23:52:47Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\n`Addressable::URI#user=`, `#password=`, `#userinfo=` and the matching `Addressable::URI.new` options store the value they are given without encoding or rejecting delimiters. A value containing `/`, `?` or `#` ends the userinfo early when the URI is serialized, so `#to_s` names a differen",
-      "link": "https://github.com/advisories/GHSA-qrq6-rcpx-pmm6"
-    },
-    {
-      "id": "GHSA-mrrj-5mhw-rcf2",
-      "title": "Addressable native IDNA backend truncates a host at a pct-encoded NUL when normalizing",
-      "published": "2026-12-01T23:50:07Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\nWith the native IDNA backend, which Addressable uses when the `idn-ruby` gem is installed, a host with a pct-encoded NUL is cut short when it is normalized. `Addressable::URI#normalized_host` decodes the host and passes each label to libidn, which reads the NUL as the end of the string a",
-      "link": "https://github.com/advisories/GHSA-mrrj-5mhw-rcf2"
-    },
-    {
-      "id": "GHSA-x378-rg7m-2c49",
-      "title": "Addressable display_uri shows a deceptive label boundary for a host label that decodes to U+3002",
-      "published": "2026-12-01T23:49:19Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\nIDNA2003 requires U+3002 IDEOGRAPHIC FULL STOP, U+FF0E FULLWIDTH FULL STOP and U+FF61 HALFWIDTH IDEOGRAPHIC FULL STOP to be recognized as dots, and treats two domain names as the same whichever of these separators they use (Section 3.1 of RFC 3490). `Addressable::IDNA.to_unicode`, and so",
-      "link": "https://github.com/advisories/GHSA-x378-rg7m-2c49"
-    },
-    {
-      "id": "GHSA-h78h-gj97-g737",
-      "title": "Addressable::Template builds its regexp in quadratic time for patterns with non-ASCII characters or many adjacent expressions",
-      "published": "2026-12-01T23:48:42Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\n`Addressable::Template` builds a regular expression from its pattern the first time it's needed, by `#match`, `#extract`, `#to_regexp`, `#variables` (and its aliases `#keys` and `#names`), `#variable_defaults` or `#freeze`. When the pattern has non-ASCII characters, or a long run of expr",
-      "link": "https://github.com/advisories/GHSA-h78h-gj97-g737"
-    },
-    {
-      "id": "GHSA-xj9m-f88p-5j38",
-      "title": "Addressable: Regular Expression Denial of Service in templates with several variables",
-      "published": "2026-12-01T23:47:52Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\nWithin the URI template implementation in Addressable, some templates with several variables still generate regular expressions vulnerable to excessive backtracking. GHSA-9f42-57jx-vpp3 reported these templates and listed 2.9.1 as patched, but its fix didn't cover these shapes:\n\n1. An ex",
-      "link": "https://github.com/advisories/GHSA-xj9m-f88p-5j38"
-    },
-    {
-      "id": "GHSA-xfg6-27c4-wr4r",
-      "title": "Addressable: Regular Expression Denial of Service in templates with exploded variables next to other variables",
-      "published": "2026-12-01T23:40:36Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\nWithin the URI template implementation in Addressable, some templates with exploded variables still generate regular expressions vulnerable to excessive backtracking. GHSA-4w5q-wg7v-w6gp reported expressions with several exploded variables and listed 2.9.1 as patched, but its fix didn't ",
-      "link": "https://github.com/advisories/GHSA-xfg6-27c4-wr4r"
-    },
-    {
-      "id": "GHSA-grhv-8jgq-r74x",
-      "title": "Addressable: Regular Expression Denial of Service in templates with literal text between expressions",
-      "published": "2026-12-01T23:39:07Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\nWithin the URI template implementation in Addressable, templates with literal text between expressions generate regular expressions vulnerable to excessive backtracking when a variable before the literal text can also match it. Realistic templates are affected:\n\n- `/{year}-{month}-{day}`",
-      "link": "https://github.com/advisories/GHSA-grhv-8jgq-r74x"
-    },
-    {
-      "id": "GHSA-jrfq-gw62-2f3j",
-      "title": "Addressable: Regular Expression Denial of Service in Addressable templates on MRI Ruby 3.2 and TruffleRuby",
-      "published": "2026-12-01T23:38:16Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\nAddressable 2.9.1 changed the regular expressions generated for URI templates to fix GHSA-9f42-57jx-vpp3 and GHSA-4w5q-wg7v-w6gp. The new regular expressions contain lookaround assertions for some expressions, such as `{a}{b}`, `{a,b}`, `{/a,b}`, `{?a*,b}` and expressions with an explode",
-      "link": "https://github.com/advisories/GHSA-jrfq-gw62-2f3j"
-    },
-    {
-      "id": "GHSA-q5vw-6v74-fg2g",
-      "title": "Addressable::Template#match and #extract take variable names from the URI, so a URI can add or reassign variables",
-      "published": "2026-12-01T23:36:55Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\n`Addressable::Template#match` and `#extract` take the name of a variable in a `;`, `?` or `&` expression from the URI, not from the template, when the variable isn't exploded. The template `/search{?q}` matches `/search?admin=true` and gives `{\"q\" => nil, \"admin\" => \"true\"}`: the mapping",
-      "link": "https://github.com/advisories/GHSA-q5vw-6v74-fg2g"
-    },
-    {
-      "id": "GHSA-7cfw-w2rf-f3jc",
-      "title": "fast-xml-parser: Quadratic-time (ReDoS-class) denial of service in XMLValidator attribute scanner, default options",
-      "published": "2026-12-01T23:35:22Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nReported by Nikhil Agrawal, Mettle Labs; reproduced only against a clean local install of `fast-xml-parser@5.11.2` on their own machine. `scanAttributeTokens` in `src/validator.js` rescans a leading-whitespace run on every loop iteration when it hits a stray `=`, giving Theta(n^2) time.",
-      "link": "https://github.com/advisories/GHSA-7cfw-w2rf-f3jc"
-    },
-    {
-      "id": "GHSA-jwjq-c2gw-w78m",
-      "title": "Malicious code in executor-engine (PyPI)",
-      "published": "2026-12-01T23:14:47Z",
-      "ecosystem": "pip",
-      "summary": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of executor-engine were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials ",
-      "link": "https://github.com/advisories/GHSA-jwjq-c2gw-w78m"
-    },
-    {
-      "id": "GHSA-2cv2-jjxv-85fg",
-      "title": "Malicious code in funcdesc (PyPI)",
-      "published": "2026-12-01T23:10:06Z",
-      "ecosystem": "pip",
-      "summary": "Part of the \"Hades\" wave of the Shai-Hulud supply-chain campaign. On 2026-06-08, malicious phantom releases of funcdesc were published to PyPI using stolen credentials. The package executes a bundled JavaScript payload (via the Bun runtime) on import that harvests and exfiltrates credentials and att",
-      "link": "https://github.com/advisories/GHSA-2cv2-jjxv-85fg"
-    },
-    {
-      "id": "GHSA-5jff-8h8q-r5qx",
-      "title": "Symfony: XXE (Local File Read) in Config XmlUtils::parse() via validateOnParse = true",
-      "published": "2026-12-01T23:04:16Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\n`Symfony\\Component\\Config\\Util\\XmlUtils::parse()` sets `$dom->validateOnParse = true` immediately before calling `loadXML()`, and only rejects documents carrying a doctype afterwards. Enabling DTD validation makes libxml load and process the doctype during `loadXML()`, which include",
-      "link": "https://github.com/advisories/GHSA-5jff-8h8q-r5qx"
-    },
-    {
-      "id": "GHSA-8f57-m8wj-x65w",
-      "title": "Symfony: Programmatic Logins Skip the checkPostAuth() Method of User Checkers",
-      "published": "2026-12-01T21:45:52Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\n`Security::login()` and `UserAuthenticatorInterface::authenticateUser()` log a user in programmatically, for example after a password reset or after an email verification link. The fix for CVE-2024-50341 made `Security::login()` call the `checkPreAuth()` method of the user checker o",
-      "link": "https://github.com/advisories/GHSA-8f57-m8wj-x65w"
-    },
-    {
-      "id": "GHSA-fccw-gx6q-mh6c",
-      "title": "Addressable pure IDNA implementation skips the nameprep bidi rule, so hosts under different domains can display identically",
-      "published": "2026-12-01T21:44:23Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\n\nNameprep, part of IDNA2003, requires a label with a right-to-left character to have no left-to-right characters, and to start and end with a right-to-left character (Section 6 of RFC 3491 and Section 6 of RFC 3454). Without the rule, two strings with the same characters in a different or",
-      "link": "https://github.com/advisories/GHSA-fccw-gx6q-mh6c"
-    },
-    {
-      "id": "GHSA-q8jq-xrf4-v5j8",
-      "title": "Symfony: HtmlSanitizer Does Not URL-Sanitize srcset and imagesrcset Leading to Media Scheme and Host Allow-List Bypass",
-      "published": "2026-12-01T21:33:51Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\n`W3CReference::ATTRIBUTES` marks `srcset` and `imagesrcset` as allowed attributes, but `UrlAttributeSanitizer::getSupportedAttributes()` does not list them, so no URL sanitizer is registered for either. The DOM visitor preserves an attribute value verbatim when no sanitizer handles ",
-      "link": "https://github.com/advisories/GHSA-q8jq-xrf4-v5j8"
-    },
-    {
-      "id": "GHSA-c76g-9c4c-gxrw",
-      "title": "Symfony: HtmlSanitizer allowLinkHosts() / allowMediaHosts() Bypass via URLs Without a Well-Formed Authority: Incomplete Fix for CVE-2026-45066",
-      "published": "2026-12-01T21:31:08Z",
-      "ecosystem": "composer",
-      "summary": "### Description\n\n`UrlSanitizer` parses URLs with `league/uri`, which follows RFC 3986. For a special scheme written with no authority slashes, such as `http:evil.example`, RFC 3986 yields scheme `http`, host `null` and path `evil.example`. The sanitizer then skips the host allow-list check because t",
-      "link": "https://github.com/advisories/GHSA-c76g-9c4c-gxrw"
     }
   ]
 }
