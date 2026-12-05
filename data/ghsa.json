@@ -1,11 +1,19 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-04T23:46:30Z",
+  "updated_at": "2026-12-05T07:25:49Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-9239-v992-p74f",
+      "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+      "published": "2026-12-05T00:16:01Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThe `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny ",
+      "link": "https://github.com/advisories/GHSA-9239-v992-p74f"
+    },
     {
       "id": "GHSA-jjv7-h974-mjch",
       "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
@@ -797,14 +805,6 @@
       "ecosystem": "composer",
       "summary": "### Impact\n\nWhen an authenticated user is first resolved while Eloquent is initializing an eager-loaded relation, Eloquent's relation constraints are temporarily disabled. A lazy key-constrained lookup made during that window, such as Sanctum's token owner lookup, runs without its key restriction. T",
       "link": "https://github.com/advisories/GHSA-vfxr-r8f8-gfmp"
-    },
-    {
-      "id": "GHSA-qm7q-q8h9-jg8q",
-      "title": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)",
-      "published": "2026-12-03T18:07:54Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.17 returns strings that contain no `{{` or `}}`, but which turn into a live `{{…}}` expression as soon as the string is assigned to `innerHTML`. A template engine that then compiles that DOM (verified with Vue 3 in-DOM templates and Angular",
-      "link": "https://github.com/advisories/GHSA-qm7q-q8h9-jg8q"
     }
   ]
 }
