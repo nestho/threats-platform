@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-04T23:46:29Z",
+  "updated_at": "2026-12-05T01:56:49Z",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -8,11 +8,81 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 2712,
-    "items_available": 2712,
+    "total": 2719,
+    "items_available": 2719,
     "normalisation_failures": [],
-    "items_parsed": 2712,
+    "items_parsed": 2719,
     "items": [
+      {
+        "id": "CVE-2026-145484",
+        "published": "2026-12-05T01:16:41Z",
+        "description": "GPAC through 26.07.0 contains a heap buffer overflow vulnerability in stbl_AddCTS() that allows attackers to corrupt heap memory by supplying a crafted MP4 file whose ctts box covers fewer samples than stsz. Attackers can convince a user to import the file with MP4Box -add, causing an out-of-bounds ",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145484",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145485",
+        "published": "2026-12-05T01:16:41Z",
+        "description": "GPAC through 26.07.0 contains a type confusion vulnerability in PointSet2D_Draw() that allows attackers to crash the application by casting the PointSet2D color field to M_Color without checking the node tag. Attackers can craft an XMT/BIFS scene placing an incompatible node in the color field, caus",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145485",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145486",
+        "published": "2026-12-05T01:16:41Z",
+        "description": "GPAC through 26.07.0 contains a NULL pointer dereference vulnerability in gf_vrml_node_clone() that allows attackers to crash the application by supplying a PROTO with a malformed interface. Attackers can craft an XMT-A scene whose PROTO instance field list is shorter than its interface, causing a c",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145486",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145487",
+        "published": "2026-12-05T01:16:41Z",
+        "description": "GPAC through 26.07.0 contains a heap use-after-free vulnerability in xmt_find_node() in loader_xmt.c that allows attackers to crash the application through freed forward-referenced nodes left in parser->peeked_nodes. Attackers can craft an XMT-A scene where a discarded USE-referenced node is later l",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145487",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145488",
+        "published": "2026-12-05T01:16:41Z",
+        "description": "GPAC through 26.07.0 contains a NULL pointer dereference vulnerability that allows attackers to crash the process by supplying SDP fmtp parameters without values. Attackers can deliver a crafted .sdp file or a malicious RTSP DESCRIBE response whose a=fmtp line contains a bare parameter name, causing",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145488",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144497",
+        "published": "2026-12-05T01:16:40Z",
+        "description": "Chaptarr before 0.9.999 contains an authentication bypass vulnerability that allows remote attackers to access the UI by exploiting missing HTTP Host header validation when local-address authentication is disabled. Attackers can lure a local user to a DNS rebinding page and read /initialize.json for",
+        "severity": "HIGH",
+        "score": 7.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144497",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145483",
+        "published": "2026-12-05T01:16:40Z",
+        "description": "GPAC through 26.07.0 contains a type confusion vulnerability in ils2d_check_changes() that allows attackers to trigger a heap out-of-bounds read by placing an incompatible node in the IndexedLineSet2D coord field. Attackers can craft an XMT/BIFS scene that crashes GPAC when processed, for example by",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145483",
+        "kev": false
+      },
       {
         "id": "CVE-2026-87066",
         "published": "2026-12-04T23:16:59Z",
