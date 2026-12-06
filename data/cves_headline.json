@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-06T01:05:38Z",
+  "updated_at": "2026-12-06T03:49:31Z",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -8,259 +8,259 @@
   ],
   "note": "Bounded slice of cves.json for the homepage. Use /data/cves.json for the full window.",
   "normalisation_failures": [],
-  "recent_total": 2481,
+  "recent_total": 2498,
   "kev_total": 119,
   "kev_catalog_total": 1814,
   "total": 25,
   "items": [
     {
-      "id": "CVE-2026-134729",
-      "published": "2026-12-06T00:17:24Z",
-      "description": "Crypt::OpenPGP versions before 1.22 for Perl accept a signature over text to which trailing whitespace has been added, as verify tries the hash with and without it.\n\nFor a text signature, verify hashes the data twice, with and without whitespace at the end of each line removed, and accepts the signa",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134729",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-134760",
-      "published": "2026-12-06T00:17:24Z",
-      "description": "Crypt::OpenPGP versions before 1.22 for Perl report a valid signature for data the signer did not sign when the input to verify carries a signed message of its own.\n\nverify, and handle which calls it, hash the data carried next to the signature whenever the input has any. Data or Files given with a ",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134760",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-134869",
-      "published": "2026-12-06T00:17:24Z",
-      "description": "Crypt::OpenPGP versions before 1.22 for Perl exit pgplet --decrypt with status 0 and no warning when the signature on a signed and encrypted message cannot be verified.\n\npgplet --decrypt prints the text decrypt returns, which it does whether or not the signature on it is good. The warning for a sign",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134869",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-137701",
-      "published": "2026-12-06T00:17:24Z",
-      "description": "Crypt::OpenPGP versions before 1.22 for Perl report a user ID as the signer without checking its self-certification, so a rewritten user ID names the signer of a genuine signature.\n\nA key block's primary user ID is the first user ID packet in the block, whatever it says. A user ID is tied to the key",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137701",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-134725",
-      "published": "2026-12-06T00:17:23Z",
-      "description": "Crypt::OpenPGP versions before 1.22 for Perl die on malformed messages in verify and decrypt instead of returning an error.\n\nverify and decrypt, and handle which calls them, use packets from the message and from the decrypted content as the expected kind without checking what they are. A signature w",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134725",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-134622",
-      "published": "2026-12-05T23:18:32Z",
-      "description": "Crypt::OpenPGP versions before 1.22 for Perl let a key with a colliding short key ID stand in for the intended key in encrypt and verify.\n\nfind_keyblock_by_keyid matches a key when the trailing bytes of its key ID equal the ID given, however short. key_by_id falls back to the last 4 bytes when the f",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134622",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-134727",
-      "published": "2026-12-05T23:18:32Z",
-      "description": "Crypt::OpenPGP versions before 1.22 for Perl decrypt messages that carry no modification detection code, so changes an attacker makes to the ciphertext alter the plaintext undetected.\n\nWhether the plaintext is checked against a modification detection code is decided by the type of the encrypted data",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134727",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-134728",
-      "published": "2026-12-05T23:18:32Z",
-      "description": "Crypt::OpenPGP versions before 1.22 for Perl use a subkey without checking its binding signature, so a signature by a subkey added to a key block verifies as the key's owner.\n\nA key block takes every subkey packet that follows its primary key as one of its keys. A subkey is tied to the primary key b",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134728",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-125429",
-      "published": "2026-12-05T23:18:30Z",
-      "description": "Crypt::OpenPGP versions before 1.22 for Perl accept any signature type as a document signature in verify.\n\nThe signature packet's type is read only to decide whether the data is canonicalised as text and is never checked against the document signature types. The digest covers the supplied data follo",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125429",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-107442",
-      "published": "2026-12-05T23:18:27Z",
-      "description": "Crypt::OpenPGP versions before 1.22 for Perl allow memory exhaustion via unbounded inflation of compressed data packets in decompress.\n\nA compressed data packet is inflated in a single Compress::Zlib call with no limit on the output size, and the whole output is held in memory before any packet in i",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107442",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145098",
-      "published": "2026-12-05T18:17:14Z",
-      "description": "A vulnerability was detected in itsourcecode Restaurant Management System 1.0. This issue affects some unknown processing of the file /admin/combo_save.php. The manipulation of the argument Name results in sql injection. The attack can be launched remotely. The exploit is now public and may be used.",
-      "severity": "LOW",
-      "score": 2.1,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145098",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-144994",
-      "published": "2026-12-05T18:17:13Z",
-      "description": "A security flaw has been discovered in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this issue is some unknown functionality of the file web_cste/cgi-bin/downloadFlile.cgi. Performing a manipulation of the argument QUERY_STRING results in os command injection. It is possible to initiate the ",
-      "severity": "CRITICAL",
-      "score": 9.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144994",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-144991",
-      "published": "2026-12-05T17:17:25Z",
-      "description": "A vulnerability was determined in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected is the function recvUpgradeNewFw in the library lib/cste_modules/ap.so. This manipulation of the argument fwUrl/magicid causes os command injection. The attack is possible to be carried out remotely. The exploit has ",
+      "id": "CVE-2026-145673",
+      "published": "2026-12-06T01:18:31Z",
+      "description": "BerriAI LiteLLM before 1.88.6, 1.89.x before 1.89.7, 1.90.x before 1.90.7, 1.91.x before 1.91.5, 1.92.x before 1.92.2, 1.93.x before 1.93.2, and 1.94.x before 1.94.3 lets authenticated users pass Vertex AI credentials in request_body to /utils/transform_request because the request-body blocklist omi",
       "severity": "HIGH",
       "score": 8.6,
       "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144991",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145673",
       "kev": false
     },
     {
-      "id": "CVE-2026-144993",
-      "published": "2026-12-05T17:17:25Z",
-      "description": "A vulnerability was identified in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this vulnerability is the function setUpgradeFW in the library lib/cste_modules/upgrade.so of the component Web Management Interface. Such manipulation of the argument FileName leads to os command injection. The a",
+      "id": "CVE-2026-145674",
+      "published": "2026-12-06T01:18:31Z",
+      "description": "BerriAI LiteLLM from 1.65.5 before 1.85.0 contains a reflected cross-site scripting vulnerability in the unauthenticated /sso/debug/callback endpoint, which reflects identity-provider fields into an inline script block via json.dumps without HTML escaping. Attackers with an IdP account can set a cla",
       "severity": "HIGH",
-      "score": 8.6,
+      "score": 7.6,
       "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144993",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145674",
       "kev": false
     },
     {
-      "id": "CVE-2026-144990",
-      "published": "2026-12-05T16:18:28Z",
-      "description": "A vulnerability was found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This impacts the function NTPSyncWithHost in the library lib/cste_modules/system.so. The manipulation of the argument hostTime results in os command injection. The attack can be executed remotely. The exploit has been made public ",
-      "severity": "CRITICAL",
-      "score": 9.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144990",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-144941",
-      "published": "2026-12-05T16:18:27Z",
-      "description": "A vulnerability was identified in Tenda AC5 03.03.14.11. This affects an unknown part of the component Web Management Interface. The manipulation of the argument http_passwd leads to cleartext storage of sensitive information. It is possible to initiate the attack remotely.",
-      "severity": "MEDIUM",
-      "score": 5.1,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144941",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-144988",
-      "published": "2026-12-05T16:18:27Z",
-      "description": "A vulnerability has been found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This affects the function Form_Login of the file /bin/lighttpd. The manipulation of the argument authCode leads to improper authentication. Remote exploitation of the attack is possible. The exploit has been disclosed to the ",
-      "severity": "CRITICAL",
-      "score": 9.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144988",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-143982",
-      "published": "2026-12-05T16:18:26Z",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WP SYNTEX Polylang polylang allows Code Injection.This issue affects Polylang: from n/a before 3.9.2.",
+      "id": "CVE-2026-145675",
+      "published": "2026-12-06T01:18:31Z",
+      "description": "BerriAI LiteLLM before 1.106.12, 1.108.x before 1.108.13, 1.109.x before 1.109.3, and 1.110.x before 1.110.2 contains an authorization flaw in the /key/info endpoint that lets non-admin virtual keys not assigned to a user read the stored records of other userless keys. Attackers holding a service-ac",
       "severity": "MEDIUM",
       "score": 5.3,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143982",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-141061",
-      "published": "2026-12-05T16:18:25Z",
-      "description": "Missing Authorization vulnerability in WPFunnels Team WPFunnels wpfunnels allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WPFunnels: from n/a before 3.13.10.",
-      "severity": "HIGH",
-      "score": 7.5,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141061",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-141087",
-      "published": "2026-12-05T16:18:25Z",
-      "description": "Cross-Site Request Forgery (CSRF) vulnerability in WPFunnels Team Mail Mint mail-mint allows Cross Site Request Forgery.This issue affects Mail Mint: from n/a before 1.32.2.",
-      "severity": "HIGH",
-      "score": 8.8,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141087",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-141056",
-      "published": "2026-12-05T16:18:24Z",
-      "description": "Deserialization of Untrusted Data vulnerability in ExpressTech Quiz And Survey Master quiz-master-next allows Object Injection.This issue affects Quiz And Survey Master: from n/a before 11.3.3.",
-      "severity": "CRITICAL",
-      "score": 9.8,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141056",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-141014",
-      "published": "2026-12-05T16:18:22Z",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Exactly WWW LLC EWWW Image Optimizer ewww-image-optimizer allows Stored XSS.This issue affects EWWW Image Optimizer: from n/a before 8.9.3.",
-      "severity": "HIGH",
-      "score": 7.1,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141014",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-137989",
-      "published": "2026-12-05T16:18:14Z",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in SpeedyCache SpeedyCache speedycache allows Code Injection.This issue affects SpeedyCache: from n/a before 1.4.4.",
-      "severity": "MEDIUM",
-      "score": 6.5,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137989",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-136050",
-      "published": "2026-12-05T16:18:12Z",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bold Grid W3 Total Cache w3-total-cache allows Stored XSS.This issue affects W3 Total Cache: from n/a before 2.11.1.",
-      "severity": "HIGH",
-      "score": 7.1,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136050",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145575",
-      "published": "2026-12-05T15:17:36Z",
-      "description": "HAXcms Node.js 25.0.0 before 26.11.0 contains a stored cross-site scripting vulnerability that allows authenticated users with media upload permission to bypass the files/ HTML download guard using percent-encoded paths. Attackers can upload an HTML file containing script and send victims links like",
-      "severity": "MEDIUM",
-      "score": 5.1,
       "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145575",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145675",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145676",
+      "published": "2026-12-06T01:18:31Z",
+      "description": "LiteLLM before 1.83.0 contains an authentication bypass vulnerability that allows authenticated users to log in as other users by replaying exposed unsalted SHA-256 password hashes. Attackers can retrieve password hashes from the /user/info, /user/update, or /spend/users endpoints and submit them to",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145676",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145666",
+      "published": "2026-12-06T01:18:30Z",
+      "description": "pyLoad before 0.5.0b3.dev102 contains a server-side request forgery vulnerability in SafeAiaChaser because is_global_host() validates only IPv4 addresses and never pins them. Authenticated users can submit HTTPS links whose certificate AIA CA-issuers URI uses private AAAA records or DNS rebinding to",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145666",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145667",
+      "published": "2026-12-06T01:18:30Z",
+      "description": "pyLoad (pyload-ng) before 0.5.0b3.dev102 preserves setuid/setgid mode bits on extracted regular files because UnTar._safe_extractall calls tarfile.extractall without a filter argument, which defaults to fully_trusted on Python 3.9-3.13. Attackers can deliver a crafted tar download that ExtractArchiv",
+      "severity": "HIGH",
+      "score": 7.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145667",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145668",
+      "published": "2026-12-06T01:18:30Z",
+      "description": "pyLoad from 0.5.0b3.dev1 before 0.5.0b3.dev102 contains an improper authorization vulnerability that allows any authenticated user to verify administrator credentials through the getUserData and get_userdata API endpoints. Attackers holding zero permission bits can brute-force the admin password wit",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145668",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145671",
+      "published": "2026-12-06T01:18:30Z",
+      "description": "BerriAI LiteLLM before 1.106.9, and later branches before 1.108.6, 1.109.1, and 1.110.0-rc.2, has an incomplete proxy request-body blocklist that omits Azure Entra ID credential parameters. An authenticated user with access to an Azure model can set client_id to an environment variable reference in ",
+      "severity": "HIGH",
+      "score": 8.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145671",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145672",
+      "published": "2026-12-06T01:18:30Z",
+      "description": "BerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x before 1.106.5 contains an unauthenticated file read vulnerability on Enterprise-licensed proxies, where callback parameters such as gcs_path_service_account in requests to LLM routes control a local file pa",
+      "severity": "CRITICAL",
+      "score": 10.0,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145672",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145660",
+      "published": "2026-12-06T01:18:29Z",
+      "description": "BaaRai ARTEX before 0.7.0 contains a server-side request forgery vulnerability in the legacy MCP SSE client that accepts any absolute URL announced as the JSON-RPC endpoint. A malicious MCP SSE server can announce an attacker-controlled URL so readSSEEndpoint and legacyRoundTrip POST JSON-RPC bodies",
+      "severity": "MEDIUM",
+      "score": 6.9,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145660",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145661",
+      "published": "2026-12-06T01:18:29Z",
+      "description": "ARTEX before 0.7.0 exposes the capture-proxy MITM CA private key because the workspace file API resolves paths under the data directory without excluding platform-internal subtrees such as traffic/_ca. Authenticated users can list, download, overwrite, or delete the CA files via /api/workspace endpo",
+      "severity": "HIGH",
+      "score": 8.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145661",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145662",
+      "published": "2026-12-06T01:18:29Z",
+      "description": "BaaRai ARTEX before 0.7.0 contains a server-side request forgery vulnerability that allows authenticated users to make the server fetch arbitrary URLs via caller-controlled base_url and proxy fields. Attackers can target loopback, link-local, or cloud metadata addresses through POST /api/llm/models ",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145662",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145663",
+      "published": "2026-12-06T01:18:29Z",
+      "description": "RabbitMQ Server 3.13.0 before 3.13.19, 4.0.0 before 4.0.24, 4.1.0 before 4.1.15, 4.2.0 before 4.2.10, and 4.3.0 before 4.3.5 does not enforce the 64KB unauthenticated STOMP frame size limit, because rabbit_stomp_reader applies the 4MB limit to all connections. Unauthenticated remote attackers can op",
+      "severity": "MEDIUM",
+      "score": 6.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145663",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145664",
+      "published": "2026-12-06T01:18:29Z",
+      "description": "pyLoad before 0.5.0b3.dev103 contains a server-side request forgery vulnerability in the XDCC downloader that connects a raw TCP socket to an unvalidated IP from a DCC SEND message. An authenticated user with ADD permission can submit an xdcc:// URL to an attacker-controlled IRC server that replies ",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145664",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145665",
+      "published": "2026-12-06T01:18:29Z",
+      "description": "pyLoad before 0.5.0b3.dev102 contains an improper handling of highly compressed data vulnerability that allows remote attackers to exhaust disk space through unbounded archive extraction. Attackers can trick victims into downloading small nested zip bombs that the ExtractArchive addon recursively ex",
+      "severity": "MEDIUM",
+      "score": 6.0,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145665",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145655",
+      "published": "2026-12-06T01:18:28Z",
+      "description": "Obot from 0.15.0 before 0.28.2 contains an open redirect vulnerability that allows unauthenticated attackers to redirect users by abusing the UI's trailing-slash path handling. Attackers can craft links with an encoded slash, backslash, or tab at the path start to send victims to fake Obot sign-in o",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145655",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145656",
+      "published": "2026-12-06T01:18:28Z",
+      "description": "Trigger.dev before 4.8.7 contains a server-side request forgery vulnerability in webhook alerts that allows users to reach private services through incomplete IPv6 destination validation. Users permitted to configure webhook alerts can specify certain IPv6 destinations to make the server send reques",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145656",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145657",
+      "published": "2026-12-06T01:18:28Z",
+      "description": "Trigger.dev before 4.7.4 contains an improper token revocation vulnerability in CLI sign-in that allows revoked CLI personal access tokens to be reactivated when the user signs in again. Attackers who already possess a copy of a revoked token can reuse it after reactivation to regain authenticated a",
+      "severity": "HIGH",
+      "score": 7.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145657",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145658",
+      "published": "2026-12-06T01:18:28Z",
+      "description": "BaaRai ARTEX before 0.7.0 contains an authorization bypass vulnerability that allows task agents or operators to read out-of-scope assets by submitting OR expressions in the asset DSL. The OR clause lacks parentheses before the per-task scope AND clause is appended in QueryDSLInScope, letting list_a",
+      "severity": "HIGH",
+      "score": 7.1,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145658",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145659",
+      "published": "2026-12-06T01:18:28Z",
+      "description": "ARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-routed requests skip the target gate's approved-address check. Requests routed through the recording proxy or a per-tool proxy bypass intercept.PinnedDialer, so DNS rebinding or a misdirecting proxy can reach u",
+      "severity": "CRITICAL",
+      "score": 9.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145659",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145650",
+      "published": "2026-12-06T01:18:27Z",
+      "description": "pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to write files outside the store via a crafted manifest version string. When enable-global-virtual-store is enabled, fresh or resolving installs build slot paths from the unvalidated version, l",
+      "severity": "CRITICAL",
+      "score": 10.0,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145650",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145651",
+      "published": "2026-12-06T01:18:27Z",
+      "description": "Obot before 0.28.2 contains a cross-site request forgery vulnerability that allows same-site attackers to perform actions as signed-in users by abusing session or bootstrap cookies without origin checks. Attackers on sibling subdomains can send text/plain POST requests without CORS preflight to crea",
+      "severity": "HIGH",
+      "score": 7.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145651",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145652",
+      "published": "2026-12-06T01:18:27Z",
+      "description": "Obot from 0.12.0 before 0.28.2 contains a URL template injection vulnerability that allows authenticated users to redirect remote MCP server connections by supplying crafted template values. Attackers can inject URL syntax into host template variables to route connections to attacker-controlled host",
+      "severity": "HIGH",
+      "score": 7.0,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145652",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145653",
+      "published": "2026-12-06T01:18:27Z",
+      "description": "Obot 0.8.0 before 0.28.2 does not verify that the user completing an OAuth sign-in to a remote MCP server is the user who started it, so the upstream token is stored for the initiator. An authenticated attacker can start a sign-in and send the authorization link to a signed-in Obot user, then run MC",
+      "severity": "CRITICAL",
+      "score": 9.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145653",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145654",
+      "published": "2026-12-06T01:18:27Z",
+      "description": "Obot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows authenticated users to skip MCP server access checks by renaming themselves to anonymous. Attackers who know a target MCP server ID can connect and call its tools, bypassing ownership, access rules, virtual ser",
+      "severity": "CRITICAL",
+      "score": 9.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145654",
       "kev": false
     }
   ]
