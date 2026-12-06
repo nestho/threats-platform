@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-06T09:28:57Z",
+  "updated_at": "2026-12-06T13:12:39Z",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -8,11 +8,31 @@
   ],
   "note": "Bounded slice of cves.json for the homepage. Use /data/cves.json for the full window.",
   "normalisation_failures": [],
-  "recent_total": 2211,
+  "recent_total": 1672,
   "kev_total": 119,
   "kev_catalog_total": 1814,
   "total": 25,
   "items": [
+    {
+      "id": "CVE-2026-145760",
+      "published": "2026-12-06T12:18:02Z",
+      "description": "Text::Minify::XS versions before 0.7.10 for Perl terminate the process when minify is called with a number or a reference.\n\nText::Minify::XS removes indentation and trailing whitespace from multi-line text.\n\nminify and minify_ascii read the argument's string buffer directly, without converting a num",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145760",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-136756",
+      "published": "2026-12-06T12:18:01Z",
+      "description": "Text::Minify::XS versions from 0.3.0 before 0.7.10 for Perl have a heap buffer overflow in minify on malformed UTF-8 when utf8 warnings are disabled.\n\nText::Minify::XS removes indentation and trailing whitespace from multi-line text.\n\nWith utf8 warnings disabled in the calling scope, a malformed byt",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136756",
+      "kev": false
+    },
     {
       "id": "CVE-2026-145738",
       "published": "2026-12-06T09:18:37Z",
@@ -241,26 +261,6 @@
       "score": 8.7,
       "cvss_version": "40",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145661",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145662",
-      "published": "2026-12-06T01:18:29Z",
-      "description": "BaaRai ARTEX before 0.7.0 contains a server-side request forgery vulnerability that allows authenticated users to make the server fetch arbitrary URLs via caller-controlled base_url and proxy fields. Attackers can target loopback, link-local, or cloud metadata addresses through POST /api/llm/models ",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145662",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145663",
-      "published": "2026-12-06T01:18:29Z",
-      "description": "RabbitMQ Server 3.13.0 before 3.13.19, 4.0.0 before 4.0.24, 4.1.0 before 4.1.15, 4.2.0 before 4.2.10, and 4.3.0 before 4.3.5 does not enforce the 64KB unauthenticated STOMP frame size limit, because rabbit_stomp_reader applies the 4MB limit to all connections. Unauthenticated remote attackers can op",
-      "severity": "MEDIUM",
-      "score": 6.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145663",
       "kev": false
     }
   ]
