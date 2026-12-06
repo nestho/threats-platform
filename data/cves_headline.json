@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-06T03:49:31Z",
+  "updated_at": "2026-12-06T09:01:38Z",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -8,11 +8,91 @@
   ],
   "note": "Bounded slice of cves.json for the homepage. Use /data/cves.json for the full window.",
   "normalisation_failures": [],
-  "recent_total": 2498,
+  "recent_total": 2217,
   "kev_total": 119,
   "kev_catalog_total": 1814,
   "total": 25,
   "items": [
+    {
+      "id": "CVE-2026-119041",
+      "published": "2026-12-06T06:17:15Z",
+      "description": "The WP Crowdfunding WordPress plugin through 2.2.2 does not verify that a requested user profile is intended to be public before returning it, allowing unauthenticated attackers to disclose registered users' names and contact details, including email address, phone number, fax, website and biography",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-119041",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-128903",
+      "published": "2026-12-06T06:17:15Z",
+      "description": "The Social News Center WordPress plugin through 0.0.8 does not have authorisation and CSRF checks when saving its Instagram application credentials, allowing unauthenticated users to overwrite them.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-128903",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-132060",
+      "published": "2026-12-06T06:17:15Z",
+      "description": "The Webcomic WordPress plugin through 5.0.8 does not restrict the post statuses that can be requested through one of its AJAX actions available to unauthenticated users, allowing them to retrieve the artwork of draft, pending, scheduled and private comics.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132060",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-132067",
+      "published": "2026-12-06T06:17:15Z",
+      "description": "The Amazon Product in a Post Plugin WordPress plugin through 5.2.2 does not check authorisation or a nonce before deleting a custom button configuration, allowing unauthenticated attackers who know a button's name to delete it.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132067",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-13141",
+      "published": "2026-12-06T06:17:15Z",
+      "description": "The Hostinger Tools WordPress plugin before 3.0.70 does not exclude a cloud authentication configuration file from its packaged release, leaving it in a publicly accessible directory and allowing unauthenticated users to disclose internal cloud infrastructure identifiers.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-13141",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-111968",
+      "published": "2026-12-06T06:17:14Z",
+      "description": "The Mail Subscribe List WordPress plugin through 2.1.10 does not perform CSRF checks when updating its widget configuration or when importing subscribers, allowing attackers to make a logged-in administrator carry out those actions through a crafted request.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-111968",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-118419",
+      "published": "2026-12-06T06:17:14Z",
+      "description": "The WP Directory Kit WordPress plugin before 1.6.5 does not restrict the URL scheme of its Elementor button widgets' links and gives request data precedence over the stored widget configuration, allowing unauthenticated attackers to replace a button's link with a javascript: URI through a cross-site",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118419",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-104640",
+      "published": "2026-12-06T06:17:13Z",
+      "description": "The Gutenberg Block Editor Toolkit  WordPress plugin through 1.40.6 does not validate a user-supplied URL before using it in a server-side HTTP request and returns the response to the caller, allowing users with the Contributor role and above to perform SSRF attacks against internal services.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104640",
+      "kev": false
+    },
     {
       "id": "CVE-2026-145673",
       "published": "2026-12-06T01:18:31Z",
@@ -181,86 +261,6 @@
       "score": 5.3,
       "cvss_version": "40",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145656",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145657",
-      "published": "2026-12-06T01:18:28Z",
-      "description": "Trigger.dev before 4.7.4 contains an improper token revocation vulnerability in CLI sign-in that allows revoked CLI personal access tokens to be reactivated when the user signs in again. Attackers who already possess a copy of a revoked token can reuse it after reactivation to regain authenticated a",
-      "severity": "HIGH",
-      "score": 7.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145657",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145658",
-      "published": "2026-12-06T01:18:28Z",
-      "description": "BaaRai ARTEX before 0.7.0 contains an authorization bypass vulnerability that allows task agents or operators to read out-of-scope assets by submitting OR expressions in the asset DSL. The OR clause lacks parentheses before the per-task scope AND clause is appended in QueryDSLInScope, letting list_a",
-      "severity": "HIGH",
-      "score": 7.1,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145658",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145659",
-      "published": "2026-12-06T01:18:28Z",
-      "description": "ARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-routed requests skip the target gate's approved-address check. Requests routed through the recording proxy or a per-tool proxy bypass intercept.PinnedDialer, so DNS rebinding or a misdirecting proxy can reach u",
-      "severity": "CRITICAL",
-      "score": 9.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145659",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145650",
-      "published": "2026-12-06T01:18:27Z",
-      "description": "pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to write files outside the store via a crafted manifest version string. When enable-global-virtual-store is enabled, fresh or resolving installs build slot paths from the unvalidated version, l",
-      "severity": "CRITICAL",
-      "score": 10.0,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145650",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145651",
-      "published": "2026-12-06T01:18:27Z",
-      "description": "Obot before 0.28.2 contains a cross-site request forgery vulnerability that allows same-site attackers to perform actions as signed-in users by abusing session or bootstrap cookies without origin checks. Attackers on sibling subdomains can send text/plain POST requests without CORS preflight to crea",
-      "severity": "HIGH",
-      "score": 7.6,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145651",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145652",
-      "published": "2026-12-06T01:18:27Z",
-      "description": "Obot from 0.12.0 before 0.28.2 contains a URL template injection vulnerability that allows authenticated users to redirect remote MCP server connections by supplying crafted template values. Attackers can inject URL syntax into host template variables to route connections to attacker-controlled host",
-      "severity": "HIGH",
-      "score": 7.0,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145652",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145653",
-      "published": "2026-12-06T01:18:27Z",
-      "description": "Obot 0.8.0 before 0.28.2 does not verify that the user completing an OAuth sign-in to a remote MCP server is the user who started it, so the upstream token is stored for the initiator. An authenticated attacker can start a sign-in and send the authorization link to a signed-in Obot user, then run MC",
-      "severity": "CRITICAL",
-      "score": 9.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145653",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145654",
-      "published": "2026-12-06T01:18:27Z",
-      "description": "Obot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows authenticated users to skip MCP server access checks by renaming themselves to anonymous. Attackers who know a target MCP server ID can connect and call its tools, bypassing ownership, access rules, virtual ser",
-      "severity": "CRITICAL",
-      "score": 9.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145654",
       "kev": false
     }
   ]
