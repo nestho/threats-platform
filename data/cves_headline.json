@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-05T19:30:35Z",
+  "updated_at": "2026-12-06T01:05:38Z",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -8,11 +8,111 @@
   ],
   "note": "Bounded slice of cves.json for the homepage. Use /data/cves.json for the full window.",
   "normalisation_failures": [],
-  "recent_total": 2574,
+  "recent_total": 2481,
   "kev_total": 119,
   "kev_catalog_total": 1814,
   "total": 25,
   "items": [
+    {
+      "id": "CVE-2026-134729",
+      "published": "2026-12-06T00:17:24Z",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl accept a signature over text to which trailing whitespace has been added, as verify tries the hash with and without it.\n\nFor a text signature, verify hashes the data twice, with and without whitespace at the end of each line removed, and accepts the signa",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134729",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-134760",
+      "published": "2026-12-06T00:17:24Z",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl report a valid signature for data the signer did not sign when the input to verify carries a signed message of its own.\n\nverify, and handle which calls it, hash the data carried next to the signature whenever the input has any. Data or Files given with a ",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134760",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-134869",
+      "published": "2026-12-06T00:17:24Z",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl exit pgplet --decrypt with status 0 and no warning when the signature on a signed and encrypted message cannot be verified.\n\npgplet --decrypt prints the text decrypt returns, which it does whether or not the signature on it is good. The warning for a sign",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134869",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-137701",
+      "published": "2026-12-06T00:17:24Z",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl report a user ID as the signer without checking its self-certification, so a rewritten user ID names the signer of a genuine signature.\n\nA key block's primary user ID is the first user ID packet in the block, whatever it says. A user ID is tied to the key",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137701",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-134725",
+      "published": "2026-12-06T00:17:23Z",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl die on malformed messages in verify and decrypt instead of returning an error.\n\nverify and decrypt, and handle which calls them, use packets from the message and from the decrypted content as the expected kind without checking what they are. A signature w",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134725",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-134622",
+      "published": "2026-12-05T23:18:32Z",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl let a key with a colliding short key ID stand in for the intended key in encrypt and verify.\n\nfind_keyblock_by_keyid matches a key when the trailing bytes of its key ID equal the ID given, however short. key_by_id falls back to the last 4 bytes when the f",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134622",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-134727",
+      "published": "2026-12-05T23:18:32Z",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl decrypt messages that carry no modification detection code, so changes an attacker makes to the ciphertext alter the plaintext undetected.\n\nWhether the plaintext is checked against a modification detection code is decided by the type of the encrypted data",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134727",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-134728",
+      "published": "2026-12-05T23:18:32Z",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl use a subkey without checking its binding signature, so a signature by a subkey added to a key block verifies as the key's owner.\n\nA key block takes every subkey packet that follows its primary key as one of its keys. A subkey is tied to the primary key b",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134728",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-125429",
+      "published": "2026-12-05T23:18:30Z",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl accept any signature type as a document signature in verify.\n\nThe signature packet's type is read only to decide whether the data is canonicalised as text and is never checked against the document signature types. The digest covers the supplied data follo",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125429",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-107442",
+      "published": "2026-12-05T23:18:27Z",
+      "description": "Crypt::OpenPGP versions before 1.22 for Perl allow memory exhaustion via unbounded inflation of compressed data packets in decompress.\n\nA compressed data packet is inflated in a single Compress::Zlib call with no limit on the output size, and the whole output is held in memory before any packet in i",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107442",
+      "kev": false
+    },
     {
       "id": "CVE-2026-145098",
       "published": "2026-12-05T18:17:14Z",
@@ -161,106 +261,6 @@
       "score": 5.1,
       "cvss_version": "40",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145575",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145576",
-      "published": "2026-12-05T15:17:36Z",
-      "description": "SQLite 3.23.0 before 3.53.2 contains a heap buffer over-read vulnerability in the zipfile extension that allows attackers to leak heap memory via embedded NUL bytes in ZIP entry filenames. Attackers can supply a crafted ZIP archive that, when modified and committed through the zipfile virtual table,",
-      "severity": "MEDIUM",
-      "score": 4.8,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145576",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145577",
-      "published": "2026-12-05T15:17:36Z",
-      "description": "SQLite before 3.54.0 contains an authorizer bypass vulnerability in xferOptimization() that allows attackers to read protected tables by skipping SQLITE_SELECT and SQLITE_READ authorizer checks. Attackers submitting untrusted SQL can run INSERT INTO dst SELECT * FROM src into a schema-compatible tab",
-      "severity": "LOW",
-      "score": 2.0,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145577",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145570",
-      "published": "2026-12-05T15:17:35Z",
-      "description": "Copier 8.0.0 before 9.17.2 contains an arbitrary file read vulnerability that allows malicious templates to read files outside the template root via symlinks followed by the Jinja FileSystemLoader. Attackers can ship a symlink, enable _preserve_symlinks, and reference it with an include tag to rende",
-      "severity": "MEDIUM",
-      "score": 6.8,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145570",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145571",
-      "published": "2026-12-05T15:17:35Z",
-      "description": "Mesop before 1.3.5 contains a class-level attribute pollution vulnerability in _recursive_update_dataclass_from_json_obj() that allows unauthenticated attackers to modify shared class attributes via crafted state JSON. Attackers can send /__ui__ UserEvent state walking non-dunder keys into class-lev",
-      "severity": "HIGH",
-      "score": 8.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145571",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145572",
-      "published": "2026-12-05T15:17:35Z",
-      "description": "Verbb Formie for Craft CMS 1.4.22 before 1.7.0, 2.x before 2.2.34, and 3.x before 3.1.37 contains a server-side template injection vulnerability that allows unauthenticated attackers to evaluate Twig expressions via query parameters merged into form redirect URLs. Attackers can submit a public form ",
-      "severity": "HIGH",
-      "score": 8.8,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145572",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145573",
-      "published": "2026-12-05T15:17:35Z",
-      "description": "UltraJSON 4.2.0 before 6.0.0 contains a memory leak in Object_beginTypeContext() that fails to release objects returned by a caller-supplied default handler. Attackers who can repeatedly trigger encoding of values whose default handler returns non-serializable objects leak one object per failed call",
-      "severity": "MEDIUM",
-      "score": 6.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145573",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145574",
-      "published": "2026-12-05T15:17:35Z",
-      "description": "Maddy 0.5.0 before 0.9.7 contains a timing discrepancy in the auth.ldap AuthPlain search mode that allows unauthenticated attackers to enumerate LDAP usernames. Attackers can send SMTP or IMAP AUTH PLAIN attempts and measure the extra LDAP bind latency to identify valid usernames for targeted passwo",
-      "severity": "MEDIUM",
-      "score": 6.9,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145574",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145565",
-      "published": "2026-12-05T15:17:34Z",
-      "description": "SiYuan before 3.9.0-alpha.14 contains a denial of service vulnerability in processBase64Img() that decodes base64 images without enforcing pixel limits. Attackers can supply small PNGs declaring huge dimensions via clipped, pasted, or imported HTML to exhaust kernel memory and crash the SiYuan kerne",
-      "severity": "HIGH",
-      "score": 7.1,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145565",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145566",
-      "published": "2026-12-05T15:17:34Z",
-      "description": "SiYuan before 3.9.0-alpha.14 contains a denial of service vulnerability that allows attackers to exhaust disk space by supplying a zip bomb extracted through /api/archive/unzip or the MCP unzip tool. Attackers can place a small, highly compressed ZIP in the victim's workspace that, when extracted by",
-      "severity": "MEDIUM",
-      "score": 6.8,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145566",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145567",
-      "published": "2026-12-05T15:17:34Z",
-      "description": "SiYuan before 3.9.0-alpha.14 contains a denial of service vulnerability that allows attackers to exhaust disk and memory by supplying oversized or highly compressed import packages. Attackers can trick an administrator into importing a crafted zip through importConf or sync-provider import handlers,",
-      "severity": "MEDIUM",
-      "score": 6.8,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145567",
       "kev": false
     }
   ]
