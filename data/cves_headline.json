@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-06T21:45:35Z",
+  "updated_at": "2026-12-07T00:26:36Z",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -8,11 +8,71 @@
   ],
   "note": "Bounded slice of cves.json for the homepage. Use /data/cves.json for the full window.",
   "normalisation_failures": [],
-  "recent_total": 1438,
+  "recent_total": 1390,
   "kev_total": 119,
   "kev_catalog_total": 1814,
   "total": 25,
   "items": [
+    {
+      "id": "CVE-2026-145766",
+      "published": "2026-12-07T00:18:34Z",
+      "description": "A flaw has been found in jobic10 student-management-using-django up to 066dcaeffc52fe52e9279d93e2a00c15909544ae. This issue affects the function EditResultView.post of the file main_app/EditResultView.py of the component Result Management. This manipulation of the argument student causes improper au",
+      "severity": "LOW",
+      "score": 2.1,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145766",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145767",
+      "published": "2026-12-07T00:18:34Z",
+      "description": "A vulnerability has been found in Edimax BR-6288ACL 1.12. Impacted is the function formAccept of the file /goform/formAccept. Such manipulation of the argument submit-url leads to command injection. The attack may be performed from remote. The exploit has been disclosed to the public and may be used",
+      "severity": "CRITICAL",
+      "score": 9.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145767",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145768",
+      "published": "2026-12-07T00:18:34Z",
+      "description": "A vulnerability was found in Edimax BR-6288ACL 1.12. The affected element is an unknown function of the file /goform/formAutoFWupgrade. Performing a manipulation of the argument tftpsIP results in os command injection. It is possible to initiate the attack remotely. The exploit has been made public ",
+      "severity": "CRITICAL",
+      "score": 9.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145768",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-144700",
+      "published": "2026-12-07T00:18:33Z",
+      "description": "In affected versions of Octopus Server, insufficient validation of login usernames when Active Directory authentication is enabled would allow an unauthenticated user to control which server Octopus Server contacted during login. This could result in internal network reconnaissance and exposure of t",
+      "severity": "HIGH",
+      "score": 8.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144700",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145763",
+      "published": "2026-12-07T00:18:33Z",
+      "description": "A vulnerability was determined in osTicket up to 1.17.8/1.18.4. This affects the function CsvExporter::escape of the file include/class.export.php of the component CSV Export Handler. This manipulation causes csv injection. The attack may be initiated remotely. The exploit has been publicly disclose",
+      "severity": "LOW",
+      "score": 2.1,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145763",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145762",
+      "published": "2026-12-06T23:17:02Z",
+      "description": "A vulnerability was found in Brainstorm Force SureMembers Plugin up to 1.4.1 on WordPress. Affected by this issue is the function Template_Redirect::processed_content of the file inc/template-redirect.php of the component Content Handler. The manipulation results in improper access controls. The att",
+      "severity": "MEDIUM",
+      "score": 6.9,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145762",
+      "kev": false
+    },
     {
       "id": "CVE-2026-145831",
       "published": "2026-12-06T19:17:01Z",
@@ -201,66 +261,6 @@
       "score": 7.1,
       "cvss_version": "40",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145812",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145813",
-      "published": "2026-12-06T19:16:57Z",
-      "description": "Aptos Go SDK through 1.14.0 and 2.0.0 through 2.3.0 contains an unbounded allocation vulnerability in MultiKey.UnmarshalBCS and MultiKeySignature.UnmarshalBCS that allows unauthenticated attackers to exhaust memory. Attackers can supply BCS bytes with a huge ULEB128 element count, such as FF FF FF F",
-      "severity": "HIGH",
-      "score": 8.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145813",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145814",
-      "published": "2026-12-06T19:16:57Z",
-      "description": "MeterSphere 3.6.4-lts through 3.6.10-lts contains an authentication bypass vulnerability in ApiKeyHandler.getUser that allows unauthenticated attackers to log in using only a valid accessKey. Attackers can send a signature header lacking the '|' separator to skip secretKey, accessKey match, and time",
-      "severity": "CRITICAL",
-      "score": 9.2,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145814",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145815",
-      "published": "2026-12-06T19:16:57Z",
-      "description": "xxl-job through 3.5.0 contains a missing authorization vulnerability in the /jobinfo/update endpoint that allows authenticated group-scoped users to take over jobs in other job groups by checking permissions only against the requested destination jobGroup. Attackers can submit another group's job id",
-      "severity": "HIGH",
-      "score": 7.2,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145815",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145805",
-      "published": "2026-12-06T19:16:56Z",
-      "description": "FiftyOne through 1.22.1 contains a cross-site request forgery vulnerability in the POST /operators/execute endpoint, which lacks Origin, CSRF-token, or authentication checks. Attackers can lure App users to a malicious page that sends text/plain requests invoking the mes_plot_resolver operator, exec",
-      "severity": "HIGH",
-      "score": 8.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145805",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145806",
-      "published": "2026-12-06T19:16:56Z",
-      "description": "Synapse through 1.166.0 contains an open redirect vulnerability that allows unauthenticated attackers to bypass next_link_domain_whitelist by supplying unvalidated next_link values to registration requestToken endpoints. Attackers can request a registration token for a victim's email, causing a genu",
-      "severity": "LOW",
-      "score": 2.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145806",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-145807",
-      "published": "2026-12-06T19:16:56Z",
-      "description": "Dub through commit d491d09 contains an improper authorization vulnerability in its link import endpoints that lets workspace members add domains without the domains.write permission. Members with only links.write can submit a selectedDomains list to the bitly, rebrandly or short import routes to cla",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145807",
       "kev": false
     }
   ]
