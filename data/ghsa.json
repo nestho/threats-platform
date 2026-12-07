@@ -1,11 +1,51 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-07T08:46:22Z",
+  "updated_at": "2026-12-07T22:12:44Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-2756-j7rr-9464",
+      "title": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
+      "published": "2026-12-07T22:12:24Z",
+      "ecosystem": "npm",
+      "summary": "A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory.\n\nAlthough CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that do",
+      "link": "https://github.com/advisories/GHSA-2756-j7rr-9464"
+    },
+    {
+      "id": "GHSA-grm3-hcqf-hm28",
+      "title": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
+      "published": "2026-12-07T20:17:25Z",
+      "ecosystem": "pip",
+      "summary": "**Action: upgrade to `everos` 1.2.1.** Every release except `1.1.4` is affected — see the table below for the exact ranges.\n\n### Impact\n\nThe knowledge document upload used the client-supplied filename to build the path where the original file is stored, without validating it. A filename containing `",
+      "link": "https://github.com/advisories/GHSA-grm3-hcqf-hm28"
+    },
+    {
+      "id": "GHSA-rh46-vc3j-w2w3",
+      "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
+      "published": "2026-12-07T20:15:04Z",
+      "ecosystem": "go",
+      "summary": "### Impact\n\nOpenBao's request handling mechanism did not validate operation type when non-HTTP API requests were created, such as with inline authentication and workflows. Certain internal operation types would result in token issues when handled as a login request. While these operations would by d",
+      "link": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3"
+    },
+    {
+      "id": "GHSA-5qxq-cgm8-6j7r",
+      "title": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+      "published": "2026-12-07T15:34:40Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nnode-tar's default asynchronous extractor (`tar.extract({file})` and the `Unpack` stream) serializes overlapping filesystem operations through a `PathReservations` system. For a symbolic-link or hardlink entry, the filesystem check reserves both the entry path and its link target (`entry",
+      "link": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r"
+    },
+    {
+      "id": "GHSA-343g-5v7x-x325",
+      "title": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+      "published": "2026-12-07T15:34:18Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n`tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded o",
+      "link": "https://github.com/advisories/GHSA-343g-5v7x-x325"
+    },
     {
       "id": "GHSA-9239-v992-p74f",
       "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
@@ -765,46 +805,6 @@
       "ecosystem": "composer",
       "summary": "### Impact\n\nApplications using the default Laravel email validation rule on untrusted input can be exposed to excessive CPU and memory consumption when validating oversized email addresses with specially crafted non-ASCII domains. The reported attack triggers expensive Unicode normalization during n",
       "link": "https://github.com/advisories/GHSA-cvfq-f547-rv2g"
-    },
-    {
-      "id": "GHSA-hmj2-jgmw-v4m4",
-      "title": "Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
-      "published": "2026-12-03T18:19:30Z",
-      "ecosystem": "composer",
-      "summary": "Laravel's PostgreSQL Query Grammar does not escape embedded single quotes in JSON path attributes when compiling non-raw Query Builder APIs.\n\nA user-influenced JSON path / identifier segment can break out of the single-quoted SQL string literal context used by PostgreSQL JSON operators. \n\n### Impact",
-      "link": "https://github.com/advisories/GHSA-hmj2-jgmw-v4m4"
-    },
-    {
-      "id": "GHSA-559m-v249-7qw2",
-      "title": "Laravel: IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
-      "published": "2026-12-03T18:17:54Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\nOn applications with no trusted proxies configured, Laravel could treat a request as coming through a trusted Forge or Vapor proxy based on a header the visitor controls. An attacker could use this to fake their IP address and make an insecure request look like HTTPS.\n\nThis can let an a",
-      "link": "https://github.com/advisories/GHSA-559m-v249-7qw2"
-    },
-    {
-      "id": "GHSA-5xc4-gpwg-p8wq",
-      "title": "Laravel: Markdown secured encoding bypassed when Blade views are cached",
-      "published": "2026-12-03T18:16:35Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nApplications that enable `Markdown::withSecuredEncoding()` to escape user-controlled data in Markdown mail and mail notifications may not get that protection when views have been precompiled with `php artisan view:cache` or `php artisan optimize`. The cached view, compiled with the defau",
-      "link": "https://github.com/advisories/GHSA-5xc4-gpwg-p8wq"
-    },
-    {
-      "id": "GHSA-6pxv-c29g-cc5h",
-      "title": "Laravel: Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
-      "published": "2026-12-03T18:09:33Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nEloquent's `$guarded` protection can be bypassed with an alternate spelling of a guarded attribute name, such as a hyphen or whitespace variant of `is_admin`. The guard check compared the raw key, while set-mutator resolution normalized it with `Str::studly()` or `Str::camel()`. Applicat",
-      "link": "https://github.com/advisories/GHSA-6pxv-c29g-cc5h"
-    },
-    {
-      "id": "GHSA-vfxr-r8f8-gfmp",
-      "title": "Laravel: Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition",
-      "published": "2026-12-03T18:08:58Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nWhen an authenticated user is first resolved while Eloquent is initializing an eager-loaded relation, Eloquent's relation constraints are temporarily disabled. A lazy key-constrained lookup made during that window, such as Sanctum's token owner lookup, runs without its key restriction. T",
-      "link": "https://github.com/advisories/GHSA-vfxr-r8f8-gfmp"
     }
   ]
 }
