@@ -109,6 +109,8 @@ initConsoleShell();
 <h1>Source status</h1>
   <p class="sub">Every feed reports when it last succeeded, how often it runs, and whether that is late. Nothing here hides a failure behind a fresh timestamp.</p>
 
+  <div class="status-banner" id="frozen-banner" role="status" aria-live="polite" hidden></div>
+
   <div class="status-banner" id="overall-banner" role="status" aria-live="polite" hidden></div>
 
   <div class="stat-grid">
@@ -121,7 +123,10 @@ initConsoleShell();
   <p class="note">
     A source is stale when it has not succeeded within twice its cadence. The overall state is
     <strong>degraded</strong> when any source is stale or failing, and <strong>outage</strong> when a
-    critical source is stale. This page refreshes every 60 seconds.
+    critical source is stale. Both are re-derived against your own clock, never read from the flags
+    published in the file. If collection has stopped rewriting the file altogether, a separate
+    banner says so, because that is a different fault than an upstream that is not answering.
+    This page refreshes every 60 seconds.
   </p>
 
   <div class="meta-bar">
@@ -154,17 +159,13 @@ initConsoleShell();
 </div>
 
 <script type="module">
-import { esc, timeAgo, fetchJson, recomputeHealth } from '/assets/app.js';
+import {
+  esc, timeAgo, fetchJson, recomputeHealth, collectionState, frozenNotice,
+  formatDuration as duration,
+} from '/assets/app.js';
 
+const WORKFLOW_URL = 'https://github.com/nestho/threats-platform/actions/workflows/update-data.yml';
 const LABELS = { ok: 'Current', degraded: 'Degraded', outage: 'Outage' };
-
-function duration(minutes) {
-  const value = Number(minutes);
-  if (!Number.isFinite(value) || value < 0) return '—';
-  if (value >= 1440) return `${Math.round(value / 1440)}d`;
-  if (value >= 60) return `${Math.round(value / 60)}h`;
-  return `${Math.round(value)}m`;
-}
 
 function safeHttpUrl(value) {
   return typeof value === 'string' && /^https?:\/\//i.test(value) ? value : null;
@@ -182,9 +183,26 @@ function stateOf(source) {
   return { key: 'ok', label: 'current' };
 }
 
+function renderFrozen(file) {
+  const banner = document.getElementById('frozen-banner');
+  const notice = frozenNotice(collectionState(file));
+  if (!notice) {
+    banner.hidden = true;
+    banner.textContent = '';
+    return;
+  }
+  banner.hidden = false;
+  banner.className = 'status-banner outage';
+  banner.innerHTML = '<span class="dot outage" aria-hidden="true"></span>'
+    + `<span><strong>${esc(notice.headline)}</strong> — ${esc(notice.detail)}</span>`
+    + `<a href="${esc(WORKFLOW_URL)}" target="_blank" rel="noopener">collection workflow ↗</a>`;
+}
+
 function render(file) {
-  // The published flags describe the moment status.json was generated; re-derive
-  // them so a scheduler gap shows as stale instead of staying green.
+  // Two separate verdicts: whether collection is still writing this file at all,
+  // and -- once it is known to be recent -- how each source compares to its own
+  // cadence. The published flags describe only the moment of generation.
+  renderFrozen(file);
   const status = recomputeHealth(file);
   const sources = status.sources.slice().sort((a, b) => {
     if (Boolean(a.critical) !== Boolean(b.critical)) return a.critical ? -1 : 1;

@@ -16,6 +16,9 @@ import {
   timeAgo,
   timeKey,
   recomputeHealth,
+  collectionState,
+  frozenNotice,
+  formatDuration,
   setResultCount,
   getSavedTheme,
   getResolvedTheme,
@@ -242,6 +245,133 @@ test("recomputeHealth: missing cadence falls back to a day, matching status.py",
     NOW,
   );
   assert.equal(outside.sources[0].stale, true, "49h is past the 48h fallback window");
+});
+
+/*
+ * collectionState answers a different question from recomputeHealth. Not "is
+ * this source late", but "is anything still writing this file at all". The
+ * threshold must not fire on a working pipeline, and a working pipeline
+ * legitimately leaves status.json alone: scripts/run_collectors.py returns
+ * early when no source is due and the publish step commits only when data/
+ * changed. So generated_at ages on its own, and the smallest limit that cannot
+ * produce a false alarm is twice the shortest published cadence -- the same
+ * rule status.py applies to a source, not a guessed constant.
+ */
+const statusFile = (generated_at, sources = [source({})]) => ({ generated_at, sources });
+
+test("collectionState: a recently generated file is not frozen", () => {
+  const state = collectionState(statusFile("2026-10-28T05:50:00Z"), NOW);
+  assert.equal(state.known, true);
+  assert.equal(state.frozen, false);
+  assert.equal(state.ageMinutes, 10);
+  assert.equal(state.limitMinutes, 120, "twice the shortest cadence");
+});
+
+test("collectionState: nothing being due is not a stalled pipeline", () => {
+  // 90 minutes without a rewrite is normal: the hourly sources were not due yet.
+  const state = collectionState(statusFile("2026-10-28T04:30:00Z"), NOW);
+  assert.equal(state.frozen, false, "a working pipeline must never be reported as stopped");
+});
+
+test("collectionState: past twice the shortest cadence the pipeline is frozen", () => {
+  const state = collectionState(statusFile("2026-10-28T03:49:00Z"), NOW);
+  assert.equal(state.ageMinutes, 131);
+  assert.equal(state.frozen, true);
+});
+
+test("collectionState: the shortest cadence sets the limit, not the longest", () => {
+  // wiz runs monthly. If the limit came from it, a stalled pipeline would look
+  // healthy for 60 days, which is exactly the failure this function exists to see.
+  const state = collectionState(
+    statusFile("2026-10-20T06:00:00Z", [source({ id: "phishing" }), source({ id: "wiz", cadence_minutes: 43200 })]),
+    NOW,
+  );
+  assert.equal(state.limitMinutes, 120);
+  assert.equal(state.frozen, true);
+});
+
+test("collectionState: an absent or unparseable generated_at is unknown, not frozen", () => {
+  for (const generated_at of [undefined, null, "", "not a date"]) {
+    const state = collectionState(statusFile(generated_at), NOW);
+    assert.equal(state.known, false, `failed for ${JSON.stringify(generated_at)}`);
+    assert.equal(state.frozen, false, "the absence of a clock is not evidence of a stall");
+    assert.equal(state.ageMinutes, null);
+  }
+});
+
+test("collectionState: no registered sources means no derivable limit", () => {
+  const state = collectionState(statusFile("2026-10-26T06:00:00Z", []), NOW);
+  assert.equal(state.known, true);
+  assert.equal(state.frozen, false, "without a cadence table the age proves nothing");
+  assert.equal(state.limitMinutes, null);
+});
+
+test("collectionState: a future generated_at from clock skew clamps to zero", () => {
+  const state = collectionState(statusFile("2026-10-28T07:00:00Z"), NOW);
+  assert.equal(state.ageMinutes, 0);
+  assert.equal(state.frozen, false);
+});
+
+test("collectionState: a zero or non-numeric cadence cannot collapse the limit", () => {
+  const state = collectionState(
+    statusFile("2026-10-28T03:00:00Z", [source({}), source({ cadence_minutes: 0 }), source({ cadence_minutes: "x" })]),
+    NOW,
+  );
+  assert.equal(state.limitMinutes, 120, "a cadence of 0 would make every file look frozen");
+  assert.equal(state.frozen, true);
+});
+
+/*
+ * frozenNotice is the single wording shared by the status page banner, the
+ * homepage health panel, and the console rail. This project has no browser
+ * end-to-end suite, so asserting on the returned text is how the claim a
+ * reader sees is pinned.
+ */
+const noticeFor = (generated_at, sources) =>
+  frozenNotice(collectionState(statusFile(generated_at, sources), NOW));
+
+test("frozenNotice: nothing to say while collection looks alive", () => {
+  assert.equal(noticeFor("2026-10-28T05:50:00Z"), null);
+  assert.equal(noticeFor("2026-10-28T04:30:00Z"), null, "nothing due is not a stall");
+  assert.equal(frozenNotice(null), null);
+});
+
+test("frozenNotice: states the age, the limit, and the fact that it is frozen", () => {
+  const notice = noticeFor("2026-10-28T03:49:00Z");
+  assert.equal(notice.headline, "Collection is not running");
+  assert.equal(notice.short, "collection stopped 2h ago");
+  assert.match(notice.detail, /generated 2h ago and has not been rewritten since/);
+  assert.match(notice.detail, /rewrites it at least every 2h/);
+  assert.match(notice.detail, /nothing here changes on its own/);
+});
+
+test("frozenNotice: blames the pipeline, never an upstream feed", () => {
+  // "Critical source is stale" pointed at NVD while NVD was healthy and it was
+  // the scheduler that had stopped. The two faults need two sentences.
+  const notice = noticeFor("2026-10-28T03:49:00Z");
+  const all = `${notice.headline} ${notice.short} ${notice.detail}`;
+  assert.doesNotMatch(all, /source is stale|NVD|upstream is down/i);
+});
+
+test("frozenNotice: the shortest cadence sets the stated limit", () => {
+  const notice = noticeFor("2026-10-26T06:00:00Z", [
+    source({ cadence_minutes: 60 }),
+    source({ cadence_minutes: 120 }),
+  ]);
+  assert.equal(notice.short, "collection stopped 2d ago");
+  assert.match(notice.detail, /at least every 2h/);
+});
+
+test("formatDuration: shortest honest unit, and a dash for absent or bad data", () => {
+  assert.equal(formatDuration(52), "52m");
+  assert.equal(formatDuration(60), "1h");
+  assert.equal(formatDuration(1080), "18h");
+  assert.equal(formatDuration(1440), "1d");
+  assert.equal(formatDuration(2880), "2d");
+  assert.equal(formatDuration(0), "0m", "a real zero stays zero");
+  for (const bad of [null, undefined, "", NaN, -1, "x"]) {
+    assert.equal(formatDuration(bad), "—", `failed for ${String(bad)}`);
+  }
 });
 
 test("recomputeHealth: preserves fields the renderer needs", () => {

@@ -41,6 +41,26 @@ export function timeAgo(value) {
 }
 
 /**
+ * Render a minute count as the shortest honest unit: `52m`, `3h`, `4d`.
+ *
+ * Shared because the cadence column, the frozen-collection banner, and the
+ * console rail all describe the same quantity, and a per-page copy of the
+ * rounding rule would let them disagree about how late the same source is.
+ * An absent, negative, or unparseable count is a data fault rather than zero,
+ * so it renders as the same em dash the rest of the site uses for
+ * "unavailable" -- printing "0m" for missing data would claim freshness that
+ * was never measured.
+ */
+export function formatDuration(minutes) {
+  if (minutes === null || minutes === undefined || minutes === "") return '—';
+  const value = Number(minutes);
+  if (!Number.isFinite(value) || value < 0) return '—';
+  if (value >= 1440) return `${Math.round(value / 1440)}d`;
+  if (value >= 60) return `${Math.round(value / 60)}h`;
+  return `${Math.round(value)}m`;
+}
+
+/**
  * Sort key for a mixed-format timestamp.
  *
  * The previous sort was `new Date(b.time || 0) - new Date(a.time || 0)`. When
@@ -147,6 +167,74 @@ export function recomputeHealth(status, now = Date.now()) {
   const critical = sources.some((source) => source.critical && source.stale);
   const degraded = sources.some((source) => source.stale || source.error);
   return { ...status, sources, overall: critical ? 'outage' : degraded ? 'degraded' : 'ok' };
+}
+
+/**
+ * Decide whether collection has stopped, using the reader's clock.
+ *
+ * `recomputeHealth` re-derives every source from its own `last_success`, so a
+ * missed schedule does surface as stale -- but that describes the symptom. When
+ * nothing publishes at all, the more useful fact is that `status.json` itself
+ * has not been rewritten: every verdict on the page, including the recomputed
+ * one, is frozen at the instant the file was generated. Saying "critical source
+ * is stale" points at an upstream that may be perfectly healthy, when the thing
+ * that broke is the pipeline that asks it.
+ *
+ * The threshold is not a guessed constant, and getting it wrong produces false
+ * alarms on a working site. `scripts/run_collectors.py` returns early when no
+ * source is due and leaves `data/` untouched, and the publish step commits only
+ * when `data/` changed -- so a healthy pipeline legitimately lets `generated_at`
+ * age between runs. It must rewrite the file at least once per shortest
+ * cadence, or some source was overdue and did not run. Twice the shortest
+ * published cadence is therefore the smallest limit that cannot fire on a
+ * working pipeline, and it is the same "twice its cadence" rule that
+ * `scripts/status.py` applies to a source.
+ *
+ * @param {{generated_at?: string, sources?: object[]}} status
+ * @param {number} now  epoch milliseconds, injectable for tests
+ * @returns {{known: boolean, frozen: boolean, ageMinutes: number|null, limitMinutes: number|null}}
+ */
+export function collectionState(status, now = Date.now()) {
+  const generated = status.generated_at ? new Date(status.generated_at).getTime() : NaN;
+  if (Number.isNaN(generated)) {
+    return { known: false, frozen: false, ageMinutes: null, limitMinutes: null };
+  }
+  const ageMinutes = Math.max(0, Math.floor((now - generated) / 60000));
+  const cadences = (status.sources || [])
+    .map((source) => Number(source.cadence_minutes))
+    .filter((value) => Number.isFinite(value) && value > 0);
+  if (!cadences.length) {
+    return { known: true, frozen: false, ageMinutes, limitMinutes: null };
+  }
+  const limitMinutes = Math.min(...cadences) * 2;
+  return { known: true, frozen: ageMinutes > limitMinutes, ageMinutes, limitMinutes };
+}
+
+/**
+ * The one wording for a stalled pipeline.
+ *
+ * Three surfaces report this -- the status page banner, the homepage health
+ * panel, and the console rail on every console page -- and they would otherwise
+ * each carry their own sentence and disagree about the same incident. Returning
+ * the strings from one place also makes the claim testable: this project has no
+ * browser end-to-end suite (CONSTRAINTS.md open decision 3), and asserting on
+ * the returned text proves what a reader sees without needing one.
+ *
+ * Returns null whenever collection looks alive, so callers render nothing.
+ *
+ * @param {{frozen: boolean, ageMinutes: number|null, limitMinutes: number|null}} state
+ */
+export function frozenNotice(state) {
+  if (!state || !state.frozen) return null;
+  const age = formatDuration(state.ageMinutes);
+  const limit = formatDuration(state.limitMinutes);
+  return {
+    headline: 'Collection is not running',
+    short: `collection stopped ${age} ago`,
+    detail: `status.json was generated ${age} ago and has not been rewritten since; `
+      + `a healthy pipeline rewrites it at least every ${limit}. Every state on this page is `
+      + `frozen at that moment, and nothing here changes on its own.`,
+  };
 }
 
 /**
@@ -402,17 +490,25 @@ export function initConsoleShell() {
       return;
     }
     const status = recomputeHealth(file);
+    const notice = frozenNotice(collectionState(file));
     const { sources, overall } = status;
-    const text = overall === 'ok' ? 'all sources current' : overall === 'outage' ? 'critical outage' : 'degraded';
-    if (dot) dot.className = `dot ${overall}`;
+    // A stopped pipeline outranks the per-source verdict, and the rail must not
+    // show a generation clock that implies the file is still being written.
+    const state = notice ? 'outage' : overall;
+    const text = notice
+      ? notice.short
+      : overall === 'ok' ? 'all sources current' : overall === 'outage' ? 'critical outage' : 'degraded';
+    if (dot) dot.className = `dot ${state}`;
     if (label) label.textContent = text;
     if (meta) {
-      const checked = status.generated_at
-        ? status.generated_at.slice(11, 16) + 'Z'
-        : 'schedule unknown';
+      const checked = notice
+        ? 'file not rewritten'
+        : status.generated_at
+          ? status.generated_at.slice(11, 16) + 'Z'
+          : 'schedule unknown';
       meta.textContent = `${sources.length} sources · ${checked}`;
     }
-    if (chip) chip.className = `live-chip ${overall}`;
+    if (chip) chip.className = `live-chip ${state}`;
     if (chipText) chipText.textContent = text;
   };
 
