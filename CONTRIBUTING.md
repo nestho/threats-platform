@@ -24,6 +24,14 @@ matter more than feature count.
 
 Requirements: Python 3.12, Node.js 22 or newer, git.
 
+`.mailmap` keeps attribution stable. It maps only the maintainer's own three
+historical author strings onto one identity, so `git shortlog`, `git blame`, and
+`git log --format='%aN <%aE>'` report one human. It deliberately does not touch
+`threats-data-bot[bot]`, `github-actions[bot]`, `github-actions`, or
+`dependabot[bot]` — those are real, distinct authors and the bot identity is
+load-bearing for publication. Contributors keep their own address; add a line
+here only for an address you personally own.
+
 ```bash
 python3 scripts/dev.py test                  # normalisation, feed validation, Python and Node tests
 python3 scripts/dev.py validate              # validate every data/*.json without the git regression check

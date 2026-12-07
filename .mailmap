@@ -1,0 +1,28 @@
+# One maintainer, three recorded identities.
+#
+# `git log` on main attributes the same person to three author strings:
+#
+#   47  Ghader <63925710+nestho@users.noreply.github.com>
+#   17  Nestho <63925710+nestho@users.noreply.github.com>
+#   20  nestho <nestho@icloud.com>
+#
+# They came from switching between GitHub's private-email noreply address and
+# the account address, and from a machine whose `user.name` changed over time.
+# GitHub resolves all three to the `nestho` account, so the repository sidebar
+# already lists one human. This file makes the local tooling agree: `git log`,
+# `git blame`, `git shortlog` and any contributor count derived from them now
+# report a single identity.
+#
+# Deliberately NOT mapped: `threats-data-bot[bot]`, `github-actions[bot]`,
+# `github-actions` and `dependabot[bot]`. Those authored 413 of the 497 commits
+# and are real, distinct authors. The bot identity is load-bearing -- pull
+# requests opened with the built-in `GITHUB_TOKEN` do not trigger the required
+# checks, which is why publication uses the App at all (see ARCHITECTURE.md
+# section 6.1). Folding them into a human would be falsifying attribution.
+#
+# History is not rewritten and cannot be: `main` is protected by the
+# `protect-main` ruleset with no bypass actors, no force-push and required
+# linear history, and `data/` commit history is the publication audit trail.
+
+Nestho <nestho@icloud.com> <63925710+nestho@users.noreply.github.com>
+Nestho <nestho@icloud.com> nestho <nestho@icloud.com>
