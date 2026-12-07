@@ -254,7 +254,7 @@ Collectors also fail loudly on invalid data. `NormalisationTally` tolerates a sm
 2. Resolves a bot token from the GitHub App (`DATA_BOT_APP_ID` + `DATA_BOT_PRIVATE_KEY`) or the PAT fallback (`DATA_BOT_TOKEN`).
 3. Runs the due collectors with a read-only job token.
 4. Runs `validate_feeds.py --against HEAD` even if collection failed.
-5. If `data/` changed, commits the snapshot to `automation/data-<UTC>` and opens a PR, or pushes onto the one already-open automation PR. It then enables auto-merge with squash and branch deletion.
+5. If `data/` changed, commits the snapshot to `automation/data-<UTC>` and opens a PR, or pushes onto the one already-open automation PR. Pushing onto an existing PR overlays the branch's `data/` with the snapshot using `rsync -a --delete --checksum`: content is compared, not size and mtime, because `cp -R` and `git checkout` stamp both trees in the same second and a size-identical feed was otherwise skipped, leaving a feed older than the `last_success` the validator requires it to match. It then enables auto-merge with squash and branch deletion.
 6. Fails the run if a critical collector is beyond its hard limit, after publication has been attempted.
 
 The bot identity matters. A PR created with the built-in `GITHUB_TOKEN` does not trigger other workflows, so the required checks would never appear and the PR could never merge. `update-data.yml` warns and skips publication when no bot credential exists rather than opening a permanently blocked PR.

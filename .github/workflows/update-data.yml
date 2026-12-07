@@ -175,7 +175,24 @@ jobs:
             git clean -fdq data/
             git fetch --depth=1 origin "${branch}"
             git checkout -B "${branch}" FETCH_HEAD
-            rsync -a --delete "${snapshot}/" data/
+            # --checksum is required, not an optimisation.
+            #
+            # `cp -R` stamps the snapshot with the copy time and `git checkout`
+            # stamps the branch with the checkout time -- the same whole second.
+            # rsync's default quick check treats a file as already transferred
+            # when size AND mtime agree, so a feed whose content differs only in
+            # its `updated_at` (same length, same second) was skipped while
+            # status.json, which always changes size, was copied. The branch was
+            # then committed with a feed older than the `last_success` recorded
+            # for it, which is exactly what the freshness rule in
+            # validate_feeds.py rejects. Because the skip depended on a
+            # sub-second race, the `Feed data` check flipped between runs and one
+            # automation pull request stopped merging for days.
+            #
+            # Comparing content removes the race: the snapshot always wins
+            # byte-for-byte, and the snapshot is what
+            # "Validate generated feeds" already checked above.
+            rsync -a --delete --checksum "${snapshot}/" data/
             rm -rf "${snapshot}"
           else
             branch="automation/data-$(date -u +%Y%m%d-%H%M)"
