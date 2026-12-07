@@ -1,6 +1,6 @@
 # threats-platform — Architecture & Operations
 
-_Last reviewed: 2026-10-29 against `main`, the live `threats.top` deployment, and the Pro subscription API._
+_Last reviewed: 2026-10-29 against `main`, the live `threats.top` deployment, and the Pro subscription API. Amended 2026-12-07 for the two-layer freshness verdict in sections 5 and 7 and for the content-checked snapshot overlay in section 6.1._
 
 This document describes what is deployed and why. When a script, page, feed, workflow, or API route changes materially, this file changes in the same pull request.
 
@@ -239,6 +239,7 @@ Freshness rules:
   - `degraded` — a non-critical source is stale, or any source has an error;
   - `outage` — the critical source (`cve`) is stale.
 - The workflow step *Fail on critical collector outage* exits non-zero when `cve` has never succeeded or is older than 24 hours. Publication happens before that step, so healthy feeds still ship during a partial outage.
+- `status.json` describes the instant it was written, and it is written only when a source actually runs. A pipeline that stops entirely leaves the file asserting that everything is fine, so no self-reported verdict can prove the pipeline is alive. The frontend re-derives freshness against the reader's clock and reports a stalled pipeline as its own state; see section 7.
 
 Collectors also fail loudly on invalid data. `NormalisationTally` tolerates a small number of unparseable timestamps (5%, floor 3) so one odd advisory does not destroy a feed, records the failures in the output, and raises once the count looks systematic.
 
@@ -319,6 +320,8 @@ Each page is static HTML with an inline module that fetches its JSON from `/data
 | `admin/index.html` | `/api/admin/*`; public HTML, every read and write enforced server-side |
 
 Public pages fetch committed JSON from `/data/`. The three Pro surfaces fetch the API cross-origin with credentials. All upstream strings pass through `esc()` before entering the DOM; the console pages render with `textContent` and never build HTML from input. URLs are validated as `http(s)` on the collector side; defanged indicators are rendered as text, not links. A page whose data fetch fails shows an explicit error state rather than stale or fabricated content.
+
+Freshness is judged in two layers, because the two faults are different. `recomputeHealth()` re-derives every source from its own `last_success` against the reader's clock, so a `stale` flag frozen in the file at generation time is never trusted. `collectionState()` then asks the prior question: has `status.json` been rewritten recently at all? Because `run_collectors.py` leaves `data/` untouched when no source is due, a healthy pipeline legitimately lets `generated_at` age, so the limit is twice the *shortest* published cadence -- the smallest value that cannot fire on a working pipeline, and the same rule `status.py` applies to a source rather than a guessed constant. Past it, `frozenNotice()` returns the one wording that `status.html`, `index.html`, and the console rail all show, naming the pipeline instead of a source. That distinction is the whole point: during the 2026-12 publication stall every upstream was answering, and the only verdict that described the fault was "collection is not running".
 
 The admin page is `noindex`. Being able to load it grants nothing: the API checks the signed session cookie on every read and the CSRF token on every mutation, and refuses a foreign `Origin` before a handler runs.
 

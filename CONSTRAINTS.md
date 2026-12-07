@@ -1,6 +1,6 @@
 # Constraints
 
-_Last reviewed: 2026-10-29. Companion to [`ARCHITECTURE.md`](ARCHITECTURE.md) (what the system is), [`docs/CONTRACT.md`](docs/CONTRACT.md) (the public data shape), and [`docs/PAYMENTS.md`](docs/PAYMENTS.md) (the Pro runbook). This file is the quality bar: what "good enough to publish" means, with the command that produces each verdict._
+_Last reviewed: 2026-10-29; amended 2026-12-07 to add the pipeline-stall rule and to correct the two test counts to the numbers the suites actually report. Companion to [`ARCHITECTURE.md`](ARCHITECTURE.md) (what the system is), [`docs/CONTRACT.md`](docs/CONTRACT.md) (the public data shape), and [`docs/PAYMENTS.md`](docs/PAYMENTS.md) (the Pro runbook). This file is the quality bar: what "good enough to publish" means, with the command that produces each verdict._
 
 **Status: enforced.** `main` is protected by the `protect-main` ruleset with no bypass actors. Every change, including scheduled data, arrives as a pull request that must pass **Feed data**, **Unit tests**, and **Python tests**. The default Actions token is read-only, and Pages serves `threats.top` over enforced HTTPS.
 
@@ -39,6 +39,7 @@ Unlike the 2026-09 version of this file, these are no longer advisory: a direct 
 | **Defanging** | Published phishing and ransomware URLs start `hxxp` | `python3 scripts/validate_feeds.py` | cron **+ PR** |
 | **Sentinels** | No `"Unknown"` standing in for a null | `python3 scripts/validate_feeds.py` | cron **+ PR** |
 | **Status consistency** | `status.json` item counts, timestamps, and `overall` agree with the feeds | `python3 scripts/validate_feeds.py` | cron **+ PR** |
+| **Pipeline stall** | The UI never trusts a published `stale` or `overall` flag, and reports a `status.json` older than twice the shortest cadence as collection stopped rather than as a late source | `node --test assets` | **PR**, local |
 | **Demo data** | No demo markers in feeds or public HTML | `python3 scripts/validate_feeds.py` | cron **+ PR** |
 | **XSS: escaping** | `esc()` emits no raw `< > " '` and is injective | `node --test assets` | **PR**, local |
 | **Admin auth** | Admin routes reject a missing or tampered session, a missing CSRF token, a foreign Origin, and a replayed TOTP step | `node --test worker/test/admin-api.test.mjs worker/test/auth.test.mjs` | **PR**, local |
@@ -63,8 +64,8 @@ A dimension with a number and no command is an aspiration, not a constraint.
 |---|---|---|
 | Sources collected | **12** | add only with a real upstream |
 | Published feeds | **13** (`+ status.json`) | every feed has a UI surface |
-| Python unit tests | **171** | must not fall |
-| JavaScript unit tests | **194** | must not fall |
+| Python unit tests | **176** | must not fall |
+| JavaScript unit tests | **220** | must not fall |
 | Runtime dependencies | **0** | must stay 0 |
 | GitHub Actions pinned to a SHA | **9 of 9** | must stay 9 of 9 |
 | Paths to `main` that bypass a check | **0** | must stay 0 |

@@ -762,7 +762,7 @@ initConsoleShell();
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
-import { animateCounter, esc, timeAgo, timeKey, copyEndpointUrl, fetchAll, recomputeHealth } from '/assets/app.js';
+import { animateCounter, esc, timeAgo, timeKey, copyEndpointUrl, fetchAll, recomputeHealth, collectionState, frozenNotice } from '/assets/app.js';
 import { filterActivityEvents } from '/assets/home-dashboard.js';
 
 const ENDPOINTS = [
@@ -864,18 +864,27 @@ function renderHealth() {
   const status = recomputeHealth(cache.status);
   const { sources, overall } = status;
   const affected = sources.filter((source) => source.stale || source.error);
-  const text = overall === 'ok'
-    ? `All ${sources.length} sources current`
-    : overall === 'outage'
-      ? 'Critical source is stale'
-      : `${affected.length} of ${sources.length} sources need attention`;
-  document.getElementById('health-dot').className = `dot ${overall}`;
+  // A stopped pipeline outranks every per-source verdict, because it is the
+  // reason those verdicts are frozen and will not change by themselves.
+  const notice = frozenNotice(collectionState(cache.status));
+  const state = notice ? 'outage' : overall;
+  const text = notice
+    ? notice.headline
+    : overall === 'ok'
+      ? `All ${sources.length} sources current`
+      : overall === 'outage'
+        ? 'Critical source is stale'
+        : `${affected.length} of ${sources.length} sources need attention`;
+  document.getElementById('health-dot').className = `dot ${state}`;
   document.getElementById('health-text').textContent = text;
   document.getElementById('health-meta').textContent =
     `${sources.length} sources · status snapshot ${timeAgo(cache.status.generated_at)}`;
 
   const detail = document.getElementById('health-detail');
-  if (affected.length) {
+  if (notice) {
+    detail.hidden = false;
+    detail.textContent = notice.detail + ' This is the publishing pipeline, not an upstream feed.';
+  } else if (affected.length) {
     detail.hidden = false;
     detail.textContent = 'Stale or failing: ' + affected.map((source) => source.label).join(', ') + '.';
   } else {
@@ -886,10 +895,13 @@ function renderHealth() {
   const railText = document.getElementById('rail-health-text');
   const liveChip = document.getElementById('live-chip');
   const liveText = document.getElementById('live-text');
-  if (railDot) railDot.className = `dot ${overall}`;
-  if (railText) railText.textContent = overall === 'ok' ? 'all sources current' : overall === 'outage' ? 'critical outage' : 'degraded';
-  if (liveChip) liveChip.className = `live-chip ${overall}`;
-  if (liveText) liveText.textContent = overall === 'ok' ? 'all sources current' : overall === 'outage' ? 'critical outage' : 'degraded';
+  const railLabel = notice
+    ? notice.short
+    : overall === 'ok' ? 'all sources current' : overall === 'outage' ? 'critical outage' : 'degraded';
+  if (railDot) railDot.className = `dot ${state}`;
+  if (railText) railText.textContent = railLabel;
+  if (liveChip) liveChip.className = `live-chip ${state}`;
+  if (liveText) liveText.textContent = railLabel;
 }
 renderHealth();
 
