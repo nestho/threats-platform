@@ -42,37 +42,59 @@ def fetch_text(url, *, attempts=4):
 
 
 def build_items(text, collected_at):
+    """
+    Defanged phishing URLs, plus an account of what was discarded.
+
+    Every `continue` below used to be silent. The upstream feed is the only
+    source of truth about how many indicators exist, so a reader shown 300 URLs
+    could not tell whether OpenPhish listed 300 or 4,000 -- and a change in the
+    rejection rate, which is exactly what an upstream format change looks like,
+    was invisible. `dropped` counts only: the rejected strings are live
+    indicators, and publishing them would defeat the defanging rule this feed
+    exists to enforce.
+    """
     items = []
     seen = set()
+    dropped = {"not_http": 0, "duplicate": 0, "invalid_hostname": 0, "over_cap": 0}
     for line in text.splitlines():
         url = line.strip()
-        if not is_http_url(url) or url in seen:
+        if not url:
+            continue
+        if not is_http_url(url):
+            dropped["not_http"] += 1
+            continue
+        if url in seen:
+            dropped["duplicate"] += 1
             continue
         host = (urlparse(url).hostname or "").lower().rstrip(".")
         if not HOSTNAME.fullmatch(host):
+            dropped["invalid_hostname"] += 1
             continue
         seen.add(url)
+        if len(items) >= MAX_ITEMS:
+            dropped["over_cap"] += 1
+            continue
         items.append({
             "id": stable_id("ph", url),
             "url_defanged": defang(url),
             "host": host,
             "collected_at": collected_at,
         })
-        if len(items) >= MAX_ITEMS:
-            break
-    return items
+    return items, dropped
 
 
 def main():
     collected_at = now_iso()
     text = fetch_text(FEED_URL)
-    items = build_items(text, collected_at)
+    items, dropped = build_items(text, collected_at)
 
     document = envelope(
         "OpenPhish",
         FEED_URL,
         note="Snapshot of URLs OpenPhish listed as active phishing at collection time. URLs are defanged.",
         total=len(items),
+        dropped=dropped,
+        normalisation_failures=[],
         items=items,
     )
     write_json(OUTPUT_PATH, document)

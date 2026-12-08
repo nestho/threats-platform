@@ -13,12 +13,14 @@ increment `schema_version`. The validation rules are listed in CONSTRAINTS.md.
 
   schema_version  int -- bumped on any breaking change to this file
   updated_at      iso_datetime -- when this snapshot was generated, always UTC
+  snapshot_id     str -- sha256:<32 hex> over this file's payload excluding `updated_at`; recomputed and compared, so it cannot be stale
   source          str -- human-readable upstream name
   source_url      str | list[str] -- the exact upstream URL(s)
 
 ## envelope_optional (optional)
 
   normalisation_failures  list[dict] -- records whose timestamp was unparseable
+  dropped                 dict[str, int] -- rows the collector discarded, by reason. Values are counts only: a rejected phishing URL is a live indicator and must never be published through a diagnostic field
   note                    str -- provenance or interpretation caveat
   partial                 list[str] | null -- upstreams that failed while others succeeded
 

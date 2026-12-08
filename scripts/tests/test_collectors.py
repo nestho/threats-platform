@@ -195,18 +195,24 @@ class GhsaTests(unittest.TestCase):
 class PhishingTests(unittest.TestCase):
     def test_urls_are_defanged_deduped_and_hosts_extracted(self):
         collected = "2026-10-27T12:00:00Z"
-        items = phishing_feed.build_items(read_fixture("openphish.txt"), collected)
+        items, dropped = phishing_feed.build_items(read_fixture("openphish.txt"), collected)
 
         self.assertEqual(len(items), 3)
         self.assertEqual(items[0]["url_defanged"], "hxxps://login-secure.example/verify")
         self.assertEqual(items[0]["host"], "login-secure.example")
         self.assertEqual(items[0]["collected_at"], collected)
         self.assertTrue(all(item["url_defanged"].startswith("hxxp") for item in items))
+        # The fixture holds 6 lines: 3 accepted, 2 non-http (a javascript: payload
+        # and a bare string), and 1 duplicate of the first URL.
+        self.assertEqual(dropped, {"not_http": 2, "duplicate": 1,
+                                   "invalid_hostname": 0, "over_cap": 0})
 
     def test_max_items_is_enforced(self):
         lines = "\n".join(f"https://host{i}.example/x" for i in range(400))
-        items = phishing_feed.build_items(lines, "2026-10-27T12:00:00Z")
+        items, dropped = phishing_feed.build_items(lines, "2026-10-27T12:00:00Z")
         self.assertEqual(len(items), phishing_feed.MAX_ITEMS)
+        self.assertEqual(dropped["over_cap"], 400 - phishing_feed.MAX_ITEMS,
+                         "capped rows must be counted, not silently lost")
 
     def test_invalid_hostnames_are_skipped(self):
         lines = "\n".join([
@@ -214,8 +220,37 @@ class PhishingTests(unittest.TestCase):
             "http://198.51.100.7/phish",
             "https://valid-host.example./path",
         ])
-        items = phishing_feed.build_items(lines, "2026-10-27T12:00:00Z")
+        items, dropped = phishing_feed.build_items(lines, "2026-10-27T12:00:00Z")
         self.assertEqual([item["host"] for item in items], ["valid-host.example"])
+        # Both the underscore label and the bare IP are rejected: the TLD must be
+        # alphabetic, so an address literal never reaches the published feed.
+        self.assertEqual(dropped["invalid_hostname"], 2)
+
+    def test_every_input_line_is_accounted_for(self):
+        # The published count plus the dropped counts must equal the lines the
+        # upstream offered. Without that, a collapse in the feed and a change in
+        # the rejection rate are indistinguishable from a healthy quiet day.
+        lines = "\n".join([
+            "https://a.example/x",
+            "https://a.example/x",
+            "ftp://not-http.example/x",
+            "https://_bad_.example/x",
+            "",
+            "https://b.example/y",
+        ])
+        items, dropped = phishing_feed.build_items(lines, "2026-10-27T12:00:00Z")
+        non_blank = 5
+        self.assertEqual(len(items) + sum(dropped.values()), non_blank)
+        self.assertEqual(dropped, {"not_http": 1, "duplicate": 1,
+                                   "invalid_hostname": 1, "over_cap": 0})
+
+    def test_dropped_holds_counts_only_and_never_a_live_indicator(self):
+        # A rejected URL is an un-defanged phishing link. It must not reach the
+        # published file through a diagnostic field.
+        items, dropped = phishing_feed.build_items(
+            "https://ok.example/a\nnot a url\n", "2026-10-27T12:00:00Z")
+        self.assertTrue(all(isinstance(v, int) for v in dropped.values()))
+        self.assertTrue(all(isinstance(k, str) for k in dropped))
 
 
 class RansomwareTests(unittest.TestCase):

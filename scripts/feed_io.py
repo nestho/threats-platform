@@ -48,16 +48,62 @@ def stable_id(prefix, *parts):
     return f"{prefix}-{digest}"
 
 
+# The published identity of a snapshot's CONTENT. `updated_at` says when a file
+# was generated; it cannot say whether anything actually changed, so two runs
+# that collect identical data look like an update and a real change looks
+# identical to a re-fetch. A reader who wants to prove they hold what we
+# published needs a digest of the payload, which is the one thing git history
+# cannot give them without re-serialising every commit.
+SNAPSHOT_ID_PREFIX = "sha256:"
+SNAPSHOT_ID_FIELDS = ("schema_version", "updated_at", "source", "source_url")
+
+# Excluded from the digest on purpose. `updated_at` is a generation stamp, not
+# content: including it would make the ID change on every run and destroy the
+# only property that makes it worth publishing.
+SNAPSHOT_ID_SKIP = frozenset({"updated_at", "snapshot_id"})
+
+
+def canonical_bytes(document):
+    """Deterministic serialisation: sorted keys, fixed separators, ASCII."""
+    return json.dumps(
+        document, sort_keys=True, separators=(",", ":"), ensure_ascii=True
+    ).encode("utf-8")
+
+
+def snapshot_id(document):
+    """Digest of everything except the generation stamp."""
+    payload = {k: v for k, v in document.items() if k not in SNAPSHOT_ID_SKIP}
+    return SNAPSHOT_ID_PREFIX + hashlib.sha256(canonical_bytes(payload)).hexdigest()[:32]
+
+
+def is_feed_envelope(document):
+    """True for a public feed document, false for fixtures and internal writes."""
+    return isinstance(document, dict) and all(field in document for field in SNAPSHOT_ID_FIELDS)
+
+
 def write_json(path, document):
     """
-    Write `document` to `path` atomically.
+    Write `document` to `path` atomically, stamping a `snapshot_id` on feeds.
 
     The temporary file is created in the destination directory so os.replace is
     a same-filesystem rename: readers either see the old file or the new one,
     never a partial write.
+
+    The identity is computed here rather than in each collector because every
+    published file already passes through this function, and a field that a
+    collector can forget to set is a field that will eventually be missing from
+    one feed. Documents that are not feed envelopes -- test fixtures, and any
+    future internal artefact -- are written untouched.
     """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    if is_feed_envelope(document):
+        stamped = {}
+        for key, value in document.items():
+            stamped[key] = value
+            if key == "updated_at":
+                stamped["snapshot_id"] = snapshot_id(document)
+        document = stamped
     handle = tempfile.NamedTemporaryFile(
         "w",
         encoding="utf-8",

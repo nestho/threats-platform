@@ -41,6 +41,17 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 DATA_DIR = Path("data")
+
+# The gate's own published output. A constant, not a parameter: it is the only
+# file this script writes, and the status page reads it by this exact name.
+VALIDATION_PATH = DATA_DIR / "validation.json"
+
+# The collector computes the published identity; the validator recomputes it
+# from the bytes on disk. Importing the same function rather than re-implementing
+# it is the point: a digest the gate derives differently from the producer would
+# either reject every feed or pass whatever the producer wrote, and the second
+# is the only failure mode nobody would notice.
+from feed_io import snapshot_id as compute_snapshot_id, write_json
 MANUAL_PATH = DATA_DIR / "manual.json"
 STATUS_PATH = DATA_DIR / "status.json"
 ROOT = Path(__file__).resolve().parent.parent
@@ -115,6 +126,8 @@ CONTRACT = {
     "envelope": {
         "schema_version": "int -- bumped on any breaking change to this file",
         "updated_at": "iso_datetime -- when this snapshot was generated, always UTC",
+        "snapshot_id": "str -- sha256:<32 hex> over this file's payload excluding "
+                       "`updated_at`; recomputed and compared, so it cannot be stale",
         "source": "str -- human-readable upstream name",
         "source_url": "str | list[str] -- the exact upstream URL(s)",
     },
@@ -123,6 +136,9 @@ CONTRACT = {
     # that has no per-record timestamps (domains.json) legitimately does not.
     "envelope_optional": {
         "normalisation_failures": "list[dict] -- records whose timestamp was unparseable",
+        "dropped": "dict[str, int] -- rows the collector discarded, by reason. Values are "
+                   "counts only: a rejected phishing URL is a live indicator and must never "
+                   "be published through a diagnostic field",
         "note": "str -- provenance or interpretation caveat",
         "partial": "list[str] | null -- upstreams that failed while others succeeded",
     },
@@ -503,11 +519,27 @@ def check_envelope(doc, feed, report):
                     f"expected a string or list, got {type(source_url).__name__}")
 
     for field, _spec in CONTRACT["envelope_optional"].items():
-        if field in doc and field != "normalisation_failures" and field != "partial":
-            if not isinstance(doc[field], str):
-                report.fail(f"{where}.{field}", f"expected a string, got {type(doc[field]).__name__}")
-        if field == "partial" and doc.get(field) is not None and not isinstance(doc[field], list):
-            report.fail(f"{where}.partial", "expected a list or null")
+        if field not in doc:
+            continue
+        value = doc[field]
+        if field == "partial":
+            if value is not None and not isinstance(value, list):
+                report.fail(f"{where}.partial", "expected a list or null")
+        elif field == "dropped":
+            # Counts only. A string value here would mean a rejected indicator
+            # was published, which is the one thing the defanging rule forbids.
+            if not isinstance(value, dict):
+                report.fail(f"{where}.dropped",
+                            f"expected an object of counts, got {type(value).__name__}")
+            else:
+                for reason, count in value.items():
+                    if not isinstance(count, int) or isinstance(count, bool) or count < 0:
+                        report.fail(f"{where}.dropped[{reason}]",
+                                    f"expected a non-negative count, got {count!r}")
+        elif field == "normalisation_failures":
+            pass  # list[dict]; checked explicitly below
+        elif not isinstance(value, str):
+            report.fail(f"{where}.{field}", f"expected a string, got {type(value).__name__}")
 
     version = doc["schema_version"]
     expected = EXPECTED_SCHEMA_VERSION.get(feed)
@@ -520,6 +552,21 @@ def check_envelope(doc, feed, report):
                     f"if the shape changed, bump both in the same commit")
     check_timestamp(doc["updated_at"], allow_null=False,
                     where=f"{where}.updated_at", report=report)
+
+    # A published identity is only worth having if the gate proves it. Checked
+    # against the file as it sits on disk, so a hand edit to a feed, a partially
+    # regenerated snapshot, or a collector that forgot to re-stamp all fail here
+    # rather than shipping an ID that no longer describes the bytes beside it.
+    expected_id = compute_snapshot_id(doc)
+    if doc["snapshot_id"] != expected_id:
+        report.fail(f"{where}.snapshot_id",
+                    f"declares {doc['snapshot_id']!r} but the payload hashes to "
+                    f"{expected_id!r} -- the file was edited after collection, or "
+                    f"was regenerated without re-stamping")
+
+    if "normalisation_failures" in doc and not isinstance(doc["normalisation_failures"], list):
+        report.fail(f"{where}.normalisation_failures",
+                    f"expected a list, got {type(doc['normalisation_failures']).__name__}")
 
 
 # --against is operator input and reaches argv. Accept only plain ref names and
@@ -928,6 +975,47 @@ def git_ref_argument(value):
     return value
 
 
+def json_report(feeds, report, ref):
+    """
+    The gate's verdict as a published artefact, not just an exit code.
+
+    Only numbers this run actually produced are recorded. There is deliberately
+    no "rules passed" count: the checks are functions, not a registered list, so
+    any such figure would be a constant dressed up as a measurement -- and a
+    product whose entire claim is verifiable data must not ship an invented one.
+    """
+    per_feed = {}
+    for path in feeds:
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            per_feed[path.name] = {"error": "unreadable"}
+            continue
+        prefix = f"data/{path.name}"
+        _, sections = FEED_SPECS.get(path.name, (None, []))
+        records = sum(
+            len(dig(doc, section) or []) if isinstance(dig(doc, section), list) else 0
+            for section, _type, _key in sections
+        )
+        per_feed[path.name] = {
+            "snapshot_id": doc.get("snapshot_id"),
+            "updated_at": doc.get("updated_at"),
+            "records": records,
+            "errors": sum(1 for e in report.errors if e.startswith(prefix)),
+            "warnings": sum(1 for w in report.warnings if w.startswith(prefix)),
+        }
+    return {
+        "schema_version": 1,
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "checked_against": ref,
+        "overall": "valid" if report.ok else "invalid",
+        "feeds_checked": len(feeds),
+        "errors": report.errors,
+        "warnings": report.warnings,
+        "feeds": per_feed,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--against", default="HEAD", type=git_ref_argument,
@@ -936,6 +1024,9 @@ def main() -> int:
                         help="skip the baseline comparison")
     parser.add_argument("--print-contract", action="store_true",
                         help="print the published field contract and exit")
+    parser.add_argument("--publish-report", action="store_true",
+                        help="also write the machine-readable verdict to data/validation.json, "
+                             "the committed artefact the status page renders")
     args = parser.parse_args()
 
     if args.print_contract:
@@ -947,9 +1038,13 @@ def main() -> int:
         return 2
 
     report = Report()
+    # validation.json is this script's own output. If it were treated as a feed
+    # the gate would be validating itself, and the second run of any commit
+    # would compare a report against the report that produced it.
+    published_reports = {"manual.json", "status.json", VALIDATION_PATH.name}
     feeds = sorted(
         p for p in DATA_DIR.glob("*.json")
-        if p.name not in ("manual.json", "status.json")
+        if p.name not in published_reports
     )
     for path in feeds:
         validate_feed(path, report,
@@ -965,6 +1060,15 @@ def main() -> int:
         print(f"::warning::{warning}", file=sys.stderr)
     for error in report.errors:
         print(f"::error::{error}", file=sys.stderr)
+
+    if args.publish_report:
+        # A fixed destination rather than a path from the command line. The only
+        # legitimate target is the committed artefact the status page reads, so
+        # there is nothing for a caller to steer and no traversal guard for a
+        # reviewer to have to trust. Written before the exit code, so a failing
+        # gate still publishes a report that says so.
+        write_json(VALIDATION_PATH, json_report(
+            feeds, report, None if args.no_regression else args.against))
 
     if report.errors:
         print(f"\n{len(report.errors)} error(s), {len(report.warnings)} warning(s) "

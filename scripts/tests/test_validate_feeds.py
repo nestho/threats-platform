@@ -10,7 +10,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import validate_feeds
-from feed_io import now_iso
+from feed_io import now_iso, snapshot_id
 
 NOW = now_iso()
 
@@ -86,6 +86,11 @@ def envelope(items, **overrides):
         "items": items,
     }
     document.update(overrides)
+    # Stamped after the overrides so a test that deletes or replaces a provenance
+    # field still sees the real consequence: the ID is derived from what the
+    # document actually holds, exactly as the collector does it.
+    if "snapshot_id" not in overrides:
+        document["snapshot_id"] = snapshot_id(document)
     return document
 
 

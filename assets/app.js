@@ -203,6 +203,16 @@ export function collectionState(status, now = Date.now()) {
   const cadences = (status.sources || [])
     .map((source) => Number(source.cadence_minutes))
     .filter((value) => Number.isFinite(value) && value > 0);
+  // Prefer the deadline the pipeline published. It is derived from the same
+  // table the UI would use, so trusting it costs nothing and means a consumer
+  // reading the JSON and a reader looking at the page reach one verdict.
+  if (status.fresh_until) {
+    const deadline = new Date(status.fresh_until).getTime();
+    if (!Number.isNaN(deadline)) {
+      const limitMinutes = Math.max(0, Math.round((deadline - generated) / 60000));
+      return { known: true, frozen: now > deadline, ageMinutes, limitMinutes };
+    }
+  }
   if (!cadences.length) {
     return { known: true, frozen: false, ageMinutes, limitMinutes: null };
   }
@@ -235,6 +245,55 @@ export function frozenNotice(state) {
       + `a healthy pipeline rewrites it at least every ${limit}. Every state on this page is `
       + `frozen at that moment, and nothing here changes on its own.`,
   };
+}
+
+/**
+ * Summarise the published gate report (`data/validation.json`).
+ *
+ * The report is written by `validate_feeds.py --json` in the same commit as the
+ * feeds it describes, so a reader can check the verdict against the files they
+ * are looking at. Only counts the report actually contains are surfaced; there
+ * is no "rules passed" figure here because the checks are functions rather than
+ * a registered list, and inventing one would put a made-up number on a page
+ * whose entire purpose is that it does not have made-up numbers.
+ *
+ * @param {{overall?: string, feeds?: object, errors?: string[], warnings?: string[], generated_at?: string}|null} report
+ */
+export function validationSummary(report) {
+  if (!report || typeof report !== "object") return null;
+  const feeds = report.feeds && typeof report.feeds === "object" ? report.feeds : {};
+  const names = Object.keys(feeds);
+  return {
+    overall: report.overall === "valid" ? "valid" : "invalid",
+    feeds: names.length,
+    records: names.reduce((total, name) => {
+      // Strictly a number. A count on a page that exists to be checkable is not
+      // somewhere to be generous about types: "300" as a string, a negative, or
+      // a missing field all mean the report did not say, and silence beats a
+      // figure assembled by coercion.
+      const value = feeds[name] && feeds[name].records;
+      return typeof value === "number" && Number.isFinite(value) && value > 0 ? total + value : total;
+    }, 0),
+    errors: Array.isArray(report.errors) ? report.errors.length : 0,
+    warnings: Array.isArray(report.warnings) ? report.warnings.length : 0,
+    checked_at: report.generated_at || null,
+  };
+}
+
+/**
+ * One sentence describing what the gate proved, for a page footer or panel.
+ * Returns null when there is no report, so callers can hide the element instead
+ * of claiming anything.
+ */
+export function validationLine(summary) {
+  if (!summary) return null;
+  if (summary.overall !== "valid") {
+    return `Gate FAILED: ${summary.errors} error(s) across ${summary.feeds} feeds.`;
+  }
+  return `${summary.feeds} feeds and ${summary.records.toLocaleString("en-US")} records `
+    + `passed the publication gate`
+    + (summary.checked_at ? ` at ${summary.checked_at.replace("T", " ").slice(0, 16)} UTC` : "")
+    + (summary.warnings ? ` with ${summary.warnings} warning(s).` : ".");
 }
 
 /**
