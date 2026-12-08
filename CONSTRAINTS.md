@@ -46,6 +46,7 @@ Unlike the 2026-09 version of this file, these are no longer advisory: a direct 
 | **No verdict churn** | A re-run that concludes the same thing does not rewrite the report, so a scheduled gate cannot open a pull request containing only its own timestamp | `python3 -m unittest tests.test_validate_feeds` | **PR**, local |
 | **Health precedence** | One rule decides what the rail and the homepage say: a failed publication gate outranks a stalled pipeline, which outranks the per-source verdict, and an absent report is silence rather than a pass | `node --test assets` | **PR**, local |
 | **Machine-readable contract** | `data/schema/*.json` is regenerated from the validator's own `CONTRACT` table and must match byte-for-byte; the published corpus must satisfy the published schemas | `python3 scripts/build_schemas.py --check` + `python3 -m unittest tests.test_build_schemas` | **PR**, local |
+| **Schemas are portable** | Every schema compiles under a strict-mode validator: only dialect keywords, no custom extensions, no unregistered `format`, and regexes valid in JavaScript unicode mode | `python3 -m unittest tests.test_build_schemas` | **PR**, local |
 | **Edge observation privacy** | Unmatched-request telemetry records minute, country, method and a class from a fixed list only: never the requested path, never an IP, never a payload a probe carried -- and a telemetry failure cannot turn a 404 into a 500 | `node --test worker` | **PR**, local |
 | **Demo data** | No demo markers in feeds or public HTML | `python3 scripts/validate_feeds.py` | cron **+ PR** |
 | **XSS: escaping** | `esc()` emits no raw `< > " '` and is injective | `node --test assets` | **PR**, local |
@@ -71,7 +72,7 @@ A dimension with a number and no command is an aspiration, not a constraint.
 |---|---|---|
 | Sources collected | **13** | add only with a real upstream |
 | Published feeds | **14** (`+ status.json`, `validation.json`) | every feed has a UI surface |
-| Python unit tests | **200** | must not fall |
+| Python unit tests | **202** | must not fall |
 | JavaScript unit tests | **250** | must not fall |
 | Runtime dependencies | **0** | must stay 0 |
 | Keyed upstreams | **1** (Cloudflare Radar) | every extra one needs a written reason |

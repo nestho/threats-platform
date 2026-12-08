@@ -109,15 +109,44 @@ class SchemaGenerationTests(unittest.TestCase):
         expected = {SCHEMA_DIR / name for name in build_schemas.build()}
         self.assertEqual(set(SCHEMA_DIR.glob("*.json")), expected)
 
-    def test_every_feed_declares_its_dialect_and_source(self):
+    def test_every_schema_declares_its_dialect_and_points_at_the_gate_notes(self):
         for name, document in build_schemas.build().items():
             if name == "index.json":
                 continue
             with self.subTest(schema=name):
                 self.assertEqual(document["$schema"], build_schemas.SCHEMA_DIALECT)
-                self.assertEqual(document["x-source"], "scripts/build_schemas.py")
-                self.assertIn("x-gate-only", document,
-                              "a schema must state what it cannot express")
+                self.assertIn("gateOnly", document["description"],
+                              "a schema must tell the reader where the rules it cannot "
+                              "express are stated")
+
+    def test_schemas_use_only_standard_keywords(self):
+        """
+        A published schema that a strict validator refuses to compile is unusable.
+
+        ajv 8 -- the most common implementation -- defaults to strict mode, which
+        rejects keywords outside the declared vocabularies. Custom `x-*` members
+        are legal for a validator to ignore, but requiring every reader to know
+        that, and to configure it, moves the cost onto the person we are trying
+        to let check us. So metadata lives in index.json, which is data and not a
+        schema, and these documents stay inside the vocabulary.
+        """
+        allowed_root = {"$schema", "$id", "title", "description", "type", "required",
+                        "properties", "additionalProperties"}
+        for name, document in build_schemas.build().items():
+            if name == "index.json":
+                continue
+            with self.subTest(schema=name):
+                self.assertEqual(set(document) - allowed_root, set(),
+                                 f"{name} carries a keyword a strict validator would reject")
+
+    def test_index_carries_the_metadata_the_schemas_decline_to(self):
+        index = json.loads((SCHEMA_DIR / "index.json").read_text(encoding="utf-8"))
+        for entry in index["files"]:
+            with self.subTest(feed=entry["feed"]):
+                self.assertTrue(entry["gateOnly"], "every file must state its gate-only rules")
+                self.assertTrue(entry["recordTypes"])
+                self.assertGreaterEqual(entry["schemaVersion"], 1)
+                self.assertIn("envelopeKind", entry)
 
     def test_every_type_token_in_the_contract_is_translatable(self):
         """
@@ -175,11 +204,26 @@ class PublishedDataConformsTests(unittest.TestCase):
         document["mystery_envelope_field"] = 1
         self.assertIn("mystery_envelope_field", " ".join(validate(document, schema)))
 
-    def test_a_private_field_is_rejected_wherever_it_appears(self):
+    def test_a_private_field_is_rejected_because_it_is_undeclared(self):
+        """
+        Tenant fields cannot appear, and the reason is structural.
+
+        No schema declares `email`, `tenant_id`, `api_key` or the rest, and every
+        record forbids undeclared properties -- so the gate's private-field rule
+        is already enforced by the shape, without a keyword a strict validator
+        would reject. index.json names the list so a consumer can see the intent
+        rather than infer it from an absence.
+        """
         schema = json.loads((SCHEMA_DIR / "iocs.schema.json").read_text(encoding="utf-8"))
         document = json.loads((DATA_DIR / "iocs.json").read_text(encoding="utf-8"))
         document["items"][0]["email"] = "buyer@example.invalid"
-        self.assertIn("private field", " ".join(validate(document, schema)))
+        self.assertIn("email", " ".join(validate(document, schema)))
+
+        index = json.loads((SCHEMA_DIR / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(index["privateFields"]), set(validate_feeds.PRIVATE_FIELDS))
+        for field in validate_feeds.PRIVATE_FIELDS:
+            self.assertNotIn(field, schema["properties"]["items"]["items"]["properties"],
+                             f"{field} must never be declared in a published schema")
 
     def test_a_defanged_indicator_that_is_not_defanged_fails_the_gate_not_the_schema(self):
         """
@@ -194,13 +238,17 @@ class PublishedDataConformsTests(unittest.TestCase):
         document["items"][0]["url_defanged"] = "https://live-phishing.example/payload"
         self.assertEqual(list(validate(document, schema)), [],
                          "the schema intentionally does not enforce defanging")
-        self.assertTrue(any("defanged" in rule for rule in schema["x-gate-only"]),
-                        "x-gate-only must disclose the defanging rule it cannot express")
+        index = json.loads((SCHEMA_DIR / "index.json").read_text(encoding="utf-8"))
+        entry = next(item for item in index["files"] if item["feed"] == "phishing.json")
+        self.assertTrue(any("defanged" in rule for rule in entry["gateOnly"]),
+                        "gateOnly must disclose the defanging rule the schema cannot express")
 
-    def test_the_index_lists_every_published_feed(self):
+    def test_the_index_lists_every_published_file(self):
         index = json.loads((SCHEMA_DIR / "index.json").read_text(encoding="utf-8"))
         listed = {entry["feed"] for entry in index["files"]}
-        self.assertEqual(listed, set(validate_feeds.FEED_SPECS))
+        # status.json is described here too: it is not a feed the gate globs, but
+        # it is a published endpoint a consumer validates against the same table.
+        self.assertEqual(listed, set(validate_feeds.FEED_SPECS) | {"status.json"})
         for entry in index["files"]:
             self.assertTrue((SCHEMA_DIR / entry["schema"]).exists())
             self.assertTrue(entry["endpoint"].startswith("https://threats.top/data/"))

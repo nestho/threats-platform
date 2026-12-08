@@ -2,93 +2,247 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://threats.top/data/schema/index.json",
   "title": "threats.top machine-readable contract",
-  "description": "One entry per published file. Each schema is generated from the CONTRACT table that scripts/validate_feeds.py enforces, so it cannot drift from the gate.",
-  "x-source": "scripts/build_schemas.py",
+  "description": "One entry per published file. Each schema is generated from the CONTRACT table that scripts/validate_feeds.py enforces, so it cannot drift from the gate. Metadata that is not a JSON Schema keyword lives here rather than in the schema documents, so every schema compiles under a strict validator without the reader having to register custom keywords.",
+  "source": "scripts/build_schemas.py",
   "dialect": "https://json-schema.org/draft/2020-12/schema",
+  "privateFields": [
+    "api_key",
+    "assets",
+    "email",
+    "plan",
+    "secret",
+    "tenant_id",
+    "watchlist"
+  ],
+  "privateFieldsNote": "These fields belong to subscription tenants and must never appear in a published file. No schema declares them, so additionalProperties: false already rejects them; they are listed here so a consumer can name the rule rather than infer it.",
   "files": [
     {
       "feed": "advisories.json",
       "schema": "advisories.schema.json",
       "endpoint": "https://threats.top/data/advisories.json",
-      "schema_version": 1
+      "schemaVersion": 1,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "vendor_advisory"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "cert_eu.json",
       "schema": "cert_eu.schema.json",
       "endpoint": "https://threats.top/data/cert_eu.json",
-      "schema_version": 2
+      "schemaVersion": 2,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "advisory"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "cves.json",
       "schema": "cves.schema.json",
       "endpoint": "https://threats.top/data/cves.json",
-      "schema_version": 2
+      "schemaVersion": 2,
+      "envelopeKind": "nested",
+      "recordTypes": [
+        "cve",
+        "kev"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "cves_headline.json",
       "schema": "cves_headline.schema.json",
       "endpoint": "https://threats.top/data/cves_headline.json",
-      "schema_version": 2
+      "schemaVersion": 2,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "cve"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "domains.json",
       "schema": "domains.schema.json",
       "endpoint": "https://threats.top/data/domains.json",
-      "schema_version": 2
+      "schemaVersion": 2,
+      "envelopeKind": "programs",
+      "recordTypes": [
+        "program"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "epss.json",
       "schema": "epss.schema.json",
       "endpoint": "https://threats.top/data/epss.json",
-      "schema_version": 1
+      "schemaVersion": 1,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "epss_score"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "exploitdb.json",
       "schema": "exploitdb.schema.json",
       "endpoint": "https://threats.top/data/exploitdb.json",
-      "schema_version": 2
+      "schemaVersion": 2,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "exploit"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "ghsa.json",
       "schema": "ghsa.schema.json",
       "endpoint": "https://threats.top/data/ghsa.json",
-      "schema_version": 2
+      "schemaVersion": 2,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "advisory"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "iocs.json",
       "schema": "iocs.schema.json",
       "endpoint": "https://threats.top/data/iocs.json",
-      "schema_version": 1
+      "schemaVersion": 1,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "ioc"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "live.json",
       "schema": "live.schema.json",
       "endpoint": "https://threats.top/data/live.json",
-      "schema_version": 1
+      "schemaVersion": 1,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "live_event"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "phishing.json",
       "schema": "phishing.schema.json",
       "endpoint": "https://threats.top/data/phishing.json",
-      "schema_version": 1
+      "schemaVersion": 1,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "phishing_url"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "radar.json",
       "schema": "radar.schema.json",
       "endpoint": "https://threats.top/data/radar.json",
-      "schema_version": 1
+      "schemaVersion": 1,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "radar_signal"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "ransomware.json",
       "schema": "ransomware.schema.json",
       "endpoint": "https://threats.top/data/ransomware.json",
-      "schema_version": 1
+      "schemaVersion": 1,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "ransomware_claim"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
     },
     {
       "feed": "wiz.json",
       "schema": "wiz.schema.json",
       "endpoint": "https://threats.top/data/wiz.json",
-      "schema_version": 1
+      "schemaVersion": 1,
+      "envelopeKind": "flat",
+      "recordTypes": [
+        "threat_event"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+      ]
+    },
+    {
+      "feed": "status.json",
+      "schema": "status.schema.json",
+      "endpoint": "https://threats.top/data/status.json",
+      "schemaVersion": 1,
+      "envelopeKind": "status",
+      "recordTypes": [
+        "status_source"
+      ],
+      "gateOnly": [
+        "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+        "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+        "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed.",
+        "The `stale`, `overall` and `age_minutes` values are decided when this file is written and are frozen after that. The site re-derives them against the reader's clock in assets/app.js; a consumer must do the same rather than trusting them.",
+        "status.json is cross-checked against every feed it describes: item counts and `updated_at` must agree, and `overall` must follow from the sources."
+      ]
     }
   ]
 }

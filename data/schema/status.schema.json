@@ -2,16 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://threats.top/data/schema/status.schema.json",
   "title": "threats.top data/status.json",
-  "description": "Published shape of https://threats.top/data/status.json. Generated from the same CONTRACT table the gate enforces; do not edit by hand. Note that `stale`, `overall` and `age_minutes` describe the instant this file was written -- consumers must re-derive freshness against their own clock, which is what threats.top does in the browser.",
-  "x-source": "scripts/build_schemas.py",
-  "x-schema-version": 1,
-  "x-gate-only": [
-    "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
-    "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
-    "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed.",
-    "The `stale`, `overall` and `age_minutes` values are decided when this file is written and are frozen after that. The site re-derives them against the reader's clock in assets/app.js; a consumer must do the same rather than trusting them.",
-    "status.json is cross-checked against every feed it describes: item counts and `updated_at` must agree, and `overall` must follow from the sources."
-  ],
+  "description": "Published shape of https://threats.top/data/status.json. Generated from the same CONTRACT table the gate enforces; do not edit by hand. `stale`, `overall` and `age_minutes` describe the instant this file was written -- consumers must re-derive freshness against their own clock, which is what threats.top does in the browser. See gateOnly for this file in data/schema/index.json.",
   "type": "object",
   "required": [
     "schema_version",
