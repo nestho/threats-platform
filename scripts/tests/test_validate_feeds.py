@@ -107,7 +107,9 @@ def status_entry(**overrides):
         "http_status": 200,
         "items": 1,
         "error": None,
+        "duration_ms": 1200,
         "stale": False,
+        "age_minutes": 0,
     }
     entry.update(overrides)
     return entry

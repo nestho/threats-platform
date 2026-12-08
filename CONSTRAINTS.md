@@ -45,6 +45,7 @@ Unlike the 2026-09 version of this file, these are no longer advisory: a direct 
 | **Gate verdict is data** | `data/validation.json` is committed beside the feeds it describes, written before the exit code, and rendered by `status.html` | `node --test assets` | **PR**, local |
 | **No verdict churn** | A re-run that concludes the same thing does not rewrite the report, so a scheduled gate cannot open a pull request containing only its own timestamp | `python3 -m unittest tests.test_validate_feeds` | **PR**, local |
 | **Health precedence** | One rule decides what the rail and the homepage say: a failed publication gate outranks a stalled pipeline, which outranks the per-source verdict, and an absent report is silence rather than a pass | `node --test assets` | **PR**, local |
+| **Machine-readable contract** | `data/schema/*.json` is regenerated from the validator's own `CONTRACT` table and must match byte-for-byte; the published corpus must satisfy the published schemas | `python3 scripts/build_schemas.py --check` + `python3 -m unittest tests.test_build_schemas` | **PR**, local |
 | **Edge observation privacy** | Unmatched-request telemetry records minute, country, method and a class from a fixed list only: never the requested path, never an IP, never a payload a probe carried -- and a telemetry failure cannot turn a 404 into a 500 | `node --test worker` | **PR**, local |
 | **Demo data** | No demo markers in feeds or public HTML | `python3 scripts/validate_feeds.py` | cron **+ PR** |
 | **XSS: escaping** | `esc()` emits no raw `< > " '` and is injective | `node --test assets` | **PR**, local |
@@ -70,7 +71,7 @@ A dimension with a number and no command is an aspiration, not a constraint.
 |---|---|---|
 | Sources collected | **13** | add only with a real upstream |
 | Published feeds | **14** (`+ status.json`, `validation.json`) | every feed has a UI surface |
-| Python unit tests | **190** | must not fall |
+| Python unit tests | **200** | must not fall |
 | JavaScript unit tests | **250** | must not fall |
 | Runtime dependencies | **0** | must stay 0 |
 | Keyed upstreams | **1** (Cloudflare Radar) | every extra one needs a written reason |
@@ -113,7 +114,7 @@ Format for new rows: `| ID | Rule | Path | Reason | Owner | Expires |` — 90-da
 ## Open decisions
 
 1. **Second maintainer / human approval.** Set `required_approving_review_count` to 1 when someone else can review. The script documents the change.
-2. **JSON Schema files.** The contract is enforced in Python and generated into `docs/CONTRACT.md`. A `data/*.schema.json` set would let consumers validate without Python.
+2. ~~**JSON Schema files.**~~ **Resolved.** `data/schema/` is generated from the validator's own `CONTRACT` table, checked for drift by the `Feed data` job, and validated against the real corpus by `tests/test_build_schemas.py`. Two under-declarations it found on the first run are listed in `ARCHITECTURE.md` section 11. What remains open is not the schemas but their coverage: numeric ranges and the defanging rule are still gate-only by design and are disclosed in each schema's `x-gate-only` rather than silently dropped.
 3. **Browser end-to-end and accessibility tests.** `node --test` covers `esc()`, the API handlers, the schema, and the scheduler, not a rendered page. A headless smoke test over every page, including checkout and the admin dialogs, would close the highest-value remaining gap.
 4. **Python type checking and linting.** `mypy` and `ruff` are dev dependencies. The project has held runtime dependencies at zero; a separate `requirements-dev.txt` keeps that property.
 5. **Automatic payment reconciliation.** A watcher for the two wallets could pre-fill a match and leave the approval click to a human. It needs a chain RPC, a confirmation policy, and a way to handle wrong-network and fake-token transfers; manual review stays until that is designed.

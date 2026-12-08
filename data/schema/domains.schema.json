@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://threats.top/data/schema/domains.schema.json",
+  "title": "threats.top domains.json",
+  "description": "Published shape of https://threats.top/data/domains.json. Generated from the same CONTRACT table that scripts/validate_feeds.py enforces; do not edit by hand. A schema that passes is necessary but not sufficient for publication -- see x-gate-only.",
+  "x-source": "scripts/build_schemas.py",
+  "x-schema-version": 2,
+  "x-envelope-kind": "programs",
+  "x-gate-only": [
+    "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
+    "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
+    "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
+  ],
+  "type": "object",
+  "required": [
+    "schema_version",
+    "updated_at",
+    "snapshot_id",
+    "source",
+    "source_url"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "description": "int -- bumped on any breaking change to this file"
+    },
+    "updated_at": {
+      "type": "string",
+      "pattern": "^([0-9]{4})-(1[0-2]|0[1-9])-(3[01]|[12][0-9]|0[1-9])T(2[0-3]|[01][0-9]):[0-5][0-9]:[0-5][0-9]Z$",
+      "description": "iso_datetime -- when this snapshot was generated, always UTC"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "description": "str -- sha256:<32 hex> over this file's payload excluding `updated_at`; recomputed and compared, so it cannot be stale"
+    },
+    "source": {
+      "type": "string",
+      "description": "str -- human-readable upstream name"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "description": "str | list[str] -- the exact upstream URL(s)"
+    },
+    "normalisation_failures": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "list[dict] -- records whose timestamp was unparseable"
+    },
+    "dropped": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "description": "dict[str, int] -- rows the collector discarded, by reason. Values are counts only: a rejected phishing URL is a live indicator and must never be published through a diagnostic field"
+    },
+    "note": {
+      "type": "string",
+      "description": "str -- provenance or interpretation caveat"
+    },
+    "partial": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "list[str] | null -- upstreams that failed while others succeeded"
+    },
+    "total_programs": {
+      "type": "integer",
+      "description": "int -- published only by domains.json"
+    },
+    "total_unique_domains": {
+      "type": "integer",
+      "description": "int -- published only by domains.json"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "list[str] -- published only by domains.json"
+    },
+    "platform_warnings": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "list[str] | null -- published only by domains.json"
+    },
+    "programs_without_domains": {
+      "type": "integer",
+      "description": "int -- published only by domains.json"
+    },
+    "programs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "domain_count",
+          "domains",
+          "manual",
+          "name",
+          "platform",
+          "url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "str"
+          },
+          "url": {
+            "type": "string",
+            "description": "str"
+          },
+          "platform": {
+            "enum": [
+              "Bugcrowd",
+              "HackenProof",
+              "HackerOne",
+              "Immunefi",
+              "Intigriti",
+              "Self-hosted / Other",
+              "YesWeHack"
+            ],
+            "description": "enum -- one of ['Bugcrowd', 'HackenProof', 'HackerOne', 'Immunefi', 'Intigriti', 'Self-hosted / Other', 'YesWeHack']"
+          },
+          "domain_count": {
+            "type": "integer",
+            "description": "int"
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "list[str]"
+          },
+          "manual": {
+            "type": "boolean",
+            "description": "bool -- true if the entry came from data/manual.json"
+          }
+        },
+        "additionalProperties": false,
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "api_key"
+              ]
+            },
+            {
+              "required": [
+                "assets"
+              ]
+            },
+            {
+              "required": [
+                "email"
+              ]
+            },
+            {
+              "required": [
+                "plan"
+              ]
+            },
+            {
+              "required": [
+                "secret"
+              ]
+            },
+            {
+              "required": [
+                "tenant_id"
+              ]
+            },
+            {
+              "required": [
+                "watchlist"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
