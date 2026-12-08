@@ -2,7 +2,11 @@
 
 **Design document and prioritised roadmap**
 Goal: credibility of the free data. Constraint: Cloudflare free tier only, no new paid services, no VPS.
-Prepared 2026-12-07 (23:40 UTC / 03:10 UTC+03:30). Nothing here is implemented; it is for review.
+Prepared 2026-12-07 (23:40 UTC / 03:10 local, UTC+03:30).
+
+**Status: partially executed.** P0 and P1.3 shipped (#333, #336). P2 is deployed in
+shadow mode with its volume gate still open. P3 and P4 are deliberately not built.
+Section status is annotated inline; the reasoning below is unchanged from review.
 
 ---
 
@@ -267,7 +271,7 @@ No new database, no new service, no new vendor. One dataset binding and two comm
 
 Effort is in PR-sized units, not days. Every P-item's acceptance criterion is expressible as a validator rule or a unit test, which is how this repo already decides "done".
 
-### P0 — Make the existing rigour visible. No infra, no new sources.
+### P0 — Make the existing rigour visible. No infra, no new sources. **SHIPPED (#333, #336)**
 | # | change | fixes | acceptance |
 |---|---|---|---|
 | 0.1 | `snapshot_id` via canonical sha256 in `feed_io.envelope()` | L1 | validator rejects an envelope without a well-formed, recomputable ID |
@@ -286,7 +290,7 @@ P0 is the whole argument of this document in five PRs: **nothing new is learned,
 | 1.3 | `status.json:fresh_until` | L8 | UI and consumers have a deadline that does not depend on their clock |
 | 1.4 | `data/index.json` snapshot changelog | L1 | "which snapshot first contained X" is answerable from a committed file |
 
-### P2 — The edge sensor. The strategic bet. *(staged deliberately)*
+### P2 — The edge sensor. The strategic bet. **SHADOW MODE DEPLOYED, GATE OPEN**
 | # | change | acceptance |
 |---|---|---|
 | 2.1 | **Shadow mode**: write AE points, serve nothing, one week | a count of daily observations, reviewed before 2.2 exists |
@@ -296,13 +300,13 @@ P0 is the whole argument of this document in five PRs: **nothing new is learned,
 
 **Decision gate at 2.1 → 2.2.** If volume is trivial, publish it as a status-page statistic instead of a map layer. Publishing a near-empty "live" panel is a credibility loss larger than the gain from having one.
 
-### P3 — Radar, if you accept the caveat.
+### P3 — Radar, if you accept the caveat. **NOT BUILT** — needs an `Account → Radar → Read` API token as an Actions secret.
 | # | change | acceptance |
 |---|---|---|
 | 3.1 | `scripts/radar_feed.py` + Actions secret | cadence 1 h; confidence level stored and displayed; terms in README |
 | 3.2 | Source-side heat layer with inline attribution caveat | the data-centre caveat is on the canvas, not only in the caption |
 
-### P4 — Streaming. Only after P2 proves there is something live to stream.
+### P4 — Streaming. **NOT BUILT**, deliberately: gated on P2's measured volume.
 | # | change | acceptance |
 |---|---|---|
 | 4.1 | SSE from the Worker, SQLite-backed DO fan-out | 60 s poll remains the fallback; a dropped stream degrades, never blanks |
