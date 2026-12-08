@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-08T00:15:36Z",
+  "updated_at": "2026-12-08T02:15:34Z",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -8,11 +8,131 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 1569,
-    "items_available": 1569,
+    "total": 1574,
+    "items_available": 1574,
     "normalisation_failures": [],
-    "items_parsed": 1569,
+    "items_parsed": 1574,
     "items": [
+      {
+        "id": "CVE-2026-146835",
+        "published": "2026-12-08T01:17:35Z",
+        "description": "Stormkit before 2026.12.07.1 contains a path traversal vulnerability that allows authenticated app owners to read API server files by setting '..' segments in redirectsFile or headersFile. Attackers can deploy a zip archive via POST /app/deploy and read parsed file contents from the deployment manif",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146835",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146836",
+        "published": "2026-12-08T01:17:35Z",
+        "description": "GitKraken Desktop before 12.7.1 contains a code execution vulnerability that allows attackers to run commands by setting core.fsmonitor in a repository's .git/config. Attackers can deliver a crafted repository via zip archive or USB drive that executes their command with user privileges when opened.",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146836",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146728",
+        "published": "2026-12-08T01:17:34Z",
+        "description": "A security flaw has been discovered in D-Link DCS-931L 1.12.02/1.12.03. This impacts the function setSystemNetwork of the component alphapd. Performing a manipulation of the argument BonjourName results in os command injection. Remote exploitation of the attack is possible. The exploit has been rele",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146728",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146832",
+        "published": "2026-12-08T01:17:34Z",
+        "description": "DjVuLibre through 3.5.30.1 contains an infinite loop vulnerability in GURL::beautify_path() in libdjvu/GURL.cpp that allows attackers to cause denial of service via crafted paths. Attackers can supply a DjVu file whose NDIR chunk contains repeated \"../\" components, hanging ddjvuapi-based viewers and",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146832",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146834",
+        "published": "2026-12-08T01:17:34Z",
+        "description": "lhasa 0.5.0 through 0.6.0 contains an integer overflow in lha_decoder_monitor() in lib/lha_decoder.c that wraps the progress block size to zero, causing an infinite loop. Attackers can supply a small crafted LZH archive whose 0x42 extended header declares a huge uncompressed length, hanging the lha ",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146834",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146695",
+        "published": "2026-12-08T01:17:33Z",
+        "description": "A security flaw has been discovered in TedLiangHK/dushan1980 JQP-Admin up to 6b028c92b4a13501aea1052bf558bafccf0410ad. Affected by this vulnerability is the function Save of the file UserController.java of the component User Management. The manipulation of the argument userCode results in sql inject",
+        "severity": "LOW",
+        "score": 2.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146695",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146696",
+        "published": "2026-12-08T01:17:33Z",
+        "description": "A weakness has been identified in EKKOLearnAI ekko-studio up to 0.8.34. Affected by this issue is the function Download of the file packages/server/src/modules/studio/controllers/download.ts of the component File Download Endpoint. This manipulation of the argument path causes path traversal. The at",
+        "severity": "LOW",
+        "score": 2.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146696",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146697",
+        "published": "2026-12-08T01:17:33Z",
+        "description": "A security vulnerability has been detected in EKKOLearnAI ekko-studio up to 0.8.34. This affects the function resolveSessionWorkspacePath of the file packages/server/src/modules/studio/controllers/sessions.ts of the component Studio Session Workspace File API Server. Such manipulation leads to path ",
+        "severity": "LOW",
+        "score": 2.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146697",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144465",
+        "published": "2026-12-08T01:17:32Z",
+        "description": "Payload 3.0.0 before 3.89.0 and 4.0.0-canary.0 before 4.0.0-canary.29 contains a missing authorization vulnerability in the internal payload-jobs collection built by getDefaultJobsCollection() in packages/payload/src/queues/config/collection.ts, which defined no access rules and so inherited Payload",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144465",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146691",
+        "published": "2026-12-08T00:18:29Z",
+        "description": "A vulnerability was found in eosphoros-ai DB-GPT up to 0.8.3. This affects the function table_simple_info of the file packages/dbgpt-ext/src/dbgpt_ext/datasource/rdbms/conn_postgresql.py of the component RDBMS PostgreSQL Connector. Performing a manipulation results in information disclosure. The att",
+        "severity": "MEDIUM",
+        "score": 5.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146691",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146692",
+        "published": "2026-12-08T00:18:29Z",
+        "description": "A vulnerability was determined in eosphoros-ai DB-GPT up to 0.8.2. This impacts the function list_tasks of the file packages/dbgpt-serve/src/dbgpt_serve/scheduled_task/api/endpoints.py of the component Scheduled Task Serve API. Executing a manipulation can lead to missing authentication. The attack ",
+        "severity": "MEDIUM",
+        "score": 5.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146692",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146694",
+        "published": "2026-12-08T00:18:29Z",
+        "description": "A vulnerability was identified in TedLiangHK/dushan1980 JQP-Admin up to 6b028c92b4a13501aea1052bf558bafccf0410ad. Affected is the function saveOrUpdate of the file CommonController.java of the component Menu Management. The manipulation of the argument menuCode leads to sql injection. Remote exploit",
+        "severity": "LOW",
+        "score": 2.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146694",
+        "kev": false
+      },
       {
         "id": "CVE-2026-146824",
         "published": "2026-12-07T23:17:48Z",
@@ -15631,76 +15751,6 @@
         "score": 5.3,
         "cvss_version": "31",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130149",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145484",
-        "published": "2026-12-05T01:16:41Z",
-        "description": "GPAC through 26.07.0 contains a heap buffer overflow vulnerability in stbl_AddCTS() that allows attackers to corrupt heap memory by supplying a crafted MP4 file whose ctts box covers fewer samples than stsz. Attackers can convince a user to import the file with MP4Box -add, causing an out-of-bounds ",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145484",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145485",
-        "published": "2026-12-05T01:16:41Z",
-        "description": "GPAC through 26.07.0 contains a type confusion vulnerability in PointSet2D_Draw() that allows attackers to crash the application by casting the PointSet2D color field to M_Color without checking the node tag. Attackers can craft an XMT/BIFS scene placing an incompatible node in the color field, caus",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145485",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145486",
-        "published": "2026-12-05T01:16:41Z",
-        "description": "GPAC through 26.07.0 contains a NULL pointer dereference vulnerability in gf_vrml_node_clone() that allows attackers to crash the application by supplying a PROTO with a malformed interface. Attackers can craft an XMT-A scene whose PROTO instance field list is shorter than its interface, causing a c",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145486",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145487",
-        "published": "2026-12-05T01:16:41Z",
-        "description": "GPAC through 26.07.0 contains a heap use-after-free vulnerability in xmt_find_node() in loader_xmt.c that allows attackers to crash the application through freed forward-referenced nodes left in parser->peeked_nodes. Attackers can craft an XMT-A scene where a discarded USE-referenced node is later l",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145487",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145488",
-        "published": "2026-12-05T01:16:41Z",
-        "description": "GPAC through 26.07.0 contains a NULL pointer dereference vulnerability that allows attackers to crash the process by supplying SDP fmtp parameters without values. Attackers can deliver a crafted .sdp file or a malicious RTSP DESCRIBE response whose a=fmtp line contains a bare parameter name, causing",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145488",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144497",
-        "published": "2026-12-05T01:16:40Z",
-        "description": "Chaptarr before 0.9.999 contains an authentication bypass vulnerability that allows remote attackers to access the UI by exploiting missing HTTP Host header validation when local-address authentication is disabled. Attackers can lure a local user to a DNS rebinding page and read /initialize.json for",
-        "severity": "HIGH",
-        "score": 7.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144497",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145483",
-        "published": "2026-12-05T01:16:40Z",
-        "description": "GPAC through 26.07.0 contains a type confusion vulnerability in ils2d_check_changes() that allows attackers to trigger a heap out-of-bounds read by placing an incompatible node in the IndexedLineSet2D coord field. Attackers can craft an XMT/BIFS scene that crashes GPAC when processed, for example by",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145483",
         "kev": false
       }
     ]
