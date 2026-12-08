@@ -2,15 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://threats.top/data/schema/ransomware.schema.json",
   "title": "threats.top ransomware.json",
-  "description": "Published shape of https://threats.top/data/ransomware.json. Generated from the same CONTRACT table that scripts/validate_feeds.py enforces; do not edit by hand. A schema that passes is necessary but not sufficient for publication -- see x-gate-only.",
-  "x-source": "scripts/build_schemas.py",
-  "x-schema-version": 1,
-  "x-envelope-kind": "flat",
-  "x-gate-only": [
-    "Cross-field arithmetic is checked by scripts/validate_feeds.py and is not expressible here: domain_count must equal len(domains), and a CVE with a score must name its cvss_version.",
-    "Published phishing and ransomware indicators must be defanged (hxxp...) so a reader cannot click through to a live host; the schema permits the syntax either way.",
-    "Feed completeness is checked against the previous commit: a feed that empties or loses more than half its items fails even though every remaining record is well-formed."
-  ],
+  "description": "Published shape of https://threats.top/data/ransomware.json. Generated from the same CONTRACT table that scripts/validate_feeds.py enforces; do not edit by hand. A schema that passes is necessary but not sufficient for publication: constraints JSON Schema cannot express are listed for this file in https://threats.top/data/schema/index.json under gateOnly. Only the keywords of this dialect appear here, so the document compiles under a strict validator with no custom configuration.",
   "type": "object",
   "required": [
     "schema_version",
@@ -192,8 +184,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^https?://[^\\s/?\\#]+[^\\s]*$",
-                "format": "uri"
+                "pattern": "^https?://[^\\s/?#]+[^\\s]*$"
               },
               {
                 "type": "null"
@@ -205,8 +196,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^https?://[^\\s/?\\#]+[^\\s]*$",
-                "format": "uri"
+                "pattern": "^https?://[^\\s/?#]+[^\\s]*$"
               },
               {
                 "type": "null"
@@ -218,8 +208,7 @@
             "anyOf": [
               {
                 "type": "string",
-                "pattern": "^https?://[^\\s/?\\#]+[^\\s]*$",
-                "format": "uri"
+                "pattern": "^https?://[^\\s/?#]+[^\\s]*$"
               },
               {
                 "type": "null"
@@ -228,46 +217,7 @@
             "description": "nullable_url"
           }
         },
-        "additionalProperties": false,
-        "not": {
-          "anyOf": [
-            {
-              "required": [
-                "api_key"
-              ]
-            },
-            {
-              "required": [
-                "assets"
-              ]
-            },
-            {
-              "required": [
-                "email"
-              ]
-            },
-            {
-              "required": [
-                "plan"
-              ]
-            },
-            {
-              "required": [
-                "secret"
-              ]
-            },
-            {
-              "required": [
-                "tenant_id"
-              ]
-            },
-            {
-              "required": [
-                "watchlist"
-              ]
-            }
-          ]
-        }
+        "additionalProperties": false
       }
     }
   },

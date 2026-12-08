@@ -55,8 +55,8 @@ ISO_DATETIME = r"^([0-9]{4})-(1[0-2]|0[1-9])-(3[01]|[12][0-9]|0[1-9])T(2[0-3]|[0
 ISO_DATE = r"^([0-9]{4})-(1[0-2]|0[1-9])-(3[01]|[12][0-9]|0[1-9])$"
 # The gate requires an http(s) scheme and a non-empty authority; format: uri
 # alone would accept ftp:// or a bare "http://".
-URL = r"^https?://[^\s/?\#]+[^\s]*$"
-DEFANGED_URL = r"^hxxps?://[^\s/?\#]+[^\s]*$"
+URL = r"^https?://[^\s/?#]+[^\s]*$"
+DEFANGED_URL = r"^hxxps?://[^\s/?#]+[^\s]*$"
 
 # Envelope keys that are specific to one feed: counts, catalog totals, and
 # observation windows. Declared here rather than in CONTRACT because they are not
@@ -167,7 +167,12 @@ def _scalar(token):
     if token == "iso_date":
         return {"type": "string", "pattern": ISO_DATE}
     if token == "url":
-        return {"type": "string", "pattern": URL, "format": "uri"}
+        # No `format`. ajv only enforces `format: uri` with the ajv-formats
+        # plugin installed, and strict mode rejects an unknown format outright,
+        # so declaring it would either be a no-op or a compile error. The pattern
+        # below is what the gate actually checks -- an http(s) scheme and a
+        # non-empty authority -- and it travels with the schema.
+        return {"type": "string", "pattern": URL}
     if token == "defanged_url":
         return {"type": "string", "pattern": DEFANGED_URL}
     if token == "list[str]":
@@ -223,9 +228,13 @@ def record_properties(record_type, feed):
     return declared, optional
 
 
-def no_private_fields():
-    """The gate refuses tenant fields outright; the schema says the same thing."""
-    return {"not": {"anyOf": [{"required": [field]} for field in sorted(PRIVATE_FIELDS)]}}
+# `additionalProperties: false` already makes every tenant field impossible: the
+# gate's private-field list is a subset of "not declared in the contract", so a
+# separate clause would state a rule the schema already enforces. An earlier draft
+# expressed it as `not: {anyOf: [{required: [...]}]}`, which ajv strict rejects --
+# `required` may not name a property the schema does not define. The list is
+# published in index.json instead, where it is data a reader can act on rather
+# than a keyword a validator must be told to tolerate.
 
 
 def envelope_schema(feed):
@@ -252,7 +261,7 @@ def envelope_schema(feed):
 
 
 def feed_schema(feed):
-    kind, sections = FEED_SPECS[feed]
+    _kind, sections = FEED_SPECS[feed]
     payload = envelope_schema(feed)
     properties = dict(payload["properties"])
 
@@ -266,7 +275,6 @@ def feed_schema(feed):
                 "required": sorted(declared),
                 "properties": {**declared, **optional},
                 "additionalProperties": False,
-                **no_private_fields(),
             },
         }
         # Walk the container path (cves.json nests its lists one level down).
@@ -292,13 +300,12 @@ def feed_schema(feed):
         "description": (
             f"Published shape of https://threats.top/data/{feed}. Generated from the same "
             "CONTRACT table that scripts/validate_feeds.py enforces; do not edit by hand. "
-            "A schema that passes is necessary but not sufficient for publication -- see "
-            "x-gate-only."
+            "A schema that passes is necessary but not sufficient for publication: "
+            "constraints JSON Schema cannot express are listed for this file in "
+            "https://threats.top/data/schema/index.json under gateOnly. Only the keywords "
+            "of this dialect appear here, so the document compiles under a strict "
+            "validator with no custom configuration."
         ),
-        "x-source": "scripts/build_schemas.py",
-        "x-schema-version": EXPECTED_SCHEMA_VERSION[feed],
-        "x-envelope-kind": kind,
-        "x-gate-only": GATE_ONLY,
         **payload,
     }
     return schema
@@ -312,20 +319,11 @@ def status_schema():
         "title": "threats.top data/status.json",
         "description": (
             "Published shape of https://threats.top/data/status.json. Generated from the "
-            "same CONTRACT table the gate enforces; do not edit by hand. Note that "
-            "`stale`, `overall` and `age_minutes` describe the instant this file was "
-            "written -- consumers must re-derive freshness against their own clock, which "
-            "is what threats.top does in the browser."
+            "same CONTRACT table the gate enforces; do not edit by hand. `stale`, `overall` "
+            "and `age_minutes` describe the instant this file was written -- consumers must "
+            "re-derive freshness against their own clock, which is what threats.top does in "
+            "the browser. See gateOnly for this file in data/schema/index.json."
         ),
-        "x-source": "scripts/build_schemas.py",
-        "x-schema-version": 1,
-        "x-gate-only": GATE_ONLY + [
-            "The `stale`, `overall` and `age_minutes` values are decided when this file is "
-            "written and are frozen after that. The site re-derives them against the reader's "
-            "clock in assets/app.js; a consumer must do the same rather than trusting them.",
-            "status.json is cross-checked against every feed it describes: item counts and "
-            "`updated_at` must agree, and `overall` must follow from the sources.",
-        ],
         "type": "object",
         "required": ["schema_version", "generated_at", "snapshot_id", "fresh_until",
                      "overall", "sources"],
@@ -347,29 +345,64 @@ def status_schema():
     }
 
 
-def index_document(schemas):
+STATUS_GATE_ONLY = GATE_ONLY + [
+    "The `stale`, `overall` and `age_minutes` values are decided when this file is "
+    "written and are frozen after that. The site re-derives them against the reader's "
+    "clock in assets/app.js; a consumer must do the same rather than trusting them.",
+    "status.json is cross-checked against every feed it describes: item counts and "
+    "`updated_at` must agree, and `overall` must follow from the sources.",
+]
+
+
+def index_document(files):
     return {
         "$schema": SCHEMA_DIALECT,
         "$id": "https://threats.top/data/schema/index.json",
         "title": "threats.top machine-readable contract",
         "description": (
             "One entry per published file. Each schema is generated from the CONTRACT table "
-            "that scripts/validate_feeds.py enforces, so it cannot drift from the gate."
+            "that scripts/validate_feeds.py enforces, so it cannot drift from the gate. "
+            "Metadata that is not a JSON Schema keyword lives here rather than in the schema "
+            "documents, so every schema compiles under a strict validator without the reader "
+            "having to register custom keywords."
         ),
-        "x-source": "scripts/build_schemas.py",
+        "source": "scripts/build_schemas.py",
         "dialect": SCHEMA_DIALECT,
-        "files": schemas,
+        "privateFields": sorted(PRIVATE_FIELDS),
+        "privateFieldsNote": (
+            "These fields belong to subscription tenants and must never appear in a published "
+            "file. No schema declares them, so additionalProperties: false already rejects "
+            "them; they are listed here so a consumer can name the rule rather than infer it."
+        ),
+        "files": files,
     }
 
 
 def build():
     """Every schema this repo publishes, keyed by output filename."""
-    out = {"index.json": index_document([
-        {"feed": feed, "schema": f"{feed.removesuffix('.json')}.schema.json",
-         "endpoint": f"https://threats.top/data/{feed}",
-         "schema_version": EXPECTED_SCHEMA_VERSION[feed]}
-        for feed in sorted(FEED_SPECS)
-    ])}
+    files = []
+    for feed in sorted(FEED_SPECS):
+        _kind, sections = FEED_SPECS[feed]
+        files.append({
+            "feed": feed,
+            "schema": f"{feed.removesuffix('.json')}.schema.json",
+            "endpoint": f"https://threats.top/data/{feed}",
+            "schemaVersion": EXPECTED_SCHEMA_VERSION[feed],
+            "envelopeKind": FEED_SPECS[feed][0],
+            "recordTypes": sorted({record_type for _path, record_type, _key in sections}),
+            "gateOnly": GATE_ONLY,
+        })
+    files.append({
+        "feed": "status.json",
+        "schema": "status.schema.json",
+        "endpoint": "https://threats.top/data/status.json",
+        "schemaVersion": 1,
+        "envelopeKind": "status",
+        "recordTypes": ["status_source"],
+        "gateOnly": STATUS_GATE_ONLY,
+    })
+
+    out = {"index.json": index_document(files)}
     for feed in sorted(FEED_SPECS):
         out[f"{feed.removesuffix('.json')}.schema.json"] = feed_schema(feed)
     out["status.schema.json"] = status_schema()
