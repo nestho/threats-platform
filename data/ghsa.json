@@ -1,12 +1,68 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-08T19:45:43Z",
-  "snapshot_id": "sha256:48ccfff09db0909420b06c765b3e8116",
+  "updated_at": "2026-12-08T22:45:36Z",
+  "snapshot_id": "sha256:5c4f080aede3b5765314823e3bcd8ec7",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-68x5-h4fj-7x4j",
+      "title": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook",
+      "published": "2026-12-08T21:19:35Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\n\nAn unauthenticated attacker could leak a store's PayPal OAuth 2.0 access token and use the server as an SSRF proxy.\n\nThe refund webhook endpoint (`POST /paypal-webhook/api/`, route `sylius_paypal_webhook_refund_order`) did not verify that requests actually originated from PayPal. It read",
+      "link": "https://github.com/advisories/GHSA-68x5-h4fj-7x4j"
+    },
+    {
+      "id": "GHSA-2cjj-h43h-m6xj",
+      "title": "dcap-qvl: Unauthenticated CRL handling in the JavaScript verifier allows DCAP certificate-revocation bypass",
+      "published": "2026-12-08T21:19:00Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nThe pure-JavaScript `@phala/dcap-qvl` verifier does not authenticate the CRLs supplied in DCAP collateral. It decodes each CRL and scans `revokedCertificates`, but it never verifies the CRL signature, never validates the CRL issuer or uses the `pck_crl_issuer_chain` the fetcher already r",
+      "link": "https://github.com/advisories/GHSA-2cjj-h43h-m6xj"
+    },
+    {
+      "id": "GHSA-qchr-fph4-5x9f",
+      "title": "Terragrunt: Engine ZIP archive extraction has no size or file-count limits, enabling decompression bomb DoS",
+      "published": "2026-12-08T21:17:40Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nTerragrunt's experimental IaC engine feature downloads an engine archive from the location given by the `engine.source` value in your Terragrunt configuration and extracts it locally. When that source is a direct URL, Terragrunt unpacks the returned ZIP archive without limiting the size",
+      "link": "https://github.com/advisories/GHSA-qchr-fph4-5x9f"
+    },
+    {
+      "id": "GHSA-h8wf-g76c-wjwg",
+      "title": "frontmcp install writes outside ~/.frontmcp via manifest name path traversal",
+      "published": "2026-12-08T21:16:40Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\n`frontmcp install <source>` reads the `name` and `bundle` fields from the fetched package's `*.manifest.json` and uses them to build filesystem paths with no validation. A manifest with `\"name\": \"../..\"` moves the install directory from `~/.frontmcp/apps/<name>` to the user's home direc",
+      "link": "https://github.com/advisories/GHSA-h8wf-g76c-wjwg"
+    },
+    {
+      "id": "GHSA-34rq-ghfm-r98r",
+      "title": "HTML Minifier Next: JSON script minification decodes `\\u003C` escapes, allowing payload breakout from `<script>`",
+      "published": "2026-12-08T21:16:09Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nJSON script content is minified by round-tripping it through `JSON.parse()`/`JSON.stringify()`. `JSON.stringify()` writes `<` and `/` literally, so any `\\u003C` escaping in the source is lost.\n\nFrameworks seem to add that escaping (Nuxt, Next.js, and JSON-LD generators) precisely so that",
+      "link": "https://github.com/advisories/GHSA-34rq-ghfm-r98r"
+    },
+    {
+      "id": "GHSA-f5mx-f697-fcp9",
+      "title": "ESPHome: XSS via malformed SSID in the captive portal",
+      "published": "2026-12-08T20:34:22Z",
+      "ecosystem": "pip",
+      "summary": "> **Who should care:** This is a targeted, close range attack that most operators will never face. Every outcome, including the theft of the home WiFi credentials, requires an attacker physically within WiFi range of one specific device for the whole attack: in range to broadcast the fake networks t",
+      "link": "https://github.com/advisories/GHSA-f5mx-f697-fcp9"
+    },
+    {
+      "id": "GHSA-x6qc-fv74-f8r2",
+      "title": "django CMS: Paste-a-copy IDOR discloses unauthorized plugin content",
+      "published": "2026-12-08T20:24:29Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\nThe `move_plugin` admin endpoint copies an arbitrary plugin's content into a placeholder the requester controls, without checking the requester's permission on the placeholder the plugin is copied from. Any staff user can read the content of any plugin in the installation, including pag",
+      "link": "https://github.com/advisories/GHSA-x6qc-fv74-f8r2"
+    },
     {
       "id": "GHSA-2grc-qr7q-6m36",
       "title": "Gogs: Arbitrary file write via git diff --output argument injection in DiffBinary",
@@ -750,62 +806,6 @@
       "ecosystem": "pip",
       "summary": "## Impact\n\nIf another local account can create or modify a SQLite lock database, loading its schema can consume CPU past the acquisition timeout even when the lock is free. Both `ReadWriteLock` and `AsyncReadWriteLock` load the schema. Tests confirmed a finite timeout overrun.\n\n## Affected versions ",
       "link": "https://github.com/advisories/GHSA-qg3h-xpfc-449f"
-    },
-    {
-      "id": "GHSA-cx2x-xp53-fq3w",
-      "title": "filelock: Failed async lock construction disables fork resets for other locks",
-      "published": "2026-12-04T21:41:46Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn POSIX, an `AsyncReadWriteLock` constructor failure could prevent a forked child from resetting unrelated locks, including locks in private directories. The process had to retain the failed construction and then fork. A local account able to populate an optional lock path could cause th",
-      "link": "https://github.com/advisories/GHSA-cx2x-xp53-fq3w"
-    },
-    {
-      "id": "GHSA-f65c-c2qh-wf3m",
-      "title": "filelock: Planted claims delay bounded StrictSoftFileLock acquires",
-      "published": "2026-12-04T21:41:17Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nIf another local account can write to a `StrictSoftFileLock` claims directory, a crowded directory can delay nonblocking and timed acquisitions and increase the caller's memory use. The effect concerns availability of that shared lock.\n\n## Affected versions and mitigation\n\nConfirmed affec",
-      "link": "https://github.com/advisories/GHSA-f65c-c2qh-wf3m"
-    },
-    {
-      "id": "GHSA-c7vg-7rqj-fjhq",
-      "title": "filelock: Untrusted lock waits can stall release of private async locks",
-      "published": "2026-12-04T21:39:17Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nConcurrent `AsyncSoftReadWriteLock` waits could occupy every worker in the default executor and delay the release of an unrelated private lock in the same process. This requires enough simultaneous waits and a workload that uses lock paths another account can influence, such as a group-wr",
-      "link": "https://github.com/advisories/GHSA-c7vg-7rqj-fjhq"
-    },
-    {
-      "id": "GHSA-57mc-wxv7-332q",
-      "title": "filelock: Read-handle oplock stalls unrelated async tasks on Windows",
-      "published": "2026-12-04T21:38:39Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn Windows, a local account with read access to a native lock file can delay a nonblocking or short-timeout `FileLock` acquisition. With `AsyncFileLock(run_in_executor=False)`, the delay also blocks unrelated tasks on the event loop. The default executor keeps the loop responsive but an a",
-      "link": "https://github.com/advisories/GHSA-57mc-wxv7-332q"
-    },
-    {
-      "id": "GHSA-jcf5-mpj4-xfg8",
-      "title": "filelock: ReadWriteLock can remove unrelated empty directories",
-      "published": "2026-12-04T21:37:56Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn POSIX, `ReadWriteLock` can remove empty directories from an unrelated directory owned by the locking account. This requires a shared parent without the sticky bit where another local account can rename directories. The confirmed impact is confined to empty directories.\n\n## Affected ver",
-      "link": "https://github.com/advisories/GHSA-jcf5-mpj4-xfg8"
-    },
-    {
-      "id": "GHSA-8jw7-82jp-wr2c",
-      "title": "Istio: istiod crash via AuthorizationPolicy with empty to or from entry in ambient mode",
-      "published": "2026-12-04T21:29:02Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nAn AuthorizationPolicy with an empty `to` or `from` entry crashes istiod mesh-wide in ambient mode, and istiod crash-loops until the policy is removed.\n\n### Details\n\nIn ambient mode istiod converts each AuthorizationPolicy for ztunnel in handleRule (pilot/pkg/serviceregistry/ambient/aut",
-      "link": "https://github.com/advisories/GHSA-8jw7-82jp-wr2c"
-    },
-    {
-      "id": "GHSA-gf6w-6mxv-5fj4",
-      "title": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
-      "published": "2026-12-04T21:28:18Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nIn multicluster installations, a proxy can report a different cluster in its node metadata than the one its token was validated against, and istiod serves it secrets from the claimed cluster.\n\n### Details\n\nistiod validates an XDS client's Kubernetes token against the cluster named in th",
-      "link": "https://github.com/advisories/GHSA-gf6w-6mxv-5fj4"
     }
   ]
 }
