@@ -1,12 +1,68 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-08T13:45:38Z",
-  "snapshot_id": "sha256:e9080884cce9d51c186bb1bdc09043c2",
+  "updated_at": "2026-12-08T16:45:38Z",
+  "snapshot_id": "sha256:14f4337c6fa8acaf60b22f984a7433a5",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-qmqf-6vxq-c7f4",
+      "title": "d9: Unauthenticated open redirect via unvalidated SAML `RelayState` in the ACS endpoint",
+      "published": "2026-12-08T16:41:59Z",
+      "ecosystem": "npm",
+      "summary": "## Description\n\n### Summary\nThe SAML assertion consumer service (ACS) endpoint uses the attacker-supplied `RelayState` value as an HTTP redirect target without any validation, on both the success and the error path. The error path is reachable without a valid SAML assertion, so an unauthenticated at",
+      "link": "https://github.com/advisories/GHSA-qmqf-6vxq-c7f4"
+    },
+    {
+      "id": "GHSA-7fcv-4hr6-54fw",
+      "title": "Mobile Next: HTTP server mode is reachable from the network without authentication",
+      "published": "2026-12-08T16:32:18Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nWhen mobile-mcp was started in SSE mode (`--port`), the Express server bound to all network interfaces (0.0.0.0) with no authentication or access controls. Any machine on the same network could connect and invoke every MCP tool, including installing apps, taking screenshots, typing arbit",
+      "link": "https://github.com/advisories/GHSA-7fcv-4hr6-54fw"
+    },
+    {
+      "id": "GHSA-xhgj-x4mj-6c93",
+      "title": "d9 SSRF via file import: default deny list does not cover private/IPv6 ranges; redirects are unbounded and not re-validated per hop",
+      "published": "2026-12-08T16:31:50Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe URL import feature validates the target IP against a deny list before fetching. The\nDNS-rebinding vector (CVE-2023-26492) is mitigated because the actual connected socket\nIP is re-checked. However the default deny list only contains `0.0.0.0` and\n`169.254.169.254`, so RFC1918, CGNAT ",
+      "link": "https://github.com/advisories/GHSA-xhgj-x4mj-6c93"
+    },
+    {
+      "id": "GHSA-f42p-ffpq-jh5c",
+      "title": "d9: `isRedirectAllowedOnLogin` bypass caused when backslash-prefixed targets are treated as relative; port is ignored in the PUBLIC_URL check",
+      "published": "2026-12-08T16:13:11Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe central login redirect validator only rejects targets starting with `//`. Targets using a backslash (`/\\evil.example`, `\\/evil.example`) are neither parseable as a URL nor start with `//`, so they are accepted as relative. Browsers normalize backslashes to slashes for special schemes",
+      "link": "https://github.com/advisories/GHSA-f42p-ffpq-jh5c"
+    },
+    {
+      "id": "GHSA-qvr7-q37g-v896",
+      "title": "d9: Directus Has a Missing Cross-Origin Opener Policy",
+      "published": "2026-12-08T16:04:06Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-8m32-p958-jg99](https://github.com/advisories/GHSA-8m32-p958-jg99) (CVE-2026-35408). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #413, released in `@wbce-d9/api` 12.5.11.\n\n## Summary\n\nDirectus's Single Sign-On (SSO) login pages lacked a `Cross-Origin-Open",
+      "link": "https://github.com/advisories/GHSA-qvr7-q37g-v896"
+    },
+    {
+      "id": "GHSA-qchf-7rv9-8wmm",
+      "title": "d9: OpenID login's arbitrary query parameters override `redirect_uri`, `state`, `nonce` and `code_challenge`",
+      "published": "2026-12-08T16:03:22Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe OpenID login handler forwards every request query parameter (except `prompt` and `redirect`) into the authorization URL, and merges them after the security parameters. An attacker-supplied `redirect_uri` therefore overrides the server-set one. Depending on the identity provider's red",
+      "link": "https://github.com/advisories/GHSA-qchf-7rv9-8wmm"
+    },
+    {
+      "id": "GHSA-2mh4-2jfx-3h7r",
+      "title": "d9: Response cache key omits role and share scope; anonymous, share and public-role requests can share cached responses",
+      "published": "2026-12-08T16:03:02Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe response cache key is derived only from version, user, path and query. Share-token requests leave `user` as `null`, so anonymous requests, share-session requests and all public-role requests collapse onto the same cache key. With caching enabled, a response generated for one context ",
+      "link": "https://github.com/advisories/GHSA-2mh4-2jfx-3h7r"
+    },
     {
       "id": "GHSA-m823-94r5-rmmj",
       "title": "Dragonfly: Content-Disposition CRLF Header Injection",
@@ -750,62 +806,6 @@
       "ecosystem": "rust",
       "summary": "`bcrypt::verify(password, hash)` and `HashParts::from_str(hash)` panic in `str::slice_error_fail` when given a 60-byte `&str` containing a multi-byte UTF-8 character at certain byte positions.\n\n## Impact\n\nAny Rust code that calls `bcrypt::verify` (or `HashParts::from_str`) with an attacker-controlle",
       "link": "https://github.com/advisories/GHSA-xj2x-f8qw-37mr"
-    },
-    {
-      "id": "GHSA-mhj6-xc86-54m8",
-      "title": "Rack: `Rack::Directory` lists directories outside the root when `..` follows a symbolic link",
-      "published": "2026-12-03T23:44:42Z",
-      "ecosystem": "rubygems",
-      "summary": "## Summary\n\n`Rack::Directory#get` decides whether a request path containing `..` stays inside the root by expanding it lexically with `File.expand_path`, but then joins the original, unnormalized path onto the root and passes it to `File.stat` and `Dir.foreach`. The operating system resolves a symbo",
-      "link": "https://github.com/advisories/GHSA-mhj6-xc86-54m8"
-    },
-    {
-      "id": "GHSA-ww2c-pqp9-rvrq",
-      "title": "Laravel: Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback",
-      "published": "2026-12-03T23:03:14Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\nThe Pusher and Reverb broadcasters answered the `/broadcasting/auth` endpoint with a JSONP response when a `callback` parameter was present. The endpoint also accepts GET requests without CSRF protection. A malicious page could therefore load the endpoint as a script and read the channe",
-      "link": "https://github.com/advisories/GHSA-ww2c-pqp9-rvrq"
-    },
-    {
-      "id": "GHSA-ch34-gjmh-c4hp",
-      "title": "Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
-      "published": "2026-12-03T23:00:40Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nWhen `Rule::exists()` or `Rule::unique()` is scoped with the fluent `where()` method, the condition is serialized into the string rule format and parsed again. A scalar value of `NULL`, `NOT_NULL`, or one starting with `!` could be evaluated as an IS NULL, IS NOT NULL, or not-equal predi",
-      "link": "https://github.com/advisories/GHSA-ch34-gjmh-c4hp"
-    },
-    {
-      "id": "GHSA-p9g8-wvh4-2jmx",
-      "title": "openssl-encrypt HSM diagnostics and debug logging expose hardware-derived data",
-      "published": "2026-12-03T22:59:52Z",
-      "ecosystem": "pip",
-      "summary": "The 'openssl-encrypt hsm fido2-test' and 'hsm onlykey-test' diagnostic commands unconditionally print the full derived hardware pepper as hex to the terminal (openssl_encrypt/modules/crypt_cli.py, handle_hsm_command). An earlier fix for this finding (H1 [HSM-1], 2026-07-07) landed in modules/hsm_cli",
-      "link": "https://github.com/advisories/GHSA-p9g8-wvh4-2jmx"
-    },
-    {
-      "id": "GHSA-vxf9-vwp6-2w43",
-      "title": "openssl-encrypt sequential XOR cancels the last key-derivation stage",
-      "published": "2026-12-03T22:52:57Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nFiles encrypted in **sequential XOR** composition mode (`--xor` / `--use-xor-composition`, on-disk `format_version` 8 or 10) derive a key in which the **last stage cancels out**. The weakness is only security-relevant for a **specific, non-default configuration** (see Exploitability belo",
-      "link": "https://github.com/advisories/GHSA-vxf9-vwp6-2w43"
-    },
-    {
-      "id": "GHSA-xp2r-69xx-wgx3",
-      "title": "silverstripe/userforms allows cross-site scripting through uploaded XML-based files",
-      "published": "2026-12-03T22:32:00Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\nA file containing script could be uploaded through a user-defined form file-upload field under an XML-based file extension. The file was served inline, so the script ran in the browser of a CMS user who opened the uploaded file.\n\n### Reported by\nJack Wallace from Bastion Security",
-      "link": "https://github.com/advisories/GHSA-xp2r-69xx-wgx3"
-    },
-    {
-      "id": "GHSA-m5w3-5gq7-2crg",
-      "title": "silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
-      "published": "2026-12-03T22:25:48Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\nThe HTML sanitiser did not remove javascript: URLs preceded by certain control bytes. A CMS author could store content that runs JavaScript in the browser of another user who views it.\n\n### Reported by\nJack Wallace from Bastion Security",
-      "link": "https://github.com/advisories/GHSA-m5w3-5gq7-2crg"
     }
   ]
 }
