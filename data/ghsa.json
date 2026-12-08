@@ -1,12 +1,132 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-08T16:45:38Z",
-  "snapshot_id": "sha256:14f4337c6fa8acaf60b22f984a7433a5",
+  "updated_at": "2026-12-08T19:45:43Z",
+  "snapshot_id": "sha256:48ccfff09db0909420b06c765b3e8116",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-2grc-qr7q-6m36",
+      "title": "Gogs: Arbitrary file write via git diff --output argument injection in DiffBinary",
+      "published": "2026-12-08T19:30:28Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nThe `DiffBinary()` function in gogs/git-module passes user-controlled branch names to `git diff --full-index --binary <base> <head>` without `--end-of-options`. An attacker who pushes a branch named `--output=/path/to/target` can trigger arbitrary file writes on the server by creating a ",
+      "link": "https://github.com/advisories/GHSA-2grc-qr7q-6m36"
+    },
+    {
+      "id": "GHSA-mxrh-2rxr-6mqc",
+      "title": "Gogs repository API revision argument injection exposes internal details to logs",
+      "published": "2026-12-08T19:26:05Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nMultiple Gogs API endpoints pass user-controlled input to `git rev-parse` without the `--end-of-options` separator. An authenticated user can inject git CLI options like `--absolute-git-dir` through parameters meant for commit SHAs or branch references, leaking the server's full filesys",
+      "link": "https://github.com/advisories/GHSA-mxrh-2rxr-6mqc"
+    },
+    {
+      "id": "GHSA-hc48-gfrw-vp96",
+      "title": "Apollo ConfigService v1 /notifications endpoint outside ClientAuthenticationFilter allows unauthenticated change-detection oracl",
+      "published": "2026-12-08T19:16:41Z",
+      "ecosystem": "maven",
+      "summary": "## Summary\nApollo ConfigService's deprecated v1 notification endpoint is mapped at bare `/notifications`, but the `ClientAuthenticationFilter` (which enforces AccessKey signatures) is registered for only `/configs/*`, `/configfiles/*`, `/notifications/v2`, and `/notifications/v2/*`. As a result, the",
+      "link": "https://github.com/advisories/GHSA-hc48-gfrw-vp96"
+    },
+    {
+      "id": "GHSA-xgxf-49p8-rqqp",
+      "title": "Portainer: Authorization Bypass in Docker Dashboard Endpoint",
+      "published": "2026-12-08T19:03:05Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nPortainer's Docker dashboard endpoint returns aggregate statistics for a Docker environment. The route that serves it, `/api/docker/{id}/dashboard`, was registered without the environment-level access check that Portainer's access control model relies on, so any authenticated user — incl",
+      "link": "https://github.com/advisories/GHSA-xgxf-49p8-rqqp"
+    },
+    {
+      "id": "GHSA-mgh6-c957-m897",
+      "title": "Terragrunt: CAS Git source `ref` values can execute local commands through `git fetch`",
+      "published": "2026-12-08T19:00:52Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nTerragrunt's Content Addressable Storage (CAS) path for Git sources took the `?ref=` value from a module source URL and passed it to `git fetch` as a positional argument without first ending Git's option parsing. Git treats an argument that begins with `-` as an option even when it appe",
+      "link": "https://github.com/advisories/GHSA-mgh6-c957-m897"
+    },
+    {
+      "id": "GHSA-6x95-wq6m-qwpf",
+      "title": "pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers",
+      "published": "2026-12-08T18:34:59Z",
+      "ecosystem": "pip",
+      "summary": "### Impact\npygeoapi.provider.ogr.OGRProvider constructs `OGRLayer.SetAttributeFilter()` expressions by directly interpolating unescaped user input from OGC API - Features query parameters and item identifiers.  For SQLite/GeoPackage and relational database data sources, this allows SQL injection int",
+      "link": "https://github.com/advisories/GHSA-6x95-wq6m-qwpf"
+    },
+    {
+      "id": "GHSA-8w7m-q6hg-mfqm",
+      "title": "imgproxy source-address guard permits CGNAT addresses",
+      "published": "2026-12-08T18:20:05Z",
+      "ecosystem": "go",
+      "summary": "## Affected product\n\nimgproxy's HTTP/HTTPS source-image fetcher when `IMGPROXY_ALLOW_PRIVATE_SOURCE_ADDRESSES=false` and an untrusted party can select a source URL.\n\n## Summary\n\nThe source-address guard permits addresses in `100.64.0.0/10` because `VerifySourceNetwork` relies on Go's `net.IP.IsPriva",
+      "link": "https://github.com/advisories/GHSA-8w7m-q6hg-mfqm"
+    },
+    {
+      "id": "GHSA-776f-wxg7-434f",
+      "title": "d9: Directus Vulnerable to User Enumeration via Password Reset Timing Attack",
+      "published": "2026-12-08T18:11:00Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-jr94-gj3h-c8rf](https://github.com/advisories/GHSA-jr94-gj3h-c8rf) (CVE-2026-26185). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #437, released in `@wbce-d9/api` 12.7.0 and `@wbce/directus9` 12.0.22.\n\n### Summary\n\nA timing-based user enumeration vulnerabi",
+      "link": "https://github.com/advisories/GHSA-776f-wxg7-434f"
+    },
+    {
+      "id": "GHSA-636h-q6wh-5978",
+      "title": "d9: Directus' insufficient permission checks can enable unauthenticated users to manually trigger Flows",
+      "published": "2026-12-08T18:10:03Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-7cvf-pxgp-42fc](https://github.com/advisories/GHSA-7cvf-pxgp-42fc) (CVE-2025-53889). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #424, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n### Summary\n\nDirectus Flows with a manual trigger are ",
+      "link": "https://github.com/advisories/GHSA-636h-q6wh-5978"
+    },
+    {
+      "id": "GHSA-3xcw-6mj4-4c25",
+      "title": "d9: Directus' Authenticated Users Can Extract Concealed Fields via Aggregate Queries",
+      "published": "2026-12-08T18:09:00Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-38hg-ww64-rrwc](https://github.com/advisories/GHSA-38hg-ww64-rrwc) (CVE-2026-35442). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n### Summary\n\nAggregate functions (`min`, `max`) applie",
+      "link": "https://github.com/advisories/GHSA-3xcw-6mj4-4c25"
+    },
+    {
+      "id": "GHSA-wc4h-jrwv-c2rx",
+      "title": "d9: Directus' conceal fields are searchable if read permissions enabled",
+      "published": "2026-12-08T18:06:11Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-8jpw-gpr4-8cmh](https://github.com/advisories/GHSA-8jpw-gpr4-8cmh) (CVE-2025-64748). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n## Summary\n\nA vulnerability allows authenticated users",
+      "link": "https://github.com/advisories/GHSA-wc4h-jrwv-c2rx"
+    },
+    {
+      "id": "GHSA-xvm9-4w4p-2x45",
+      "title": "d9: Directus' exact version number is exposed by the OpenAPI Spec",
+      "published": "2026-12-08T18:05:47Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-rmjh-cf9q-pv7q](https://github.com/advisories/GHSA-rmjh-cf9q-pv7q) (CVE-2025-53887). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #426, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n### Summary\n\nThe exact Directus version number is inco",
+      "link": "https://github.com/advisories/GHSA-xvm9-4w4p-2x45"
+    },
+    {
+      "id": "GHSA-8f7q-f7xm-6c38",
+      "title": "d9: Directus Has Improper Permission Handling on Deleted Fields",
+      "published": "2026-12-08T17:54:48Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-9x5g-62gj-wqf2](https://github.com/advisories/GHSA-9x5g-62gj-wqf2) (CVE-2025-64746). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #429, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n### Summary\nDirectus does not properly clean up field-",
+      "link": "https://github.com/advisories/GHSA-8f7q-f7xm-6c38"
+    },
+    {
+      "id": "GHSA-hcvx-6gpv-2x44",
+      "title": "Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF)",
+      "published": "2026-12-08T17:15:57Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nTerragrunt's provider cache server runs a local HTTP server so that OpenTofu/Terraform can fetch providers through a shared on-disk cache. Its provider registry API routes are gated by a per-run bearer token, but in affected versions the provider download route, `GET /downloads/<remote_",
+      "link": "https://github.com/advisories/GHSA-hcvx-6gpv-2x44"
+    },
+    {
+      "id": "GHSA-pmhq-qp9h-4gr9",
+      "title": "d9: Directus incorrectly handles `_in` filter",
+      "published": "2026-12-08T16:48:32Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-hxgm-ghmv-xjjm](https://github.com/advisories/GHSA-hxgm-ghmv-xjjm) (CVE-2024-39701). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #416, released in `@wbce-d9/utils` 10.0.4, `@wbce-d9/api` 12.6.0, `@wbce-d9/directus9` 12.0.20.\n\n### Summary\nDirectus >=9.23.0",
+      "link": "https://github.com/advisories/GHSA-pmhq-qp9h-4gr9"
+    },
     {
       "id": "GHSA-qmqf-6vxq-c7f4",
       "title": "d9: Unauthenticated open redirect via unvalidated SAML `RelayState` in the ACS endpoint",
@@ -686,126 +806,6 @@
       "ecosystem": "go",
       "summary": "### Summary\n\nIn multicluster installations, a proxy can report a different cluster in its node metadata than the one its token was validated against, and istiod serves it secrets from the claimed cluster.\n\n### Details\n\nistiod validates an XDS client's Kubernetes token against the cluster named in th",
       "link": "https://github.com/advisories/GHSA-gf6w-6mxv-5fj4"
-    },
-    {
-      "id": "GHSA-w44g-8m76-8gc5",
-      "title": "Istio: AuthorizationPolicy method rules are bypassed over HTTP/2 by changing the method case",
-      "published": "2026-12-04T21:27:29Z",
-      "ecosystem": "go",
-      "summary": "### Impact\nAn `AuthorizationPolicy` `DENY` rule with `methods` (or an `ALLOW` rule with `notMethods`) is compiled to a case-sensitive `:method` matcher. Over HTTP/2 a request whose method differs only in case (e.g. `post` instead of `POST`) does not match the rule and is forwarded to the workload, b",
-      "link": "https://github.com/advisories/GHSA-w44g-8m76-8gc5"
-    },
-    {
-      "id": "GHSA-7p2q-4xvg-vxc6",
-      "title": "Istio: istiod crash (DoS) when a ServiceEntry claims an IP-addressed waypoint's address",
-      "published": "2026-12-04T21:25:58Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nA ServiceEntry that claims an IP-addressed waypoint's address crashes istiod mesh-wide (ambient mode) and it crash-loops until the ServiceEntry is removed.\n\n\n### Details\n\nIn ambient mode istiod resolves an IP-addressed waypoint's owning service by (network, IP), with no namespace in the",
-      "link": "https://github.com/advisories/GHSA-7p2q-4xvg-vxc6"
-    },
-    {
-      "id": "GHSA-mp7h-j8pr-w35w",
-      "title": "Vue I18n: Prototype Pollution via the `locale` argument of `mergeLocaleMessage`, `mergeDateTimeFormat` and `mergeNumberFormat`",
-      "published": "2026-12-04T21:24:58Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nIn vue-i18n v9 and later, `mergeLocaleMessage()`, `mergeDateTimeFormat()` and `mergeNumberFormat()` look up the entry to merge into with `container[locale]`. When the locale is the name of a property inherited from `Object.prototype`, this lookup returns a built-in object, and the metho",
-      "link": "https://github.com/advisories/GHSA-mp7h-j8pr-w35w"
-    },
-    {
-      "id": "GHSA-qm8v-g4f9-qhjx",
-      "title": "Istio: BackendTLSPolicy fails open to plaintext on sidecars when its CA reference is unresolved",
-      "published": "2026-12-04T21:16:11Z",
-      "ecosystem": "go",
-      "summary": "### Impact\nWhen a BackendTLSPolicy's `caCertificateRefs` cannot be resolved, sidecar proxies drop the upstream TLS transport socket and send traffic in **plaintext** instead of blocking it (fail open), defeating the encryption and CA validation the policy required. An on-path attacker can read or mo",
-      "link": "https://github.com/advisories/GHSA-qm8v-g4f9-qhjx"
-    },
-    {
-      "id": "GHSA-vm84-8c4p-64hx",
-      "title": "Algernon: Authorization bypass on case-insensitive filesystems",
-      "published": "2026-12-04T21:14:58Z",
-      "ecosystem": "go",
-      "summary": "## Summary\nAlgernon's URL-prefix authorization gate matches its protected prefixes (`/admin`, `/repo`, `/data`) with **case-sensitive** `strings.HasPrefix`, while the exact same raw `req.URL.Path` is later resolved against the filesystem. On case-insensitive filesystems (Windows NTFS — always; macOS",
-      "link": "https://github.com/advisories/GHSA-vm84-8c4p-64hx"
-    },
-    {
-      "id": "GHSA-395p-pj7r-jm42",
-      "title": "Fulgur is vulnerable to denial of service via unbounded CSS counters() expansion",
-      "published": "2026-12-04T21:13:48Z",
-      "ecosystem": "rust",
-      "summary": "`fulgur` converts untrusted HTML/CSS into PDF, commonly on a server that processes input supplied by many tenants. In versions from 0.15.0 up to (but not including) the patched release, resolving the CSS `counters(name, sep)` function in generated content was bounded neither in the size of a single ",
-      "link": "https://github.com/advisories/GHSA-395p-pj7r-jm42"
-    },
-    {
-      "id": "GHSA-w3gc-668g-rf8f",
-      "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
-      "published": "2026-12-04T19:52:52Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nOn Windows, cross-spawn runs commands that aren't executables, such as batch files (`.bat` and `.cmd`), through `cmd.exe`, and escapes their arguments for it. Batch files need a stricter escaping, because `cmd.exe` parses their arguments a second time. 7.1.0 and 6.0.7 fixed that escaping",
-      "link": "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
-    },
-    {
-      "id": "GHSA-m6qr-m48x-3xhh",
-      "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
-      "published": "2026-12-04T00:14:09Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nOn Windows, when `cross-spawn` runs a command through `cmd.exe`, it quotes each argument and doubles the backslashes that precede a double quote or the end of the argument, so that they aren't taken as escaping the quote.\n\nSince `7.0.4`, `7.0.5` and `6.0.6`, which changed the regular exp",
-      "link": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh"
-    },
-    {
-      "id": "GHSA-c25c-x5r7-2v5m",
-      "title": "Laravel: Numeric validation can exhaust resources via extreme exponent input",
-      "published": "2026-12-04T00:07:19Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nThe `multiple_of` validation rule, and the `gt`, `gte`, `lt` and `lte` rules when they compare against another numeric field, expand numeric input using arbitrary-precision arithmetic without bounding its exponent. A request containing a very small or very large exponent value, such as o",
-      "link": "https://github.com/advisories/GHSA-c25c-x5r7-2v5m"
-    },
-    {
-      "id": "GHSA-25v4-hrwm-qj9f",
-      "title": "Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
-      "published": "2026-12-04T00:05:04Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nMongoose's `sanitizeFilter` option is meant to block query selector injection. Before this fix, it only refused four top-level operators by name: `$jsonSchema`, `$where`, `$expr` and `$text`. Any other top-level `$` operator was passed to MongoDB unchanged. That includes undocumented in",
-      "link": "https://github.com/advisories/GHSA-25v4-hrwm-qj9f"
-    },
-    {
-      "id": "GHSA-xfcm-rmv3-crmq",
-      "title": "Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
-      "published": "2026-12-04T00:02:36Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nSince Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still r",
-      "link": "https://github.com/advisories/GHSA-xfcm-rmv3-crmq"
-    },
-    {
-      "id": "GHSA-hrxw-jjj6-2g2j",
-      "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
-      "published": "2026-12-03T23:56:52Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.18 returns a string that contains no `{{` or `}}`, yet becomes a live `{{…}}` expression as soon as it is assigned to `innerHTML`. A template engine that compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates",
-      "link": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j"
-    },
-    {
-      "id": "GHSA-58mf-c3jj-277p",
-      "title": "Rack: Multipart parser searches the load path for every unknown part `charset`, allowing denial of service via CPU exhaustion",
-      "published": "2026-12-03T23:55:28Z",
-      "ecosystem": "rubygems",
-      "summary": "## Summary\n\n`Rack::Multipart::Parser#tag_multipart_encoding` calls `Encoding.find` once for every `charset` parameter in the `Content-Type` header of a multipart part. When the name is not a known encoding, Ruby's `Encoding.find` attempts to load an encoding library of that name, which searches ever",
-      "link": "https://github.com/advisories/GHSA-58mf-c3jj-277p"
-    },
-    {
-      "id": "GHSA-f7cc-57h7-qrcg",
-      "title": "Rack: `Rack::QueryParser` separator pattern allocates ~48 bytes per space after `&`, allowing denial of service via memory amplification",
-      "published": "2026-12-03T23:54:47Z",
-      "ecosystem": "rubygems",
-      "summary": "## Summary\n\n`Rack::QueryParser` splits query strings and `application/x-www-form-urlencoded` bodies on the regular expression `/& */n`, which also consumes spaces following each `&`. Matching a long run of spaces with this pattern makes Ruby's regular expression engine allocate about 48 bytes of bac",
-      "link": "https://github.com/advisories/GHSA-f7cc-57h7-qrcg"
-    },
-    {
-      "id": "GHSA-xj2x-f8qw-37mr",
-      "title": "bcrypt: Non-ASCII hash input can cause verification panic",
-      "published": "2026-12-03T23:53:37Z",
-      "ecosystem": "rust",
-      "summary": "`bcrypt::verify(password, hash)` and `HashParts::from_str(hash)` panic in `str::slice_error_fail` when given a 60-byte `&str` containing a multi-byte UTF-8 character at certain byte positions.\n\n## Impact\n\nAny Rust code that calls `bcrypt::verify` (or `HashParts::from_str`) with an attacker-controlle",
-      "link": "https://github.com/advisories/GHSA-xj2x-f8qw-37mr"
     }
   ]
 }
