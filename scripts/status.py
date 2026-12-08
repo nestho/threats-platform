@@ -118,6 +118,19 @@ SOURCES = {
         "feeds": ["epss.json"],
         "primary_feed": "epss.json",
     },
+    "radar": {
+        "label": "Cloudflare Radar attack landscape",
+        "url": [
+            "https://api.cloudflare.com/client/v4/radar/attacks/layer7/summary/vertical",
+            "https://api.cloudflare.com/client/v4/radar/attacks/layer3/summary/protocol",
+            "https://api.cloudflare.com/client/v4/radar/attacks/layer3/summary/vector",
+        ],
+        "cadence_minutes": 360,
+        "critical": False,
+        "script": "radar_feed.py",
+        "feeds": ["radar.json"],
+        "primary_feed": "radar.json",
+    },
     "iocs": {
         "label": "Derived IOC feed",
         "url": ["https://openphish.com/feed.txt", "https://api.ransomware.live/v2/recentvictims"],

@@ -38,6 +38,33 @@
   .badge.vendor { color: var(--link); border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.1); }
   [data-theme="light"] .badge.research,
   [data-theme="light"] .badge.vendor { border-color: rgba(2,132,199,0.35); background: rgba(2,132,199,0.08); }
+  .radar-panel { margin-top: 40px; }
+  .radar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .radar-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 14px 16px;
+  }
+  .radar-card h3 {
+    margin: 0 0 10px;
+    font-size: 10.5px;
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .radar-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline; padding: 4px 0; font-size: 13px; }
+  .radar-row .name { color: var(--text); overflow-wrap: anywhere; }
+  .radar-row .share { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+  .radar-row .bar { grid-column: 1 / -1; height: 3px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+  .radar-row .bar span { display: block; height: 100%; background: var(--accent); }
+
 </style>
 </head>
 <body class="console">
@@ -136,6 +163,12 @@ initConsoleShell();
   </div>
 
   <div id="list" role="tabpanel" aria-labelledby="tab-cloud"></div>
+
+  <section class="radar-panel" aria-labelledby="radar-title">
+    <h2 id="radar-title" class="section-label">Attack landscape measured at Cloudflare's edge</h2>
+    <p class="feed-note" id="radar-note">Loading the measured feed…</p>
+    <div class="radar-grid" id="radar-grid"></div>
+  </section>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -143,7 +176,7 @@ initConsoleShell();
 <script type="module">
 import { esc, timeAgo, timeKey, copyEndpointUrl, fetchAll, initTabs, setResultCount, showStaleNote } from '/assets/app.js';
 
-const store = { cloud: null, advisories: null };
+const store = { cloud: null, advisories: null, radar: null };
 
 function cloudCard(item) {
   const type = item.type || 'other';
@@ -259,6 +292,7 @@ document.getElementById('copy-json').addEventListener('click', () => {
 const loaded = await fetchAll({
   cloud: '/data/wiz.json',
   advisories: '/data/advisories.json',
+  radar: '/data/radar.json',
 });
 Object.assign(store, loaded);
 
@@ -281,7 +315,82 @@ if (store.advisories) {
     vendors.map((vendor) => `<option value="${esc(vendor)}">${esc(vendor)}</option>`).join(''));
 }
 
-showStaleNote('freshness-note', ['wiz', 'advisories']);
+// ---- measured attack landscape ----
+// Built with createElement and textContent rather than innerHTML: every string
+// here comes from an upstream we do not control, and this is the one section of
+// the site whose numbers a reader is most likely to quote onward.
+const RADAR_LABELS = {
+  l7_target_vertical: 'Web attacks by target vertical',
+  l3_protocol: 'Network attacks by protocol',
+  l3_vector: 'Network attacks by vector',
+};
+
+function renderRadar(radar) {
+  const note = document.getElementById('radar-note');
+  const grid = document.getElementById('radar-grid');
+  grid.textContent = '';
+
+  if (!radar || !Array.isArray(radar.items) || !radar.items.length) {
+    note.textContent = 'The measured attack feed is unavailable, so nothing is shown here '
+      + 'in its place.';
+    return;
+  }
+
+  const window = radar.window_hours
+    ? `${Math.round(radar.window_hours / 24)} days`
+    : 'the reported window';
+  const confidence = Number.isFinite(radar.confidence_level) && radar.confidence_level < 5
+    ? ` Cloudflare reports low confidence (${radar.confidence_level}/5) for part of this window.`
+    : '';
+  note.textContent =
+    `Shares of attacks Cloudflare measured and mitigated across its own network over `
+    + `${window}, ending ${timeAgo(radar.observed_to)}. These are measurements, not reports `
+    + `from a third party — and they carry no geography: this API groups by protocol, vector `
+    + `and vertical, and network-layer location names the data centre that absorbed the `
+    + `traffic, not its source.${confidence}`;
+
+  for (const kind of Object.keys(RADAR_LABELS)) {
+    const rows = radar.items.filter((item) => item.kind === kind).slice(0, 6);
+    if (!rows.length) continue;
+    const peak = Math.max(...rows.map((item) => Number(item.share) || 0), 1);
+
+    const card = document.createElement('div');
+    card.className = 'radar-card';
+    const heading = document.createElement('h3');
+    heading.textContent = RADAR_LABELS[kind];
+    card.append(heading);
+
+    for (const row of rows) {
+      const share = Number(row.share);
+      const line = document.createElement('div');
+      line.className = 'radar-row';
+
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = row.name;
+
+      const value = document.createElement('span');
+      value.className = 'share';
+      value.textContent = Number.isFinite(share) ? `${share.toFixed(1)}%` : '—';
+
+      // The bar is decoration for the number beside it, so it is hidden from
+      // assistive tech and the percentage is always present as text.
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.setAttribute('aria-hidden', 'true');
+      const fill = document.createElement('span');
+      fill.style.width = Number.isFinite(share) ? `${Math.min(100, (share / peak) * 100)}%` : '0';
+      bar.append(fill);
+
+      line.append(name, value, bar);
+      card.append(line);
+    }
+    grid.append(card);
+  }
+}
+
+renderRadar(store.radar);
+showStaleNote('freshness-note', ['wiz', 'advisories', 'radar']);
 render();
 </script>
 </body>

@@ -120,6 +120,17 @@ increment `schema_version`. The validation rules are listed in CONSTRAINTS.md.
   percentile  float -- 0..1
   date        iso_date
 
+## radar_signal
+
+  id             str
+  kind           enum -- one of ['l3_protocol', 'l3_vector', 'l7_target_vertical']
+  name           str -- the dimension value Cloudflare reported (a protocol, vector or vertical)
+  share          float -- percentage of mitigated attacks in the window, 0..100
+  window_hours   int -- the span the share describes
+  observed_from  iso_datetime -- start of Cloudflare's adjusted range
+  observed_to    iso_datetime -- end of Cloudflare's adjusted range
+  link           url
+
 ## ioc
 
   id          str
@@ -168,5 +179,6 @@ increment `schema_version`. The validation rules are listed in CONSTRAINTS.md.
   advisories.json       envelope=flat      sections=items
   epss.json             envelope=flat      sections=items
   iocs.json             envelope=flat      sections=items
+  radar.json            envelope=flat      sections=items
   live.json             envelope=flat      sections=events
   domains.json          envelope=programs  sections=programs

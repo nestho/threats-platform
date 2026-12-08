@@ -29,7 +29,13 @@ Every number on the site comes from a source or a derived snapshot. There is no 
 
 ## Feeds
 
-All public feeds are unkeyed. Each file carries `schema_version`, `source`, `source_url`, and `updated_at`; the field contract is in [`docs/CONTRACT.md`](docs/CONTRACT.md).
+Every feed is public and unauthenticated to read. All of the upstreams except one need
+no key at all; **Cloudflare Radar is the exception** — it requires an
+`Account -> Radar: Read` token held as the `CF_RADAR_TOKEN` Actions secret, and it is
+the only upstream that publishes measurements rather than reports. Nothing is sold,
+gated behind an abuse.ch Auth-Key, or rate-limited to paying users. Each file carries
+`schema_version`, `source`, `source_url`, `updated_at` and `snapshot_id`; the field
+contract is in [`docs/CONTRACT.md`](docs/CONTRACT.md).
 
 | Feed | Source | Cadence | Content |
 |---|---|---|---|
@@ -44,10 +50,19 @@ All public feeds are unkeyed. Each file carries `schema_version`, `source`, `sou
 | `data/phishing.json` | OpenPhish | 1h | Defanged phishing URLs |
 | `data/advisories.json` | Microsoft MSRC + Ubuntu | 4h | Vendor security notices |
 | `data/epss.json` | FIRST EPSS | 6h | Exploit prediction scores for the CVE window |
+| `data/radar.json` | Cloudflare Radar | 6h | Attack composition measured across Cloudflare's network |
 | `data/iocs.json` | Derived | 1h | Combined phishing and ransomware indicators |
 | `data/live.json` | Derived + DB-IP Lite | 1h | Geo-placed ransomware claims and phishing-host snapshot for the map |
 | `data/status.json` | Derived | every run | Health of every source above |
 | `data/validation.json` | The publication gate | every run | Verdict, per-feed content ID, and record counts |
+
+Radar is keyed and is the only measured source, so it is called out separately
+wherever it appears: it reports the **composition** of attacks Cloudflare absorbed
+-- protocol, vector, target vertical -- and carries a `confidence_level` when
+Cloudflare itself trusts the window less. It publishes no geography through this
+API: `location` filters one place, it does not group by place, and network-layer
+attribution names the data centre that absorbed the traffic rather than its
+source. That is why `radar.json` feeds no map layer.
 
 Phishing host locations in `live.json` come from [DB-IP Lite](https://db-ip.com)
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the attribution

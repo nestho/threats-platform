@@ -68,11 +68,12 @@ A dimension with a number and no command is an aspiration, not a constraint.
 
 | Metric | Today (2026-10-29) | Direction |
 |---|---|---|
-| Sources collected | **12** | add only with a real upstream |
-| Published feeds | **13** (`+ status.json`, `validation.json`) | every feed has a UI surface |
-| Python unit tests | **182** | must not fall |
+| Sources collected | **13** | add only with a real upstream |
+| Published feeds | **14** (`+ status.json`, `validation.json`) | every feed has a UI surface |
+| Python unit tests | **190** | must not fall |
 | JavaScript unit tests | **250** | must not fall |
 | Runtime dependencies | **0** | must stay 0 |
+| Keyed upstreams | **1** (Cloudflare Radar) | every extra one needs a written reason |
 | GitHub Actions pinned to a SHA | **9 of 9** | must stay 9 of 9 |
 | Paths to `main` that bypass a check | **0** | must stay 0 |
 | Pages HTTPS enforced | **yes** (`threats.top`) | must stay yes |
