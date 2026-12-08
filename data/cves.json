@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-08T09:45:34Z",
-  "snapshot_id": "sha256:bace12f040c572ec56d2b56dd01295d8",
+  "updated_at": "2026-12-08T11:45:34Z",
+  "snapshot_id": "sha256:3a59319b134a92b293bdcea57faea53d",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,701 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 1510,
-    "items_available": 1510,
+    "total": 1533,
+    "items_available": 1533,
     "normalisation_failures": [],
-    "items_parsed": 1510,
+    "items_parsed": 1533,
     "items": [
+      {
+        "id": "CVE-2026-86558",
+        "published": "2026-12-08T11:17:41Z",
+        "description": "ZTE SCP1.0 contains an improper interface access control vulnerability, which may result in device token leakage and lead to unauthorized operations.",
+        "severity": "CRITICAL",
+        "score": 9.0,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-86558",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146573",
+        "published": "2026-12-08T11:17:39Z",
+        "description": "In Eclipse BaSyx AAS Web UI versions from v2-250305 up to but excluding v2-261208, the Download File action can open an internal attachment as a document in the Web UI origin. An attacker with write access to a submodel and its attachment could run script in that origin when a user clicks Download F",
+        "severity": "MEDIUM",
+        "score": 6.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146573",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146938",
+        "published": "2026-12-08T11:17:39Z",
+        "description": "A missing authorization check was found in Katello when publishing a content view with environment_ids. That publish path also promotes the new version but historically required only publish_content_views, without the promote_or_remove_content_views and promote_or_remove_content_views_to_environment",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146938",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147156",
+        "published": "2026-12-08T11:17:39Z",
+        "description": "XWiki Platform is a generic wiki platform.\n\n\nImpact\n\n\nIt's possible for anyone, including guest users, to access users' password hashes and email addresses through the UserDirectoryLivetableResults page.\n\n\n\n\nThis vulnerability impacts XWiki since 18.2.0.\n\n\nPatches\n\n\nThe vulnerability has been patche",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147156",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147168",
+        "published": "2026-12-08T11:17:39Z",
+        "description": "MISP contains an authorization bypass in the handling of galaxy cluster relations that allows an authenticated user with galaxy editor privileges to modify galaxy clusters belonging to other organisations.\n\nWhen creating a galaxy cluster relation, the application accepted a user-supplied cluster ref",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147168",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147170",
+        "published": "2026-12-08T11:17:39Z",
+        "description": "MISP decodes JSON request bodies using the simdjson PHP extension whenever a simdjson decoder function is present. The simdjson_plus build (1.0.0, shipped on stock misp-docker images) and the fork it derives from size an object's PHP table from simdjson's internal member count, which caps at 16,777,",
+        "severity": "CRITICAL",
+        "score": 9.4,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147170",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-67167",
+        "published": "2026-12-08T11:17:39Z",
+        "description": "HCL BigFix UI is affected by a security misconfiguration vulnerability where the config.json file of the frontend application is publicly accessible, which could allow an unauthenticated attacker to retrieve internal routing maps, environment state, and runtime details, including internal applicatio",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-67167",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144703",
+        "published": "2026-12-08T11:17:38Z",
+        "description": "The OpenSSL backend of RNP releases buffers that hold secret key material to the heap without clearing them: decrypted session keys, key-encryption keys, ECDH and KEM shared secrets and freshly generated private scalars are kept in ordinary `std::vector` containers, BIGNUMs that hold long-term priva",
+        "severity": "LOW",
+        "score": 2.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144703",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144704",
+        "published": "2026-12-08T11:17:38Z",
+        "description": "The function `rnp::parse_photo_attribute()` in `src/lib/userid.cpp` walks the subpackets of a User Attribute and bounds-checks each with the expression `pos + sub_len > uid.size()`, in which both operands have type `size_t`. On 32-bit builds the addition wraps modulo 2^32, so a crafted subpacket len",
+        "severity": "LOW",
+        "score": 3.7,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144704",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144705",
+        "published": "2026-12-08T11:17:38Z",
+        "description": "The function `signature_validate()` in `src/lib/crypto/signatures.cpp` checks the result of parsing the signature material with a C `assert()` and then dereferences it. Release builds define `NDEBUG`, so the assertion is compiled out and no runtime check remains before the dereference. If the materi",
+        "severity": "LOW",
+        "score": 3.7,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144705",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144706",
+        "published": "2026-12-08T11:17:38Z",
+        "description": "When RNP processes the body of a cleartext signed message, `cleartext_process_line()` in `src/librepgp/stream-parse.cpp` only logs a line that begins with a dash and is neither dash-escaped nor the signature delimiter, although RFC 4880 and RFC 9580 require such a line to be rejected. The line is ha",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144706",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145535",
+        "published": "2026-12-08T11:17:38Z",
+        "description": "A heap-based buffer overflow exists in the ElGamal encryption of RNP when it is built with the OpenSSL backend. The function that builds the PKCS#1 v1.5 padding in `src/lib/crypto/elgamal_ossl.cpp` writes the key material into a buffer sized from the prime of the recipient key, without checking that",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145535",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146401",
+        "published": "2026-12-08T11:17:38Z",
+        "description": "In `pgp::ecdh::unpad_pkcs7()` (`src/lib/crypto/ecdh_utils.cpp`), RNP takes the PKCS#7 padding length from the last octet of the session key unwrapped from an ECDH encrypted session key packet and subtracts it from the buffer length before checking it. When the padding octet is larger than the buffer",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146401",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144695",
+        "published": "2026-12-08T11:17:37Z",
+        "description": "RNP frees heap buffers that hold cleartext secret key material without wiping them. The packet body type `pgp_packet_body_t` (`src/librepgp/stream-packet.h` and `stream-packet.cpp`) keeps its bytes in a plain `std::vector<uint8_t>` and wipes them in its destructor only when the body is flagged as se",
+        "severity": "LOW",
+        "score": 2.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144695",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144696",
+        "published": "2026-12-08T11:17:37Z",
+        "description": "Three further paths in RNP free heap buffers that hold cleartext secret key material without wiping them, besides the ones fixed earlier. `RawPacket` keeps the bytes of a parsed or generated key packet in a plain `std::vector<uint8_t>` and releases them unwiped; the private key encodings of the post",
+        "severity": "LOW",
+        "score": 2.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144696",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144697",
+        "published": "2026-12-08T11:17:37Z",
+        "description": "The streaming decompressor `compressed_src_read()` in `src/librepgp/stream-parse.cpp` inflates Compressed Data packets (ZIP, ZLIB and BZIP2) without any limit on the total decompressed output or on the compression ratio. When RNP verifies or decrypts a message, it drains the compressed stream to its",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144697",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144698",
+        "published": "2026-12-08T11:17:37Z",
+        "description": "The function `base64_read_padding()` in `src/librepgp/stream-armor.cpp` skips the whitespace that follows the Base64 padding by indexing the 256-entry `B64DEC` lookup table with a plain `char`. On the common toolchains, where `char` is signed, an input byte with the high bit set becomes a negative i",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144698",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144702",
+        "published": "2026-12-08T11:17:37Z",
+        "description": "RNP decides whether the binding signature of a subkey must carry a primary-key binding (back-)signature by reading the raw Key Flags subpacket of the subkey, which reads as zero when the subpacket is absent. The same code elsewhere falls back to the intrinsic capabilities of the algorithm of the sub",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144702",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144690",
+        "published": "2026-12-08T11:17:36Z",
+        "description": "When RNP decrypts a message whose session key is encrypted to a public key (a version 3 PKESK packet) and whose data uses the legacy CFB encryption with a Modification Detection Code, it compares the two quick-check bytes of the decrypted session key and returns when they differ, before it has verif",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144690",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144691",
+        "published": "2026-12-08T11:17:36Z",
+        "description": "RNP derives the validity of a key, of its user IDs and of its subkeys from the signatures stored on the key (`src/lib/key.cpp`). When a key is revalidated, a key revocation, a certification revocation, or a subkey binding or subkey revocation counts whichever key signed it, although RFC 9580 allows ",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144691",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144692",
+        "published": "2026-12-08T11:17:36Z",
+        "description": "In `encrypted_try_key()` in `src/librepgp/stream-parse.cpp`, RNP uses the session key decrypted from a Public-Key Encrypted Session Key packet without checking that the decrypted key is not empty. On the path that stores the algorithm identifier together with the key for version 3 packets, it reads ",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144692",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144693",
+        "published": "2026-12-08T11:17:36Z",
+        "description": "In development versions of RNP after 0.18.1, `encrypted_src_read_aead_part()` in `src/librepgp/stream-parse.cpp` sizes the plaintext buffer of an AEAD-encrypted packet from the chunk size octet of the unauthenticated packet header, and the resize zero-fills the allocation. Because chunk size octets ",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144693",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144694",
+        "published": "2026-12-08T11:17:36Z",
+        "description": "The OpenPGP signature parser of RNP does not limit the nesting depth of EmbeddedSignature subpackets (subpacket type 32). A signature of about 64 KiB can carry a chain of several thousand nested signatures, and parsing each embedded signature recurses into the parser again without a global depth lim",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144694",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133166",
+        "published": "2026-12-08T11:17:35Z",
+        "description": "A flaw was found in mod_auth_mellon. An unauthenticated remote attacker can exploit an open redirect vulnerability to redirect victims to an arbitrary external website. By supplying a specially crafted ReturnTo parameter containing leading whitespace to the logout endpoint, the attacker can bypass d",
+        "severity": "MEDIUM",
+        "score": 6.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133166",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133354",
+        "published": "2026-12-08T11:17:35Z",
+        "description": "A privilege escalation flaw was found in OpenShift Operator Lifecycle Manager (OLMv0). When a ClusterServiceVersion lists a custom resource definition under customresourcedefinitions.owned, OLM generates a ClusterRole granting `admin`, `edit`, and `view` verbs on that CRD type. It labels the role to",
+        "severity": "CRITICAL",
+        "score": 9.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133354",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144689",
+        "published": "2026-12-08T11:17:35Z",
+        "description": "A heap-based buffer overflow exists in the DSA signature verification of RNP when it is built with the OpenSSL backend (`pgp::dsa::Key::verify()` in `src/lib/crypto/dsa_ossl.cpp`). The function encodes the signature values r and s into a heap buffer whose size is derived from the q parameter of the ",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144689",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-113475",
+        "published": "2026-12-08T11:17:33Z",
+        "description": "The API transmits the authentication credential in the query string of HTTP GET requests, which is recorded in the web server log files. A remote attacker with low privileges can download these log files via the API and extract the credentials of other API users for reuse, resulting in a limited los",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-113475",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-113476",
+        "published": "2026-12-08T11:17:33Z",
+        "description": "The API accepts unencrypted HTTP connections and does not enforce HTTPS by default. An unauthenticated remote attacker in a man-in-the-middle position, e.g. via a mirror port of a network switch, can read and modify API traffic including authentication credentials, resulting in a high loss of confid",
+        "severity": "CRITICAL",
+        "score": 9.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-113476",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-113477",
+        "published": "2026-12-08T11:17:33Z",
+        "description": "The device database stores user passwords in a recoverable format encrypted with AES-128-ECB in addition to an unsalted single-round SHA-256 hash. A remote attacker with low privileges who obtains the database, e.g. via the database export or a device backup, can recover the plaintext passwords of a",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-113477",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-113478",
+        "published": "2026-12-08T11:17:33Z",
+        "description": "The API generates authentication TAN values with mt_rand(), a non-cryptographic pseudo-random number generator, with a limited output range. An unauthenticated remote attacker who is able to reconstruct the generator state may predict TAN values and interfere with session establishment, resulting in",
+        "severity": "MEDIUM",
+        "score": 6.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-113478",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-113479",
+        "published": "2026-12-08T11:17:33Z",
+        "description": "The API compares an authentication hash using the loose equality operator instead of a strict, constant-time comparison. If the computed hash takes a specially formatted numeric-string form, which is not under the attacker's control, an unauthenticated remote attacker can bypass authentication, resu",
+        "severity": "CRITICAL",
+        "score": 9.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-113479",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-113473",
+        "published": "2026-12-08T11:17:32Z",
+        "description": "An SQL injection in the session-token validation of the websocket control back ends allows an unauthenticated remote attacker to bypass the session check with a crafted session token and inject authorization data. This results in unauthorized access to the control interfaces of the device and a tota",
+        "severity": "CRITICAL",
+        "score": 9.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-113473",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-113474",
+        "published": "2026-12-08T11:17:32Z",
+        "description": "The API uses an unsalted MD5 hash of the user's password as authentication credential instead of the password itself. A remote attacker with low privileges can extract the hashes of other API users, e.g. from a database export, and reuse them to authenticate as these users or recover their passwords",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-113474",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147020",
+        "published": "2026-12-08T10:17:10Z",
+        "description": "MISP contains a reflected cross-site scripting vulnerability in the object row retrieval endpoint. A user-supplied route parameter is embedded into an inline script block using only HTML escaping, which does not neutralize JavaScript-significant characters such as brackets and parentheses.\n\nAn attac",
+        "severity": "MEDIUM",
+        "score": 4.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147020",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147021",
+        "published": "2026-12-08T10:17:10Z",
+        "description": "MISP is an open source platform for sharing threat intelligence.\n\nIn affected versions the access-control configuration for the events controller marked the import-module and module-result-handling actions as open to every role and authentication key (wildcard rule). Because of this overly permissiv",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147021",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147022",
+        "published": "2026-12-08T10:17:10Z",
+        "description": "MISP's bundled galaxy update mechanism identified target galaxies by type rather than by UUID. When a user with galaxy editor permissions created a custom galaxy using the same type as a bundled galaxy, the update would write bundled clusters into that custom galaxy instead of the authoritative bund",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147022",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147023",
+        "published": "2026-12-08T10:17:10Z",
+        "description": "MISP exposed several state-changing operations as HTTP GET endpoints, leaving them vulnerable to Cross-Site Request Forgery. The affected operations included updating the object template and taxonomy libraries, starting and stopping the ZeroMQ publisher service, purging the session table, checking o",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147023",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147016",
+        "published": "2026-12-08T10:17:09Z",
+        "description": "MISP's event view filter builder copies query-string filter parameters into the page, including their array keys. When filter parameters are supplied as arrays (for example searchFor[KEY]=value), the array keys are preserved through the escaping and integer-casting helpers and can reach a <script> b",
+        "severity": "MEDIUM",
+        "score": 5.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147016",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147017",
+        "published": "2026-12-08T10:17:09Z",
+        "description": "MISP feed event fetching trusted the protection flag supplied by the incoming feed copy rather than the state of the locally stored event. When a feed delivered an event copy marked as unprotected, the signature check was skipped even if the corresponding local event was protected, allowing the loca",
+        "severity": "CRITICAL",
+        "score": 9.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147017",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147018",
+        "published": "2026-12-08T10:17:09Z",
+        "description": "MISP's REST API event editing endpoint performs authorization checks against the event identified in the URL path but uses the UUID from the request body to determine which event record to actually modify. This mismatch between the authorized object and the modified object allows authenticated users",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147018",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147019",
+        "published": "2026-12-08T10:17:09Z",
+        "description": "MISP's galaxy cluster and galaxy edit endpoints authorized the record identified in the request URL but then saved the record named by the UUID supplied in the request body. The body UUID was resolved by the underlying model without any visibility or authorization check, so the record that was actua",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147019",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147012",
+        "published": "2026-12-08T10:17:08Z",
+        "description": "MISP contains an authorization weakness in its audit log and legacy log viewing functionality that allows organisation admins to view sensitive values belonging to other organisations.\n\nIn a multi-organisation deployment, organisation admins are intended to manage only their own organisation's data.",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147012",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147013",
+        "published": "2026-12-08T10:17:08Z",
+        "description": "MISP contains an authorization flaw in the object grouping workflow that allows an authenticated user with permission to modify one event to read attribute data belonging to other organizations or events on the same instance.\n\nWhen converting selected attributes into an object, the application looke",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147013",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147014",
+        "published": "2026-12-08T10:17:08Z",
+        "description": "The attributes/removeTag endpoint in MISP contains an authorization bypass that allows an authenticated user with tagger privileges to remove tags from attributes belonging to other organizations, including hidden attributes.\n\nThe endpoint authorizes the attribute identified by the route parameter b",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147014",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147015",
+        "published": "2026-12-08T10:17:08Z",
+        "description": "MISP's bulk galaxy element deletion functionality improperly enforces authorization when processing user-supplied selections. When a bulk deletion request contains a nested list of element identifiers, the application authorizes the request based on the first identifier but then deletes every identi",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147015",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147008",
+        "published": "2026-12-08T10:17:07Z",
+        "description": "MISP contains a stored cross-site scripting vulnerability in the galaxy cluster fork form. When a user forks a galaxy cluster, the fork preview page renders array-valued metadata fields belonging to the source cluster.\n\nThe preview logic escaped the values of those fields but not their keys. Because",
+        "severity": "MEDIUM",
+        "score": 5.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147008",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147009",
+        "published": "2026-12-08T10:17:07Z",
+        "description": "MISP does not consistently apply the requesting user's access control to the cluster that a galaxy cluster relation points at.\n\nA relation between two clusters can be readable by a user who is not permitted to see the cluster the relation references. In that situation the relation listing and the si",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147009",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147010",
+        "published": "2026-12-08T10:17:07Z",
+        "description": "MISP marks certain events as protected and signs them with PGP to provide integrity and authenticity. The legacy signature scheme signs the event data after removing all whitespace, so whitespace inside string values is not covered by the signature.\n\nAn attacker who can modify event data in transit,",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147010",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147011",
+        "published": "2026-12-08T10:17:07Z",
+        "description": "MISP uses OpenPGP signatures to authenticate protected events and verify the identity of the submitting party. The underlying GnuPG verification path treated signatures produced by an expired key, by a key that has been revoked in OpenPGP, or by a signature that has itself expired as valid whenever ",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147011",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147003",
+        "published": "2026-12-08T10:17:06Z",
+        "description": "MISP contains an authorization vulnerability in its sharing group access control.\n\nWhen a sharing group identifier is supplied as a fractional (floating-point) value in request data, the authorization cache is consulted using the truncated integer portion of the value, which can match a group the us",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147003",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147005",
+        "published": "2026-12-08T10:17:06Z",
+        "description": "MISP's processing of module results data failed to validate that object identifiers supplied by the client or an enrichment module referred to an undeleted object belonging to the target event. An authenticated user with permission to submit module results could supply an object ID from a different ",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147005",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147006",
+        "published": "2026-12-08T10:17:06Z",
+        "description": "The servers/cspReport endpoint in MISP accepts Content Security Policy violation reports from unauthenticated clients. The endpoint decoded and pretty-printed the submitted JSON body before applying a 1 kB truncation to the logged output.\n\nA remote unauthenticated attacker could submit a deeply nest",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147006",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147007",
+        "published": "2026-12-08T10:17:06Z",
+        "description": "MISP contained a vulnerability where form security (CSRF protection) and current-password confirmation were waived based on request characteristics that an attacker could control, rather than on whether an API key had actually authenticated the request.\n\nThe vulnerable behavior:\n- The application ch",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147007",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146997",
+        "published": "2026-12-08T10:17:05Z",
+        "description": "MISP contains a server-side request forgery weakness in how it handles administrator-supplied outbound request destinations for server synchronization and workflow webhooks.\n\nOutbound requests are built from these destinations without sufficiently constraining where they can be directed. A site admi",
+        "severity": "MEDIUM",
+        "score": 5.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146997",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146998",
+        "published": "2026-12-08T10:17:05Z",
+        "description": "MISP delegates JSON encoding to the simdjson_plus PHP extension (version 1.0.0) when it is installed. That extension's encoder contains a buffer overflow: it writes past its allocated buffer when encoding certain double-precision floating-point values.\n\nRequest-supplied input reaches the encoding pa",
+        "severity": "CRITICAL",
+        "score": 10.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146998",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146999",
+        "published": "2026-12-08T10:17:05Z",
+        "description": "MISP contained an authorization bypass in its tag attachment mechanism for attributes. When tags were attached to attributes by numeric ID (through tag_ids, an AttributeTag list, or a Tag.id field in request data), the organization-level tag restriction checks were not applied.\n\nThis allowed authent",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146999",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147000",
+        "published": "2026-12-08T10:17:05Z",
+        "description": "MISP is an open-source threat intelligence platform. A vulnerability exists where a read-only API key is not restricted from modifying account recovery fields, specifically the email address, GPG public key, and S/MIME certificate. These fields control how password resets are delivered and how encry",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147000",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147001",
+        "published": "2026-12-08T10:17:05Z",
+        "description": "MISP contains an authorization weakness in the check applied when an existing sharing group is updated. The check verified only that the acting user belonged to the organization that owns the sharing group, without requiring the dedicated sharing-group management permission.\n\nAs a result, an authent",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147001",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144486",
+        "published": "2026-12-08T10:17:04Z",
+        "description": "Vendure before 3.6.5 contains an improper authorization vulnerability in the update() methods of PaymentMethodService, FacetService, FacetValueService, CollectionService, ProductOptionGroupService and ProductOptionService, which pass the caller-supplied entity id to TranslatableSaver.update() withou",
+        "severity": "MEDIUM",
+        "score": 5.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144486",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144487",
+        "published": "2026-12-08T10:17:04Z",
+        "description": "Vendure before 3.7.3 contains an information exposure vulnerability in RequestContext.serialize() in packages/core/src/api/common/request-context.ts, which copies the full session, including the session token used for bearer authentication, and a shallow clone of the Express request with its authori",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144487",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146995",
+        "published": "2026-12-08T10:17:04Z",
+        "description": "Missing authorization in ChatController.CreateChat and SearchController in CervantesSec Cervantes  version v1.3-beta could allow an authenticated non-member user to read other projects' client PII, finding PoCs and vault entry names, and leak them to the configured LLM provider, via a Project-type A",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146995",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146996",
+        "published": "2026-12-08T10:17:04Z",
+        "description": "MISP contains a SQL injection vulnerability affecting several endpoints that accept JSON-encoded lists of identifiers.\n\nWhen JSON input is decoded without the associative flag, it produces PHP objects rather than arrays. If an attacker supplies a JSON object carrying a 'type' property (for example {",
+        "severity": "CRITICAL",
+        "score": 9.4,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146996",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144469",
+        "published": "2026-12-08T10:17:03Z",
+        "description": "ESP-IDF 5.5 before 5.5.4 contains a nonce reuse vulnerability in the ESP-TEE secure storage AEAD service, where generate_aes256_key() in components/esp_tee/subproject/components/tee_sec_storage/tee_sec_storage.c stores one random IV with each AES-256 key and tee_sec_storage_crypt_common() uses that ",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144469",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144470",
+        "published": "2026-12-08T10:17:03Z",
+        "description": "ESP-IDF 3.2 before 5.1.7, 5.2 before 5.2.7, 5.3 before 5.3.5, 5.4 before 5.4.4, and 5.5 before 5.5.3 contains a NULL pointer dereference vulnerability in handle_session_command1() in components/protocomm/src/security/security1.c, which reads the sc1 payload of a Security1 Session_Command1 message an",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144470",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144483",
+        "published": "2026-12-08T10:17:03Z",
+        "description": "GLPI 10.0.0 before 11.0.12 contains an authorization bypass vulnerability in the update branch of front/ticket.form.php, which checks only the global Ticket::canUpdate() right before updating the ticket whose id is supplied in the POST data, without checking that the current user can access that tic",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144483",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144484",
+        "published": "2026-12-08T10:17:03Z",
+        "description": "NocoDB 0.252.0 before 2026.10.1 contains a missing authorization vulnerability in SourcesService.baseCreate() in packages/nocodb/src/services/sources.service.ts, which accepts a caller-supplied fk_integration_id and checks only that the integration exists and is a database integration, not whether i",
+        "severity": "HIGH",
+        "score": 7.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144484",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144485",
+        "published": "2026-12-08T10:17:03Z",
+        "description": "NocoDB before 2026.11.0 contains an information exposure vulnerability in the public shared-view relation endpoints publicMmList() and publicHmList() in packages/nocodb/src/services/public-datas.service.ts, which return linked records as loaded by mmList() and hmList() in relation-data-fetcher.ts wi",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144485",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141676",
+        "published": "2026-12-08T10:17:02Z",
+        "description": "JMA Standard Receipt Software WebORCA On-Premises Edition provided by ORCA Management Organization Co., Ltd. contains an improper neutralization vulnerability, that allows an authenticated attacker to execute arbitrary commands and scripts and write arbitrary files.",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141676",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144462",
+        "published": "2026-12-08T10:17:02Z",
+        "description": "Hasura v3 Engine v2024.11.05 before v2026.07.15 contains an improper authorization vulnerability in the query planner's order-by resolution (v3/crates/plan/src/order_by.rs), which resolves sort fields from the model's unfiltered type mappings without checking them against the fields the caller's rol",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144462",
+        "kev": false
+      },
       {
         "id": "CVE-2026-144163",
         "published": "2026-12-08T09:18:10Z",
@@ -14652,466 +15342,6 @@
         "score": 8.8,
         "cvss_version": "31",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130620",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144919",
-        "published": "2026-12-05T11:17:43Z",
-        "description": "A weakness has been identified in eosphoros-ai DB-GPT up to 0.8.3. Affected is the function get_db_config of the file packages/dbgpt-serve/src/dbgpt_serve/datasource/manages/connect_config_db.py of the component Datasource Management. Executing a manipulation of the argument db_name can lead to inco",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144919",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-133890",
-        "published": "2026-12-05T11:17:42Z",
-        "description": "undici is an HTTP client for Node.js. In versions 7.30.1 through 7.30.3 and 8.12.2 through 8.14.0, the fix for the cross-origin redirect cache poisoning issues CVE-2026-109829 and CVE-2026-116592 stores a response only when every hop in the redirect history is on the cache key's origin, but each hop",
-        "severity": "HIGH",
-        "score": 7.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133890",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-135194",
-        "published": "2026-12-05T11:17:42Z",
-        "description": "undici is an HTTP client for Node.js. In versions 7.29.1 through 7.30.3 and 8.10.2 through 8.14.0, when a dispatcher is composed with the dump and retry interceptors and the application discards a response body with the documented dump method, a malicious or faulty server that announces a larger con",
-        "severity": "MEDIUM",
-        "score": 5.9,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135194",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141076",
-        "published": "2026-12-05T11:17:42Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Datasolution AcyMailing SMTP Newsletter acymailing allows Stored XSS.This issue affects AcyMailing SMTP Newsletter: from n/a before 11.2.0.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141076",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144918",
-        "published": "2026-12-05T11:17:42Z",
-        "description": "A security flaw has been discovered in eosphoros-ai DB-GPT up to 0.8.3. This impacts the function get_connector of the file packages/dbgpt-serve/src/dbgpt_serve/datasource/manages/connector_manager.py of the component Datasource Connector Manager. Performing a manipulation of the argument db_name re",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144918",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132045",
-        "published": "2026-12-05T11:17:41Z",
-        "description": "undici is an HTTP client for Node.js. In versions 7.29.0 through 7.30.3 and 8.9.0 through 8.14.0, when the RFC 9111 cache interceptor is in use, undici parses the server's Cache-Control and Vary response headers with an optional-whitespace trimming helper whose regular expression backtracks quadrati",
-        "severity": "LOW",
-        "score": 3.7,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132045",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129981",
-        "published": "2026-12-05T11:17:40Z",
-        "description": "undici is an HTTP client for Node.js. In versions 7.17.0 through 7.30.3 and 8.0.0 through 8.14.0, when the cache interceptor is used with a shared cache and serves a response inside its stale-while-revalidate window, it revalidates the stored response in the background, and if that background 304 No",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129981",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145539",
-        "published": "2026-12-05T10:17:36Z",
-        "description": "A vulnerability was found in rpm-ostree where the component checks an incorrect internal name when determining which authorization is required to install locally supplied packages in file-override mode. As a result, the dedicated authorization for installing locally supplied packages is never reques",
-        "severity": "MEDIUM",
-        "score": 4.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145539",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-48963",
-        "published": "2026-12-05T10:17:36Z",
-        "description": "Solr's RuleBasedAuthorizationPlugin associates the wrong permission with several endpoints in versions 6.0.0 through 9.10.1 (as well as 10.0.0). Because of this mis-association, in two specific cases \"read\"-permissioned users were able to access endpoints that performed write operations and should'v",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-48963",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-92711",
-        "published": "2026-12-05T10:17:36Z",
-        "description": "The Events Manager – Calendar, Bookings, Tickets, and more! plugin for WordPress is vulnerable to Insecure Direct Object Reference in versions up to, and including, 7.4.3 via the POST /wp-json/events-manager/v1/media REST endpoint. This is due to the endpoint's permission callback only verifying the",
-        "severity": "MEDIUM",
-        "score": 4.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-92711",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-96610",
-        "published": "2026-12-05T10:17:36Z",
-        "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to generic SQL Injection via 'scope[name]' Parameter in all versions up to, and including, 7.4.6 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation ",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-96610",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-97018",
-        "published": "2026-12-05T10:17:36Z",
-        "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'booking_id' parameter in all versions up to, and including, 7.4.8 due to insufficient input sanitization and output escaping. This makes it possible for",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-97018",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144301",
-        "published": "2026-12-05T10:17:35Z",
-        "description": "Joomla Extension - joomshopping.com - Predictable download token for paid files in JoomShopping < 5.11.1 - The download hash for purchased files was derived from predictable values (order time, order total and user id) without a secret, allowing unauthenticated attackers to guess valid hashes and do",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144301",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144348",
-        "published": "2026-12-05T10:17:35Z",
-        "description": "undici is an HTTP client for Node.js. In versions 5.16.0 through 6.29.1, 7.0.0 through 7.30.3, and 8.0.0 through 8.14.0, ProxyAgent adds the proxy credentials (from the auth or token options, or the username and password in the proxy URL) as a proxy-authorization entry directly on the headers object",
-        "severity": "LOW",
-        "score": 3.7,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144348",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144916",
-        "published": "2026-12-05T10:17:35Z",
-        "description": "A vulnerability was determined in eosphoros-ai DB-GPT up to 0.8.3. The impacted element is an unknown function of the file packages/dbgpt-serve/src/dbgpt_serve/connector/api/endpoints.py of the component Connector Serve API. This manipulation causes missing authentication. The attack can be initiate",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144916",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144917",
-        "published": "2026-12-05T10:17:35Z",
-        "description": "A vulnerability was identified in eosphoros-ai DB-GPT up to 0.8.2. This affects the function download_agent_file of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/agentic_data_api.py of the component Agentic Data API. Such manipulation of the argument file_path leads to files or directorie",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144917",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141996",
-        "published": "2026-12-05T10:17:34Z",
-        "description": "undici is an HTTP client for Node.js. In versions 6.8.0 through 6.29.1, 7.0.0 through 7.30.3, and 8.0.0 through 8.14.0, the redirect interceptor builds each follow-up request from the options of the previous one and, on a cross-origin redirect, kept the TLS servername of the first request, so the re",
-        "severity": "HIGH",
-        "score": 7.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141996",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141997",
-        "published": "2026-12-05T10:17:34Z",
-        "description": "undici is an HTTP client for Node.js. In versions 6.26.0 through 6.29.1, 7.26.0 through 7.30.3, and 8.3.0 through 8.4.0, the HTTP/1.1 client asserts that the response parser is not paused when the connection ends, but the parser is paused whenever the application applies backpressure to a response b",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141997",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142132",
-        "published": "2026-12-05T10:17:34Z",
-        "description": "The BuddyX theme for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 5.3.0 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, ",
-        "severity": "MEDIUM",
-        "score": 6.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142132",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142509",
-        "published": "2026-12-05T10:17:34Z",
-        "description": "The InPost PL plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'extensions.inpost.inpost-parcel-locker-id (Store API) / parcel_machine_id (classic)' parameter in all versions up to, and including, 2.0.1 due to insufficient input sanitization and output escaping. This makes i",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142509",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142640",
-        "published": "2026-12-05T10:17:34Z",
-        "description": "The FireBox – WooCommerce Popup Builder, Exit Intent Popup, Email Optin & Cart Abandonment plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 3.1.17 This is due to the `[fboxNavigationMenu]` and `[firebox.navigationMenu",
-        "severity": "CRITICAL",
-        "score": 9.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142640",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142685",
-        "published": "2026-12-05T10:17:34Z",
-        "description": "The Essential Widgets plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 3.2.1 This is due to the `ew_tags_render_shortcode()` function in `includes/ew-block/blocks/ew-tags/index.php` copying the attacker-supplied `topi",
-        "severity": "CRITICAL",
-        "score": 9.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142685",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-139839",
-        "published": "2026-12-05T10:17:33Z",
-        "description": "undici is an HTTP client for Node.js. In versions 7.17.0 through 7.30.3 and 8.0.0 through 8.14.0, when a shared cache interceptor serves a stale entry inside its stale-while-revalidate window and revalidates it in the background, a 304 Not Modified response that adds a Vary field the stored response",
-        "severity": "MEDIUM",
-        "score": 5.9,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139839",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-139849",
-        "published": "2026-12-05T10:17:33Z",
-        "description": "undici is an HTTP client for Node.js. In versions 6.14.0 through 6.29.1, 7.0.0 through 7.30.3, and 8.0.0 through 8.14.0, EnvHttpProxyAgent picks a direct or proxied route for each request from the HTTP_PROXY, HTTPS_PROXY, and NO_PROXY environment variables but applies the application's target TLS op",
-        "severity": "HIGH",
-        "score": 7.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139849",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140273",
-        "published": "2026-12-05T10:17:33Z",
-        "description": "The Booking for Appointments and Events Calendar – Amelia plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 2.4.15 via the 'id' parameter. This makes it possible for authenticated attackers, with subscriber-level access and above, to extract e",
-        "severity": "MEDIUM",
-        "score": 4.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140273",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141423",
-        "published": "2026-12-05T10:17:33Z",
-        "description": "The Like Button Rating ♥ LikeBtn plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'item[]' parameter in all versions up to, and including, 2.6.66 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitr",
-        "severity": "MEDIUM",
-        "score": 6.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141423",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137980",
-        "published": "2026-12-05T10:17:32Z",
-        "description": "undici is an HTTP client for Node.js. In versions 7.0.0 through 7.30.3 and 8.0.0 through 8.14.0, the built-in cache stores, MemoryCacheStore and SqliteCacheStore, count response body bytes against their byte limits but hold each delivered body chunk as a separate Buffer, so a malicious or compromise",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137980",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137987",
-        "published": "2026-12-05T10:17:32Z",
-        "description": "undici is an HTTP client for Node.js. In versions 7.17.0 through 7.30.3 and 8.0.0 through 8.14.0, a malicious or compromised HTTP/2 origin can hold a request open without ever opening a stream, either by advertising a maximum of zero concurrent streams or while an extended CONNECT request such as a ",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137987",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138000",
-        "published": "2026-12-05T10:17:32Z",
-        "description": "undici is an HTTP client for Node.js. In versions 8.12.0 through 8.14.0, when an application composes the retry interceptor outside an interceptor that normalizes request headers, such as dns, cache, or deduplicate, and passes request headers as an array of name and value pairs, an origin that sends",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138000",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-139823",
-        "published": "2026-12-05T10:17:32Z",
-        "description": "undici is an HTTP client for Node.js. In versions 7.0.0 through 7.30.3 and 8.0.0 through 8.14.0, the cache interceptor looks up and stores responses by the request's origin, method, and path, while undici sends an explicit Host request header to the server as given. When an application sends request",
-        "severity": "MEDIUM",
-        "score": 4.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139823",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-139829",
-        "published": "2026-12-05T10:17:32Z",
-        "description": "undici is an HTTP client for Node.js. In versions 7.0.0 through 7.30.3 and 8.0.0 through 8.14.0, when an application uses the stream API with a Node.js Readable request body over HTTP/2, a server that starts a response and then destroys the HTTP/2 session while the upload is still pending causes a s",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139829",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136895",
-        "published": "2026-12-05T10:17:31Z",
-        "description": "The Arigato Autoresponder and Newsletter plugin for WordPress is vulnerable to blind SQL Injection via the 'wpforms[fields][<name_field_id>][first] / [last]' parameter in all versions up to, and including, 2.7.2.8 due to insufficient escaping on the user supplied parameter and lack of sufficient pre",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136895",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137039",
-        "published": "2026-12-05T10:17:31Z",
-        "description": "The Kirki – Freeform Page Builder, Website Builder & Customizer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'properties.attributes.href' parameter in all versions up to, and including, 6.4.3 due to insufficient input sanitization and output escaping. This makes it possi",
-        "severity": "MEDIUM",
-        "score": 5.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137039",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137040",
-        "published": "2026-12-05T10:17:31Z",
-        "description": "The 우커머스 포트원 플러그인 (국내 모든 PG를 한 번에) plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'reason' parameter in all versions up to, and including, 3.5.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbit",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137040",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137045",
-        "published": "2026-12-05T10:17:31Z",
-        "description": "The BetterLinks – Link Shortener, Link Cloaking, Redirects, Affiliate Link Manager & MCP plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'short_url' parameter in all versions up to, and including, 3.1.7 due to insufficient input sanitization and output escaping. This makes ",
-        "severity": "MEDIUM",
-        "score": 6.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137045",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137047",
-        "published": "2026-12-05T10:17:31Z",
-        "description": "The Click to Chat – HoliThemes plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'position' parameter in all versions up to, and including, 4.47 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrar",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137047",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137146",
-        "published": "2026-12-05T10:17:31Z",
-        "description": "The ELEX WooCommerce Request a Quote plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'order_comments' parameter in all versions up to, and including, 2.4.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to in",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137146",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129331",
-        "published": "2026-12-05T10:17:29Z",
-        "description": "The WPLP Cookie Consent – Cookie Banner & Consent Management for GDPR, CCPA & Google Consent Mode plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'form_data[wpl_datarequest_name]' parameter in all versions up to, and including, 4.5.0 due to insufficient input sanitization a",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129331",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-131646",
-        "published": "2026-12-05T10:17:29Z",
-        "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'event_name' parameter in versions up to, and including, 7.7.1 This is due to insufficient output escaping of user-supplied titles combined with EM_Event:",
-        "severity": "MEDIUM",
-        "score": 5.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131646",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-133402",
-        "published": "2026-12-05T10:17:29Z",
-        "description": "The Events Manager plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '#_CONTACTNAME', '#_CONTACTPHONE' and '#_CONTACTMETA' contact placeholders in versions up to, and including, 7.7.1 This is due to the EM_Event::output() placeholder renderer in classes/em-event.php substitut",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133402",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136213",
-        "published": "2026-12-05T10:17:29Z",
-        "description": "The Otter Blocks – Gutenberg Blocks, Page Builder for Gutenberg Editor & FSE plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'display_name' parameter in all versions up to, and including, 3.2.12 due to insufficient input sanitization and output escaping. This makes it possi",
-        "severity": "MEDIUM",
-        "score": 6.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136213",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-100146",
-        "published": "2026-12-05T10:17:28Z",
-        "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'format' parameter in all versions up to, and including, 7.4.8 due to insufficient input sanitization and output escaping. This makes it possible for ",
-        "severity": "MEDIUM",
-        "score": 4.7,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-100146",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-107647",
-        "published": "2026-12-05T10:17:28Z",
-        "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'event_rsvp_date' parameter in all versions up to, and including, 7.4.8 due to insufficient input sanitization and output escaping. This makes it possibl",
-        "severity": "MEDIUM",
-        "score": 5.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107647",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-118203",
-        "published": "2026-12-05T10:17:28Z",
-        "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 7.4.10 via the 'format' parameter. This makes it possible for unauthenticated attackers to extract the event owner's ful",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118203",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-122229",
-        "published": "2026-12-05T10:17:28Z",
-        "description": "The Events Manager – Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'content' parameter in all versions up to, and including, 7.7.1 due to insufficient input sanitization and output escaping. This makes it possible for un",
-        "severity": "MEDIUM",
-        "score": 5.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-122229",
-        "kev": false
-      },
-      {
-        "id": "CVE-2025-14368",
-        "published": "2026-12-05T10:17:27Z",
-        "description": "The Archive plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 1.0.2 This is due to missing authorization checks in the archive_post_type function. This makes it possible for authenticated attackers, with Subscriber-level access and above, to archive ar",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-14368",
         "kev": false
       }
     ]
