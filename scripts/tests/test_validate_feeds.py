@@ -438,5 +438,86 @@ class StatusTests(unittest.TestCase):
                             for error in report.errors))
 
 
+class ValidationReportTests(unittest.TestCase):
+    """
+    The report is committed, and the publish step commits whenever anything
+    under data/ changes -- so an unconditional write would make the gate open a
+    pull request containing nothing but a new timestamp, on a schedule.
+    """
+
+    def _report(self, **overrides):
+        base = {
+            "schema_version": 1,
+            "generated_at": "2026-12-08T08:00:00Z",
+            "checked_against": "HEAD",
+            "overall": "valid",
+            "feeds_checked": 1,
+            "errors": [],
+            "warnings": [],
+            "feeds": {"iocs.json": {"snapshot_id": "sha256:aa", "records": 3,
+                                    "updated_at": "2026-12-08T08:00:00Z",
+                                    "errors": 0, "warnings": 0}},
+        }
+        base.update(overrides)
+        return base
+
+    def test_an_identical_verdict_is_not_rewritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "validation.json"
+            with mock.patch.object(validate_feeds, "VALIDATION_PATH", path):
+                self.assertTrue(validate_feeds.write_report_if_substantive(self._report()))
+                first = path.read_text(encoding="utf-8")
+
+                later = self._report(generated_at="2026-12-08T08:15:00Z")
+                self.assertFalse(
+                    validate_feeds.write_report_if_substantive(later),
+                    "a new timestamp alone must not count as a change",
+                )
+                self.assertEqual(path.read_text(encoding="utf-8"), first,
+                                 "the committed file must be byte-identical")
+
+    def test_the_ref_a_run_compared_against_is_not_a_verdict(self):
+        # The collection workflow passes HEAD; an operator may pass a SHA.
+        # Neither changes what the gate concluded about the data.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "validation.json"
+            with mock.patch.object(validate_feeds, "VALIDATION_PATH", path):
+                validate_feeds.write_report_if_substantive(self._report())
+                self.assertFalse(
+                    validate_feeds.write_report_if_substantive(
+                        self._report(checked_against="origin/main",
+                                     generated_at="2026-12-08T09:00:00Z")),
+                    "a different ref name must not count as a changed verdict",
+                )
+
+    def test_a_changed_verdict_is_written(self):
+        for label, changed in [
+            ("overall", self._report(overall="invalid")),
+            ("errors", self._report(errors=["data/iocs.json: bad"])),
+            ("content id", self._report(feeds={"iocs.json": {"snapshot_id": "sha256:bb",
+                                                              "records": 3}})),
+            ("record count", self._report(feeds={"iocs.json": {"snapshot_id": "sha256:aa",
+                                                                "records": 4}})),
+        ]:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "validation.json"
+                with mock.patch.object(validate_feeds, "VALIDATION_PATH", path):
+                    validate_feeds.write_report_if_substantive(self._report())
+                    before = path.read_text(encoding="utf-8")
+                    self.assertTrue(validate_feeds.write_report_if_substantive(changed),
+                                    f"a change in {label} must be published")
+                    self.assertNotEqual(path.read_text(encoding="utf-8"), before)
+
+    def test_a_missing_or_corrupt_report_is_replaced(self):
+        for label, content in [("absent", None), ("corrupt", "{not json"), ("list", "[1, 2]")]:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "validation.json"
+                if content is not None:
+                    path.write_text(content, encoding="utf-8")
+                with mock.patch.object(validate_feeds, "VALIDATION_PATH", path):
+                    self.assertTrue(validate_feeds.write_report_if_substantive(self._report()))
+                    self.assertEqual(json.loads(path.read_text())["overall"], "valid")
+
+
 if __name__ == "__main__":
     unittest.main()

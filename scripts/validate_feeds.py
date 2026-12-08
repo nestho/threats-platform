@@ -1016,6 +1016,37 @@ def json_report(feeds, report, ref):
     }
 
 
+# Fields that describe the invocation rather than the verdict. `generated_at`
+# moves every run by construction, and `checked_against` records whichever ref
+# the operator passed -- the collection workflow uses HEAD, a manual run may use
+# a SHA -- so neither may count as a change. The regression outcome they relate
+# to is already carried in `errors` and `warnings`.
+REPORT_INVOCATION_KEYS = ("generated_at", "checked_against")
+
+
+def write_report_if_substantive(report):
+    """
+    Write the gate report only when the verdict or the data it describes changed.
+
+    The report is committed, and the publish step commits whenever anything
+    under `data/` changes. Writing unconditionally would therefore make a
+    scheduled re-run open a pull request containing nothing but a new timestamp
+    -- the exact noise that `snapshot_id` excludes from the feeds themselves.
+    """
+    def verdict(document):
+        return {k: v for k, v in document.items() if k not in REPORT_INVOCATION_KEYS}
+
+    previous = None
+    try:
+        previous = json.loads(VALIDATION_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        pass
+    if isinstance(previous, dict) and verdict(previous) == verdict(report):
+        return False
+    write_json(VALIDATION_PATH, report)
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--against", default="HEAD", type=git_ref_argument,
@@ -1067,7 +1098,7 @@ def main() -> int:
         # there is nothing for a caller to steer and no traversal guard for a
         # reviewer to have to trust. Written before the exit code, so a failing
         # gate still publishes a report that says so.
-        write_json(VALIDATION_PATH, json_report(
+        write_report_if_substantive(json_report(
             feeds, report, None if args.no_regression else args.against))
 
     if report.errors:

@@ -17,6 +17,7 @@ import {
 } from "./public.mjs";
 import { createRepo } from "./repo.mjs";
 import { ingestCowrie, listSensorEvents } from "./sensors.mjs";
+import { observeUnmatched } from "./edge.mjs";
 
 const ROUTES = [
   ["GET", /^\/api\/health$/, health],
@@ -67,6 +68,10 @@ export function createApp({ repo, env = {}, now = () => Date.now() }) {
     }).filter(Boolean);
 
     if (!candidates.length) {
+      // The only place this project can observe its own traffic. Shadow by
+      // default: it records, nothing reads it, and a broken binding still gets
+      // the same 404 it always gave.
+      observeUnmatched({ request, env, path, now });
       return withCors(fail(404, "not_found", "No such endpoint."), origin);
     }
 

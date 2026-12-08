@@ -38,10 +38,24 @@ database_name = "threats-platform"
 database_id = "e706a6f9-e002-4106-a457-f6382cae7a40"
 migrations_dir = "migrations"
 
+# Minute/country/class aggregates of requests that match no route. The dataset
+# is created by the first write, needs no migration, and is separate from D1 on
+# purpose: D1's free tier is 100,000 rows written a day and those rows are
+# orders, licences and audit records that must not compete for the same budget
+# with a fire-and-forget telemetry write.
+[[analytics_engine_datasets]]
+binding = "EDGE"
+dataset = "edge_observations"
+
 [vars]
 ENVIRONMENT = "production"
 SITE_ORIGIN = "https://threats.top"
 ALLOWED_ORIGINS = "https://threats.top"
+
+# off | shadow | public. Shadow writes the aggregates and serves nothing.
+# It becomes `public` only once the volume is known to justify a reader-facing
+# claim -- see the reasoning at the top of src/edge.mjs.
+EDGE_TELEMETRY = "shadow"
 
 # Daily housekeeping: expire subscriptions and unpaid orders, prune attempts.
 [triggers]
