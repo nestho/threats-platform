@@ -162,6 +162,7 @@ worker/
   wrangler.toml           Worker name, api.threats.top, D1 binding, daily cron
   migrations/0001_init.sql  settings, customers, orders, subscriptions, licenses, audit
   migrations/0002_sensor_events.sql minute/country SSH observation counts
+  src/edge.mjs            privacy-reduced observation of unmatched requests
   src/index.mjs           router, CORS, error mapping, scheduled prune
   src/public.mjs          config, orders, lookup, Pro status, STIX download
   src/admin.mjs           session, orders, subscriptions, customers, audit, CSV
@@ -364,6 +365,10 @@ The replacement is `threats-platform-api`, a single Worker on `api.threats.top` 
 - **Scheduled** — a daily cron deletes unpaid pending orders past the retention window, prunes login attempts and rate-limit windows, removes sensor aggregates older than 30 days, and leaves paid history intact.
 
 Tables: `settings`, `customers`, `orders`, `subscriptions`, `licenses`, `audit_log`, `login_attempts`, `rate_limit`, `sensor_events`, `sensor_status`. All SQL lives in `worker/src/repo.mjs`. Orders store hashed IP and user agent, never raw values; sensor rows contain country/minute aggregates only; no PII is written to logs.
+
+`src/edge.mjs` observes the requests that match no route. `threats.top` is DNS-only -- `dig` returns GitHub Pages addresses and the response says `server: GitHub.com` -- so the project sees nothing about traffic to the public site, and the Cowrie design needs a server this project does not run. `api.threats.top` is the exception: it is proxied, it runs this Worker, and every unmatched request already costs one invocation before its 404 is thrown away. An HTTP request cannot be source-IP-spoofed the way a network-layer packet can, because the handshake must complete, so those discarded requests are the one live, self-owned observation available at zero cost.
+
+The write goes to a Workers Analytics Engine dataset (`edge_observations`), not D1: `writeDataPoint()` is fire-and-forget, the free tier includes 100,000 points a day, and telemetry must not compete with orders and licences for D1's 100,000 rows-written budget. The dimensions are minute, `cf-ipcountry`, a path class from a fixed list, and the method. Never the requested path, for three reasons that are each independently sufficient: a probe can carry a token, publishing the exact strings attackers request is an index of unpatched targets, and a fixed class set is the only thing that makes one week's series comparable with the next. `EDGE_TELEMETRY` is `shadow`, so nothing reads it yet -- the volume of scanning that reaches one obscure API hostname is unmeasured, and a "live attack map" built on a handful of hits a day is precisely the overclaim the rest of this repository is structured to prevent. Promoting it to `public` is a decision to make with numbers in front of it, not a flag to flip.
 
 The two wallets, price, STIX limit, support address, and retention window are D1 settings, editable in the admin panel and audited. Secrets (`ADMIN_PASSWORD_HASH`, `TOTP_SECRET`, `SESSION_SECRET`, `LICENSE_SALT`, `IP_HASH_SALT`) are Worker secrets only. The retired `threats-admin` Worker is still parked at 410 until its secrets are deleted with the owner's approval; it is not part of this codebase's deploy path.
 
