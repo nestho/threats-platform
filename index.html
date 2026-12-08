@@ -645,6 +645,7 @@ initConsoleShell();
         <div class="health-line"><span class="dot" id="health-dot" aria-hidden="true"></span><span id="health-text">checking sources…</span></div>
         <div class="health-meta" id="health-meta">status.json</div>
         <div class="health-meta" id="health-detail" hidden></div>
+        <div class="health-meta" id="health-gate" hidden></div>
         <a class="map-link" href="/status.html">Source status →</a>
       </div>
       <div class="panel rank-panel">
@@ -762,7 +763,7 @@ initConsoleShell();
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
-import { animateCounter, esc, timeAgo, timeKey, copyEndpointUrl, fetchAll, recomputeHealth, collectionState, frozenNotice } from '/assets/app.js';
+import { animateCounter, esc, timeAgo, timeKey, copyEndpointUrl, fetchAll, healthVerdict, validationSummary, validationLine } from '/assets/app.js';
 import { filterActivityEvents } from '/assets/home-dashboard.js';
 
 const ENDPOINTS = [
@@ -800,6 +801,7 @@ try {
     ransomware: '/data/ransomware.json',
     phishing: '/data/phishing.json',
     status: '/data/status.json',
+    gate: '/data/validation.json',
   });
 } catch {
   loaded = {};
@@ -861,27 +863,19 @@ function renderHealth() {
     return;
   }
 
-  const status = recomputeHealth(cache.status);
-  const { sources, overall } = status;
-  const affected = sources.filter((source) => source.stale || source.error);
-  // A stopped pipeline outranks every per-source verdict, because it is the
-  // reason those verdicts are frozen and will not change by themselves.
-  const notice = frozenNotice(collectionState(cache.status));
-  const state = notice ? 'outage' : overall;
-  const text = notice
-    ? notice.headline
-    : overall === 'ok'
-      ? `All ${sources.length} sources current`
-      : overall === 'outage'
-        ? 'Critical source is stale'
-        : `${affected.length} of ${sources.length} sources need attention`;
+  // One precedence rule, shared with the console rail via healthVerdict(): two
+  // copies of "what outranks what" is how one page starts calling a broken gate
+  // a stale source while the other calls it what it is.
+  const verdict = healthVerdict(cache.status, cache.gate);
+  const { status, notice, gateFailed, state } = verdict;
+  const affected = status.sources.filter((source) => source.stale || source.error);
   document.getElementById('health-dot').className = `dot ${state}`;
-  document.getElementById('health-text').textContent = text;
+  document.getElementById('health-text').textContent = verdict.headline;
   document.getElementById('health-meta').textContent =
-    `${sources.length} sources · status snapshot ${timeAgo(cache.status.generated_at)}`;
+    `${status.sources.length} sources · status snapshot ${timeAgo(cache.status.generated_at)}`;
 
   const detail = document.getElementById('health-detail');
-  if (notice) {
+  if (notice && !gateFailed) {
     detail.hidden = false;
     detail.textContent = notice.detail + ' This is the publishing pipeline, not an upstream feed.';
   } else if (affected.length) {
@@ -891,17 +885,27 @@ function renderHealth() {
     detail.hidden = true;
   }
 
+  const gateLine = document.getElementById('health-gate');
+  if (!cache.gate) {
+    gateLine.hidden = true;
+    gateLine.textContent = '';
+  } else {
+    const summary = validationSummary(cache.gate);
+    gateLine.hidden = false;
+    gateLine.textContent = gateFailed
+      ? 'The published data was not verified: the gate reported '
+        + `${summary.errors} error${summary.errors === 1 ? '' : 's'}.`
+      : validationLine(summary);
+  }
+
   const railDot = document.getElementById('rail-dot');
   const railText = document.getElementById('rail-health-text');
   const liveChip = document.getElementById('live-chip');
   const liveText = document.getElementById('live-text');
-  const railLabel = notice
-    ? notice.short
-    : overall === 'ok' ? 'all sources current' : overall === 'outage' ? 'critical outage' : 'degraded';
   if (railDot) railDot.className = `dot ${state}`;
-  if (railText) railText.textContent = railLabel;
+  if (railText) railText.textContent = verdict.label;
   if (liveChip) liveChip.className = `live-chip ${state}`;
-  if (liveText) liveText.textContent = railLabel;
+  if (liveText) liveText.textContent = verdict.label;
 }
 renderHealth();
 

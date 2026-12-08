@@ -297,6 +297,51 @@ export function validationLine(summary) {
 }
 
 /**
+ * The single precedence rule for "what does the health indicator say".
+ *
+ * Both the console rail on every page and the homepage health panel needed
+ * this ordering, and two copies of a precedence rule is how one page starts
+ * calling a broken gate a stale source while the other calls it what it is.
+ *
+ *   1. A failed publication gate outranks everything. Unverified data is worse
+ *      than old data, and a pipeline warning would explain away the graver
+ *      fault.
+ *   2. A stalled pipeline outranks the per-source verdict, because it is the
+ *      reason those verdicts are frozen.
+ *   3. Otherwise the recomputed source health.
+ *
+ * A missing gate report is not a verdict, so it changes nothing -- silence is
+ * the honest output of an absent measurement, never a reassuring one.
+ *
+ * @param {object} file    the published status.json
+ * @param {object|null} report  the published validation.json, or null
+ * @param {number} now  epoch milliseconds, injectable for tests
+ */
+export function healthVerdict(file, report, now = Date.now()) {
+  const status = recomputeHealth(file, now);
+  const notice = frozenNotice(collectionState(file, now));
+  const gateFailed = Boolean(report) && report.overall !== 'valid';
+  const state = gateFailed || notice ? 'outage' : status.overall;
+  const errorCount = Array.isArray(report?.errors) ? report.errors.length : 0;
+  const headline = gateFailed
+    ? `Publication gate failed (${errorCount} error${errorCount === 1 ? '' : 's'})`
+    : notice
+      ? notice.headline
+      : status.overall === 'ok'
+        ? `All ${status.sources.length} sources current`
+        : status.overall === 'outage'
+          ? 'Critical source is stale'
+          : `${status.sources.filter((source) => source.stale || source.error).length} of `
+            + `${status.sources.length} sources need attention`;
+  const label = gateFailed
+    ? `gate failed (${errorCount} error${errorCount === 1 ? '' : 's'})`
+    : notice
+      ? notice.short
+      : status.overall === 'ok' ? 'all sources current' : status.overall === 'outage' ? 'critical outage' : 'degraded';
+  return { status, notice, gateFailed, state, headline, label };
+}
+
+/**
  * Reveal a warning note when any of the given sources is stale or failing.
  *
  * Pages otherwise show only their own feed's `updated_at`, which cannot tell a
@@ -542,38 +587,38 @@ export function initConsoleShell() {
   const chip = document.getElementById('live-chip');
   const chipText = document.getElementById('live-text');
 
-  const paintHealth = (file) => {
+  const paintHealth = (file, report) => {
     if (!file) {
       if (label) label.textContent = 'status unavailable';
       if (meta) meta.textContent = 'status.json unreachable';
       return;
     }
-    const status = recomputeHealth(file);
-    const notice = frozenNotice(collectionState(file));
-    const { sources, overall } = status;
-    // A stopped pipeline outranks the per-source verdict, and the rail must not
-    // show a generation clock that implies the file is still being written.
-    const state = notice ? 'outage' : overall;
-    const text = notice
-      ? notice.short
-      : overall === 'ok' ? 'all sources current' : overall === 'outage' ? 'critical outage' : 'degraded';
-    if (dot) dot.className = `dot ${state}`;
-    if (label) label.textContent = text;
-    if (meta) {
-      const checked = notice
+    const verdict = healthVerdict(file, report);
+    const { status, notice, gateFailed, state, label: text } = verdict;
+    // The rail must not show a generation clock that implies the file is still
+    // being written, nor a source count that implies the data was verified.
+    const checked = gateFailed
+      ? 'snapshot not verified'
+      : notice
         ? 'file not rewritten'
         : status.generated_at
           ? status.generated_at.slice(11, 16) + 'Z'
           : 'schedule unknown';
-      meta.textContent = `${sources.length} sources · ${checked}`;
-    }
+    if (dot) dot.className = `dot ${state}`;
+    if (label) label.textContent = text;
+    if (meta) meta.textContent = `${status.sources.length} sources · ${checked}`;
     if (chip) chip.className = `live-chip ${state}`;
     if (chipText) chipText.textContent = text;
   };
 
   // fetchJson resolves to null instead of rejecting, but an explicit second
-  // handler keeps the chain complete if that ever changes.
-  fetchJson('/data/status.json').then(paintHealth, () => paintHealth(null));
+  // handler keeps the chain complete if that ever changes. The gate report is
+  // fetched alongside so one request failure cannot hide the other's verdict.
+  Promise.all([
+    fetchJson('/data/status.json'),
+    fetchJson('/data/validation.json'),
+  ]).then(([status, report]) => paintHealth(status, report),
+         () => paintHealth(null, null));
   initInteractiveMotion();
 }
 
