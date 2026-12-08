@@ -378,12 +378,16 @@ def build():
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--outdir", default=str(SCHEMA_DIR), help="directory to write schemas into")
     parser.add_argument("--check", action="store_true",
                         help="fail if the committed schemas differ from a fresh generation")
     args = parser.parse_args()
 
-    outdir = Path(args.outdir)
+    # SCHEMA_DIR is a module constant, not a flag. There is exactly one place
+    # these belong -- they are served from the same origin as the feeds they
+    # describe, and index.json and the Feed data job both resolve them by that
+    # path -- so a caller-supplied destination would only add a filesystem path
+    # controlled by a command line.
+    outdir = SCHEMA_DIR
     generated = build()
 
     if args.check:
