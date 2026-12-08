@@ -16,6 +16,7 @@ import cve_feed
 import epss_feed
 import ghsa_feed
 import iocs_feed
+import radar_feed
 import phishing_feed
 import ransomware_feed
 import wiz_feed
@@ -399,3 +400,100 @@ class WizTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RadarTests(unittest.TestCase):
+    """
+    Radar is the only upstream here that publishes measurements rather than
+    reports, and the only one carrying a self-declared confidence level. The
+    tests below pin the two ways that value could be quietly lost: a payload
+    shape change read as an empty window, and a low-confidence response shipped
+    as though it were a full one.
+    """
+
+    def _payload(self, names, meta=None):
+        result = {"summary_0": dict(names)}
+        if meta:
+            result["meta"] = meta
+        return {"success": True, "result": result}
+
+    def test_a_summary_block_becomes_sorted_records(self):
+        payload = self._payload({"UDP": "81.173", "TCP": "17.817", "ICMP": "0.139"})
+        items, _meta = radar_feed.summarise(payload, "l3_protocol", 168,
+                                            "2026-12-01T08:00:00Z", "2026-12-08T08:00:00Z")
+        self.assertEqual([item["name"] for item in items], ["UDP", "TCP", "ICMP"],
+                         "sorted by share, largest first")
+        self.assertEqual(items[0]["share"], 81.173)
+        self.assertEqual(items[0]["kind"], "l3_protocol")
+        self.assertEqual(items[0]["window_hours"], 168)
+        self.assertEqual(items[0]["observed_to"], "2026-12-08T08:00:00Z")
+        self.assertEqual(len({item["id"] for item in items}), 3, "ids are unique per dimension+name")
+
+    def test_an_unexpected_payload_is_a_failure_not_an_empty_feed(self):
+        for bad in [{}, {"result": []}, {"result": {"summary_0": "nope"}}]:
+            with self.subTest(payload=bad):
+                with self.assertRaises(RuntimeError):
+                    radar_feed.summarise(bad, "l3_protocol", 168, "a", "b")
+
+    def test_unusable_rows_are_dropped_rather_than_invented_around(self):
+        payload = self._payload({"UDP": "81.1", "": "5", "TCP": "not-a-number", None: "3"})
+        items, _meta = radar_feed.summarise(payload, "l3_protocol", 168, "a", "b")
+        self.assertEqual([item["name"] for item in items], ["UDP"])
+
+    def test_the_meta_range_overrides_the_local_fallback(self):
+        # Cloudflare adjusts the window it actually served. Publishing bounds we
+        # guessed at would misstate how long an attack mix was observed.
+        meta = {"dateRange": [{"startTime": "2026-12-01T07:15:00Z",
+                               "endTime": "2026-12-08T07:15:00Z"}]}
+        items, captured = radar_feed.summarise(self._payload({"UDP": "80"}, meta),
+                                               "l3_protocol", 168,
+                                               "2026-12-01T08:00:00Z", "2026-12-08T08:00:00Z")
+        self.assertEqual(captured["dateRange"][0]["endTime"], "2026-12-08T07:15:00Z")
+
+    def test_no_token_is_a_clear_refusal_not_a_crash(self):
+        with mock.patch.dict("os.environ", {}, clear=True):
+            self.assertEqual(radar_feed.main(), 1)
+
+    def test_a_low_confidence_level_is_warned_about(self):
+        # Cloudflare publishes confidence below 5 when it lacks data for part of
+        # the window. Silent shipping of a thin measurement is the failure mode
+        # this feed exists to avoid.
+        captured = []
+        payload = self._payload({"UDP": "80"}, {"confidenceInfo": {"level": 2}})
+        with mock.patch.object(radar_feed, "fetch_json", return_value=payload), \
+             mock.patch.object(radar_feed, "write_json", side_effect=lambda path, doc: captured.append(doc)), \
+             mock.patch.dict("os.environ", {"CF_RADAR_TOKEN": "t0ken"}):
+            code = radar_feed.main()
+        self.assertEqual(code, 0, "low confidence is a warning, not a publication failure")
+        self.assertEqual(captured[0]["confidence_level"], 2)
+
+    def test_the_narrowest_confidence_across_dimensions_is_kept(self):
+        levels = {"attacks/layer7/summary/vertical": {"confidenceInfo": {"level": 5}},
+                  "attacks/layer3/summary/protocol": {"confidenceInfo": {"level": 3}},
+                  "attacks/layer3/summary/vector": {"confidenceInfo": {"level": 4}}}
+        payload_cache = {}
+        for path, meta in levels.items():
+            payload_cache[path] = self._payload({"X": "50"}, meta)
+
+        def fake_fetch(path_with_query, token, **_kwargs):
+            return payload_cache[path_with_query.split("?")[0]]
+
+        captured = []
+        with mock.patch.object(radar_feed, "fetch_json", side_effect=fake_fetch), \
+             mock.patch.object(radar_feed, "write_json", side_effect=lambda path, doc: captured.append(doc)), \
+             mock.patch.dict("os.environ", {"CF_RADAR_TOKEN": "t0ken"}):
+            self.assertEqual(radar_feed.main(), 0)
+        self.assertEqual(captured[0]["confidence_level"], 3,
+                         "the weakest dimension sets the reported confidence")
+
+    def test_provenance_covers_every_endpoint_queried(self):
+        captured = []
+        payload = self._payload({"UDP": "80"})
+        with mock.patch.object(radar_feed, "fetch_json", return_value=payload), \
+             mock.patch.object(radar_feed, "write_json", side_effect=lambda path, doc: captured.append(doc)), \
+             mock.patch.dict("os.environ", {"CF_RADAR_TOKEN": "t0ken"}):
+            radar_feed.main()
+        document = captured[0]
+        self.assertEqual(len(document["source_url"]), len(radar_feed.SUMMARY_SOURCES),
+                         "a reader must see every upstream that contributed")
+        self.assertEqual(document["total"], len(document["items"]))

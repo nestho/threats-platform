@@ -80,6 +80,7 @@ EXPECTED_SCHEMA_VERSION = {
     "epss.json": 1,
     "iocs.json": 1,
     "live.json": 1,
+    "radar.json": 1,
 }
 
 # Feeds that are allowed to be empty. Deliberately empty: a source that can
@@ -106,6 +107,12 @@ THREAT_EVENT_TYPES = {"incident", "campaign", "research", "vulnerability", "malw
 IOC_TYPES = {"url", "domain"}
 LIVE_EVENT_KINDS = {"claim", "host"}
 SEVERITIES = {"CRITICAL", "HIGH", "MEDIUM", "LOW"}
+
+# The three dimensions radar_feed.py is allowed to publish. Radar can group by
+# more than this -- ip_version, duration, bitrate -- but each extra dimension is
+# another claim about attacks this site has to be able to explain, so the set is
+# closed here rather than inherited from the upstream.
+RADAR_KINDS = {"l7_target_vertical", "l3_protocol", "l3_vector"}
 STATUS_OVERALL = {"ok", "degraded", "outage"}
 
 ISO_DATETIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
@@ -228,6 +235,16 @@ CONTRACT = {
         "percentile": "float -- 0..1",
         "date": "iso_date",
     },
+    "radar_signal": {
+        "id": "str",
+        "kind": f"enum -- one of {sorted(RADAR_KINDS)}",
+        "name": "str -- the dimension value Cloudflare reported (a protocol, vector or vertical)",
+        "share": "float -- percentage of mitigated attacks in the window, 0..100",
+        "window_hours": "int -- the span the share describes",
+        "observed_from": "iso_datetime -- start of Cloudflare's adjusted range",
+        "observed_to": "iso_datetime -- end of Cloudflare's adjusted range",
+        "link": "url",
+    },
     "ioc": {
         "id": "str",
         "type": f"enum -- one of {sorted(IOC_TYPES)}",
@@ -279,6 +296,7 @@ FEED_SPECS = {
     "advisories.json": ("flat", [(("items",), "vendor_advisory", None)]),
     "epss.json": ("flat", [(("items",), "epss_score", None)]),
     "iocs.json": ("flat", [(("items",), "ioc", None)]),
+    "radar.json": ("flat", [(("items",), "radar_signal", None)]),
     "live.json": ("flat", [(("events",), "live_event", None)]),
     "domains.json": ("programs", [(("programs",), "program", None)]),
 }
@@ -470,6 +488,25 @@ def check_record(item, record_type, where, report):
                 report.fail(f"{where}.{field}", f"{value!r} is not a number in 0..1")
         check_timestamp(item.get("date"), allow_null=False, date_only=True,
                         where=f"{where}.date", report=report)
+
+    if record_type == "radar_signal":
+        if item.get("kind") not in RADAR_KINDS:
+            report.fail(f"{where}.kind", f"{item.get('kind')!r} is not one of {sorted(RADAR_KINDS)}")
+        share = item.get("share")
+        if not isinstance(share, (int, float)) or isinstance(share, bool) or not 0 <= share <= 100:
+            report.fail(f"{where}.share", f"{share!r} is not a percentage in 0..100")
+        window = item.get("window_hours")
+        if not isinstance(window, int) or isinstance(window, bool) or window <= 0:
+            report.fail(f"{where}.window_hours", f"{window!r} is not a positive number of hours")
+        # Cloudflare adjusts the range it serves and reports it per response. A
+        # record whose own window contradicts the envelope it ships in is a
+        # collector that mixed responses from different calls.
+        start = item.get("observed_from")
+        end = item.get("observed_to")
+        check_timestamp(start, allow_null=False, where=f"{where}.observed_from", report=report)
+        check_timestamp(end, allow_null=False, where=f"{where}.observed_to", report=report)
+        if start and end and str(start) > str(end):
+            report.fail(f"{where}.observed_from", f"{start!r} is after observed_to {end!r}")
 
     if record_type == "ioc":
         if item.get("type") not in IOC_TYPES:

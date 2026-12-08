@@ -213,7 +213,13 @@ IPs or credentials and does not infer a victim destination. See
 | FIRST EPSS | `epss_feed.py` | `epss.json` | 6h | Scores only the CVE ids in the current window; no bulk archive. |
 | Derived | `iocs_feed.py` | `iocs.json` | 1h | Combines phishing and ransomware domains into one indicator list. |
 | DB-IP Lite | `ip_country.py` | lookup table | monthly archive | Free CC BY 4.0 country database, cached under `.cache/` and never committed. Downloads the current month, falls back to the previous one. |
+| Cloudflare Radar | `radar_feed.py` | `radar.json` | 6h | Attack composition measured across Cloudflare's network. **Keyed**: `CF_RADAR_TOKEN`, an `Account -> Radar: Read` token. Publishes protocol, vector and target-vertical shares plus a `confidence_level`; no geography, because the API groups by dimension and `location` only filters |
 | Derived | `live_feed.py` | `live.json` | 1h | Joins the ransomware window and the OpenPhish snapshot: claims keep the country they publish, phishing hosts are resolved and located by registered IP country. Exits non-zero on an empty result; publishes claims alone if the database is unavailable. |
+
+Radar is the only keyed source here, and the exception is deliberate: it is the only
+upstream that measures rather than reports, and its token grants read access to
+public statistics and nothing else. The rule it does not bend is geography -- see the
+`confidence_level` and `location` notes above.
 
 Keyed feeds (URLhaus, ThreatFox, Feodo, DShield) are deliberately excluded. They are either retired upstream, require an abuse.ch Auth-Key, or return empty. See the design record in `docs/superpowers/specs/`.
 

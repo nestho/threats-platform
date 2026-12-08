@@ -120,6 +120,10 @@ jobs:
           # GHSA's REST API gives 60 requests/hour unauthenticated and far more
           # with a token. The job token is enough to read public advisories.
           GITHUB_TOKEN: ${{ github.token }}
+          # Cloudflare Radar is the only upstream here that publishes measurements
+          # rather than reports. A missing token fails the radar source alone --
+          # run_collectors.py isolates each source -- and shows up on /status.html.
+          CF_RADAR_TOKEN: ${{ secrets.CF_RADAR_TOKEN }}
         run: |
           set -euo pipefail
           python3 scripts/run_collectors.py --feeds "${FEEDS}"
