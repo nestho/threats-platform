@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-08T11:45:34Z",
-  "snapshot_id": "sha256:3a59319b134a92b293bdcea57faea53d",
+  "updated_at": "2026-12-08T13:45:37Z",
+  "snapshot_id": "sha256:c48e758bcc7fa0b8fcaece0ee6320577",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,861 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 1533,
-    "items_available": 1533,
+    "total": 1500,
+    "items_available": 1500,
     "normalisation_failures": [],
-    "items_parsed": 1533,
+    "items_parsed": 1500,
     "items": [
+      {
+        "id": "CVE-2026-64978",
+        "published": "2026-12-08T13:20:44Z",
+        "description": "The integrated web server of the affected products does not strictly enforce decimal-only formatting when parsing the Content-Length HTTP header. This could allow an attacker to smuggle HTTP requests through parser differentials when the aafected product is deployed behind an intermediate HTTP proxy",
+        "severity": "MEDIUM",
+        "score": 6.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64978",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-64979",
+        "published": "2026-12-08T13:20:44Z",
+        "description": "The web server of the affected devices does not properly process incoming HTTP GET or HEAD requests that contain a Content-Length header and an associated request body. When persistent connections (Keep-Alive) are utilized, unread body bytes from the initial request can be misinterpreted as the star",
+        "severity": "MEDIUM",
+        "score": 6.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64979",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-40554",
+        "published": "2026-12-08T13:19:49Z",
+        "description": "Quick.CMS is vulnerable to Unrestricted Mass Assignment in the Settings module. The application processes the entire $_POST superglobal when saving settings and passes all user‑supplied key-value pairs to the configuration writer with only minimal blacklist of disallowed fields. As a result, an auth",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40554",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-40555",
+        "published": "2026-12-08T13:19:49Z",
+        "description": "Quick.CMS improperly restricts updates to executable PHP configuration files. The configuration writer blindly applies attacker‑controlled key names to overwrite matching config entries in PHP files, without validating whether those configuration options are safe or intended to be modified. Although",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40555",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-33859",
+        "published": "2026-12-08T13:19:47Z",
+        "description": "A vulnerability has been identified in Polarion V2506 (All versions < V2506.2512). Affected application is vulnerable to denial of service attack. An unauthenticated attacker could cause the ZooKeeper coordination process to exceed it's maximum buffer limit, and consequently fail the application.",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-33859",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-33860",
+        "published": "2026-12-08T13:19:47Z",
+        "description": "A vulnerability has been identified in Polarion V2506 (All versions < V2506.2610). Affected application is vulnerable to server side request forgery attack. This could allow an authenticated attacker to execute arbitrary code on the server.",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-33860",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-33861",
+        "published": "2026-12-08T13:19:47Z",
+        "description": "A vulnerability has been identified in Polarion V2506 (All versions < V2506.2512). Affected application exposes user details on shared projects. An authenticated attacker could use this information for user enumeration.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-33861",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147321",
+        "published": "2026-12-08T13:19:14Z",
+        "description": "MISP disclosed user credential material in clear to actors who should not see it.\n\nA user record carries an external authentication key (typically the SSO identity of that user), a TOTP seed and, for federated users, a stored OIDC refresh token. Before this fix, the user view endpoints returned the ",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147321",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147322",
+        "published": "2026-12-08T13:19:14Z",
+        "description": "Pango 1.49.1 before 1.58.3 contains an out-of-bounds write in the attribute-based break tailoring functions handle_sentences(), handle_words(), handle_allow_breaks() and handle_hyphens() in pango/break.c, which convert an attribute's byte range into positions in the current text slice without checki",
+        "severity": "MEDIUM",
+        "score": 6.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147322",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147323",
+        "published": "2026-12-08T13:19:14Z",
+        "description": "Pango 1.49.3 before 1.58.3 contains a stack-based buffer overflow in pango_analysis_collect_features() in pango/pango-item.c. pango_hb_shape() collects HarfBuzz features into a fixed 32-entry hb_feature_t array on the stack, and for each letter-spacing attribute the function writes four ligature-dis",
+        "severity": "MEDIUM",
+        "score": 6.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147323",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147324",
+        "published": "2026-12-08T13:19:14Z",
+        "description": "In affected versions, several actions that identify an event or attribute by its UUID authorised the request against the record named by that UUID, but then reused the raw caller-supplied reference in later database queries. The database engine implicitly converts a UUID that begins with digits, suc",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147324",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147264",
+        "published": "2026-12-08T13:19:13Z",
+        "description": "MISP contains a denial of service vulnerability caused by a memory safety bug in the simdjson_plus JSON decoder (version 1.0.0) and the fork it derives from (JakubOnderka/simdjson_php). The decoder resolves object keys using a hand-written hash chain walk that reads every entry's key as a string, wh",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147264",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147266",
+        "published": "2026-12-08T13:19:13Z",
+        "description": "A user's external authentication key (typically the identifier used for external / single-sign-on authentication) was returned in clear text by the user view and by the administrative user view, add and edit endpoints to organisation administrators and to the affected user's own API keys, including ",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147266",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147294",
+        "published": "2026-12-08T13:19:13Z",
+        "description": "MISP deployments that use the CustomAuth external authentication front end store, per user, an external authentication key that the front end sends in order to log that user in. The value therefore behaves as a bearer credential for the account it belongs to.\n\nBefore this fix the value was returned ",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147294",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147295",
+        "published": "2026-12-08T13:19:13Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WebberZone Top 10 top-10 allows Stored XSS.This issue affects Top 10: from n/a before 4.7.4.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147295",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-138157",
+        "published": "2026-12-08T13:19:07Z",
+        "description": "chiaki-ng 1.7.1 before 1.10.1 contains a stack buffer overflow vulnerability in http_ps4_session_wakeup() that allows a party controlling the PlayStation Network user profile base URL response to overwrite stack memory. Attackers can return a url value of 128 bytes or more that is copied without len",
+        "severity": "HIGH",
+        "score": 7.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138157",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137897",
+        "published": "2026-12-08T13:19:06Z",
+        "description": "A vulnerability has been identified in debsbom (All versions < V0.11.0). Affected versions of debsbom do not properly verify the integrity of downloaded source files.\r\n\r\nThis could allow an attacker who can manipulate downloaded file contents to cause debsbom to save modified source files and incorr",
+        "severity": "LOW",
+        "score": 2.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137897",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-138155",
+        "published": "2026-12-08T13:19:06Z",
+        "description": "chiaki-ng 1.7.1 before 1.10.1 contains a stack buffer overflow vulnerability in get_stun_servers() in lib/src/remote/holepunch.c that copies downloaded STUN host lines with strcpy() without length checks. Attackers who control or substitute the downloaded STUN host list can supply a line longer than",
+        "severity": "HIGH",
+        "score": 7.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138155",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-138156",
+        "published": "2026-12-08T13:19:06Z",
+        "description": "chiaki-ng 1.7.2 before 1.10.1 contains a stack buffer overflow vulnerability in get_stun_servers() in lib/src/remote/holepunch.c that allows whoever controls the downloaded IPv6 STUN host list to overwrite stack memory. Attackers can serve STUN list lines longer than 47 bytes, copied unchecked via s",
+        "severity": "HIGH",
+        "score": 7.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138156",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136204",
+        "published": "2026-12-08T13:19:05Z",
+        "description": "The session management of previous web pages of affected products does not properly invalidate all active sessions upon user deletion. When a user account holding two or more concurrent previous web pages sessions is deleted, only the first matching active session is revoked. This could allow a dele",
+        "severity": "LOW",
+        "score": 2.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136204",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136161",
+        "published": "2026-12-08T13:19:04Z",
+        "description": "The PUT/GET service of the affected products does not properly validate incoming requests.  This could allow an attacker with network access to the PUT/GET service to trigger an out-of-bounds read from the network request buffer, copying uninitialized or adjacent buffer contents into configured PLC ",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136161",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136162",
+        "published": "2026-12-08T13:19:04Z",
+        "description": "The BRCV SFB of the affected products does not properly validate incoming data. This could allow a remote unauthenticated attacker to disrupt device communication and cause a denial-of-service condition by sending specially crafted malicious data. Successful exploitation requires knowledge about the",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136162",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133110",
+        "published": "2026-12-08T13:19:02Z",
+        "description": "Affected products do not properly restrict file system access in the filebrowser of the previous web pages. This could allow an authenticated attacker with file access permissions to \"Read files\" and \"Write/delete files\"  to access system files/directories stored on the SIMATIC Memory Card, compromi",
+        "severity": "HIGH",
+        "score": 8.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133110",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-135681",
+        "published": "2026-12-08T13:19:02Z",
+        "description": "The web server of the affected products does not implement sufficient request-origin verification for previous web pages AWP parameter-write operations. An attacker could exploit this by enticing a logged-in authorized user with AWP write permissions to visit a malicious website or click a specially",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135681",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-121879",
+        "published": "2026-12-08T13:18:59Z",
+        "description": "A vulnerability has been identified in SICAM FCM Configurator (All versions). Directory Path Traversal that allows an attacker to overwrite local files, which subsequently can lead to arbitrary code execution.",
+        "severity": "CRITICAL",
+        "score": 9.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121879",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-121004",
+        "published": "2026-12-08T13:18:58Z",
+        "description": "A vulnerability has been identified in Tecnomatix Plant Simulation V2504 (All versions < V2504.0021), Tecnomatix Plant Simulation V2606 (All versions < V2606.0008). The affected application is vulnerable to an integer overflow while parsing bitmap data in specially crafted SPP model files, which can",
+        "severity": "HIGH",
+        "score": 7.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121004",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-121005",
+        "published": "2026-12-08T13:18:58Z",
+        "description": "A vulnerability has been identified in Tecnomatix Plant Simulation V2504 (All versions < V2504.0021), Tecnomatix Plant Simulation V2606 (All versions < V2606.0008). The affected application does not properly validate a signed value when parsing specially crafted SPP model files, which leads to a sig",
+        "severity": "HIGH",
+        "score": 7.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121005",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-103861",
+        "published": "2026-12-08T13:18:54Z",
+        "description": "A vulnerability has been identified in Polarion V2506 (All versions < V2506.2610). Affected application contains a path traversal vulnerability due to insufficient restriction of server-side source paths. A low-privileged authenticated user could exploit the vulnerability to read arbitrary files acc",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103861",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-103862",
+        "published": "2026-12-08T13:18:54Z",
+        "description": "A vulnerability has been identified in Polarion V2506 (All versions < V2506.2610). Affected application contains a path traversal vulnerability due to insufficient restriction of server-side destination paths. A low-privileged authenticated user could exploit the vulnerability to place attacker-cont",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103862",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-101194",
+        "published": "2026-12-08T13:18:53Z",
+        "description": "A vulnerability has been identified in Building X Access for Android (All versions < V2.3.2), Building X Access for iOS (All versions < V2.3.2). The affected application contains insufficiently unpredictable OAuth request state due to use of a fixed state value. An unauthenticated remote attacker wh",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-101194",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-101197",
+        "published": "2026-12-08T13:18:53Z",
+        "description": "A vulnerability has been identified in SCALANCE LPE9403 (6GK5998-3GS00-2AC2) (All versions), SCALANCE LPE9423 (6GK5998-3GS10-2AC2) (All versions). The affected application is vulnerable to an out-of-bounds write due to insufficient validation of input length. This could allow an unauthenticated atta",
+        "severity": "MEDIUM",
+        "score": 6.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-101197",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-101198",
+        "published": "2026-12-08T13:18:53Z",
+        "description": "A vulnerability has been identified in SCALANCE LPE9403 (6GK5998-3GS00-2AC2) (All versions), SCALANCE LPE9423 (6GK5998-3GS10-2AC2) (All versions). The affected application is vulnerable to an integer underflow due to insufficient validation of input length. This could allow an unathenticated attacke",
+        "severity": "MEDIUM",
+        "score": 6.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-101198",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-101199",
+        "published": "2026-12-08T13:18:53Z",
+        "description": "A vulnerability has been identified in Building X Access for Android (All versions < V2.3.2), Building X Access for iOS (All versions < V2.3.2). The affected application writes OAuth access and identity tokens to system logging. An attacker with the ability to read the affected device's application ",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-101199",
+        "kev": false
+      },
+      {
+        "id": "CVE-2025-14818",
+        "published": "2026-12-08T13:18:02Z",
+        "description": "An unprivileged local process can cause the affected Arm GPUs to disclose physical addresses during GPU processing.\n\n\n\nAffected products and versions\nMali-G310, Mali-G510, Mali-G610, Mali-G710, Mali-G615, Mali-G715, Immortalis-G715, Mali-G620, Mali-G720, Immortalis-G720, Mali-G625, Mali-G725, Immort",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-14818",
+        "kev": false
+      },
+      {
+        "id": "CVE-2027-1066",
+        "published": "2026-12-08T12:19:07Z",
+        "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2027-1066",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146456",
+        "published": "2026-12-08T12:19:06Z",
+        "description": "In Eclipse BaSyx AAS Web UI versions from v2-241220 up to but excluding v2-261208, opening the PDF preview of a File attachment can execute script in the Web UI origin. An attacker needs write access to the submodel and its attachment in a repository configured in the victim’s Web UI. The script can",
+        "severity": "MEDIUM",
+        "score": 6.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146456",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-19095",
+        "published": "2026-12-08T12:19:06Z",
+        "description": "An unprivileged local process can access freed memory through GPU memory operations in the affected Arm Mali Kbase kernel drivers.\n\n\n\nAffected products and versions\nBifrost GPU Kbase Kernel Driver (r43p0 through r49p5, r50p0 through r51p0, r54p1 through r54p2).\nValhall GPU Kbase Kernel Driver, Arm 5",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-19095",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-19096",
+        "published": "2026-12-08T12:19:06Z",
+        "description": "An unprivileged local process can access freed memory through GPU memory operations in the affected Arm Mali Kbase kernel drivers.\n\n\n\nAffected products and versions\nValhall GPU Kbase Kernel Driver (r40p0 through r49p5, r50p0 through r54p3, r55p0 through r56p0).\nArm 5th Gen GPU Architecture Kbase Ker",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-19096",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-7478",
+        "published": "2026-12-08T12:19:06Z",
+        "description": "An unprivileged local process can access freed memory through GPU memory operations in the affected Arm Mali Kbase kernel drivers.\n\n\n\nAffected products and versions\nValhall GPU Kbase Kernel Driver, Arm 5th Gen GPU Architecture Kbase Kernel Driver (r41p0 through r49p5, r50p0 through r54p3, r55p0 thro",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-7478",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-92833",
+        "published": "2026-12-08T12:19:06Z",
+        "description": "An unprivileged process can write beyond the intended memory bounds through GPU operations in the affected Arm GPU userspace drivers. These GPU operations can also be performed through WebGL or WebGPU.\n\n\n\nAffected products and versions\nBifrost GPU Userspace Driver (r0p0 through r49p5, r50p0 through ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-92833",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144153",
+        "published": "2026-12-08T12:19:05Z",
+        "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Awesomemotive Contact Form & SMTP Plugin pirate-forms allows Code Injection.This issue affects Contact Form & SMTP Plugin: from n/a before 2.6.2.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144153",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144155",
+        "published": "2026-12-08T12:19:05Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in TablePress TablePress tablepress allows Stored XSS.This issue affects TablePress: from n/a before 3.5.1.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144155",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144138",
+        "published": "2026-12-08T12:19:04Z",
+        "description": "Missing Authorization vulnerability in Planet studio PlanetStudio Payment Gateway planetstudio-payment-gateway allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects PlanetStudio Payment Gateway: from n/a before 1.3.9.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144138",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144146",
+        "published": "2026-12-08T12:19:04Z",
+        "description": "Missing Authorization vulnerability in Welcart Welcart e-Commerce usc-e-shop allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Welcart e-Commerce: from n/a before 2.12.10.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144146",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144152",
+        "published": "2026-12-08T12:19:04Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wpmet GetGenie getgenie allows Stored XSS.This issue affects GetGenie: from n/a before 4.6.1.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144152",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144115",
+        "published": "2026-12-08T12:19:03Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in IdeaBox Creations PowerPack Addons for Elementor powerpack-lite-for-elementor allows Stored XSS.This issue affects PowerPack Addons for Elementor: from n/a before 3.2.3.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144115",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144116",
+        "published": "2026-12-08T12:19:03Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in IdeaBox Creations PowerPack Addons for Elementor powerpack-lite-for-elementor allows Stored XSS.This issue affects PowerPack Addons for Elementor: from n/a before 3.2.3.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144116",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144074",
+        "published": "2026-12-08T12:19:02Z",
+        "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in POSIMYTH Innovations The Plus Addons for Elementor Page Builder Lite the-plus-addons-for-elementor-page-builder allows Code Injection.This issue affects The Plus Addons for Elementor Page Builder Lite: fro",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144074",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144064",
+        "published": "2026-12-08T12:19:01Z",
+        "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in annastaa annasta Woocommerce Product Filters annasta-woocommerce-product-filters allows Code Injection.This issue affects annasta Woocommerce Product Filters: from n/a before 1.8.5.1.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144064",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144066",
+        "published": "2026-12-08T12:19:01Z",
+        "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Code Injection.This issue affects Product Filter by WBW: from n/a before 4.0.3.",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144066",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144068",
+        "published": "2026-12-08T12:19:01Z",
+        "description": "Missing Authorization vulnerability in POSIMYTH Innovations The Plus Addons for Elementor Page Builder Lite the-plus-addons-for-elementor-page-builder allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects The Plus Addons for Elementor Page Builder Lite: from n/a ",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144068",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144069",
+        "published": "2026-12-08T12:19:01Z",
+        "description": "Missing Authorization vulnerability in POSIMYTH Innovations The Plus Addons for Elementor Page Builder Lite the-plus-addons-for-elementor-page-builder allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects The Plus Addons for Elementor Page Builder Lite: from n/a ",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144069",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144073",
+        "published": "2026-12-08T12:19:01Z",
+        "description": "Missing Authorization vulnerability in POSIMYTH Innovations The Plus Addons for Elementor Page Builder Lite the-plus-addons-for-elementor-page-builder allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects The Plus Addons for Elementor Page Builder Lite: from n/a ",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144073",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144027",
+        "published": "2026-12-08T12:19:00Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPVibes Elementor Addon Elements addon-elements-for-elementor-page-builder allows Stored XSS.This issue affects Elementor Addon Elements: from n/a before 1.15.2.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144027",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144028",
+        "published": "2026-12-08T12:19:00Z",
+        "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Creative Themes Blocksy Companion blocksy-companion allows Code Injection.This issue affects Blocksy Companion: from n/a before 2.1.64.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144028",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144047",
+        "published": "2026-12-08T12:19:00Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Exactly WWW LLC EWWW Image Optimizer ewww-image-optimizer allows Stored XSS.This issue affects EWWW Image Optimizer: from n/a before 8.9.4.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144047",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144015",
+        "published": "2026-12-08T12:18:59Z",
+        "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Liquid Web / StellarWP The Events Calendar the-events-calendar allows Code Injection.This issue affects The Events Calendar: from n/a before 6.18.5.1.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144015",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144020",
+        "published": "2026-12-08T12:18:59Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Brainstorm Force Presto Player presto-player allows Stored XSS.This issue affects Presto Player: from n/a before 4.5.9.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144020",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144023",
+        "published": "2026-12-08T12:18:59Z",
+        "description": "Insertion of Sensitive Information Into Sent Data vulnerability in Liquid Web / StellarWP The Events Calendar the-events-calendar allows Retrieve Embedded Sensitive Data.This issue affects The Events Calendar: from n/a before 6.18.5.1.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144023",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144025",
+        "published": "2026-12-08T12:18:59Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in David Lingren Media LIbrary Assistant media-library-assistant allows Stored XSS.This issue affects Media LIbrary Assistant: from n/a before 3.45.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144025",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-143987",
+        "published": "2026-12-08T12:18:58Z",
+        "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Booking Activities Team Booking Activities booking-activities allows Code Injection.This issue affects Booking Activities: from n/a before 1.19.10.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143987",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144001",
+        "published": "2026-12-08T12:18:58Z",
+        "description": "Insertion of Sensitive Information into Externally-Accessible File or Directory vulnerability in Cloudways Breeze breeze allows Retrieve Embedded Sensitive Data.This issue affects Breeze: from n/a before 2.6.6.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144001",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144005",
+        "published": "2026-12-08T12:18:58Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Cloudways Breeze breeze allows Stored XSS.This issue affects Breeze: from n/a before 2.6.6.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144005",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144013",
+        "published": "2026-12-08T12:18:58Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Liquid Web / StellarWP Gutenberg Blocks by Kadence Blocks kadence-blocks allows Stored XSS.This issue affects Gutenberg Blocks by Kadence Blocks: from n/a before 3.9.2.1.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144013",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144014",
+        "published": "2026-12-08T12:18:58Z",
+        "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Cloudways Breeze breeze allows PHP Local File Inclusion.This issue affects Breeze: from n/a before 2.6.6.",
+        "severity": "HIGH",
+        "score": 8.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144014",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141040",
+        "published": "2026-12-08T12:18:57Z",
+        "description": "Missing Authorization vulnerability in TMS Amelia ameliabooking allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Amelia: from n/a before 2.4.16.",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141040",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141088",
+        "published": "2026-12-08T12:18:57Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wpmet Metform metform allows Stored XSS.This issue affects Metform: from n/a before 4.3.5.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141088",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-143944",
+        "published": "2026-12-08T12:18:57Z",
+        "description": "HEOS (AIOS-6) firmware before 3.139.175 does not verify the authenticity of the root filesystem contained in firmware update packages. An unauthenticated attacker with network access to the device can install a modified firmware package and execute arbitrary code as root, persistently.",
+        "severity": "CRITICAL",
+        "score": 9.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143944",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-138538",
+        "published": "2026-12-08T12:18:56Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Qode Interactive Qi Addons For Elementor qi-addons-for-elementor allows Stored XSS.This issue affects Qi Addons For Elementor: from n/a before 1.11.5.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138538",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-13160",
+        "published": "2026-12-08T12:18:56Z",
+        "description": "An unprivileged local process can leave an affected Arm Mali GPU in an incorrect state when the system switches virtual machines.\n\n\n\nAffected products and versions\nMali-G78AE (all versions).\nMali G2-Pro, Mali G2-Premium, Mali G2-Ultra NX (versions before r0p2).",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-13160",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-140993",
+        "published": "2026-12-08T12:18:56Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Brainstorm Force SureForms sureforms allows Stored XSS.This issue affects SureForms: from n/a before 2.14.4.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140993",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141009",
+        "published": "2026-12-08T12:18:56Z",
+        "description": "Missing Authorization vulnerability in WPVibes Elementor Addon Elements addon-elements-for-elementor-page-builder allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Elementor Addon Elements: from n/a before 1.15.2.",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141009",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141015",
+        "published": "2026-12-08T12:18:56Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in eLightUp Meta Box – WordPress Custom Fields Framework meta-box allows Stored XSS.This issue affects Meta Box – WordPress Custom Fields Framework: from n/a before 5.15.7.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141015",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136098",
+        "published": "2026-12-08T12:18:55Z",
+        "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136098",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136101",
+        "published": "2026-12-08T12:18:55Z",
+        "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136101",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137830",
+        "published": "2026-12-08T12:18:55Z",
+        "description": "HEOS (AIOS-6) firmware before 3.139.175 exposes a firmware update interface that does not require authentication. An unauthenticated attacker with network access to the device can upload a firmware package without any password, PIN, pairing step or other credential.",
+        "severity": "CRITICAL",
+        "score": 9.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137830",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-138474",
+        "published": "2026-12-08T12:18:55Z",
+        "description": "Missing Authorization vulnerability in TMS Amelia ameliabooking allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Amelia: from n/a before 2.4.16.",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138474",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-135928",
+        "published": "2026-12-08T12:18:54Z",
+        "description": "Missing Authorization vulnerability in TMS Amelia ameliabooking allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Amelia: from n/a before 2.4.16.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135928",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136056",
+        "published": "2026-12-08T12:18:54Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Qode Interactive Qi Addons For Elementor qi-addons-for-elementor allows Stored XSS.This issue affects Qi Addons For Elementor: from n/a before 1.11.5.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136056",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136087",
+        "published": "2026-12-08T12:18:54Z",
+        "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136087",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136089",
+        "published": "2026-12-08T12:18:54Z",
+        "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
+        "severity": "MEDIUM",
+        "score": 5.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136089",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136090",
+        "published": "2026-12-08T12:18:54Z",
+        "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136090",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136091",
+        "published": "2026-12-08T12:18:54Z",
+        "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136091",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-125774",
+        "published": "2026-12-08T12:18:53Z",
+        "description": "Missing Authorization vulnerability in WebFactory Ltd. Login Lockdown login-lockdown allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Login Lockdown: from n/a before 2.21.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125774",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133526",
+        "published": "2026-12-08T12:18:53Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPVibes Elementor Addon Elements addon-elements-for-elementor-page-builder allows Stored XSS.This issue affects Elementor Addon Elements: from n/a before 1.15.2.",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133526",
+        "kev": false
+      },
       {
         "id": "CVE-2026-86558",
         "published": "2026-12-08T11:17:41Z",
@@ -4188,9 +5038,9 @@
         "id": "CVE-2026-55268",
         "published": "2026-12-07T19:17:42Z",
         "description": "In multiple functions of avrcp_service.cc, there is a possible way to corrupt memory in the Bluetooth service due to a use after free. This could lead to paired device escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
+        "severity": "HIGH",
+        "score": 8.8,
+        "cvss_version": "31",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-55268",
         "kev": false
       },
@@ -4438,9 +5288,9 @@
         "id": "CVE-2026-104156",
         "published": "2026-12-07T19:17:27Z",
         "description": "In handleIntent of BluetoothPeripheralHandover.java, there is a possible way to establish a Bluetooth bond without user consent due to a confused deputy. This could lead to remote escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
+        "severity": "HIGH",
+        "score": 8.8,
+        "cvss_version": "31",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104156",
         "kev": false
       },
@@ -14162,1186 +15012,6 @@
         "score": 7.1,
         "cvss_version": "31",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134721",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81227",
-        "published": "2026-12-05T13:18:25Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Missing Release of Memory after Effective Lifetime vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Session theft.",
-        "severity": "MEDIUM",
-        "score": 4.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81227",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81228",
-        "published": "2026-12-05T13:18:25Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-        "severity": "LOW",
-        "score": 3.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81228",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81229",
-        "published": "2026-12-05T13:18:25Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-        "severity": "LOW",
-        "score": 3.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81229",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81230",
-        "published": "2026-12-05T13:18:25Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection') vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Script",
-        "severity": "MEDIUM",
-        "score": 4.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81230",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81231",
-        "published": "2026-12-05T13:18:25Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Formula Elements in a CSV File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Command execution.",
-        "severity": "LOW",
-        "score": 3.9,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81231",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81221",
-        "published": "2026-12-05T13:18:24Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-        "severity": "LOW",
-        "score": 3.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81221",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81222",
-        "published": "2026-12-05T13:18:24Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Denial of service and Information exposure.",
-        "severity": "LOW",
-        "score": 3.6,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81222",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81223",
-        "published": "2026-12-05T13:18:24Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Execution with Unnecessary Privileges vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Elevation of privileges.",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81223",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81224",
-        "published": "2026-12-05T13:18:24Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Formula Elements in a CSV File vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Command execution.",
-        "severity": "MEDIUM",
-        "score": 4.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81224",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81225",
-        "published": "2026-12-05T13:18:24Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Invocation of Process Using Visible Sensitive Information vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-        "severity": "MEDIUM",
-        "score": 6.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81225",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81226",
-        "published": "2026-12-05T13:18:24Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an External Control of File Name or Path vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Unauthorized access",
-        "severity": "LOW",
-        "score": 2.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81226",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81215",
-        "published": "2026-12-05T13:18:23Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Cleartext Storage of Sensitive Information vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Launch of phishing attacks.",
-        "severity": "MEDIUM",
-        "score": 6.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81215",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81216",
-        "published": "2026-12-05T13:18:23Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Use of Hard-coded Credentials vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Unauthorized access.",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81216",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81217",
-        "published": "2026-12-05T13:18:23Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Invocation of Process Using Visible Sensitive Information vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-        "severity": "LOW",
-        "score": 2.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81217",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81218",
-        "published": "2026-12-05T13:18:23Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Out-of-bounds Read vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Remote execution.",
-        "severity": "LOW",
-        "score": 2.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81218",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81219",
-        "published": "2026-12-05T13:18:23Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Incomplete List of Disallowed Inputs vulnerability. A low privileged remote attacker could potentially exploit this vulnerability, leading to Command execution",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81219",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81220",
-        "published": "2026-12-05T13:18:23Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Incorrect Behavior Order vulnerability. A high privileged local attacker could potentially exploit this vulnerability, leading to Session theft.",
-        "severity": "LOW",
-        "score": 1.9,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81220",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81147",
-        "published": "2026-12-05T13:18:22Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Argument Delimiters in a Command ('Argument Injection') vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Remote execution.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81147",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81148",
-        "published": "2026-12-05T13:18:22Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an External Control of File Name or Path vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Unauthorized access.",
-        "severity": "MEDIUM",
-        "score": 4.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81148",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81149",
-        "published": "2026-12-05T13:18:22Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Denial of service and Information exposure.",
-        "severity": "MEDIUM",
-        "score": 6.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81149",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81150",
-        "published": "2026-12-05T13:18:22Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Filesystem access for attack",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81150",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81151",
-        "published": "2026-12-05T13:18:22Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insertion of Sensitive Information into Log File vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81151",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81152",
-        "published": "2026-12-05T13:18:22Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Incorrect Comparison vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Session theft.",
-        "severity": "LOW",
-        "score": 2.9,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81152",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-81214",
-        "published": "2026-12-05T13:18:22Z",
-        "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Information exposure.",
-        "severity": "MEDIUM",
-        "score": 6.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81214",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141059",
-        "published": "2026-12-05T13:18:21Z",
-        "description": "Incorrect Calculation vulnerability in WP ManageNinja LLC FluentForm fluentform allows Input Data Manipulation.This issue affects FluentForm: from n/a before 6.2.18.",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141059",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141060",
-        "published": "2026-12-05T13:18:21Z",
-        "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in OnTheGoSystems WooCommerce Multilingual & Multicurrency woocommerce-multilingual allows Code Injection.This issue affects WooCommerce Multilingual & Multicurrency: from n/a before 5.9.2.",
-        "severity": "CRITICAL",
-        "score": 9.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141060",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141062",
-        "published": "2026-12-05T13:18:21Z",
-        "description": "Missing Authorization vulnerability in WPFunnels Team WPFunnels wpfunnels allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WPFunnels: from n/a before 3.13.10.",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141062",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141068",
-        "published": "2026-12-05T13:18:21Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in wpWax Directorist directorist allows Stored XSS.This issue affects Directorist: from n/a before 8.12.3.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141068",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144920",
-        "published": "2026-12-05T13:18:21Z",
-        "description": "A security vulnerability has been detected in eosphoros-ai DB-GPT up to 0.8.3. Affected by this vulnerability is the function update_knowledge_document of the file packages/dbgpt-serve/src/dbgpt_serve/rag/models/document_db.py of the component Rag Knowledge Management. The manipulation leads to race",
-        "severity": "LOW",
-        "score": 1.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144920",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141033",
-        "published": "2026-12-05T13:18:20Z",
-        "description": "Missing Authorization vulnerability in Datasolution AcyMailing SMTP Newsletter acymailing allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects AcyMailing SMTP Newsletter: from n/a before 11.2.0.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141033",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141047",
-        "published": "2026-12-05T13:18:20Z",
-        "description": "Deserialization of Untrusted Data vulnerability in Tribulant Software Newsletters newsletters-lite allows Object Injection.This issue affects Newsletters: from n/a before 4.18.3.",
-        "severity": "CRITICAL",
-        "score": 9.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141047",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141050",
-        "published": "2026-12-05T13:18:20Z",
-        "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Tangible Inc. Loops & Logic tangible-loops-and-logic allows PHP Local File Inclusion.This issue affects Loops & Logic: from n/a before 4.3.4.",
-        "severity": "CRITICAL",
-        "score": 9.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141050",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141052",
-        "published": "2026-12-05T13:18:20Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in OwnerRez, Inc OwnerRez API ownerrez allows Reflected XSS.This issue affects OwnerRez API: from n/a before 1.3.1.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141052",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141054",
-        "published": "2026-12-05T13:18:20Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Plover Plover Kit – Blocks, Patterns, Responsive Layout and Gutenberg Editor Enhancements plover-kit allows Stored XSS.This issue affects Plover Kit – Blocks, Patterns, Responsive Layout and Gute",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141054",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141000",
-        "published": "2026-12-05T13:18:19Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in OptiUser Opti-Behavior – Self-Hosted Heatmaps, Session Recordings, Funnels, A/B Testing &amp; Smart Insights opti-behavior allows DOM-Based XSS.This issue affects Opti-Behavior – Self-Hosted Heatmap",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141000",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141005",
-        "published": "2026-12-05T13:18:19Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ELEXtensions ELEX WooCommerce Request a Quote elex-request-a-quote allows Stored XSS.This issue affects ELEX WooCommerce Request a Quote: from n/a before 2.4.3.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141005",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141012",
-        "published": "2026-12-05T13:18:19Z",
-        "description": "Missing Authorization vulnerability in CodePeople2 Sell Downloads sell-downloads allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Sell Downloads: from n/a before 1.2.8.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141012",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141018",
-        "published": "2026-12-05T13:18:19Z",
-        "description": "Insertion of Sensitive Information into Externally-Accessible File or Directory vulnerability in InstaWP InstaMigrate instamigrate allows Retrieve Embedded Sensitive Data.This issue affects InstaMigrate: from n/a before 1.9.4.",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141018",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141023",
-        "published": "2026-12-05T13:18:19Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in accessiBe Web Accessibility By accessiBe accessibe allows DOM-Based XSS.This issue affects Web Accessibility By accessiBe: from n/a before 2.14.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141023",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141032",
-        "published": "2026-12-05T13:18:19Z",
-        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Blind SQL Injection.This issue affects Product Filter by WBW: from n/a before 4.0.2.",
-        "severity": "MEDIUM",
-        "score": 5.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141032",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140995",
-        "published": "2026-12-05T13:18:18Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wasiliy Strecker Contest Gallery contest-gallery allows Reflected XSS.This issue affects Contest Gallery: from n/a before 34.0.6.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140995",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140997",
-        "published": "2026-12-05T13:18:18Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in DBAR Productions Volunteer Sign Up Sheets pta-volunteer-sign-up-sheets allows Stored XSS.This issue affects Volunteer Sign Up Sheets: from n/a before 5.5.10.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140997",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140998",
-        "published": "2026-12-05T13:18:18Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPDeveloper Essential Blocks for Gutenberg essential-blocks allows Stored XSS.This issue affects Essential Blocks for Gutenberg: from n/a before 6.5.5.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140998",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140999",
-        "published": "2026-12-05T13:18:18Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Wasiliy Strecker Contest Gallery contest-gallery allows Stored XSS.This issue affects Contest Gallery: from n/a before 34.0.6.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140999",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138544",
-        "published": "2026-12-05T13:18:17Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Travel Engine WP Travel Engine wp-travel-engine allows Stored XSS.This issue affects WP Travel Engine: from n/a through 6.9.1.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138544",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138545",
-        "published": "2026-12-05T13:18:17Z",
-        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in CRM Perks Contact Form Entries contact-form-entries allows Blind SQL Injection.This issue affects Contact Form Entries: from n/a through 1.5.7.",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138545",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140992",
-        "published": "2026-12-05T13:18:17Z",
-        "description": "Deserialization of Untrusted Data vulnerability in ThemeREX Flexify flexify allows Object Injection.This issue affects Flexify: from n/a before 1.0.8.",
-        "severity": "CRITICAL",
-        "score": 9.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140992",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140994",
-        "published": "2026-12-05T13:18:17Z",
-        "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Codebard CodeBard's Patron Button and Widgets for Patreon patron-button-and-widgets-by-codebard allows PHP Local File Inclusion.This issue affects CodeBard's Patron Button and Wid",
-        "severity": "HIGH",
-        "score": 7.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140994",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138520",
-        "published": "2026-12-05T13:18:16Z",
-        "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows PHP Local File Inclusion.This issue affects VikBooking Hotel Booking Engine & PMS: from n/a before 1.8.23.",
-        "severity": "CRITICAL",
-        "score": 9.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138520",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138521",
-        "published": "2026-12-05T13:18:16Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Ruben Garcia GamiPress gamipress allows Stored XSS.This issue affects GamiPress: from n/a before 8.2.0.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138521",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138530",
-        "published": "2026-12-05T13:18:16Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in pimwick PW WooCommerce Gift Cards pw-woocommerce-gift-cards allows Stored XSS.This issue affects PW WooCommerce Gift Cards: from n/a before 2.58.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138530",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138535",
-        "published": "2026-12-05T13:18:16Z",
-        "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in VideoWhisper.com Video Share VOD video-share-vod allows Path Traversal.This issue affects Video Share VOD: from n/a before 3.15.8.",
-        "severity": "HIGH",
-        "score": 7.7,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138535",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138540",
-        "published": "2026-12-05T13:18:16Z",
-        "description": "Deserialization of Untrusted Data vulnerability in Gravity Wiz GP Populate Anything gp-populate-anything allows Object Injection.This issue affects GP Populate Anything: from 2.1.40 through 2.1.83.",
-        "severity": "CRITICAL",
-        "score": 9.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138540",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138543",
-        "published": "2026-12-05T13:18:16Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Visual Composer Visual Composer Website Builder visualcomposer allows Stored XSS.This issue affects Visual Composer Website Builder: from n/a before 45.16.6.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138543",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138499",
-        "published": "2026-12-05T13:18:15Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Stored XSS.This issue affects Product Filter by WBW: from n/a before 4.0.1.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138499",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138503",
-        "published": "2026-12-05T13:18:15Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Rymera Web Co WC Vendors Marketplace wc-vendors allows Stored XSS.This issue affects WC Vendors Marketplace: from n/a before 2.7.4.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138503",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138506",
-        "published": "2026-12-05T13:18:15Z",
-        "description": "Insertion of Sensitive Information Into Sent Data vulnerability in MultiVendorX MultiVendorX dc-woocommerce-multi-vendor allows Retrieve Embedded Sensitive Data.This issue affects MultiVendorX: from n/a before 5.1.0.",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138506",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138508",
-        "published": "2026-12-05T13:18:15Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in CyberChimps Responsive Addons for Elementor responsive-addons-for-elementor allows Stored XSS.This issue affects Responsive Addons for Elementor: from n/a before 2.2.4.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138508",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138511",
-        "published": "2026-12-05T13:18:15Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows Reflected XSS.This issue affects VikBooking Hotel Booking Engine & PMS: from n/a before 1.8.23.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138511",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138452",
-        "published": "2026-12-05T13:18:14Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPClever WPC AJAX Add to Cart for WooCommerce wpc-ajax-add-to-cart allows Stored XSS.This issue affects WPC AJAX Add to Cart for WooCommerce: from n/a before 2.2.8.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138452",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138479",
-        "published": "2026-12-05T13:18:14Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Booknetic Booknetic booknetic allows Stored XSS.This issue affects Booknetic: from n/a before 6.2.0.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138479",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138480",
-        "published": "2026-12-05T13:18:14Z",
-        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Booknetic Booknetic booknetic allows SQL Injection.This issue affects Booknetic: from n/a before 6.2.0.",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138480",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138483",
-        "published": "2026-12-05T13:18:14Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Desk Flexible Product Fields (WooCommerce Product Addons) flexible-product-fields allows Stored XSS.This issue affects Flexible Product Fields (WooCommerce Product Addons): from n/a before 2.14.1",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138483",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138496",
-        "published": "2026-12-05T13:18:14Z",
-        "description": "Missing Authorization vulnerability in PluginUs.Net MDTF wp-meta-data-filter-and-taxonomy-filter allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects MDTF: from n/a before 1.4.3.",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138496",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138498",
-        "published": "2026-12-05T13:18:14Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in NSquared Simply Schedule Appointments simply-schedule-appointments allows Reflected XSS.This issue affects Simply Schedule Appointments: from n/a before 1.6.13.13.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138498",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138130",
-        "published": "2026-12-05T13:18:13Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Knit Pay UPI QR Code Payment Gateway for WooCommerce upi-qr-code-payment-for-woocommerce allows Stored XSS.This issue affects UPI QR Code Payment Gateway for WooCommerce: from n/a before 1.7.2.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138130",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138142",
-        "published": "2026-12-05T13:18:13Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bosa Themes Bosa bosa allows Stored XSS.This issue affects Bosa: from n/a before 1.7.1.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138142",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138317",
-        "published": "2026-12-05T13:18:13Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in pluginsware Advanced Classifieds & Directory Pro advanced-classifieds-and-directory-pro allows Stored XSS.This issue affects Advanced Classifieds & Directory Pro: from n/a through 3.5.3.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138317",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138321",
-        "published": "2026-12-05T13:18:13Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Magepeople inc. Taxi Booking Manager for WooCommerce ecab-taxi-booking-manager allows Stored XSS.This issue affects Taxi Booking Manager for WooCommerce: from n/a before 2.2.12.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138321",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138325",
-        "published": "2026-12-05T13:18:13Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Elchanan Levavi Ailo &#8211; AI Slug Translator haayal-ai-slug-translator allows DOM-Based XSS.This issue affects Ailo &#8211; AI Slug Translator: from n/a before 1.0.6.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138325",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138451",
-        "published": "2026-12-05T13:18:13Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in g5theme Essential Real Estate essential-real-estate allows DOM-Based XSS.This issue affects Essential Real Estate: from n/a through 5.3.8.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138451",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138123",
-        "published": "2026-12-05T13:18:12Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in MailUp MailUp for WordPress &#8211; Email and Newsletter Subscription Form mailup-email-and-newsletter-subscription-form allows Stored XSS.This issue affects MailUp for WordPress &#8211; Email and N",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138123",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138124",
-        "published": "2026-12-05T13:18:12Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jeff Sterup Plugin Organizer plugin-organizer allows Reflected XSS.This issue affects Plugin Organizer: from n/a before 10.2.7.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138124",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138125",
-        "published": "2026-12-05T13:18:12Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in LuckyWP LuckyWP Table of Contents luckywp-table-of-contents allows Stored XSS.This issue affects LuckyWP Table of Contents: from n/a before 2.1.15.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138125",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138126",
-        "published": "2026-12-05T13:18:12Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Delight Star Inc. WP Associate Post R2 wp-associate-post-r2 allows Reflected XSS.This issue affects WP Associate Post R2: from n/a before 5.0.3.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138126",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138129",
-        "published": "2026-12-05T13:18:12Z",
-        "description": "Deserialization of Untrusted Data vulnerability in Creator LMS Creator LMS creatorlms allows Object Injection.This issue affects Creator LMS: from n/a before 1.2.26.",
-        "severity": "HIGH",
-        "score": 8.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138129",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136106",
-        "published": "2026-12-05T13:18:11Z",
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in WP ManageNinja LLC FluentCommunity fluent-community allows Cross Site Request Forgery.This issue affects FluentCommunity: from n/a before 2.16.0.",
-        "severity": "HIGH",
-        "score": 8.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136106",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136885",
-        "published": "2026-12-05T13:18:11Z",
-        "description": "Rejected reason: ** REJECT ** DO NOT USE THIS CANDIDATE NUMBER. ConsultIDs: CVE-2026-135679 Reason: This candidate is a reservation duplicate of CVE-2026-135679. Notes: All CVE users should reference CVE-2026-135679 instead of this candidate. All references and descriptions in this candidate have be",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136885",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137103",
-        "published": "2026-12-05T13:18:11Z",
-        "description": "Rejected reason: ** REJECT ** DO NOT USE THIS CANDIDATE NUMBER. This candidate is a reservation duplicate of an unpublished CVE. All references and descriptions in this candidate have been removed to prevent accidental usage.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137103",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137885",
-        "published": "2026-12-05T13:18:11Z",
-        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Brainstorm Force SureDonation &#8211; Donation Forms, Fundraising Campaigns &amp; Donor Management suredonation allows Cross Site Request Forgery.This issue affects SureDonation &#8211; Donation Forms, Fundraising Campaigns &amp; Donor Management: f",
-        "severity": "HIGH",
-        "score": 8.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137885",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137920",
-        "published": "2026-12-05T13:18:11Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Nks Full Width Banner Slider Wp full-width-responsive-slider-wp allows Stored XSS.This issue affects Full Width Banner Slider Wp: from n/a before 1.2.1.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137920",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137949",
-        "published": "2026-12-05T13:18:11Z",
-        "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Cozy Vision Technologies Pvt. Ltd. SMS Alert Order Notifications sms-alert allows Authentication Abuse.This issue affects SMS Alert Order Notifications: from n/a before 4.0.4.",
-        "severity": "MEDIUM",
-        "score": 5.9,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137949",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137950",
-        "published": "2026-12-05T13:18:11Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Nks WP Responsive Tabs horizontal vertical and accordion Tabs responsive-horizontal-vertical-and-accordion-tabs allows Stored XSS.This issue affects WP Responsive Tabs horizontal vertical and accord",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137950",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136084",
-        "published": "2026-12-05T13:18:10Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Dylan Kuhn  Geo Mashup geo-mashup allows Reflected XSS.This issue affects  Geo Mashup: from n/a before 1.13.27.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136084",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136093",
-        "published": "2026-12-05T13:18:10Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Nks Video Grid video-grid allows Stored XSS.This issue affects Video Grid: from n/a before 1.26.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136093",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136099",
-        "published": "2026-12-05T13:18:10Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Brainstorm Force Variation Swatches for WooCommerce variation-swatches-woo allows Stored XSS.This issue affects Variation Swatches for WooCommerce: from n/a before 1.0.15.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136099",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136100",
-        "published": "2026-12-05T13:18:10Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Acato Branded Social Images branded-social-images allows Reflected XSS.This issue affects Branded Social Images: from n/a before 1.2.3.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136100",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136103",
-        "published": "2026-12-05T13:18:10Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in QuantumCloud ChatBot chatbot allows Stored XSS.This issue affects ChatBot: from n/a before 9.4.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136103",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136105",
-        "published": "2026-12-05T13:18:10Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Estatik Estatik estatik allows Reflected XSS.This issue affects Estatik: from n/a before 4.3.8.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136105",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136069",
-        "published": "2026-12-05T13:18:09Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in iConvert iConvert Promoter iconvert-promoter allows Reflected XSS.This issue affects iConvert Promoter: from n/a before 1.3.0.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136069",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136070",
-        "published": "2026-12-05T13:18:09Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in dFactory Responsive Lightbox responsive-lightbox allows Stored XSS.This issue affects Responsive Lightbox: from n/a through 2.7.11.1.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136070",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136080",
-        "published": "2026-12-05T13:18:09Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bestwebsoft Profile Extra Fields by BestWebSoft profile-extra-fields allows Reflected XSS.This issue affects Profile Extra Fields by BestWebSoft: from n/a through 1.3.7.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136080",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136081",
-        "published": "2026-12-05T13:18:09Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ExtendThemes One Page Express one-page-express allows Stored XSS.This issue affects One Page Express: from n/a before 1.3.65.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136081",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136082",
-        "published": "2026-12-05T13:18:09Z",
-        "description": "Path Traversal: '.../...//' vulnerability in Visual Composer Visual Composer Website Builder visualcomposer allows Path Traversal.This issue affects Visual Composer Website Builder: from n/a before 45.16.5.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136082",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136037",
-        "published": "2026-12-05T13:18:08Z",
-        "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Evgeny Viner EvoLve evolve allows Blind SQL Injection.This issue affects EvoLve: from n/a through 4.3.8.",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136037",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136045",
-        "published": "2026-12-05T13:18:08Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Nks wordpress vertical image slider plugin wp-vertical-image-slider allows Stored XSS.This issue affects wordpress vertical image slider plugin: from n/a before 1.3.20.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136045",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136062",
-        "published": "2026-12-05T13:18:08Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Roland Murg WP Booking System wp-booking-system allows Reflected XSS.This issue affects WP Booking System: from n/a before 2.1.0.10.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136062",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136064",
-        "published": "2026-12-05T13:18:08Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Supsystic Photo Gallery by Supsystic gallery-by-supsystic allows Reflected XSS.This issue affects Photo Gallery by Supsystic: from n/a before 1.23.1.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136064",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136068",
-        "published": "2026-12-05T13:18:08Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Nks Post Sliders & Post Grids post-slider-carousel allows Stored XSS.This issue affects Post Sliders & Post Grids: from n/a before 1.0.24.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136068",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136019",
-        "published": "2026-12-05T13:18:07Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Royal Bard bard allows Stored XSS.This issue affects Bard: from n/a before 2.237.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136019",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136020",
-        "published": "2026-12-05T13:18:07Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in BlazeThemes Digital Newspaper digital-newspaper allows Stored XSS.This issue affects Digital Newspaper: from n/a before 1.1.20.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136020",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136024",
-        "published": "2026-12-05T13:18:07Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Motov.net Ebook Store ebook-store allows Reflected XSS.This issue affects Ebook Store: from n/a before 6.31.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136024",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136031",
-        "published": "2026-12-05T13:18:07Z",
-        "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in theMarketer theMarketer themarketer allows Path Traversal.This issue affects theMarketer: from n/a before 1.6.0.",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136031",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136032",
-        "published": "2026-12-05T13:18:07Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Premio Quick 301 Redirects for WordPress quick-301-redirects allows Reflected XSS.This issue affects Quick 301 Redirects for WordPress: from n/a through 1.1.8.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136032",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-135944",
-        "published": "2026-12-05T13:18:06Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WordPress.org Desktop Mode desktop-mode allows Stored XSS.This issue affects Desktop Mode: from n/a before 1.1.22.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135944",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-135987",
-        "published": "2026-12-05T13:18:06Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Awesomemotive NextGEN Gallery nextgen-gallery allows Stored XSS.This issue affects NextGEN Gallery: from n/a before 4.6.0.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135987",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-135988",
-        "published": "2026-12-05T13:18:06Z",
-        "description": "Insertion of Sensitive Information Into Sent Data vulnerability in Datasolution AcyMailing SMTP Newsletter acymailing allows Retrieve Embedded Sensitive Data.This issue affects AcyMailing SMTP Newsletter: from n/a before 11.2.0.",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135988",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136008",
-        "published": "2026-12-05T13:18:06Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bold Grid Post and Page Builder by BoldGrid post-and-page-builder allows Reflected XSS.This issue affects Post and Page Builder by BoldGrid: from n/a before 1.27.16.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136008",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136014",
-        "published": "2026-12-05T13:18:06Z",
-        "description": "Deserialization of Untrusted Data vulnerability in Booking Activities Team Booking Activities booking-activities allows Object Injection.This issue affects Booking Activities: from n/a before 1.19.7.",
-        "severity": "HIGH",
-        "score": 8.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136014",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136016",
-        "published": "2026-12-05T13:18:06Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Aman NextMove Lite woo-thank-you-page-nextmove-lite allows Stored XSS.This issue affects NextMove Lite: from n/a before 2.25.0.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136016",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-134722",
-        "published": "2026-12-05T13:18:05Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in properfraction ProfilePress wp-user-avatar allows Stored XSS.This issue affects ProfilePress: from n/a before 4.18.2.",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134722",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-134943",
-        "published": "2026-12-05T13:18:05Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Creative-Solutions GSpeech TTS gspeech allows Stored XSS.This issue affects GSpeech TTS: from n/a through 3.23.1.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134943",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-134975",
-        "published": "2026-12-05T13:18:05Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in RSJoomla! RSFirewall! rsfirewall allows Reflected XSS.This issue affects RSFirewall!: from n/a through 1.1.49.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134975",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-135657",
-        "published": "2026-12-05T13:18:05Z",
-        "description": "Rejected reason: ** REJECT ** DO NOT USE THIS CANDIDATE NUMBER. This candidate is a reservation duplicate of an unpublished CVE. All references and descriptions in this candidate have been removed to prevent accidental usage.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135657",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-135925",
-        "published": "2026-12-05T13:18:05Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Datasolution AcyMailing SMTP Newsletter acymailing allows Stored XSS.This issue affects AcyMailing SMTP Newsletter: from n/a before 11.2.0.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135925",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-135934",
-        "published": "2026-12-05T13:18:05Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Stéphane Bouey Falang multilanguage falang allows Reflected XSS.This issue affects Falang multilanguage: from n/a through 1.4.7.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135934",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-131736",
-        "published": "2026-12-05T13:18:04Z",
-        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in HTMega HT Mega ht-mega-for-elementor allows Stored XSS.This issue affects HT Mega: from n/a before 3.2.10.",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131736",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-130620",
-        "published": "2026-12-05T13:18:03Z",
-        "description": "Deserialization of Untrusted Data vulnerability in Zephyr Project Manager Zephyr Project Manager zephyr-project-manager allows Object Injection.This issue affects Zephyr Project Manager: from n/a before 3.3.300.",
-        "severity": "HIGH",
-        "score": 8.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130620",
         "kev": false
       }
     ]
