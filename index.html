@@ -47,6 +47,44 @@
     box-shadow: 0 0 0 4px var(--ok-soft);
     animation: live-pulse 2s ease-out infinite;
   }
+
+  /*
+   * The frozen state leads the page instead of sitting beside it.
+
+   * The four metric cards are the loudest thing in the first fold, and when
+   * collection has stopped they are also the most misleading: a number rendered
+   * in 62px type reads as "current" no matter what a badge in the corner says.
+   * So the alert moves above the hero entirely, the kicker stops claiming
+   * "live", the pulse stops pulsing (a "live" animation on dead data is the
+   * worst signal on the site), and the stats grid carries its own caption
+   * because a reader scrolling straight to the numbers never sees the banner.
+   */
+  .frozen-lead {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    border-radius: var(--radius);
+    background: var(--crit-soft);
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    box-shadow: var(--glass-rim), var(--elevation-1);
+  }
+  .frozen-lead strong { color: var(--crit); font-weight: 700; }
+  .frozen-lead a { color: var(--link); font-weight: 500; white-space: nowrap; }
+  .frozen-lead a:hover { text-decoration: underline; }
+  .dashboard-kicker.frozen { color: var(--crit); }
+  .live-pulse.frozen { background: var(--crit); box-shadow: 0 0 0 4px var(--crit-soft); animation: none; }
+  .stats-frozen {
+    grid-column: 1 / -1;
+    margin: 2px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--crit);
+  }
   .hero h1 {
     font-size: clamp(36px, 5vw, 62px);
     font-weight: 700;
@@ -569,9 +607,11 @@ import { initConsoleShell } from '/assets/app.js';
 initConsoleShell();
 </script>
 
+  <div class="frozen-lead" id="frozen-lead" role="status" aria-live="polite" hidden></div>
+
   <div class="hero">
     <div class="hero-copy">
-      <p class="dashboard-kicker"><span class="live-pulse" aria-hidden="true"></span>Live source monitor</p>
+      <p class="dashboard-kicker" id="dashboard-kicker"><span class="live-pulse" id="kicker-pulse" aria-hidden="true"></span><span id="kicker-text">Live source monitor</span></p>
       <h1 class="hero-title">Threat intelligence,<br><span class="dim">at a glance.</span></h1>
       <p class="tagline">A clear view of the latest published intelligence: active vulnerabilities, phishing indicators, ransomware claims, vendor advisories, and global threat activity.</p>
       <div class="hero-actions">
@@ -617,6 +657,7 @@ initConsoleShell();
           <span class="stat-hint">Recent leak-site reports</span>
         </article>
       </a>
+      <p class="stats-frozen" id="stats-frozen" hidden></p>
     </div>
   </div>
 
@@ -855,11 +896,60 @@ document.getElementById('wiz-meta').textContent = cache.wiz
   : 'unavailable';
 
 // ---- source health ----
+// The frozen state has to outrank the metric cards, not sit beside them.
+// A number in 62px type reads as "current" whatever a corner badge says, so the
+// alert moves above the hero, the kicker stops claiming "live", the pulse stops
+// pulsing, and the stats grid gets its own caption for anyone who scrolls
+// straight to the numbers and never sees the banner.
+function renderFrozenLead(verdict) {
+  const lead = document.getElementById('frozen-lead');
+  const kicker = document.getElementById('dashboard-kicker');
+  const pulse = document.getElementById('kicker-pulse');
+  const kickerText = document.getElementById('kicker-text');
+  const statsNote = document.getElementById('stats-frozen');
+  const notice = verdict.notice;
+
+  if (!notice) {
+    lead.hidden = true;
+    lead.textContent = '';
+    kicker.classList.remove('frozen');
+    pulse.classList.remove('frozen');
+    kickerText.textContent = 'Live source monitor';
+    statsNote.hidden = true;
+    statsNote.textContent = '';
+    return;
+  }
+
+  const stamp = String(cache.status.generated_at || '').slice(0, 16).replace('T', ' ');
+  lead.hidden = false;
+  lead.innerHTML = '<span class="dot outage" aria-hidden="true"></span>'
+    + `<span><strong>${esc(notice.headline)}</strong> — ${esc(notice.detail)} </span>`
+    + '<a href="/status.html">Source status →</a>';
+
+  kicker.classList.add('frozen');
+  // The pulse is a "live" animation. Leaving it running on a frozen page is the
+  // single loudest false claim on the site, so it stops rather than changes colour.
+  pulse.classList.add('frozen');
+  kickerText.textContent = 'Frozen snapshot';
+
+  statsNote.hidden = false;
+  statsNote.textContent = `Not updating. These counts were last collected at ${stamp} UTC `
+    + 'and will not change until collection runs again.';
+}
+
 function renderHealth() {
   if (!cache.status) {
     document.getElementById('health-dot').className = 'dot';
     document.getElementById('health-text').textContent = 'status unavailable';
     document.getElementById('health-meta').textContent = 'status.json unreachable';
+    // An unreadable status file is not evidence of liveness either. Without
+    // this the kicker still claims "Live source monitor" on the one page state
+    // where nothing at all is known.
+    const kicker = document.getElementById('dashboard-kicker');
+    const pulse = document.getElementById('kicker-pulse');
+    kicker.classList.add('frozen');
+    pulse.classList.add('frozen');
+    document.getElementById('kicker-text').textContent = 'Source health unavailable';
     return;
   }
 
@@ -897,6 +987,8 @@ function renderHealth() {
         + `${summary.errors} error${summary.errors === 1 ? '' : 's'}.`
       : validationLine(summary);
   }
+
+  renderFrozenLead(verdict);
 
   const railDot = document.getElementById('rail-dot');
   const railText = document.getElementById('rail-health-text');
