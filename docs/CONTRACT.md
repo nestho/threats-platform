@@ -9,6 +9,11 @@ Regenerate with:
 Every file under `data/` is a public, no-auth read endpoint. Schema changes
 increment `schema_version`. The validation rules are listed in CONSTRAINTS.md.
 
+The same contract is published as machine-readable JSON Schema at
+`data/schema/` -- one file per feed, plus `index.json` and `status.schema.json`.
+Regenerate with `python3 scripts/build_schemas.py`; the `Feed data` check fails
+if the committed schemas drift from this table.
+
 ## envelope
 
   schema_version  int -- bumped on any breaking change to this file
@@ -85,7 +90,7 @@ increment `schema_version`. The validation rules are listed in CONSTRAINTS.md.
 
   id         str -- stable UUID guid from the feed
   title      str -- classification suffix stripped
-  type       nullable_enum -- incident | campaign | research | null when unclassified
+  type       nullable_enum -- one of ['campaign', 'incident', 'malware', 'research', 'threat actor', 'vulnerability']
   published  nullable_iso_datetime
   summary    str
   author     nullable_str
@@ -159,12 +164,16 @@ increment `schema_version`. The validation rules are listed in CONSTRAINTS.md.
   label            str
   url              str | list[str]
   cadence_minutes  int
+  critical         bool -- the outage verdict depends on this source alone
+  feeds            list[str] -- data/ files this source publishes
   last_attempt     nullable_iso_datetime
   last_success     nullable_iso_datetime
   http_status      nullable_int
   items            int
   error            nullable_str
-  stale            bool
+  duration_ms      int -- wall time of the collector subprocess
+  stale            bool -- as decided when this file was written, not now
+  age_minutes      nullable_int -- null when the source has never succeeded
 
 ## feeds
 

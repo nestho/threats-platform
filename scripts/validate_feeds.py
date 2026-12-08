@@ -203,7 +203,7 @@ CONTRACT = {
     "threat_event": {
         "id": "str -- stable UUID guid from the feed",
         "title": "str -- classification suffix stripped",
-        "type": "nullable_enum -- incident | campaign | research | null when unclassified",
+        "type": f"nullable_enum -- one of {sorted(THREAT_EVENT_TYPES)}",
         "published": "nullable_iso_datetime",
         "summary": "str",
         "author": "nullable_str",
@@ -270,12 +270,16 @@ CONTRACT = {
         "label": "str",
         "url": "str | list[str]",
         "cadence_minutes": "int",
+        "critical": "bool -- the outage verdict depends on this source alone",
+        "feeds": "list[str] -- data/ files this source publishes",
         "last_attempt": "nullable_iso_datetime",
         "last_success": "nullable_iso_datetime",
         "http_status": "nullable_int",
         "items": "int",
         "error": "nullable_str",
-        "stale": "bool",
+        "duration_ms": "int -- wall time of the collector subprocess",
+        "stale": "bool -- as decided when this file was written, not now",
+        "age_minutes": "nullable_int -- null when the source has never succeeded",
     },
 }
 
@@ -994,6 +998,11 @@ def print_contract():
     print()
     print("Every file under `data/` is a public, no-auth read endpoint. Schema changes")
     print("increment `schema_version`. The validation rules are listed in CONSTRAINTS.md.")
+    print()
+    print("The same contract is published as machine-readable JSON Schema at")
+    print("`data/schema/` -- one file per feed, plus `index.json` and `status.schema.json`.")
+    print("Regenerate with `python3 scripts/build_schemas.py`; the `Feed data` check fails")
+    print("if the committed schemas drift from this table.")
     for scope, fields in CONTRACT.items():
         suffix = " (optional)" if scope.endswith("_optional") else ""
         print(f"\n## {scope}{suffix}\n")

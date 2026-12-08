@@ -35,7 +35,10 @@ no key at all; **Cloudflare Radar is the exception** — it requires an
 the only upstream that publishes measurements rather than reports. Nothing is sold,
 gated behind an abuse.ch Auth-Key, or rate-limited to paying users. Each file carries
 `schema_version`, `source`, `source_url`, `updated_at` and `snapshot_id`; the field
-contract is in [`docs/CONTRACT.md`](docs/CONTRACT.md).
+contract is in [`docs/CONTRACT.md`](docs/CONTRACT.md), and as machine-readable
+JSON Schema at [`data/schema/index.json`](data/schema/index.json) -- generated from
+the same table the gate enforces, so a consumer in any language can check a feed
+without running this repository's Python.
 
 | Feed | Source | Cadence | Content |
 |---|---|---|---|
@@ -171,7 +174,8 @@ The API Worker never writes to git and holds no feed data. The static site does 
 
 | Document | Purpose |
 |---|---|
-| [`docs/CONTRACT.md`](docs/CONTRACT.md) | Generated public JSON contract |
+| [`docs/CONTRACT.md`](docs/CONTRACT.md) | Generated public JSON contract, in prose |
+| [`data/schema/index.json`](data/schema/index.json) | The same contract as JSON Schema, one file per feed |
 | [`docs/PAYMENTS.md`](docs/PAYMENTS.md) | Pro payment verification, licences, refunds, D1 backup, incidents |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Pipeline, scheduling, delivery, API, frontend, operations |
 | [`CONSTRAINTS.md`](CONSTRAINTS.md) | Quality bar and the command behind each verdict |
