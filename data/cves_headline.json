@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-07T22:12:43Z",
+  "updated_at": "2026-12-08T00:15:36Z",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -8,11 +8,241 @@
   ],
   "note": "Bounded slice of cves.json for the homepage. Use /data/cves.json for the full window.",
   "normalisation_failures": [],
-  "recent_total": 1633,
-  "kev_total": 119,
+  "recent_total": 1569,
+  "kev_total": 115,
   "kev_catalog_total": 1814,
   "total": 25,
   "items": [
+    {
+      "id": "CVE-2026-146824",
+      "published": "2026-12-07T23:17:48Z",
+      "description": "libmodplug 0.8.9.1 through 0.8.9.2 contains a heap out-of-bounds read vulnerability in CSoundFile::ReadMT2() in src/load_mt2.cpp caused by an unsigned underflow in the packed-pattern bound check. Attackers can supply a crafted MT2 file with a 0x7F command byte and short pattern data to read past the",
+      "severity": "MEDIUM",
+      "score": 4.8,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146824",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-146825",
+      "published": "2026-12-07T23:17:48Z",
+      "description": "GNU libcdio 0.93 through 2.4.0 contains a NULL pointer dereference vulnerability in udf_ff_traverse() that allows attackers to crash applications via malformed UDF filenames. Attackers can induce users to open a crafted UDF image with an invalid UCS-2BE File Identifier Descriptor filename, causing s",
+      "severity": "MEDIUM",
+      "score": 6.8,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146825",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-43954",
+      "published": "2026-12-07T23:17:48Z",
+      "description": "A flaw was found in cracklib's Mangle() function. When a password-quality check processes a user or GECOS string longer than approximately 500 bytes, the duplicate and reflect constructor rules can expand the string beyond the size of the destination buffer in GTry(), resulting in a stack-based buff",
+      "severity": "MEDIUM",
+      "score": 5.5,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-43954",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-146689",
+      "published": "2026-12-07T23:17:47Z",
+      "description": "A flaw has been found in eosphoros-ai DB-GPT up to 0.8.3. The affected element is the function get_compare_run_detail of the file packages/dbgpt-serve/src/dbgpt_serve/evaluate/api/endpoints.py of the component Evaluate Serve API. This manipulation of the argument evaluate_code causes authorization b",
+      "severity": "MEDIUM",
+      "score": 5.5,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146689",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-146690",
+      "published": "2026-12-07T23:17:47Z",
+      "description": "A vulnerability has been found in eosphoros-ai DB-GPT 0.8.2. The impacted element is the function feed_back_find of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/feedback/api_fb_v1.py of the component Feedback Handler. Such manipulation leads to missing authentication. The attack can be l",
+      "severity": "MEDIUM",
+      "score": 5.5,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146690",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-146739",
+      "published": "2026-12-07T23:17:47Z",
+      "description": "A flaw was found in WebKitGTK. Dragging and dropping 'javascript:' URIs onto a target page causes the script to execute within the security context of the destination origin. Processing maliciously crafted web content may lead to arbitrary JavaScript execution across origins.",
+      "severity": "MEDIUM",
+      "score": 6.1,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146739",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-146823",
+      "published": "2026-12-07T23:17:47Z",
+      "description": "Medusa 2.22.2 before 2.23.2 contains a reflected cross-site scripting vulnerability that allows unauthenticated attackers to execute script by injecting HTML into the provider path segment of POST /hooks/payment/:provider. Attackers can lure a victim into submitting a cross-site form with an event-h",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146823",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-96781",
+      "published": "2026-12-07T22:19:05Z",
+      "description": "MaxKey is a single sign-on and identity and access management (IAM) product that supports standard protocols such as OAuth 2.x, OpenID Connect, SAML 2.0, CAS, JWT, and SCIM. Prior to 4.2.0, the OpenAPI password change endpoint POST /maxkey-open/api/idm/Users/changePassword only verifies that the cal",
+      "severity": "CRITICAL",
+      "score": 9.4,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-96781",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-96782",
+      "published": "2026-12-07T22:19:05Z",
+      "description": "MaxKey is a single sign-on and identity and access management (IAM) product that supports standard protocols such as OAuth 2.x, OpenID Connect, SAML 2.0, CAS, JWT, and SCIM. Prior to 4.2.0, the user management endpoints of the MaxKey management API check only that the caller is an administrator and ",
+      "severity": "HIGH",
+      "score": 8.4,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-96782",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-96783",
+      "published": "2026-12-07T22:19:05Z",
+      "description": "MaxKey is a single sign-on and identity and access management (IAM) product that supports standard protocols such as OAuth 2.x, OpenID Connect, SAML 2.0, CAS, JWT, and SCIM. In 4.1.12 and earlier, the official MaxKey images ship a fixed loginjwkkeystore.jwks key store that contains the full default ",
+      "severity": "CRITICAL",
+      "score": 10.0,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-96783",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-96784",
+      "published": "2026-12-07T22:19:05Z",
+      "description": "MaxKey is a single sign-on and identity and access management (IAM) product that supports standard protocols such as OAuth 2.x, OpenID Connect, SAML 2.0, CAS, JWT, and SCIM. Prior to 4.2.0, the passkey registration interface, which is enabled by default, does not verify that the requester is logged ",
+      "severity": "CRITICAL",
+      "score": 10.0,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-96784",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-77475",
+      "published": "2026-12-07T22:19:04Z",
+      "description": "MaxKey is a single sign-on and identity and access management (IAM) product that supports standard protocols such as OAuth 2.x, OpenID Connect, SAML 2.0, CAS, JWT, and SCIM. Prior to 4.2.0, several configuration endpoints in the MaxKey management API check only that the caller is an administrator an",
+      "severity": "HIGH",
+      "score": 7.5,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-77475",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-77476",
+      "published": "2026-12-07T22:19:04Z",
+      "description": "MaxKey is a single sign-on and identity and access management (IAM) product that supports standard protocols such as OAuth 2.x, OpenID Connect, SAML 2.0, CAS, JWT, and SCIM. Prior to 4.2.0, the CAS service tickets that MaxKey issues are not bound to the application service URL for which they were is",
+      "severity": "HIGH",
+      "score": 8.4,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-77476",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-146687",
+      "published": "2026-12-07T22:19:03Z",
+      "description": "A vulnerability was determined in Edimax BR-6288ACL 1.12. Affected by this vulnerability is an unknown functionality of the file /goform/formQoS of the component QoS Page Rule Name Handler. This manipulation causes cross site scripting. Remote exploitation of the attack is possible. The exploit has ",
+      "severity": "LOW",
+      "score": 2.0,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146687",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-146688",
+      "published": "2026-12-07T22:19:03Z",
+      "description": "A vulnerability was identified in Edimax BR-6288ACL 1.12. Affected by this issue is some unknown functionality of the file adv_virtserver.asp of the component Virtual Server Page. Such manipulation of the argument Comment leads to cross site scripting. The attack can be executed remotely. The exploi",
+      "severity": "LOW",
+      "score": 1.9,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146688",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-146686",
+      "published": "2026-12-07T22:19:02Z",
+      "description": "A vulnerability has been found in Edimax BR-6288ACL 1.12. This impacts an unknown function of the file /goform/formPortFw of the component Port Forwarding Page. The manipulation of the argument Comment leads to cross site scripting. The attack may be initiated remotely. The exploit has been disclose",
+      "severity": "LOW",
+      "score": 1.9,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146686",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-137194",
+      "published": "2026-12-07T22:19:00Z",
+      "description": "protobufjs compiles protobuf definitions into JavaScript (JS) functions. Prior to 7.6.6 and 8.8.0, the google.protobuf.Any fromObject wrapper used by runtime (reflection-based) Any.fromObject conversion does not apply a recursion limit. When an attacker-influenced plain object contains an @type valu",
+      "severity": "MEDIUM",
+      "score": 6.9,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137194",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-137195",
+      "published": "2026-12-07T22:19:00Z",
+      "description": "protobufjs compiles protobuf definitions into JavaScript (JS) functions. From 8.2.0 until 8.7.2, loose UTF-8 decoding through the generic Uint8Array reader, which is the Proto2 default, does not check a string's declared boundary before reading UTF-8 continuation bytes. A malformed string that ends ",
+      "severity": "LOW",
+      "score": 3.7,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137195",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-137007",
+      "published": "2026-12-07T22:18:59Z",
+      "description": "django CMS is an easy-to-use and developer-friendly enterprise content management system powered by Django. Prior to 5.0.10 and 5.1.1, the move_plugin admin endpoint, PlaceholderAdmin.move_plugin(), performs a paste instead of a move when a request sets move_a_copy, and copies an arbitrary plugin in",
+      "severity": "MEDIUM",
+      "score": 6.5,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137007",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-137192",
+      "published": "2026-12-07T22:18:59Z",
+      "description": "protobufjs compiles protobuf definitions into JavaScript (JS) functions. From 8.2.0 until 8.8.0, the optional ext/protojson and ext/textformat extensions do not bound the length of textual integer values before passing them to the native BigInt constructor. A crafted ProtoJSON or Text Format message",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137192",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-137193",
+      "published": "2026-12-07T22:18:59Z",
+      "description": "protobufjs compiles protobuf definitions into JavaScript (JS) functions. Prior to 7.6.6 and 8.8.0, binary decoding does not consistently stop at the active boundary of a field or nested message. Malformed nested messages, map entries, packed fields, groups, or unknown fields can therefore consume by",
+      "severity": "LOW",
+      "score": 3.7,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137193",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-104205",
+      "published": "2026-12-07T22:18:57Z",
+      "description": "HTML Minifier Next is a configurable HTML minifier and the enhanced successor to HTML Minifier. From 4.6.0 until 7.5.2, JSON script content is minified by round-tripping it through JSON.parse() and JSON.stringify(), and because JSON.stringify() writes the less-than character literally, any \\u003C es",
+      "severity": "MEDIUM",
+      "score": 6.1,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104205",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-100282",
+      "published": "2026-12-07T22:18:55Z",
+      "description": "A time-of-check time-of-use race condition in the installers (WDDriveUtilitiesSetup.exe and WDSecuritySetup.exe) of Western Digital WD Drive Utilities and WD Security for Windows before version 2.1.6.524 allows a local attacker with standard user privileges to execute arbitrary code with administrat",
+      "severity": "HIGH",
+      "score": 7.0,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-100282",
+      "kev": false
+    },
     {
       "id": "CVE-2026-97379",
       "published": "2026-12-07T21:17:53Z",
@@ -31,236 +261,6 @@
       "score": 4.3,
       "cvss_version": "31",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-84362",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-86006",
-      "published": "2026-12-07T21:17:52Z",
-      "description": "Apollo is a reliable configuration management system suitable for microservice configuration management scenarios. Prior to 3.0.0, Apollo ConfigService's deprecated v1 /notifications endpoint is not covered by ClientAuthenticationFilter because ConfigServiceAutoConfiguration does not register the fi",
-      "severity": "MEDIUM",
-      "score": 6.9,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-86006",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-95408",
-      "published": "2026-12-07T21:17:52Z",
-      "description": "In multiple files, there is a possible failure to wipe eSE credentials during factory reset due to a logic error. This could lead to physical escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-95408",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-62375",
-      "published": "2026-12-07T21:17:51Z",
-      "description": "OpenDJ is an LDAPv3 compliant directory service. Prior to 5.1.2, VLVRequestControl.decode accepts unchecked VLV by-offset beforeCount, afterCount, and offset values, and VLVIndex.readRange and EntryContainer.sortByOffset allocate an array using the counts without limiting its size to the available e",
-      "severity": "HIGH",
-      "score": 7.5,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-62375",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-62970",
-      "published": "2026-12-07T21:17:51Z",
-      "description": "Nextcloud MCP Server is a production-ready MCP server that connects AI assistants to a Nextcloud instance. Prior to 0.126.4, the management endpoints PATCH /api/v1/users/{user_id}/scopes and GET /api/v1/users/{user_id}/access use _extract_basic_auth to compare the Basic authentication username to th",
-      "severity": "HIGH",
-      "score": 8.6,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-62970",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-82401",
-      "published": "2026-12-07T21:17:51Z",
-      "description": "Gogs is an open source self-hosted Git service. Prior to 0.14.4-rc.1, an authenticated user with repository write access can push a crafted branch and create a pull request through /:owner/:repo/compare, where ParseCompareInfo obtains the branch reference. DiffBinary in git-module/repo_diff.go passe",
-      "severity": "CRITICAL",
-      "score": 9.6,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-82401",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-62373",
-      "published": "2026-12-07T21:17:50Z",
-      "description": "OpenDJ is an LDAPv3 compliant directory service. Prior to 5.1.2, the JMX connection handler unmarshals invoke() MBean operation arguments without the connector-wide jmx.remote.rmi.server.serial.filter.pattern or JVM-wide jdk.serialFilter after authentication. A directory user with the JMX_READ privi",
-      "severity": "MEDIUM",
-      "score": 6.6,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-62373",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-146815",
-      "published": "2026-12-07T21:17:47Z",
-      "description": "MISP's administrative 'Contact users' email feature is implemented in UsersController::admin_email (app/Controller/UsersController.php). It lets an administrator compose a message and choose recipients by individual users (mode 0), by all in-scope users (mode 1) or by organisation (mode 2). For an o",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146815",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-146818",
-      "published": "2026-12-07T21:17:47Z",
-      "description": "MISP's Galaxy model (app/Model/Galaxy.php) contains an update mechanism that synchronizes bundled galaxy definitions and their clusters from JSON files shipped in the misp-galaxy submodule into the database. The vulnerable implementation mapped each bundled cluster file to an existing database galax",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146818",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-18731",
-      "published": "2026-12-07T21:17:47Z",
-      "description": "Exposed dangerous method or function vulnerability in XONA CSG.\n\nThis issue affects CSG: from 5.1.0 before 5.5.4.",
-      "severity": "MEDIUM",
-      "score": 4.8,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-18731",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-142597",
-      "published": "2026-12-07T21:17:46Z",
-      "description": "Mongoose is a MongoDB object modeling tool designed to work in an asynchronous environment. Prior to 6.13.14, 7.8.14, 8.24.10, and 9.12.2, applications that pass user-controlled projections to select(), find(filter, projection), or query projection options can expose fields when sanitizeProjection c",
-      "severity": "MEDIUM",
-      "score": 6.5,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142597",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-146685",
-      "published": "2026-12-07T21:17:46Z",
-      "description": "A flaw has been found in Edimax BR-6288ACL 1.12. This affects the function formUrlb of the file fw_urlblock.asp of the component HTTP Blocking Page. Executing a manipulation of the argument URLB can lead to cross site scripting. The attack can be launched remotely. The exploit has been published and",
-      "severity": "LOW",
-      "score": 2.0,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146685",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-146813",
-      "published": "2026-12-07T21:17:46Z",
-      "description": "MISP's web application exposed several state-changing controller actions to HTTP GET requests. In app/Controller/ServersController.php the actions startZeroMQServer, stopZeroMQServer, purgeSessions, checkout and changePriority, and in app/Controller/FeedsController.php the action getEvent, accepted ",
-      "severity": "LOW",
-      "score": 2.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146813",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-141399",
-      "published": "2026-12-07T21:17:45Z",
-      "description": "css-what is a CSS selector parser. From 3.0.0 until 8.1.0, applications that use stringify to serialize selector ASTs created from untrusted input can exhaust the JavaScript call stack when nested selector-valued pseudo-classes are processed recursively. Parsing can succeed before stringify raises a",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141399",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-141400",
-      "published": "2026-12-07T21:17:45Z",
-      "description": "css-what is a CSS selector parser. From 2.0.0 until 8.1.0, applications that pass untrusted selectors to parse can exhaust the JavaScript call stack when deeply nested selector-valued pseudo-classes such as :is(), :not(), :has() or :where() are parsed recursively. The resulting RangeError can fail a",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141400",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-141401",
-      "published": "2026-12-07T21:17:45Z",
-      "description": "css-what is a CSS selector parser. From 3.0.0 until 8.1.0, applications that parse untrusted selectors and emit them into a stylesheet can allow attacker-controlled CSS rule boundaries to change rules outside the intended selector scope. The parser accepts raw rule delimiters in names, and stringify",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141401",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-126195",
-      "published": "2026-12-07T21:17:44Z",
-      "description": "Ray is an AI compute engine. Prior to 2.57.0, the NumpyDatasource used by the public ray.data.read_numpy() API in python/ray/data/_internal/datasource/numpy_datasource.py calls numpy.load() with allow_pickle=True unconditionally, so Python pickle streams embedded in object-dtype .npy files are deser",
-      "severity": "HIGH",
-      "score": 8.0,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126195",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-129298",
-      "published": "2026-12-07T21:17:44Z",
-      "description": "mcp-searxng is a Model Context Protocol server that gives AI assistants web search and URL-reading capabilities through SearXNG. Prior to 1.12.0, credentials embedded in SEARXNG_URL are included without redaction in stderr when the STDIO server starts and in MCP notifications/message logging notific",
-      "severity": "MEDIUM",
-      "score": 5.5,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129298",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-123979",
-      "published": "2026-12-07T21:17:43Z",
-      "description": "HP has identified and remediated multiple externally reported vulnerabilities within HPLIP. The findings affect several software components that could potentially enable elevation of privilege, buffer overflow, and denial of service.",
-      "severity": "HIGH",
-      "score": 8.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123979",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-123980",
-      "published": "2026-12-07T21:17:43Z",
-      "description": "HP has identified and remediated multiple externally reported vulnerabilities within HPLIP. The findings affect several software components that could potentially enable elevation of privilege, buffer overflow, and denial of service.",
-      "severity": "HIGH",
-      "score": 8.6,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123980",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-123981",
-      "published": "2026-12-07T21:17:43Z",
-      "description": "HP has identified and remediated multiple externally reported vulnerabilities within HPLIP. The findings affect several software components that could potentially enable elevation of privilege, buffer overflow, and denial of service.",
-      "severity": "HIGH",
-      "score": 7.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123981",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-123982",
-      "published": "2026-12-07T21:17:43Z",
-      "description": "HP has identified and remediated multiple externally reported vulnerabilities within HPLIP. The findings affect several software components that could potentially enable elevation of privilege, buffer overflow, and denial of service.",
-      "severity": "MEDIUM",
-      "score": 5.4,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123982",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-123983",
-      "published": "2026-12-07T21:17:43Z",
-      "description": "HP has identified and remediated multiple externally reported vulnerabilities within HPLIP. The findings affect several software components that could potentially enable elevation of privilege, buffer overflow, and denial of service.",
-      "severity": "HIGH",
-      "score": 8.6,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123983",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-123984",
-      "published": "2026-12-07T21:17:43Z",
-      "description": "HP has identified and remediated multiple externally reported vulnerabilities within HPLIP. The findings affect several software components that could potentially enable elevation of privilege, buffer overflow, and denial of service.",
-      "severity": "MEDIUM",
-      "score": 6.8,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123984",
       "kev": false
     }
   ]
