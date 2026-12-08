@@ -1,11 +1,115 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-07T22:12:44Z",
+  "updated_at": "2026-12-08T01:15:36Z",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-m823-94r5-rmmj",
+      "title": "Dragonfly: Content-Disposition CRLF Header Injection",
+      "published": "2026-12-07T23:00:49Z",
+      "ecosystem": "rubygems",
+      "summary": "### Impact\nMalicious users could potentially upload files with filenames containing `\\r\\n` characters. If Dragonfly happens to be running in a server that is not checking/sanitizing headers for CRLF characters then it could be used to inject new headers, given that responses from Dragonfly include t",
+      "link": "https://github.com/advisories/GHSA-m823-94r5-rmmj"
+    },
+    {
+      "id": "GHSA-647v-fx48-f595",
+      "title": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS",
+      "published": "2026-12-07T22:59:37Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe `whatsapp-api-js` library's built-in `node:http` and `vercel` webhook middlewares buffer the entire HTTP POST body into server memory before verifying the WhatsApp `x-hub-signature-256` signature. An unauthenticated remote attacker can POST an arbitrarily large body to the webhook en",
+      "link": "https://github.com/advisories/GHSA-647v-fx48-f595"
+    },
+    {
+      "id": "GHSA-5r4m-2pw8-7gvw",
+      "title": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter",
+      "published": "2026-12-07T22:58:45Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nexpress-restify-mongoose accepts arbitrary MongoDB query operators from HTTP query parameters without sanitization. An unauthenticated remote attacker can inject `$where` (or `$function`/`$accumulator` in aggregate contexts) to execute server-side JavaScript on the MongoDB instance, enab",
+      "link": "https://github.com/advisories/GHSA-5r4m-2pw8-7gvw"
+    },
+    {
+      "id": "GHSA-4h7c-rcfg-mqmw",
+      "title": "phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros",
+      "published": "2026-12-07T22:57:50Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n`GetNationalSignificantNumber()` allocates a byte slice whose length is taken directly from the `number_of_leading_zeros` field of the `PhoneNumber` protobuf message, with no upper bound. This function is called transitively by `Format`, `FormatByPattern`, `IsValidNumber`, `GetNumberType",
+      "link": "https://github.com/advisories/GHSA-4h7c-rcfg-mqmw"
+    },
+    {
+      "id": "GHSA-374v-j3m9-frpm",
+      "title": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`",
+      "published": "2026-12-07T22:56:46Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n`phonenumbers.Parse()` panics with `slice bounds out of range` when given an RFC3966-style string in which the literal `tel:` appears *after* the `;phone-context=` parameter. `buildNationalNumberForParsing` locates the two markers with independent `strings.Index` calls and then slices `i",
+      "link": "https://github.com/advisories/GHSA-374v-j3m9-frpm"
+    },
+    {
+      "id": "GHSA-c57w-9q2x-54pc",
+      "title": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
+      "published": "2026-12-07T22:55:38Z",
+      "ecosystem": "pip",
+      "summary": "### Impact\nMorgan's `mirror` command trusts the `filename` and `url` fields returned by a\npackage index without validation. A malicious or compromised index — or a\nnetwork attacker able to tamper with index responses — can supply a filename\ncontaining path separators or `..`, or a non-HTTP download ",
+      "link": "https://github.com/advisories/GHSA-c57w-9q2x-54pc"
+    },
+    {
+      "id": "GHSA-9cxw-hp3c-637x",
+      "title": "Kimai: DQL Injection via unsanitized search term meta-field name in SearchHelper",
+      "published": "2026-12-07T22:55:11Z",
+      "ecosystem": "composer",
+      "summary": "### Summary\n\nThe `SearchHelper` class in Kimai interpolates user-controlled meta-field names from search terms directly into DQL (Doctrine Query Language) queries without sanitization. When a search term is formatted as `FIELDNAME:VALUE`, the `FIELDNAME` portion is parsed by `SearchTermPart` and use",
+      "link": "https://github.com/advisories/GHSA-9cxw-hp3c-637x"
+    },
+    {
+      "id": "GHSA-x88r-fhx7-52h6",
+      "title": "Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`)",
+      "published": "2026-12-07T22:54:18Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\nThe management endpoints `PATCH /api/v1/users/{user_id}/scopes` and `GET /api/v1/users/{user_id}/access` authenticate via `_extract_basic_auth`, which validates **only that the Basic-auth username equals the `{user_id}` path segment — the password is never checked**. An attacker who know",
+      "link": "https://github.com/advisories/GHSA-x88r-fhx7-52h6"
+    },
+    {
+      "id": "GHSA-h9jm-vfr6-ppcp",
+      "title": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
+      "published": "2026-12-07T22:48:48Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nA pre-authentication LDAP filter injection in the LDAP IAM backend allows any unauthenticated network attacker to extract the S3 secret key of any LDAP-backed user (including admin-role users) via a blind boolean oracle, and subsequently authenticate to the gateway as that user with ful",
+      "link": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp"
+    },
+    {
+      "id": "GHSA-4j3m-92w4-89g3",
+      "title": "Versity Gateway: CopyObject/UploadPartCopy object-key path traversal",
+      "published": "2026-12-07T22:42:44Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nversitygw validates the `X-Amz-Copy-Source` header with one parser (`utils.ValidateCopySource`) but the POSIX/ScoutFS storage backend re-parses the very same header with a *different* parser (`backend.ParseCopySource`) before joining it onto the on-disk path. The two parsers disagree abo",
+      "link": "https://github.com/advisories/GHSA-4j3m-92w4-89g3"
+    },
+    {
+      "id": "GHSA-q4wx-wj4j-4657",
+      "title": "OpenDJ Unbounded VLV offset array allocation → memory-exhaustion DoS",
+      "published": "2026-12-07T22:41:50Z",
+      "ecosystem": "maven",
+      "summary": "## Summary\n\nA VLV by-offset request carries attacker-controlled `beforeCount`, `afterCount` and `offset` integers. `VLVRequestControl.decode` reads them with no range validation, and the by-offset evaluation computes `count = 1 + beforeCount + afterCount` and allocates `new long[count]` without clam",
+      "link": "https://github.com/advisories/GHSA-q4wx-wj4j-4657"
+    },
+    {
+      "id": "GHSA-qj63-3vrg-vcfx",
+      "title": "OpenDJ: OpenAM JMX MBean-argument deserialization without a serial filter",
+      "published": "2026-12-07T22:41:25Z",
+      "ecosystem": "maven",
+      "summary": "## Summary\n\nThe CVE-2026-46495 fix scoped its JEP 290 deserialization filter to the JMX authentication credentials only (`jmx.remote.rmi.server.credentials.filter.pattern`). No connector-wide `jmx.remote.rmi.server.serial.filter.pattern` and no JVM-wide `jdk.serialFilter` are configured. As a result",
+      "link": "https://github.com/advisories/GHSA-qj63-3vrg-vcfx"
+    },
+    {
+      "id": "GHSA-fpxw-qr53-pxfp",
+      "title": "LLM Council: verify() transmits committed credential files (.env, .npmrc, .yarnrc) to third-party LLM providers",
+      "published": "2026-12-07T22:40:50Z",
+      "ecosystem": "pip",
+      "summary": "### Impact\n\n`llm-council-core`'s `verify()` assembles a prompt from file contents read out of a git snapshot and sends it to the configured third-party LLM provider(s) (OpenRouter, Anthropic, OpenAI, …). Two independent defects caused **committed credential files to be included in that prompt**, and",
+      "link": "https://github.com/advisories/GHSA-fpxw-qr53-pxfp"
+    },
     {
       "id": "GHSA-2756-j7rr-9464",
       "title": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
@@ -701,110 +805,6 @@
       "ecosystem": "composer",
       "summary": "### Impact\nThe HTML sanitiser did not remove javascript: URLs preceded by certain control bytes. A CMS author could store content that runs JavaScript in the browser of another user who views it.\n\n### Reported by\nJack Wallace from Bastion Security",
       "link": "https://github.com/advisories/GHSA-m5w3-5gq7-2crg"
-    },
-    {
-      "id": "GHSA-c7hh-3mcg-3rjx",
-      "title": "silverstripe/userforms exposes restricted uploaded files through CSV export",
-      "published": "2026-12-03T22:05:47Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\nExporting user-defined form submissions to CSV gave the exporting user access to uploaded files that they did not have permission to view.\n\n### Reported by\nWill Frame (wpf.nz)",
-      "link": "https://github.com/advisories/GHSA-c7hh-3mcg-3rjx"
-    },
-    {
-      "id": "GHSA-6ppq-9x26-5r92",
-      "title": "OTS Expire override allows creation of non-expiring secrets despite configured maximum TTL",
-      "published": "2026-12-03T21:32:59Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nOTS allows clients to override the configured secret expiry through the `expire` query parameter on the secret creation endpoint. When a server is configured with a positive `SECRET_EXPIRY` value, sending `expire=0` bypasses the configured maximum TTL and creates a secret without an exp",
-      "link": "https://github.com/advisories/GHSA-6ppq-9x26-5r92"
-    },
-    {
-      "id": "GHSA-92r4-rpw3-7cwm",
-      "title": "OTS Redis storage backend allows non-atomic one-time secret retrieval under concurrent requests",
-      "published": "2026-12-03T21:31:42Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nThe Redis storage backend performs secret retrieval and deletion as two separate operations (`GET` followed by `DEL`). Under highly concurrent access to the same secret ID, more than one request may read the secret before it is deleted. This can violate the intended one-time-read proper",
-      "link": "https://github.com/advisories/GHSA-92r4-rpw3-7cwm"
-    },
-    {
-      "id": "GHSA-h84h-g58v-xg2h",
-      "title": "Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service",
-      "published": "2026-12-03T21:08:03Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nThe `decimal` validation rule counts decimal places with a regular expression that backtracks quadratically on certain input. A very long run of digits followed by an exponent (for example, a value ending in `e5`) passes the rule's `is_numeric()` check and then forces excessive regex bac",
-      "link": "https://github.com/advisories/GHSA-h84h-g58v-xg2h"
-    },
-    {
-      "id": "GHSA-h2hg-mfj4-rg7q",
-      "title": "Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
-      "published": "2026-12-03T18:54:45Z",
-      "ecosystem": "composer",
-      "summary": "## Summary\n\nThe `in` validation rule (and `Rule::in`, and `not_in` via the same code) compares\nthe scalar input to the allowlist with a **non-strict** `in_array()`. PHP 8 then\ncompares numeric strings numerically, so many values that are **not literally in\nthe list** pass validation — including whit",
-      "link": "https://github.com/advisories/GHSA-h2hg-mfj4-rg7q"
-    },
-    {
-      "id": "GHSA-wwq3-m3j5-wv66",
-      "title": "Laravel: Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
-      "published": "2026-12-03T18:54:21Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nThe `exists` and `unique` validation rules passed integer and boolean values from the request unchanged to the database query. On MySQL and MariaDB, comparing a string column with an integer casts the column to a number. As a result, JSON input such as `0`, `false` or `[0]` could satisfy",
-      "link": "https://github.com/advisories/GHSA-wwq3-m3j5-wv66"
-    },
-    {
-      "id": "GHSA-f3ph-5p6j-34xr",
-      "title": "Laravel: Nested sometimes validation rules skipped when value is __missing__",
-      "published": "2026-12-03T18:53:55Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nWhen an attribute is nested or uses a wildcard (for example `profile.age` or `items.*.quantity`) and is validated with the `sometimes` rule, submitting the literal string `__missing__` as its value causes the attribute to be treated as absent. All of its rules are skipped, the request pa",
-      "link": "https://github.com/advisories/GHSA-f3ph-5p6j-34xr"
-    },
-    {
-      "id": "GHSA-cgwv-q695-mj8g",
-      "title": "Laravel: Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
-      "published": "2026-12-03T18:53:09Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\n`Illuminate\\JsonSchema\\Deserializer` resolved chained local `$ref` pointers recursively without limiting the depth of the chain. Applications that pass attacker-influenced JSON Schema data to `JsonSchema::fromArray()` or `Deserializer::deserialize()` could be sent a crafted schema contai",
-      "link": "https://github.com/advisories/GHSA-cgwv-q695-mj8g"
-    },
-    {
-      "id": "GHSA-hv67-wfqj-w9xv",
-      "title": "Laravel: XSS via unescaped Stringable values in Blade component attribute bag",
-      "published": "2026-12-03T18:52:18Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nBlade component attribute bags did not HTML-escape non-`Htmlable` object values, such as `Illuminate\\Support\\Stringable`, passed to `ComponentAttributeBag::merge()` or `prepends()`. Applications that place user-controlled `Stringable` values (for example, the result of `request()->string",
-      "link": "https://github.com/advisories/GHSA-hv67-wfqj-w9xv"
-    },
-    {
-      "id": "GHSA-hxc4-wvjf-r59p",
-      "title": "Laravel: File validation bypass via empty input field colliding with an upload in Request::all()",
-      "published": "2026-12-03T18:50:55Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nIn Laravel 13.x, `Request::all()` let a text input with the same name as an uploaded file take precedence over the file. If an attacker submitted an empty value alongside the file, request validation (including `FormRequest` validation) saw the empty value instead of the upload. Rules su",
-      "link": "https://github.com/advisories/GHSA-hxc4-wvjf-r59p"
-    },
-    {
-      "id": "GHSA-9966-43cq-4mpr",
-      "title": "Laravel: Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
-      "published": "2026-12-03T18:45:06Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nBlade's `<x-dynamic-component>` did not HTML-escape bound attributes (`:attr=\"$value\"`) when the target resolved to a class-based component. If user-controlled data was bound to an attribute that is not a constructor parameter and the component outputs `{{ $attributes }}`, the value coul",
-      "link": "https://github.com/advisories/GHSA-9966-43cq-4mpr"
-    },
-    {
-      "id": "GHSA-gvpq-g4gw-8p4x",
-      "title": "Laravel: Storage Signed URL Mode Confusion",
-      "published": "2026-12-03T18:42:12Z",
-      "ecosystem": "composer",
-      "summary": "A temporary signed read URL for a private local-storage object can be replayed as a `PUT` upload to the same URL path. The route signature authenticates only the URL and query string, while the read/write mode is determined later from request input. \n\n### Impact\nThis vulnerability allows overwrite o",
-      "link": "https://github.com/advisories/GHSA-gvpq-g4gw-8p4x"
-    },
-    {
-      "id": "GHSA-cvfq-f547-rv2g",
-      "title": "Laravel: Denial of service in email validation via oversized Unicode domains",
-      "published": "2026-12-03T18:20:42Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nApplications using the default Laravel email validation rule on untrusted input can be exposed to excessive CPU and memory consumption when validating oversized email addresses with specially crafted non-ASCII domains. The reported attack triggers expensive Unicode normalization during n",
-      "link": "https://github.com/advisories/GHSA-cvfq-f547-rv2g"
     }
   ]
 }
