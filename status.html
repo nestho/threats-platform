@@ -290,10 +290,16 @@ function renderVerification(report) {
   const rows = document.getElementById('verification-rows');
   const summary = validationSummary(report);
   if (!summary) {
-    line.textContent = 'Gate report unavailable. The table below is the published data itself, '
-      + 'so the content IDs can still be recomputed by hand.';
+    // The placeholder row in this table says "Loading gate report…". Leaving it
+    // there after a failed fetch puts a permanent loading state where a fault
+    // is, which is the one thing this page exists to not do. It also made the
+    // note above it false: it promised the table below held the published data.
+    line.textContent = 'Gate report unavailable. data/validation.json could not be read, so no '
+      + 'verdict and no content IDs are shown below. The feeds themselves are still published and '
+      + 'their digests can still be recomputed by hand.';
     line.className = 'note warn';
     line.hidden = false;
+    rows.innerHTML = '<tr><td colspan="4" class="empty">Gate report unavailable.</td></tr>';
     return;
   }
   line.textContent = validationLine(summary);
