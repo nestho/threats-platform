@@ -21,6 +21,7 @@ import {
   formatDuration,
   validationSummary,
   validationLine,
+  healthVerdict,
   setResultCount,
   getSavedTheme,
   getResolvedTheme,
@@ -364,6 +365,82 @@ test("frozenNotice: the shortest cadence sets the stated limit", () => {
   assert.match(notice.detail, /at least every 2h/);
 });
 
+/*
+ * healthVerdict is the one precedence rule shared by the console rail on every
+ * page and the homepage health panel. Two copies of it is how one page ends up
+ * calling a broken publication gate a stale source.
+ */
+const healthyStatus = {
+  generated_at: "2026-10-28T05:55:00Z",
+  sources: [source({ last_success: "2026-10-28T05:50:00Z" })],
+};
+const gateReport = (overrides) => ({
+  overall: "valid", errors: [], warnings: [], generated_at: "2026-10-28T05:56:00Z",
+  feeds: { "iocs.json": { records: 3 } }, ...overrides,
+});
+
+test("healthVerdict: healthy data and a passing gate is the boring answer", () => {
+  const verdict = healthVerdict(healthyStatus, verdictReport(), NOW);
+  assert.equal(verdict.state, "ok");
+  assert.equal(verdict.label, "all sources current");
+  assert.equal(verdict.headline, "All 1 sources current");
+  assert.equal(verdict.notice, null);
+});
+
+test("healthVerdict: a failed gate outranks a stalled pipeline", () => {
+  // Old-but-verified and unverified are different faults, and the more serious
+  // one must not be explained away by the milder banner sitting next to it.
+  const stalled = { ...healthyStatus, generated_at: "2026-10-28T01:00:00Z" };
+  const verdict = healthVerdict(stalled, verdictReport({
+    overall: "invalid", errors: ["data/cves.json: snapshot_id mismatch"],
+  }), NOW);
+  assert.equal(verdict.state, "outage");
+  assert.match(verdict.label, /^gate failed \(1 error\)$/);
+  assert.match(verdict.headline, /^Publication gate failed \(1 error\)$/);
+});
+
+test("healthVerdict: a stalled pipeline outranks the per-source verdict", () => {
+  const verdict = healthVerdict(
+    { ...healthyStatus, generated_at: "2026-10-28T01:00:00Z" }, verdictReport(), NOW);
+  assert.equal(verdict.state, "outage");
+  assert.equal(verdict.label, "collection stopped 5h ago");
+  assert.equal(verdict.headline, "Collection is not running");
+});
+
+test("healthVerdict: a missing report is not a verdict and changes nothing", () => {
+  for (const missing of [null, undefined]) {
+    const verdict = healthVerdict(healthyStatus, missing, NOW);
+    assert.equal(verdict.gateFailed, false, "absence must not read as a failure");
+    assert.equal(verdict.state, "ok", "absence must not read as a failure either");
+    assert.equal(verdict.label, "all sources current");
+  }
+});
+
+test("healthVerdict: any non-valid overall is a failed gate", () => {
+  for (const overall of ["invalid", "failed", "", undefined]) {
+    assert.equal(healthVerdict(healthyStatus, verdictReport({ overall }), NOW).gateFailed, true,
+                 `failed for ${JSON.stringify(overall)}`);
+  }
+});
+
+test("healthVerdict: error count is grammatical at one and at many", () => {
+  assert.equal(healthVerdict(healthyStatus, verdictReport({ overall: "invalid", errors: ["a"] }), NOW).label,
+               "gate failed (1 error)");
+  assert.match(
+    healthVerdict(healthyStatus, verdictReport({ overall: "invalid", errors: ["a", "b"] }), NOW).label,
+    /gate failed \(2 errors\)/);
+});
+
+test("healthVerdict: a stale critical source is an outage without a gate or stall", () => {
+  const verdict = healthVerdict(
+    { generated_at: "2026-10-28T05:55:00Z",
+      sources: [source({ critical: true, last_success: "2026-10-26T01:00:00Z" })] },
+    verdictReport(), NOW);
+  assert.equal(verdict.state, "outage");
+  assert.equal(verdict.headline, "Critical source is stale");
+  assert.equal(verdict.label, "critical outage");
+});
+
 test("formatDuration: shortest honest unit, and a dash for absent or bad data", () => {
   assert.equal(formatDuration(52), "52m");
   assert.equal(formatDuration(60), "1h");
@@ -381,7 +458,7 @@ test("formatDuration: shortest honest unit, and a dash for absent or bad data", 
  * files it describes so a reader can check it rather than take the page's word.
  * These assert on the sentence a visitor actually sees.
  */
-const gateReport = (overrides) => ({
+const verdictReport = (overrides) => ({
   schema_version: 1,
   generated_at: "2026-12-08T07:17:16Z",
   overall: "valid",
@@ -396,7 +473,7 @@ const gateReport = (overrides) => ({
 });
 
 test("validationSummary: counts only what the report contains", () => {
-  const summary = validationSummary(gateReport());
+  const summary = validationSummary(verdictReport());
   assert.equal(summary.overall, "valid");
   assert.equal(summary.feeds, 2);
   assert.equal(summary.records, 2018, "records are summed across feeds");
@@ -417,13 +494,13 @@ test("validationSummary: survives a missing or malformed report", () => {
 
 test("validationSummary: a non-valid overall is never rounded up to valid", () => {
   for (const overall of ["invalid", "failed", undefined, "OK"]) {
-    assert.equal(validationSummary(gateReport({ overall })).overall, "invalid",
+    assert.equal(validationSummary(verdictReport({ overall })).overall, "invalid",
                  `failed for ${JSON.stringify(overall)}`);
   }
 });
 
 test("validationSummary: ignores non-numeric and negative record counts", () => {
-  const summary = validationSummary(gateReport({
+  const summary = validationSummary(verdictReport({
     feeds: {
       "a.json": { records: "300" },
       "b.json": { records: -5 },
@@ -435,13 +512,13 @@ test("validationSummary: ignores non-numeric and negative record counts", () => 
 });
 
 test("validationLine: states what passed, over how much data, when", () => {
-  const line = validationLine(validationSummary(gateReport()));
+  const line = validationLine(validationSummary(verdictReport()));
   assert.match(line, /^2 feeds and 2,018 records passed the publication gate/);
   assert.match(line, /at 2026-12-08 07:17 UTC/);
 });
 
 test("validationLine: says so out loud when the gate failed", () => {
-  const line = validationLine(validationSummary(gateReport({
+  const line = validationLine(validationSummary(verdictReport({
     overall: "invalid",
     errors: ["data/cves.json: snapshot_id mismatch", "data/ghsa.json: empty"],
   })));
@@ -454,7 +531,7 @@ test("validationLine: renders nothing rather than claiming anything", () => {
 });
 
 test("validationLine: mentions warnings without hiding them", () => {
-  const line = validationLine(validationSummary(gateReport({ warnings: ["w1", "w2", "w3"] })));
+  const line = validationLine(validationSummary(verdictReport({ warnings: ["w1", "w2", "w3"] })));
   assert.match(line, /with 3 warning\(s\)\.$/);
 });
 

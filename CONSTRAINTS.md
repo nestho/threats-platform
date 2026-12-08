@@ -44,6 +44,7 @@ Unlike the 2026-09 version of this file, these are no longer advisory: a direct 
 | **Dropped-row accounting** | A collector that discards input publishes the count per reason, and the field may hold no string — a rejected indicator must not reach the file through a diagnostic | `python3 scripts/validate_feeds.py` + `python3 -m unittest tests.test_collectors` | cron **+ PR** |
 | **Gate verdict is data** | `data/validation.json` is committed beside the feeds it describes, written before the exit code, and rendered by `status.html` | `node --test assets` | **PR**, local |
 | **No verdict churn** | A re-run that concludes the same thing does not rewrite the report, so a scheduled gate cannot open a pull request containing only its own timestamp | `python3 -m unittest tests.test_validate_feeds` | **PR**, local |
+| **Health precedence** | One rule decides what the rail and the homepage say: a failed publication gate outranks a stalled pipeline, which outranks the per-source verdict, and an absent report is silence rather than a pass | `node --test assets` | **PR**, local |
 | **Edge observation privacy** | Unmatched-request telemetry records minute, country, method and a class from a fixed list only: never the requested path, never an IP, never a payload a probe carried -- and a telemetry failure cannot turn a 404 into a 500 | `node --test worker` | **PR**, local |
 | **Demo data** | No demo markers in feeds or public HTML | `python3 scripts/validate_feeds.py` | cron **+ PR** |
 | **XSS: escaping** | `esc()` emits no raw `< > " '` and is injective | `node --test assets` | **PR**, local |
@@ -70,7 +71,7 @@ A dimension with a number and no command is an aspiration, not a constraint.
 | Sources collected | **12** | add only with a real upstream |
 | Published feeds | **13** (`+ status.json`, `validation.json`) | every feed has a UI surface |
 | Python unit tests | **182** | must not fall |
-| JavaScript unit tests | **243** | must not fall |
+| JavaScript unit tests | **250** | must not fall |
 | Runtime dependencies | **0** | must stay 0 |
 | GitHub Actions pinned to a SHA | **9 of 9** | must stay 9 of 9 |
 | Paths to `main` that bypass a check | **0** | must stay 0 |
