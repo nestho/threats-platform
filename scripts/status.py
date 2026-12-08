@@ -16,7 +16,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from feed_io import DATA_DIR, now_iso, parse_iso, write_json
+from feed_io import DATA_DIR, now_iso, parse_iso, snapshot_id, write_json
 
 STATUS_PATH = DATA_DIR / "status.json"
 
@@ -253,6 +253,26 @@ def overall(entries, *, now=None):
     return "ok"
 
 
+def fresh_until(ordered, generated_at):
+    """
+    The instant after which this document describes nothing reliably.
+
+    `overall` and every `stale` flag here are computed at generation time, so a
+    pipeline that stops leaves the file asserting health forever -- the reader's
+    clock is the only trustworthy one, and `assets/app.js` re-derives against it.
+    Publishing the deadline means a consumer of the JSON gets the same verdict
+    the UI computes, instead of inheriting the self-report the UI refuses to
+    trust. The window is twice the shortest cadence, matching the rule this file
+    already applies to a source and the rule the frontend uses for a stall.
+    """
+    cadences = [entry.get("cadence_minutes") for entry in ordered
+                if isinstance(entry.get("cadence_minutes"), int) and entry["cadence_minutes"] > 0]
+    base = parse_iso(generated_at)
+    if not cadences or base is None:
+        return None
+    return (base + timedelta(minutes=min(cadences) * 2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def write_status(entries):
     ordered = []
     for source_id in SOURCES:
@@ -267,10 +287,15 @@ def write_status(entries):
                 duration_ms=0,
             )
         ordered.append(mark_stale(entry))
+    generated = now_iso()
+    verdict = overall(ordered)
     document = {
         "schema_version": 1,
-        "generated_at": now_iso(),
-        "overall": overall(ordered),
+        "generated_at": generated,
+        "snapshot_id": snapshot_id({"schema_version": 1, "generated_at": generated,
+                                    "overall": verdict, "sources": ordered}),
+        "fresh_until": fresh_until(ordered, generated),
+        "overall": verdict,
         "sources": ordered,
     }
     write_json(STATUS_PATH, document)

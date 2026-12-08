@@ -156,12 +156,39 @@ initConsoleShell();
       </tbody>
     </table>
   </div>
+
+  <h2 class="section-label" style="margin-top:36px;">Verify this snapshot</h2>
+  <p class="note" id="validation-line" role="status" aria-live="polite">Loading the gate report…</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="visually-hidden">Per-feed content identity recorded by the publication gate</caption>
+      <thead>
+        <tr>
+          <th scope="col">Feed</th>
+          <th scope="col">Content ID</th>
+          <th scope="col">Records</th>
+          <th scope="col">Generated</th>
+        </tr>
+      </thead>
+      <tbody id="verification-rows">
+        <tr><td colspan="4" class="empty">Loading gate report…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note" style="margin-top:16px;">
+    <strong>Content ID</strong> is <code>sha256</code> over everything in the file except its
+    generation timestamp. Re-collecting identical data produces the same ID, and any change to a
+    published row changes it. Recompute it yourself to check that what you fetched is what we
+    published: serialise the file with the <code>updated_at</code> and <code>snapshot_id</code>
+    keys removed, sorted keys, <code>separators=(",", ":")</code>, ASCII, and take the first 32
+    hex digits of the digest.
+  </p>
 </div>
 
 <script type="module">
 import {
   esc, timeAgo, fetchJson, recomputeHealth, collectionState, frozenNotice,
-  formatDuration as duration,
+  validationSummary, validationLine, formatDuration as duration,
 } from '/assets/app.js';
 
 const WORKFLOW_URL = 'https://github.com/nestho/threats-platform/actions/workflows/update-data.yml';
@@ -258,8 +285,42 @@ function render(file) {
     : 'Generation time unavailable';
 }
 
+function renderVerification(report) {
+  const line = document.getElementById('validation-line');
+  const rows = document.getElementById('verification-rows');
+  const summary = validationSummary(report);
+  if (!summary) {
+    line.textContent = 'Gate report unavailable. The table below is the published data itself, '
+      + 'so the content IDs can still be recomputed by hand.';
+    line.className = 'note warn';
+    line.hidden = false;
+    return;
+  }
+  line.textContent = validationLine(summary);
+  line.className = summary.overall === 'valid' ? 'note' : 'note warn';
+  line.hidden = false;
+
+  const feeds = report.feeds || {};
+  const names = Object.keys(feeds).sort();
+  rows.innerHTML = names.map((name) => {
+    const feed = feeds[name] || {};
+    const id = typeof feed.snapshot_id === 'string' ? feed.snapshot_id : '';
+    const hex = id.startsWith('sha256:') ? id.slice(7) : id;
+    return `<tr>
+      <td class="source"><a href="/data/${esc(name)}" target="_blank" rel="noopener">${esc(name)}</a></td>
+      <td class="num" title="${esc(id)}">${esc(hex)}</td>
+      <td class="num">${typeof feed.records === 'number' ? feed.records.toLocaleString('en-US') : '—'}</td>
+      <td class="when">${esc(feed.updated_at || '—')}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="4" class="empty">No feeds in the report.</td></tr>';
+}
+
 async function load() {
-  const status = await fetchJson('/data/status.json');
+  const [status, validation] = await Promise.all([
+    fetchJson('/data/status.json'),
+    fetchJson('/data/validation.json'),
+  ]);
+  renderVerification(validation);
   if (!status) {
     const banner = document.getElementById('overall-banner');
     banner.hidden = false;

@@ -1,6 +1,6 @@
 # Constraints
 
-_Last reviewed: 2026-10-29; amended 2026-12-07 to add the pipeline-stall rule and to correct the two test counts to the numbers the suites actually report. Companion to [`ARCHITECTURE.md`](ARCHITECTURE.md) (what the system is), [`docs/CONTRACT.md`](docs/CONTRACT.md) (the public data shape), and [`docs/PAYMENTS.md`](docs/PAYMENTS.md) (the Pro runbook). This file is the quality bar: what "good enough to publish" means, with the command that produces each verdict._
+_Last reviewed: 2026-10-29; amended 2026-12-08 for the pipeline-stall rule, snapshot identity, dropped-row accounting and the published gate verdict, and to correct the test counts to the numbers the suites actually report. Companion to [`ARCHITECTURE.md`](ARCHITECTURE.md) (what the system is), [`docs/CONTRACT.md`](docs/CONTRACT.md) (the public data shape), and [`docs/PAYMENTS.md`](docs/PAYMENTS.md) (the Pro runbook). This file is the quality bar: what "good enough to publish" means, with the command that produces each verdict._
 
 **Status: enforced.** `main` is protected by the `protect-main` ruleset with no bypass actors. Every change, including scheduled data, arrives as a pull request that must pass **Feed data**, **Unit tests**, and **Python tests**. The default Actions token is read-only, and Pages serves `threats.top` over enforced HTTPS.
 
@@ -40,6 +40,9 @@ Unlike the 2026-09 version of this file, these are no longer advisory: a direct 
 | **Sentinels** | No `"Unknown"` standing in for a null | `python3 scripts/validate_feeds.py` | cron **+ PR** |
 | **Status consistency** | `status.json` item counts, timestamps, and `overall` agree with the feeds | `python3 scripts/validate_feeds.py` | cron **+ PR** |
 | **Pipeline stall** | The UI never trusts a published `stale` or `overall` flag, and reports a `status.json` older than twice the shortest cadence as collection stopped rather than as a late source | `node --test assets` | **PR**, local |
+| **Snapshot identity** | Every feed's `snapshot_id` equals a digest recomputed from the bytes on disk, over the payload excluding `updated_at` | `python3 scripts/validate_feeds.py` | cron **+ PR** |
+| **Dropped-row accounting** | A collector that discards input publishes the count per reason, and the field may hold no string — a rejected indicator must not reach the file through a diagnostic | `python3 scripts/validate_feeds.py` + `python3 -m unittest tests.test_collectors` | cron **+ PR** |
+| **Gate verdict is data** | `data/validation.json` is committed beside the feeds it describes, written before the exit code, and rendered by `status.html` | `node --test assets` | **PR**, local |
 | **Demo data** | No demo markers in feeds or public HTML | `python3 scripts/validate_feeds.py` | cron **+ PR** |
 | **XSS: escaping** | `esc()` emits no raw `< > " '` and is injective | `node --test assets` | **PR**, local |
 | **Admin auth** | Admin routes reject a missing or tampered session, a missing CSRF token, a foreign Origin, and a replayed TOTP step | `node --test worker/test/admin-api.test.mjs worker/test/auth.test.mjs` | **PR**, local |
@@ -63,9 +66,9 @@ A dimension with a number and no command is an aspiration, not a constraint.
 | Metric | Today (2026-10-29) | Direction |
 |---|---|---|
 | Sources collected | **12** | add only with a real upstream |
-| Published feeds | **13** (`+ status.json`) | every feed has a UI surface |
-| Python unit tests | **176** | must not fall |
-| JavaScript unit tests | **220** | must not fall |
+| Published feeds | **13** (`+ status.json`, `validation.json`) | every feed has a UI surface |
+| Python unit tests | **178** | must not fall |
+| JavaScript unit tests | **231** | must not fall |
 | Runtime dependencies | **0** | must stay 0 |
 | GitHub Actions pinned to a SHA | **9 of 9** | must stay 9 of 9 |
 | Paths to `main` that bypass a check | **0** | must stay 0 |
@@ -90,6 +93,8 @@ These look like violations and are not. Do not "fix" them.
 - **D1 is not in git and has no schema file in `data/`.** The migration in `worker/migrations/` is the schema; operational rows are never exported into the repository.
 - **Manual approval is a feature.** There is no on-chain watcher or price oracle. A human verifies each transfer because the two wallets are the only payment rails and a wrong-network or fake-token transfer must be caught before a key is issued.
 - **No client-side pagination beyond what exists.** Client-side paging over committed JSON is correct at this scale.
+- **`data/validation.json` is not a feed and is not validated as one.** The gate excludes it deliberately: if it validated itself, a second run would compare a report against the report that produced it, and the first field it checked would be its own verdict.
+- **No "rules passed" count on the status page.** The checks are functions, not a registered list. Any such figure would be a constant presented as a measurement, which is the one thing this product exists to not do.
 
 ---
 

@@ -129,9 +129,14 @@ jobs:
       # something well-formed but empty still fails instead of emptying the site.
       - name: Validate generated feeds
         if: always()
+        # --publish-report commits the verdict as data. It is written before the
+        # exit code, so a failing run still leaves a report saying so, and the
+        # site shows "Gate FAILED" instead of going quiet about the thing it
+        # caught. The destination is a constant inside validate_feeds.py, not a
+        # path this step controls.
         run: |
           set -euo pipefail
-          python3 scripts/validate_feeds.py --against HEAD
+          python3 scripts/validate_feeds.py --against HEAD --publish-report
 
       - name: Detect data changes
         id: changes

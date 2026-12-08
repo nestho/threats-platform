@@ -1,6 +1,6 @@
 # threats-platform — Architecture & Operations
 
-_Last reviewed: 2026-10-29 against `main`, the live `threats.top` deployment, and the Pro subscription API. Amended 2026-12-07 for the two-layer freshness verdict in sections 5 and 7 and for the content-checked snapshot overlay in section 6.1._
+_Last reviewed: 2026-10-29 against `main`, the live `threats.top` deployment, and the Pro subscription API. Amended 2026-12-08 for the two-layer freshness verdict (sections 5 and 7), the content-checked snapshot overlay (6.1), and snapshot identity with the published gate verdict (6.4)._
 
 This document describes what is deployed and why. When a script, page, feed, workflow, or API route changes materially, this file changes in the same pull request.
 
@@ -143,6 +143,7 @@ data/                     committed JSON; this is the database
   iocs.json               derived phishing + ransomware indicators
   live.json               geo-placed claims and phishing-host snapshot
   status.json             per-source freshness and health
+  validation.json         the gate's own verdict, with each feed's content ID
 scripts/
   run_collectors.py       cadence selection, subprocess isolation, status
   status.py               source table, freshness rules, status document
@@ -254,7 +255,7 @@ Collectors also fail loudly on invalid data. `NormalisationTally` tolerates a sm
 1. Checks out `main` with `persist-credentials: false`.
 2. Resolves a bot token from the GitHub App (`DATA_BOT_APP_ID` + `DATA_BOT_PRIVATE_KEY`) or the PAT fallback (`DATA_BOT_TOKEN`).
 3. Runs the due collectors with a read-only job token.
-4. Runs `validate_feeds.py --against HEAD` even if collection failed.
+4. Runs `validate_feeds.py --against HEAD --publish-report` even if collection failed. The report is written before the exit code, so a failing run still publishes a verdict that says so.
 5. If `data/` changed, commits the snapshot to `automation/data-<UTC>` and opens a PR, or pushes onto the one already-open automation PR. Pushing onto an existing PR overlays the branch's `data/` with the snapshot using `rsync -a --delete --checksum`: content is compared, not size and mtime, because `cp -R` and `git checkout` stamp both trees in the same second and a size-identical feed was otherwise skipped, leaving a feed older than the `last_success` the validator requires it to match. It then enables auto-merge with squash and branch deletion.
 6. Fails the run if a critical collector is beyond its hard limit, after publication has been attempted.
 
@@ -297,6 +298,27 @@ Zero required approvals is deliberate: GitHub does not allow an author to approv
 
 `require_extra_approval_for_unattributed_changes` is explicitly disabled. It defaults to on and would demand a human approval for bot-authored commits, which would make automated data PRs unmergeable.
 
+### 6.4 Snapshot identity and the published verdict
+
+`updated_at` answers when a file was generated. It cannot answer whether anything changed, so a re-fetch of identical data looks like an update and a real change is indistinguishable from one. Every published feed therefore carries a second field, stamped in `feed_io.write_json()` rather than in each collector, because a field a collector can forget is a field that will eventually be missing from one feed:
+
+```
+"snapshot_id": "sha256:<first 32 hex of a canonical digest of the payload>"
+```
+
+Canonical means sorted keys, `separators=(",", ":")`, ASCII. `updated_at` and `snapshot_id` itself are excluded, so the ID describes content, not the moment of collection. Git history already proves what changed between commits; this proves what a reader is holding right now, which git cannot tell them.
+
+`validate_feeds.py` recomputes the digest from the bytes on disk and fails on any mismatch, importing the collector's own function rather than duplicating it -- a gate that derives identity differently from the producer either rejects every feed or rubber-stamps whatever it was told, and only the second failure is silent.
+
+The same script can emit its verdict as data: `--publish-report` writes the per-feed ID, record count, generation time and error and warning totals, and the workflow commits it alongside the feeds it describes. `status.html` renders that as a "Verify this snapshot" panel and explains how to recompute the digest independently. The destination is a module constant, not a flag: the only legitimate target is the file the status page reads, so there is no path for a caller to steer and no traversal guard for a reviewer to have to trust. Two consequences are deliberate:
+
+- A failing gate still publishes a report, because the write happens before the exit code. The site then says **Gate FAILED** with a count rather than going quiet about the thing it caught.
+- The report carries no "rules passed" figure. The checks are functions, not a registered list, so any such number would be a constant presented as a measurement -- and a product whose whole claim is verifiable data cannot put an invented count on its status page.
+
+Where a collector discards input rather than failing on it, the discarded count is published. `phishing.json` carries `dropped: {not_http, duplicate, invalid_hostname, over_cap}`, and the validator requires every value to be a non-negative integer. The values are counts only and never the rejected string: a rejected phishing URL is a live indicator, and routing it into the file through a diagnostic field would defeat the defanging rule the feed exists to enforce. Before this, three separate `continue` paths in `build_items()` were silent, so a collapse in the feed and a change in the rejection rate looked identical to a quiet day.
+
+`status.json` gained `fresh_until`, the instant after which the document describes nothing reliably, derived from the same twice-the-shortest-cadence rule the frontend applies. `assets/app.js:collectionState()` prefers it and falls back to the cadence table for an older file, so a consumer reading the JSON and a reader looking at the page reach one verdict rather than two similar ones.
+
 ---
 
 ## 7. Frontend
@@ -313,13 +335,15 @@ Each page is static HTML with an inline module that fetches its JSON from `/data
 | `map.html` | `live.json` and the separate sensor API; claims and sensor counts are replayed, while phishing hosts remain a latest-snapshot inventory |
 | `phishing.html` | `phishing.json` |
 | `threats.html` | `wiz.json`, `advisories.json` |
-| `status.html` | `status.json` |
+| `status.html` | `status.json`, `validation.json` |
 | `saas.html` | static pricing plus `/api/config` for the current price and support address |
 | `subscribe.html` | `/api/config`, `/api/orders`, `/api/orders/lookup` |
 | `pro.html` | `/api/config`, `/api/pro/me`, `/api/stix` |
 | `admin/index.html` | `/api/admin/*`; public HTML, every read and write enforced server-side |
 
 Public pages fetch committed JSON from `/data/`. The three Pro surfaces fetch the API cross-origin with credentials. All upstream strings pass through `esc()` before entering the DOM; the console pages render with `textContent` and never build HTML from input. URLs are validated as `http(s)` on the collector side; defanged indicators are rendered as text, not links. A page whose data fetch fails shows an explicit error state rather than stale or fabricated content.
+
+**Verify this snapshot** is a panel on `status.html` fed by `data/validation.json`: every feed with its content ID, record count and generation time, plus the gate's verdict, and a paragraph telling the reader exactly how to recompute the digest themselves. It is the only place on the site that answers "why should I believe this number" with a procedure rather than a promise. When the report is missing the panel says so and still explains the method, because the absence of the gate's word is not a licence to imply one.
 
 Freshness is judged in two layers, because the two faults are different. `recomputeHealth()` re-derives every source from its own `last_success` against the reader's clock, so a `stale` flag frozen in the file at generation time is never trusted. `collectionState()` then asks the prior question: has `status.json` been rewritten recently at all? Because `run_collectors.py` leaves `data/` untouched when no source is due, a healthy pipeline legitimately lets `generated_at` age, so the limit is twice the *shortest* published cadence -- the smallest value that cannot fire on a working pipeline, and the same rule `status.py` applies to a source rather than a guessed constant. Past it, `frozenNotice()` returns the one wording that `status.html`, `index.html`, and the console rail all show, naming the pipeline instead of a source. That distinction is the whole point: during the 2026-12 publication stall every upstream was answering, and the only verdict that described the fault was "collection is not running".
 

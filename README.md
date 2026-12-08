@@ -47,6 +47,7 @@ All public feeds are unkeyed. Each file carries `schema_version`, `source`, `sou
 | `data/iocs.json` | Derived | 1h | Combined phishing and ransomware indicators |
 | `data/live.json` | Derived + DB-IP Lite | 1h | Geo-placed ransomware claims and phishing-host snapshot for the map |
 | `data/status.json` | Derived | every run | Health of every source above |
+| `data/validation.json` | The publication gate | every run | Verdict, per-feed content ID, and record counts |
 
 Phishing host locations in `live.json` come from [DB-IP Lite](https://db-ip.com)
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the attribution

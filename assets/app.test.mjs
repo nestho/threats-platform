@@ -19,6 +19,8 @@ import {
   collectionState,
   frozenNotice,
   formatDuration,
+  validationSummary,
+  validationLine,
   setResultCount,
   getSavedTheme,
   getResolvedTheme,
@@ -372,6 +374,128 @@ test("formatDuration: shortest honest unit, and a dash for absent or bad data", 
   for (const bad of [null, undefined, "", NaN, -1, "x"]) {
     assert.equal(formatDuration(bad), "—", `failed for ${String(bad)}`);
   }
+});
+
+/*
+ * data/validation.json is the publication gate's verdict, committed next to the
+ * files it describes so a reader can check it rather than take the page's word.
+ * These assert on the sentence a visitor actually sees.
+ */
+const gateReport = (overrides) => ({
+  schema_version: 1,
+  generated_at: "2026-12-08T07:17:16Z",
+  overall: "valid",
+  feeds_checked: 13,
+  errors: [],
+  warnings: [],
+  feeds: {
+    "cves.json": { snapshot_id: "sha256:aa", records: 1718, updated_at: "2026-12-08T07:05:27Z" },
+    "phishing.json": { snapshot_id: "sha256:bb", records: 300, updated_at: "2026-12-08T07:05:38Z" },
+  },
+  ...overrides,
+});
+
+test("validationSummary: counts only what the report contains", () => {
+  const summary = validationSummary(gateReport());
+  assert.equal(summary.overall, "valid");
+  assert.equal(summary.feeds, 2);
+  assert.equal(summary.records, 2018, "records are summed across feeds");
+  assert.equal(summary.errors, 0);
+  assert.equal(summary.warnings, 0);
+  assert.equal(summary.checked_at, "2026-12-08T07:17:16Z");
+});
+
+test("validationSummary: survives a missing or malformed report", () => {
+  for (const bad of [null, undefined, "", "text", 42]) {
+    assert.equal(validationSummary(bad), null, `failed for ${JSON.stringify(bad)}`);
+  }
+  const partial = validationSummary({ overall: "valid" });
+  assert.equal(partial.feeds, 0);
+  assert.equal(partial.records, 0);
+  assert.equal(partial.checked_at, null);
+});
+
+test("validationSummary: a non-valid overall is never rounded up to valid", () => {
+  for (const overall of ["invalid", "failed", undefined, "OK"]) {
+    assert.equal(validationSummary(gateReport({ overall })).overall, "invalid",
+                 `failed for ${JSON.stringify(overall)}`);
+  }
+});
+
+test("validationSummary: ignores non-numeric and negative record counts", () => {
+  const summary = validationSummary(gateReport({
+    feeds: {
+      "a.json": { records: "300" },
+      "b.json": { records: -5 },
+      "c.json": { records: 10 },
+      "d.json": {},
+    },
+  }));
+  assert.equal(summary.records, 10, "a string, a negative, and a missing count add nothing");
+});
+
+test("validationLine: states what passed, over how much data, when", () => {
+  const line = validationLine(validationSummary(gateReport()));
+  assert.match(line, /^2 feeds and 2,018 records passed the publication gate/);
+  assert.match(line, /at 2026-12-08 07:17 UTC/);
+});
+
+test("validationLine: says so out loud when the gate failed", () => {
+  const line = validationLine(validationSummary(gateReport({
+    overall: "invalid",
+    errors: ["data/cves.json: snapshot_id mismatch", "data/ghsa.json: empty"],
+  })));
+  assert.match(line, /^Gate FAILED: 2 error\(s\) across 2 feeds\./);
+  assert.doesNotMatch(line, /passed/);
+});
+
+test("validationLine: renders nothing rather than claiming anything", () => {
+  assert.equal(validationLine(null), null);
+});
+
+test("validationLine: mentions warnings without hiding them", () => {
+  const line = validationLine(validationSummary(gateReport({ warnings: ["w1", "w2", "w3"] })));
+  assert.match(line, /with 3 warning\(s\)\.$/);
+});
+
+/*
+ * status.json now publishes its own expiry. Trusting it keeps the page and a
+ * consumer reading the JSON on one verdict; the cadence derivation stays as the
+ * fallback for a file written before the field existed.
+ */
+test("collectionState: honours a published fresh_until", () => {
+  const withDeadline = {
+    generated_at: "2026-10-28T06:00:00Z",
+    fresh_until: "2026-10-28T08:00:00Z",
+    sources: [source({})],
+  };
+  const inside = collectionState(withDeadline, new Date("2026-10-28T07:30:00Z").getTime());
+  assert.equal(inside.frozen, false);
+  assert.equal(inside.limitMinutes, 120, "limit is read from the published deadline");
+
+  const outside = collectionState(withDeadline, new Date("2026-10-28T08:01:00Z").getTime());
+  assert.equal(outside.frozen, true);
+  assert.equal(outside.limitMinutes, 120);
+});
+
+test("collectionState: falls back to the cadence table for an older status.json", () => {
+  for (const fresh_until of [undefined, null, "", "not a date"]) {
+    const state = collectionState(
+      { generated_at: "2026-10-28T03:49:00Z", fresh_until, sources: [source({})] },
+      NOW,
+    );
+    assert.equal(state.limitMinutes, 120, `failed for ${JSON.stringify(fresh_until)}`);
+    assert.equal(state.frozen, true);
+  }
+});
+
+test("collectionState: a published deadline equal to generation time is already expired", () => {
+  const state = collectionState(
+    { generated_at: "2026-10-28T05:50:00Z", fresh_until: "2026-10-28T05:50:00Z", sources: [source({})] },
+    NOW,
+  );
+  assert.equal(state.frozen, true, "a deadline equal to generation time is genuinely expired");
+  assert.equal(state.limitMinutes, 0);
 });
 
 test("recomputeHealth: preserves fields the renderer needs", () => {
