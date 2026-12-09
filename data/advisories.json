@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T19:46:16Z",
-  "snapshot_id": "sha256:469dd8cc8b979dc71ba4fb30961da978",
+  "updated_at": "2026-12-09T23:46:01Z",
+  "snapshot_id": "sha256:29ae494732f1dad759fef4a250fba513",
   "source": "Microsoft MSRC + Ubuntu Security Notices",
   "source_url": [
     "https://api.msrc.microsoft.com/update-guide/rss",
@@ -12,6 +12,22 @@
   "partial": null,
   "items": [
     {
+      "id": "USN-9755-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9755-1: tar vulnerabilities",
+      "published": "2026-12-09T22:15:28Z",
+      "summary": "Michal Majchrowicz, Marcin Wyczechowski and Pavel Cahyna discovered that tar incorrectly handled the dumpdir rename information in incremental dumps. A local attacker with write access to a directory being backed up could possibly use this issue to influence the restore process and create, rename or",
+      "link": "https://ubuntu.com/security/notices/USN-9755-1"
+    },
+    {
+      "id": "USN-9754-1",
+      "vendor": "Ubuntu",
+      "title": "USN-9754-1: Icinga 2 vulnerabilities",
+      "published": "2026-12-09T20:04:08Z",
+      "summary": "It was discovered that Icinga 2 exposed the ticket salt of its API listener to authenticated API users with read-only permissions. An authenticated user could possibly use this issue to obtain certificates for other cluster nodes or API users, leading to privilege escalation. This issue only affecte",
+      "link": "https://ubuntu.com/security/notices/USN-9754-1"
+    },
+    {
       "id": "USN-9753-1",
       "vendor": "Ubuntu",
       "title": "USN-9753-1: CUPS vulnerabilities",
@@ -20,12 +36,28 @@
       "link": "https://ubuntu.com/security/notices/USN-9753-1"
     },
     {
+      "id": "CVE-2026-122215",
+      "vendor": "Microsoft",
+      "title": "CVE-2026-122215 Windows Cryptographic Services Remote Code Execution Vulnerability",
+      "published": "2026-12-09T16:00:00Z",
+      "summary": "Added Window software to the Security Updates table. Customers that are running supported version of Windows are encouraged to update to the indicated version to be protected from this vulnerability.",
+      "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122215"
+    },
+    {
       "id": "CVE-2026-142748",
       "vendor": "Microsoft",
       "title": "CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability",
       "published": "2026-12-09T16:00:00Z",
       "summary": "Removed incorrectly added rows from the Security Updates table. This is an informational change only.",
       "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
+    {
+      "id": "CVE-2026-136558",
+      "vendor": "Microsoft",
+      "title": "CVE-2026-136558 Microsoft Azure Kubernetes Service Elevation of Privilege Vulnerability",
+      "published": "2026-12-09T16:00:00Z",
+      "summary": "Added FAQ information. This is an informational change only.",
+      "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136558"
     },
     {
       "id": "USN-9728-2",
@@ -82,22 +114,6 @@
       "published": "2026-12-08T20:56:07Z",
       "summary": "Xu Biang discovered that the strongSwan client incorrectly handled EAP-MSCHAPv2 failure requests. If a user or automated system were tricked into connecting to a malicious server, a remote attacker could possibly use this issue to cause strongSwan to crash, resulting in a denial of service, or possi",
       "link": "https://ubuntu.com/security/notices/USN-9748-1"
-    },
-    {
-      "id": "USN-9738-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9738-1: EDK II vulnerabilities",
-      "published": "2026-12-08T20:37:23Z",
-      "summary": "Marc Beatove discovered that EDK II did not properly validate GPT partition tables when performing measured boot with a TPM 2.0 device, which could lead to a heap-based buffer overflow. An attacker could possibly use this issue to cause a denial of service, or possibly execute arbitrary code. USN-66",
-      "link": "https://ubuntu.com/security/notices/USN-9738-1"
-    },
-    {
-      "id": "USN-9737-1",
-      "vendor": "Ubuntu",
-      "title": "USN-9737-1: Drupal vulnerabilities",
-      "published": "2026-12-08T20:36:05Z",
-      "summary": "Daniel F. Kudwien, Rodionov Igor, Ryan Szrama, and Roman Zimmermann discovered that Drupal did not properly isolate the cached form data of different anonymous users. A remote attacker could possibly use this issue to obtain sensitive information. This issue only affected Ubuntu 14.04 LTS. (CVE-2014",
-      "link": "https://ubuntu.com/security/notices/USN-9737-1"
     },
     {
       "id": "CVE-2026-145696",
@@ -554,22 +570,6 @@
       "published": "2026-12-08T16:00:00Z",
       "summary": "Improper access control in Visual Studio allows an authorized attacker to disclose information locally.",
       "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136566"
-    },
-    {
-      "id": "CVE-2026-136567",
-      "vendor": "Microsoft",
-      "title": "CVE-2026-136567 NuGet Client Remote Code Execution Vulnerability",
-      "published": "2026-12-08T16:00:00Z",
-      "summary": "External control of file name or path in NuGet Client allows an unauthorized attacker to execute code over a network.",
-      "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136567"
-    },
-    {
-      "id": "CVE-2026-136568",
-      "vendor": "Microsoft",
-      "title": "CVE-2026-136568 ASP.NET Core Denial of Service Vulnerability",
-      "published": "2026-12-08T16:00:00Z",
-      "summary": "Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
-      "link": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136568"
     }
   ]
 }
