@@ -1,12 +1,132 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-08T22:45:36Z",
-  "snapshot_id": "sha256:5c4f080aede3b5765314823e3bcd8ec7",
+  "updated_at": "2026-12-09T01:45:45Z",
+  "snapshot_id": "sha256:5f3e73f11f74ec694b3bd03dfe714bce",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-vwcw-r26r-22cc",
+      "title": "Delegated django CMS administrators can take over superuser accounts",
+      "published": "2026-12-09T00:46:30Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nWhen the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the \"Users (page)\" admin, and then log in as that superuser. This converts a scoped, delegated admini",
+      "link": "https://github.com/advisories/GHSA-vwcw-r26r-22cc"
+    },
+    {
+      "id": "GHSA-8rrx-5c4m-whxc",
+      "title": "django-cms missing authorization exposes non-PageContent plugin content",
+      "published": "2026-12-09T00:43:27Z",
+      "ecosystem": "pip",
+      "summary": "### Impact\n\nThe frontend-editing object endpoints `render_object_preview` and `render_object_edit` performed no object-level authorization for objects that are not `PageContent`. Both are registered through `admin_site.admin_view()`, which only requires an active staff account, so **any authenticate",
+      "link": "https://github.com/advisories/GHSA-8rrx-5c4m-whxc"
+    },
+    {
+      "id": "GHSA-cx9c-3cc5-gg94",
+      "title": "django-cms privilege escalation via global page permissions",
+      "published": "2026-12-09T00:41:22Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nOn installations running with `CMS_PERMISSION = True`, a non-superuser delegate whose\nonly elevated right is `can_change_permissions` can use the *Page global permissions*\nadmin to grant themselves — or any other account — page rights they do not hold,\nincluding `can_publish`, `can_delet",
+      "link": "https://github.com/advisories/GHSA-cx9c-3cc5-gg94"
+    },
+    {
+      "id": "GHSA-g52p-phr3-hvx9",
+      "title": "Django-cms page-add authorization bypass",
+      "published": "2026-12-09T00:36:50Z",
+      "ecosystem": "pip",
+      "summary": "### Impact\n\nIn installations running with `CMS_PERMISSION = True` (delegated page-permission mode), a staff user whose page permissions are confined to one part of the page tree can create pages **anywhere in the tree**, including at the **root level**.\n\nWhen adding a page, `PageAdmin._has_add_permi",
+      "link": "https://github.com/advisories/GHSA-g52p-phr3-hvx9"
+    },
+    {
+      "id": "GHSA-79vf-xh44-8cpm",
+      "title": "django CMS allows staff users to disclose restricted plugin content via an unscoped parent lookup",
+      "published": "2026-12-09T00:34:22Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\nA staff user with permission to edit a single placeholder can read the rendered content of any plugin in the installation, including plugins on pages and in clipboards they have no permission for. The same request also creates a plugin whose parent lies outside its own placeholder, corr",
+      "link": "https://github.com/advisories/GHSA-79vf-xh44-8cpm"
+    },
+    {
+      "id": "GHSA-ppqv-h89f-6q9p",
+      "title": "Django CMS wizard permits cross-site page creation through an unvalidated parent",
+      "published": "2026-12-08T23:48:56Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\nThe django CMS page-creation wizard accepts an origin page from another Django Site and can authorize creation against the current site's permissions while attaching the new page to a parent on the other site.\n\n### Impact\n\nIn a multi-site installation with `CMS_PERMISSION = True`, an au",
+      "link": "https://github.com/advisories/GHSA-ppqv-h89f-6q9p"
+    },
+    {
+      "id": "GHSA-976q-w6ch-6w82",
+      "title": "Django-cms Page-tree copy, duplicate and move can disclose view-restricted pages and discard their view restrictions",
+      "published": "2026-12-08T23:45:22Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nWith `CMS_PERMISSION=True`, three page-tree operations relocate pages without preserving the view restrictions that protected them, and two of them authorize only the entry point of the subtree they act on. In each case content protected by per-page view restrictions can end up readable ",
+      "link": "https://github.com/advisories/GHSA-976q-w6ch-6w82"
+    },
+    {
+      "id": "GHSA-7fqg-chmv-c89g",
+      "title": "django CMS page creation can disclose cross-site or restricted page-type content",
+      "published": "2026-12-08T23:39:59Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nWith `CMS_PERMISSION=True`, the *Page type* field of the add-page form accepts any page type in the database, on any site, including ones the requesting user is not allowed to view. The chosen page type's placeholders, plugins and extensions are copied into the new page, and the copy is ",
+      "link": "https://github.com/advisories/GHSA-7fqg-chmv-c89g"
+    },
+    {
+      "id": "GHSA-m7hp-ffpv-6jhv",
+      "title": "django-cms permission cache exposes other sites' page-tree metadata",
+      "published": "2026-12-08T23:33:23Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\nWith `CMS_PERMISSION=True` on a multi-site installation, the per-user page-permission cache key does not include the site, while the values it caches are computed per site. After a user's permissions have been cached for a site they legitimately work on, the same cached value is served f",
+      "link": "https://github.com/advisories/GHSA-m7hp-ffpv-6jhv"
+    },
+    {
+      "id": "GHSA-qmhq-mh7j-xr7c",
+      "title": "MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain",
+      "published": "2026-12-08T23:20:41Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\nUsers of `mongodb+srv://` are susceptible to a crafted SRV record (specifically its `target`) that would redirect their traffic through an attacker-controlled host. TLS does not mitigate this: the driver verifies the certificate against the host it was redirected to, which the attacker ow",
+      "link": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c"
+    },
+    {
+      "id": "GHSA-77w5-j825-v4qm",
+      "title": "MongoDB Node.js driver timeout can expose other users’ database replies",
+      "published": "2026-12-08T23:19:11Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nApplications that set `timeoutMS` (the experimental Client-Side Operation Timeout feature) are affected. If a write uses almost all of its `timeoutMS` budget on a slow link to the database, the driver throws `MongoOperationTimeoutError` after the command was already sent, but in versions",
+      "link": "https://github.com/advisories/GHSA-77w5-j825-v4qm"
+    },
+    {
+      "id": "GHSA-783c-g97w-mq7q",
+      "title": "d9 webhook flow error responses can expose sensitive data",
+      "published": "2026-12-08T23:16:34Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-fm3h-p9wm-h74h](https://github.com/advisories/GHSA-fm3h-p9wm-h74h) (CVE-2025-30353). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #400, released in `@wbce-d9/api` 12.5.11.\n\n### Describe the Bug\n\nIn Directus, when a **Flow** with the \"_Webhook_\" trigger and",
+      "link": "https://github.com/advisories/GHSA-783c-g97w-mq7q"
+    },
+    {
+      "id": "GHSA-f35j-rhxv-rf2j",
+      "title": "d9 exposes query-string access tokens in raw logs",
+      "published": "2026-12-08T23:13:55Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-vw58-ph65-6rxp](https://github.com/advisories/GHSA-vw58-ph65-6rxp) (CVE-2024-47822). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #444, released in `@wbce-d9/api` 12.7.0 and `@wbce-d9/directus9` 12.0.22.\n\n### Summary\nAn access token in the query string is ",
+      "link": "https://github.com/advisories/GHSA-f35j-rhxv-rf2j"
+    },
+    {
+      "id": "GHSA-qgpj-xrc4-vf62",
+      "title": "d9 exposes GraphQL schema metadata when introspection is disabled",
+      "published": "2026-12-08T23:03:43Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-wxwm-3fxv-mrvx](https://github.com/advisories/GHSA-wxwm-3fxv-mrvx) (CVE-2026-35413). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #441, released in `@wbce-d9/api` 12.7.0 and `@wbce-d9/directus9` 12.0.22.\n\n## Summary\n\nWhen `GRAPHQL_INTROSPECTION=false` is c",
+      "link": "https://github.com/advisories/GHSA-qgpj-xrc4-vf62"
+    },
+    {
+      "id": "GHSA-3j9g-mpfq-47pc",
+      "title": "d9 exposes sensitive hash fields in item revision history",
+      "published": "2026-12-08T23:00:10Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-mvv8-v4jj-g47j](https://github.com/advisories/GHSA-mvv8-v4jj-g47j) (CVE-2026-39943). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #427, released in `@wbce-d9/api` 12.6.1 and `@wbce-d9/directus9` 12.0.21.\n\n### Summary\n\nDirectus stores revision records (in `",
+      "link": "https://github.com/advisories/GHSA-3j9g-mpfq-47pc"
+    },
     {
       "id": "GHSA-68x5-h4fj-7x4j",
       "title": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook",
@@ -686,126 +806,6 @@
       "ecosystem": "go",
       "summary": "### Summary\n\nIstio TPROXY mode: mTLS/AuthorizationPolicy bypass via conntrack ESTABLISHED fast path on ephemeral port reuse\n\n### Details\n\nIn Istio sidecars using TPROXY interception mode, the inbound iptables chain  ISTIO_INBOUND  contains the rule  -p tcp -m conntrack --ctstate RELATED,ESTABLISHED ",
       "link": "https://github.com/advisories/GHSA-cxwg-46mx-q8hf"
-    },
-    {
-      "id": "GHSA-635j-qv98-9275",
-      "title": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
-      "published": "2026-12-04T22:09:53Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nAny workload with a mesh identity can crash istiod with a single `istio.io/debug` XDS request whose resource name fails URL parsing, and istiod crash-loops while the request is repeated.\n\n### Details\n\nistiod serves debug information over XDS on port 15012 (type `istio.io/debug`, used by",
-      "link": "https://github.com/advisories/GHSA-635j-qv98-9275"
-    },
-    {
-      "id": "GHSA-fc57-wfhg-7c2w",
-      "title": "GotaTun: Oversized UDP datagram can stop default Windows Device reception",
-      "published": "2026-12-04T22:09:24Z",
-      "ecosystem": "rust",
-      "summary": "### Summary\n\nAn unauthenticated sender able to deliver a UDP datagram larger than 4096 bytes to a Windows Device using the built-in transport without `windows-gro` can stop inbound processing for all peers on that Device. Source inspection indicates that the outage lasts until the application rebuil",
-      "link": "https://github.com/advisories/GHSA-fc57-wfhg-7c2w"
-    },
-    {
-      "id": "GHSA-cxjx-4v5m-2vfx",
-      "title": "JimuReport password-less shares expose unauthenticated SQL injection in /jmreport/qurestSql",
-      "published": "2026-12-04T22:08:39Z",
-      "ecosystem": "maven",
-      "summary": "### Summary\n\nThe dataset-preview endpoint `POST /jmreport/qurestSql` substitutes request parameters into the dataset SQL (`jimu_report_db.db_dyn_sql`, e.g. `select * from rep_demo_order_product where order_fk_id = '${orderId}'`) using **raw string replacement — no binding, no escaping — in current j",
-      "link": "https://github.com/advisories/GHSA-cxjx-4v5m-2vfx"
-    },
-    {
-      "id": "GHSA-rr2c-p22p-6r9r",
-      "title": "Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
-      "published": "2026-12-04T22:07:09Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nA boolean operator-precedence bug in `convertPeerAuthentication()` (`pilot/pkg/serviceregistry/ambient/authorization.go`) makes Istio ambient mode silently drop per-port STRICT mTLS enforcement. The mesh-level check is missing the \"workload-level policy is unset\" guard, so the port is w",
-      "link": "https://github.com/advisories/GHSA-rr2c-p22p-6r9r"
-    },
-    {
-      "id": "GHSA-q3c8-h5pg-2836",
-      "title": "websocket-driver: Excessive memory use caused by draft-75/76 buffering",
-      "published": "2026-12-04T22:05:42Z",
-      "ecosystem": "rubygems",
-      "summary": "### Summary\n\nA server running `websocket-driver` can be made to buffer data in excess of `max_length` and potentially run out of memory by a client sending a non-terminated stream of message data.\n\n### Details\n\nWhen configured using `allow_drafts: true`, the `websocket-driver` library continues to s",
-      "link": "https://github.com/advisories/GHSA-q3c8-h5pg-2836"
-    },
-    {
-      "id": "GHSA-xr87-hm5c-qpwp",
-      "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
-      "published": "2026-12-04T22:05:10Z",
-      "ecosystem": "rubygems",
-      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `max_length`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-dri",
-      "link": "https://github.com/advisories/GHSA-xr87-hm5c-qpwp"
-    },
-    {
-      "id": "GHSA-mxfr-rg9v-vp3c",
-      "title": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
-      "published": "2026-12-04T21:54:48Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers.\n\n### Details\n\nThe `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` e",
-      "link": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c"
-    },
-    {
-      "id": "GHSA-pgmr-8h6h-x8vv",
-      "title": "websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
-      "published": "2026-12-04T21:54:20Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driv",
-      "link": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv"
-    },
-    {
-      "id": "GHSA-c8pq-854x-25q2",
-      "title": "Socket.IO: Engine.IO DoS via memory exhaustion",
-      "published": "2026-12-04T21:53:24Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nA Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unbounded chunk buffering** when processing polling POST requests.\n\n**This vulnerability primarily affects direct connections to the Engine.IO server** (without a reverse proxy), as most reverse proxies (Nginx, ",
-      "link": "https://github.com/advisories/GHSA-c8pq-854x-25q2"
-    },
-    {
-      "id": "GHSA-3924-r96c-gp9w",
-      "title": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
-      "published": "2026-12-04T21:52:16Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype inst",
-      "link": "https://github.com/advisories/GHSA-3924-r96c-gp9w"
-    },
-    {
-      "id": "GHSA-q7gf-2v9f-xq2p",
-      "title": "pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
-      "published": "2026-12-04T21:51:37Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nOn builds where `size_t` is 32 bits, `argon2i_32()` computes the size of the Argon2 work area as `nb_blocks * 1024` in `size_t`, and the product wraps for `nb_blocks >= 2**22`. `malloc` is then asked for a much smaller buffer (8 KiB for `nb_blocks = 2**22 + 8`), while `crypto_argon2()` s",
-      "link": "https://github.com/advisories/GHSA-q7gf-2v9f-xq2p"
-    },
-    {
-      "id": "GHSA-hh7f-fmp2-c679",
-      "title": "Potato: SSRF protection in /api/web_agent/proxy can be bypassed with a redirect or a backslash in the URL",
-      "published": "2026-12-04T21:51:09Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\n\nWhen a task config uses the `web_agent_trace` or `web_agent_recorder` display type, Potato registers a web proxy at `/api/web_agent/proxy/<url>` for logged-in annotators. The proxy is meant to refuse private and loopback addresses, and it does return 403 for `http://127.0.0.1:8080/`. Tw",
-      "link": "https://github.com/advisories/GHSA-hh7f-fmp2-c679"
-    },
-    {
-      "id": "GHSA-fv38-chg5-6pg2",
-      "title": "PDM: A project pdm.toml can still set cache_dir, which brings back project-controlled plugin code at pdm startup",
-      "published": "2026-12-04T21:49:17Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nGHSA-qq6c-99pv-prvf was fixed by moving the per-project plugin library out of the project, to `<cache_dir>/plugins/<project name>-<hash>`. `cache_dir` is declared global-only, but that is checked only when a value is written. A `pdm.toml` committed to a repository (the docs recommend com",
-      "link": "https://github.com/advisories/GHSA-fv38-chg5-6pg2"
-    },
-    {
-      "id": "GHSA-c6wh-w8c3-cv3g",
-      "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
-      "published": "2026-12-04T21:47:55Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\n`glob`'s `ignore` option composes an absolute ignore pattern by pasting the\nresolved `root`/`cwd` path into a glob *string*, then re-parsing that string\nwith `minimatch`. The path is escaped with `minimatch`'s `escape()`, but\n`escape()` only escapes `{` and `}` when `magicalBraces` is e",
-      "link": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g"
-    },
-    {
-      "id": "GHSA-qg3h-xpfc-449f",
-      "title": "filelock: Crafted lock database delays free ReadWriteLock acquisition",
-      "published": "2026-12-04T21:42:10Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nIf another local account can create or modify a SQLite lock database, loading its schema can consume CPU past the acquisition timeout even when the lock is free. Both `ReadWriteLock` and `AsyncReadWriteLock` load the schema. Tests confirmed a finite timeout overrun.\n\n## Affected versions ",
-      "link": "https://github.com/advisories/GHSA-qg3h-xpfc-449f"
     }
   ]
 }
