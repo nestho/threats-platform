@@ -1,12 +1,172 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T19:46:12Z",
-  "snapshot_id": "sha256:aa2223a7426ebc7e15c497484fc4596a",
+  "updated_at": "2026-12-09T22:45:35Z",
+  "snapshot_id": "sha256:247be5b54774c370019ecde1916e2429",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-m9x7-h9px-p447",
+      "title": "CircleCI MCP Server: Unauthenticated command injection in run_evaluation_tests leads to RCE in the CircleCI runner",
+      "published": "2026-12-09T22:41:41Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe run_evaluation_tests tool builds a CircleCI pipeline configuration from caller-supplied input and submits it to the CircleCI API for execution. The promptFiles[].fileName parameter is declared as an unconstrained string and is interpolated, unquoted, into shell commands inside that c",
+      "link": "https://github.com/advisories/GHSA-m9x7-h9px-p447"
+    },
+    {
+      "id": "GHSA-jwj7-74jh-p5c4",
+      "title": "CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT",
+      "published": "2026-12-09T22:41:15Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe local MCP server did not validate the Host/Origin headers on incoming requests. A malicious webpage could use a DNS rebinding attack to bypass the browser-to-localhost boundary and reach a user's local MCP server endpoint, invoking MCP tools using the server-held Personal Access Toke",
+      "link": "https://github.com/advisories/GHSA-jwj7-74jh-p5c4"
+    },
+    {
+      "id": "GHSA-8xjg-jpfh-5257",
+      "title": "CircleCI MCP Server: Missing destructiveHint annotations on destructive MCP tools",
+      "published": "2026-12-09T22:25:44Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe MCP tools run_pipeline, rerun_workflow, and run_rollback_pipeline were not annotated with destructiveHint, meaning MCP clients and hosts had no machine-readable signal that invoking these tools could trigger irreversible or high-impact actions (e.g., re-running or rolling back a CI p",
+      "link": "https://github.com/advisories/GHSA-8xjg-jpfh-5257"
+    },
+    {
+      "id": "GHSA-q786-2x7v-hqmc",
+      "title": "ContractCase: Unauthenticated Local gRPC Plugin Load RCE via Unsanitized dynamic import()",
+      "published": "2026-12-09T22:25:15Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\n`@contract-case/case-connector@0.29.1` starts an unauthenticated gRPC server on loopback when executed. The `LOAD_PLUGIN` request handler passes the caller-supplied `moduleNames` field directly into a Node.js dynamic `import()` call without any validation of the module specifier. Becaus",
+      "link": "https://github.com/advisories/GHSA-q786-2x7v-hqmc"
+    },
+    {
+      "id": "GHSA-q27g-6v5j-m8v3",
+      "title": "d9: Directus's S3 assets become unavailable after a burst of malformed transformations",
+      "published": "2026-12-09T22:23:37Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-j8xj-7jff-46mx](https://github.com/advisories/GHSA-j8xj-7jff-46mx) (CVE-2025-30225). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #475, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/storage-driver-s3` 10.0.6, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\nWhen ",
+      "link": "https://github.com/advisories/GHSA-q27g-6v5j-m8v3"
+    },
+    {
+      "id": "GHSA-hf4r-j8mx-g7pj",
+      "title": "d9: Directus's S3 assets become unavailable after a burst of HEAD requests",
+      "published": "2026-12-09T22:22:59Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-rv78-qqrq-73m5](https://github.com/advisories/GHSA-rv78-qqrq-73m5) (CVE-2025-30350). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #475, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/storage-driver-s3` 10.0.6, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\nThere",
+      "link": "https://github.com/advisories/GHSA-hf4r-j8mx-g7pj"
+    },
+    {
+      "id": "GHSA-xmvp-c3mm-c5m6",
+      "title": "d9: Directus tokens are not redacted in Flow logs, exposing session credentials to all admin",
+      "published": "2026-12-09T22:22:01Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-f24x-rm6g-3w5v](https://github.com/advisories/GHSA-f24x-rm6g-3w5v) (CVE-2025-53886). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #465, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\n\nWhen using Directus Flows with the WebHoo",
+      "link": "https://github.com/advisories/GHSA-xmvp-c3mm-c5m6"
+    },
+    {
+      "id": "GHSA-mpqv-hhgh-5rvm",
+      "title": "d9: Directus allows privilege escalation using Share feature",
+      "published": "2026-12-09T22:21:28Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-pmf4-v838-29hg](https://github.com/advisories/GHSA-pmf4-v838-29hg) (CVE-2025-24353). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #443, released in `@wbce-d9/app` 11.2.1.\n\n### Summary\nWhen sharing an item, user can specify an arbitrary role. It allows user",
+      "link": "https://github.com/advisories/GHSA-mpqv-hhgh-5rvm"
+    },
+    {
+      "id": "GHSA-h939-v5pf-p5xq",
+      "title": "Saulx Utils: Prototype pollution possible in deepMerge and deepMergeArrays",
+      "published": "2026-12-09T22:21:07Z",
+      "ecosystem": "npm",
+      "summary": "# Vulnerability Disclosure Report (Server-Side Prototype Pollution)\n---\n\n## Title\n\nServer-Side Prototype Pollution in `@saulx/utils@6.7.2` via `deepMerge()` and `deepMergeArrays()`\n\n---\n\n## Summary\n\n`@saulx/utils` versions `<= 6.7.2` are vulnerable to server-side prototype pollution (CWE-1321) in th",
+      "link": "https://github.com/advisories/GHSA-h939-v5pf-p5xq"
+    },
+    {
+      "id": "GHSA-r4h7-v3cc-86rw",
+      "title": "d9: Directus is vulnerable to sensitive data exposure as user data is not being redacted when logged",
+      "published": "2026-12-09T22:20:40Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-x3vm-88hf-gpxp](https://github.com/advisories/GHSA-x3vm-88hf-gpxp) (CVE-2025-53885). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #438, released in `@wbce-d9/api` 12.6.2.\n\n### Summary\n\nWhen using Directus Flows to handle CRUD events for users it is possibl",
+      "link": "https://github.com/advisories/GHSA-r4h7-v3cc-86rw"
+    },
+    {
+      "id": "GHSA-9v9p-pxh4-qxj9",
+      "title": "d9: Client-controlled `id` on file create becomes the storage-key prefix; prefix-based delete/replace can affect other objects",
+      "published": "2026-12-09T22:20:00Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nOn file create, the `id` field is only auto-generated when empty, so a client-supplied `id` flows directly into the storage key. Delete and replace operate on the key **prefix**, not the exact key. By choosing a short or prefixing `id`, a caller with create permission can create a record",
+      "link": "https://github.com/advisories/GHSA-9v9p-pxh4-qxj9"
+    },
+    {
+      "id": "GHSA-96f3-j94p-x9jv",
+      "title": "imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives sanitization",
+      "published": "2026-12-09T22:08:01Z",
+      "ecosystem": "go",
+      "summary": "### Summary\nThere is a cross-site scripting (XSS) vulnerability in imgproxy's SVG sanitization logic. When `IMGPROXY_SANITIZE_SVG` is enabled, the sanitizer correctly strips dangerous tags and event handler attributes, but it fails to filter `javascript:` scheme URIs in `href` attributes on `<a>` el",
+      "link": "https://github.com/advisories/GHSA-96f3-j94p-x9jv"
+    },
+    {
+      "id": "GHSA-55vq-g34m-xp8f",
+      "title": "imgproxy: custom BMP loader heap buffer overflow causes remote process crash",
+      "published": "2026-12-09T22:06:33Z",
+      "ecosystem": "go",
+      "summary": "The decoder accepts arbitrary BMP bit depths for uncompressed `BI_RGB` input, routes every value greater than or equal to 24 through its 24/32-bit row generator, allocates a row buffer sized for at most four bytes per pixel, and then reads a row sized from the attacker-controlled bit depth. The inco",
+      "link": "https://github.com/advisories/GHSA-55vq-g34m-xp8f"
+    },
+    {
+      "id": "GHSA-52wv-cgfg-4j6x",
+      "title": "Kestra permits execution of soft-deleted flows",
+      "published": "2026-12-09T22:02:40Z",
+      "ecosystem": "maven",
+      "summary": "### Summary\n\nDeleting a flow in Kestra (`DELETE /api/v1/{tenant}/flows/{namespace}/{id}`) is a **soft delete**: it writes a new flow revision with `deleted = true`. After deletion the flow disappears from the UI, from flow listings/search, and from `GET .../flows/{namespace}/{id}` (which returns `40",
+      "link": "https://github.com/advisories/GHSA-52wv-cgfg-4j6x"
+    },
+    {
+      "id": "GHSA-6wcq-4vx6-rx53",
+      "title": "Kestra: Unauthenticated flow/namespace enumeration oracle in Kestra webhook endpoint via distinguishable \"Flow not found\" vs \"Webhook not found\" responses",
+      "published": "2026-12-09T22:02:26Z",
+      "ecosystem": "maven",
+      "summary": "### Summary\n\nKestra's webhook-trigger execution endpoint, `GET|POST|PUT /api/v1/{tenant}/executions/webhook/{namespace}/{id}/{key}`, is intentionally **unauthenticated** (its path prefix is listed in `kestra.server.basic-auth.open-urls` so external systems can fire webhooks). However, before it vali",
+      "link": "https://github.com/advisories/GHSA-6wcq-4vx6-rx53"
+    },
+    {
+      "id": "GHSA-wq8c-j948-fxjx",
+      "title": "Kestra: Verbose error messages leak the internal SQL query and database schema",
+      "published": "2026-12-09T22:01:40Z",
+      "ecosystem": "maven",
+      "summary": "### Summary\n\nMultiple JDBC-backed list/search endpoints in Kestra's REST API accept a client-supplied `sort=<field>:<direction>` query parameter and pass `<field>` straight into a jOOQ `ORDER BY` clause **without validating it against a whitelist of sortable columns**. When the field is not a real d",
+      "link": "https://github.com/advisories/GHSA-wq8c-j948-fxjx"
+    },
+    {
+      "id": "GHSA-mgv8-5r6j-2gjq",
+      "title": "django CMS stored XSS in page deletion confirmation allows editor-to-administrator privilege escalation",
+      "published": "2026-12-09T22:00:02Z",
+      "ecosystem": "pip",
+      "summary": "## Affected version notes\n\nVerified by inspecting `cms/admin/pageadmin.py` at every release tag. The vulnerable branch was\nintroduced by df4066639 (“fix: Added the new delete confirmation for pages also to delete\ntranslation”, #8111, 2025-01-30) and is present in every 5.0.x and 5.1.x release.\n\n---\n",
+      "link": "https://github.com/advisories/GHSA-mgv8-5r6j-2gjq"
+    },
+    {
+      "id": "GHSA-93hm-8q29-c8cr",
+      "title": "ZITADEL: Server-Side Request Forgery (SSRF) in Organization Domain HTTP Verification",
+      "published": "2026-12-09T19:51:05Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nA Server-Side Request Forgery (SSRF) vulnerability was discovered in Zitadel affecting:\n\n- **Organization Domain HTTP Verification:** Verifies organization domain ownership by fetching a challenge token from an organization-controlled domain over HTTPS.\n\nOrganization domain HTTP verific",
+      "link": "https://github.com/advisories/GHSA-93hm-8q29-c8cr"
+    },
+    {
+      "id": "GHSA-45f2-5q3r-xgg6",
+      "title": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
+      "published": "2026-12-09T19:50:49Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nZITADEL’s hosted login UIs allowed an unauthenticated attacker who knows only a victim’s login name to register an attacker-controlled passkey (or other authenticator) on the victim’s account, then complete login as that user. Enrollment was accepted on an identify-only login session/re",
+      "link": "https://github.com/advisories/GHSA-45f2-5q3r-xgg6"
+    },
+    {
+      "id": "GHSA-738m-7888-jfv8",
+      "title": "ZITADEL: Unauthenticated Account Pre-Hijacking via Forged External Identity Provider Callback in Login V1",
+      "published": "2026-12-09T19:50:36Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nZITADEL’s hosted **Login V1** UI allowed an unauthenticated attacker to create a user account bound to an arbitrary external identity provider (IdP) identity without completing authentication at that IdP. By submitting forged identity fields to the “external account not found” registrat",
+      "link": "https://github.com/advisories/GHSA-738m-7888-jfv8"
+    },
     {
       "id": "GHSA-r2vf-x7cg-3g52",
       "title": "Enclave: Protection Mechanism Failure in @enclave-vm/core",
@@ -646,166 +806,6 @@
       "ecosystem": "go",
       "summary": "### Summary\n\nA discovery request with error_detail set (an xDS NACK) for a resource type the stream never subscribed to makes istiod dereference a nil pointer and exit. Both the state-of-the-world and delta ADS paths are affected. The plaintext xDS port 15010 requires no authentication, so any workl",
       "link": "https://github.com/advisories/GHSA-r567-vfff-9c27"
-    },
-    {
-      "id": "GHSA-vwc3-94w5-r373",
-      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
-      "published": "2026-12-04T22:54:05Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nWhen Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths:\n\n1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating t",
-      "link": "https://github.com/advisories/GHSA-vwc3-94w5-r373"
-    },
-    {
-      "id": "GHSA-94hp-7c48-x2x3",
-      "title": "Istio Gateway can bypass strict gateway merging via internal annotations",
-      "published": "2026-12-04T22:53:30Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nIstio validation rejects the internal annotations `internal.istio.io/parent-namespace` and `internal.istio.io/parents` when users set them, but it does not reject `internal.istio.io/gateway-semantics` and `internal.istio.io/service-account-name`. A user who can create an Istio `Gateway`",
-      "link": "https://github.com/advisories/GHSA-94hp-7c48-x2x3"
-    },
-    {
-      "id": "GHSA-7vw6-2xxx-fch6",
-      "title": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
-      "published": "2026-12-04T22:52:55Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nistiod's JWKS resolver reads remote JWKS and OpenID discovery HTTP responses with no size limit. A principal able to create or update a `RequestAuthentication` can point `jwksUri` (or `issuer`, for OpenID discovery) at an endpoint that returns an arbitrarily large response, causing isti",
-      "link": "https://github.com/advisories/GHSA-7vw6-2xxx-fch6"
-    },
-    {
-      "id": "GHSA-jcqr-c9r9-vgjh",
-      "title": "filelock: Read-only local account can stall strict lock acquisition on Windows",
-      "published": "2026-12-04T22:52:20Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn Windows, a local account with read access to a shared strict-lock claims directory can delay a later `StrictSoftFileLock` acquisition beyond its timeout. This requires an aged private record left by an interrupted acquisition. The observed effect was a delayed acquisition.\n\n## Affected",
-      "link": "https://github.com/advisories/GHSA-jcqr-c9r9-vgjh"
-    },
-    {
-      "id": "GHSA-5qxg-3g64-7g62",
-      "title": "filelock: Shared-directory entries delay read-write locks beyond timeout",
-      "published": "2026-12-04T22:51:58Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn POSIX, another account with write access to the parent directory of a SQLite lock database can make `ReadWriteLock` initialization and acquisition run past their requested timeout, even when the lock is free. `AsyncReadWriteLock` constructs the same backend on the event-loop thread, so",
-      "link": "https://github.com/advisories/GHSA-5qxg-3g64-7g62"
-    },
-    {
-      "id": "GHSA-fmp2-7mgr-gp5h",
-      "title": "filelock: Planted Windows path prevents private soft-lock recovery",
-      "published": "2026-12-04T22:51:31Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn Windows, a local account allowed to create drive-root directories can influence the owner identity recorded by `SoftFileLock` and `MarkerSoftFileLock`, including for locks in a private directory. If the holder dies, later processes can mistake the dead owner's marker for a remote hold ",
-      "link": "https://github.com/advisories/GHSA-fmp2-7mgr-gp5h"
-    },
-    {
-      "id": "GHSA-x9cq-qqfm-8972",
-      "title": "filelock: Readable database oplock delays async cancellation on Windows",
-      "published": "2026-12-04T22:51:01Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn Windows, another local account with read access to a SQLite lock database can delay cancellation of an `AsyncReadWriteLock` acquisition. The task and application shutdown can wait past the task deadline, up to the lock's own timeout. Older databases and deliberately shared databases ma",
-      "link": "https://github.com/advisories/GHSA-x9cq-qqfm-8972"
-    },
-    {
-      "id": "GHSA-7mx6-8qvh-pvc4",
-      "title": "filelock: Linux overflow UID can admit attacker-owned lock trees",
-      "published": "2026-12-04T22:50:36Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nA Linux user namespace can report the same overflow UID for unrelated host accounts. When the namespace shares a sticky lock directory with the host, `SoftReadWriteLock` can accept another account's protocol tree as trusted and admit a reader while a writer holds the lock.\n\n## Affected ve",
-      "link": "https://github.com/advisories/GHSA-7mx6-8qvh-pvc4"
-    },
-    {
-      "id": "GHSA-gqj6-5294-r46r",
-      "title": "filelock: Strict soft lock can chmod unrelated directory",
-      "published": "2026-12-04T22:50:04Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nIn a group-writable directory without the sticky bit, `StrictSoftFileLock` can mistake an unrelated directory owned by the locking account for its coordination directory. It can change that directory's permissions and create a claims directory inside it, disrupting access for other users.",
-      "link": "https://github.com/advisories/GHSA-gqj6-5294-r46r"
-    },
-    {
-      "id": "GHSA-hjx8-83j4-9x3q",
-      "title": "filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
-      "published": "2026-12-04T22:44:03Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nA `ReadWriteLock` database can retain an untrusted SQLite journal after its directory changes from shared to private. Opening the database can delete an unrelated file that the locking account has permission to read and remove. Changing directory permissions does not remove existing journ",
-      "link": "https://github.com/advisories/GHSA-hjx8-83j4-9x3q"
-    },
-    {
-      "id": "GHSA-x3f4-g3q6-f985",
-      "title": "filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
-      "published": "2026-12-04T22:43:14Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nA `SoftReadWriteLock` heartbeat can overwrite the beginning of an unrelated file with holder-record data. This requires a shared directory where another account can rename entries and a filesystem that reuses inode numbers. The overwrite was confirmed on ext4.\n\n## Affected versions and fi",
-      "link": "https://github.com/advisories/GHSA-x3f4-g3q6-f985"
-    },
-    {
-      "id": "GHSA-69rv-9gxw-r2jh",
-      "title": "filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
-      "published": "2026-12-04T22:42:51Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nDuring stale-marker recovery, `SoftFileLock` can admit two holders if another account can create entries in a shared sticky lock directory. This requires a POSIX filesystem that supports atomic name exchange. An affected caller can enter a critical section while its peer still holds the l",
-      "link": "https://github.com/advisories/GHSA-69rv-9gxw-r2jh"
-    },
-    {
-      "id": "GHSA-gvhc-qmqx-22pq",
-      "title": "filelock: SoftFileLock recovery can admit two holders through a live break name",
-      "published": "2026-12-04T22:42:12Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn POSIX filesystems with atomic name exchange, `SoftFileLock` can misidentify an active recovery record as abandoned. If another local account can create markers in the shared sticky lock directory, racing recoveries can let two holders enter the same critical section.\n\n## Affected versi",
-      "link": "https://github.com/advisories/GHSA-gvhc-qmqx-22pq"
-    },
-    {
-      "id": "GHSA-vggp-mrgc-7g8j",
-      "title": "filelock: ReadWriteLock write holds overlap after WAL header race",
-      "published": "2026-12-04T22:41:08Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both enter write critical sections if another account can modify their shared SQLite lock database. The overlap can occur when the database changes to write-ahead logging (WAL) while acquisition is waiting.\n\n## Affected versions and fix\n\nThe confirmed affec",
-      "link": "https://github.com/advisories/GHSA-vggp-mrgc-7g8j"
-    },
-    {
-      "id": "GHSA-j77v-qg7h-37qr",
-      "title": "filelock: SoftReadWriteLock timeout overrun on growing generation log",
-      "published": "2026-12-04T22:40:47Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nAn account with write access to a `SoftReadWriteLock` generation directory can keep an acquisition scanning beyond its timeout and consume CPU. The overrun was confirmed during write acquisition.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock ",
-      "link": "https://github.com/advisories/GHSA-j77v-qg7h-37qr"
-    },
-    {
-      "id": "GHSA-v72p-9mx4-gh3c",
-      "title": "filelock: ReadWriteLock write holds overlap on read-only SQLite header",
-      "published": "2026-12-04T22:40:23Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both acquire a write lock if the shared SQLite database advertises a write format that SQLite treats as read-only. Another account needs write access to the lock database.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to f",
-      "link": "https://github.com/advisories/GHSA-v72p-9mx4-gh3c"
-    },
-    {
-      "id": "GHSA-h4mc-mqxc-5vrm",
-      "title": "filelock: Soft locks admit overlapping holders with a foreign procfs mount",
-      "published": "2026-12-04T22:39:17Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn Linux, a soft lock can mistake a live holder for a stale one when the locking processes see a `/proc` mount from a different PID namespace. If the same numeric PID identifies an unrelated process in that namespace, changes to that process can allow two holders into the protected sectio",
-      "link": "https://github.com/advisories/GHSA-h4mc-mqxc-5vrm"
-    },
-    {
-      "id": "GHSA-6hxh-7x44-pwfg",
-      "title": "filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
-      "published": "2026-12-04T22:38:32Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn Windows, a local account with read access to a stale soft-lock marker can delay recovery beyond the caller’s acquisition timeout. This affects `SoftFileLock`, `MarkerSoftFileLock` and `SoftFileLease` when another process holds a read-handle opportunistic lock on the stale marker.\n\n## A",
-      "link": "https://github.com/advisories/GHSA-6hxh-7x44-pwfg"
-    },
-    {
-      "id": "GHSA-8f2v-28m2-26xx",
-      "title": "filelock: Temporary-directory exhaustion can expose files through strict lock publication",
-      "published": "2026-12-04T22:22:32Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn Unix, temporary-directory exhaustion during filelock import can disable a safeguard in `StrictSoftFileLock` publication. A local account with rename access to entries in a shared, non-sticky lock directory can gain read access to a file on the same filesystem. The confirmed case involv",
-      "link": "https://github.com/advisories/GHSA-8f2v-28m2-26xx"
-    },
-    {
-      "id": "GHSA-f37p-fqrx-f498",
-      "title": "filelock: Read-only oplock can hold strict lock acquisition past its timeout",
-      "published": "2026-12-04T22:22:02Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn Windows, a local account with read access to an idle `StrictSoftFileLock` sentinel can delay acquisition beyond the requested timeout. A Windows opportunistic lock (oplock) on the sentinel can keep the caller’s thread waiting inside the operating system, including during a nonblocking ",
-      "link": "https://github.com/advisories/GHSA-f37p-fqrx-f498"
     }
   ]
 }
