@@ -1,12 +1,132 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T22:45:35Z",
-  "snapshot_id": "sha256:247be5b54774c370019ecde1916e2429",
+  "updated_at": "2026-12-09T23:00:36Z",
+  "snapshot_id": "sha256:584103eef614b1f4c4ce1f9c79e77c08",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-4v26-c537-jvxc",
+      "title": "GeoServer: WFS stored query exception discloses data directory path",
+      "published": "2026-12-09T22:56:17Z",
+      "ecosystem": "maven",
+      "summary": "A WFS stored query request with an overlong id returned an exception report containing the absolute data directory\npath.\n\nThis was reported as step 1 of an unauthenticated remote command execution chain, see\n[GHSA-hgm3-wq4h-8vvq](https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-w",
+      "link": "https://github.com/advisories/GHSA-4v26-c537-jvxc"
+    },
+    {
+      "id": "GHSA-9wf2-fcgq-vxhq",
+      "title": "GeoServer: Deserialization in JDBC user and role services allows administrator code execution",
+      "published": "2026-12-09T22:55:55Z",
+      "ecosystem": "maven",
+      "summary": "The JDBC user group and role services read user and role property values with `ResultSet.getObject()`. An\nadministrator could configure a service backed by an uploaded HSQLDB database whose property values are serialized\nJava objects. These were deserialized when users or roles were loaded, executin",
+      "link": "https://github.com/advisories/GHSA-9wf2-fcgq-vxhq"
+    },
+    {
+      "id": "GHSA-7h2h-f5h3-mjg5",
+      "title": "Enclave: Sandbox escape through host-realm functions behind the membrane in @enclave-vm/core",
+      "published": "2026-12-09T22:54:18Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nIn the default configuration (double VM, validation and transformation on, no custom globals) a script could obtain a function object of the host realm. The host realm is the only one in which code can be generated from strings, so from such a function a script reaches a working `Functi",
+      "link": "https://github.com/advisories/GHSA-7h2h-f5h3-mjg5"
+    },
+    {
+      "id": "GHSA-j3v4-xfqw-7r96",
+      "title": "Enclave: The host process can crash on Node.js 24 when scripts are run repeatedly with @enclave-vm/core",
+      "published": "2026-12-09T22:53:34Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nOn Node.js 24 the host process can crash with a segmentation fault while scripts are executed, without any hostile script. V8 13.x has a defect in the entry into baseline-compiled code that is reused in a new context, and running scripts repeatedly in fresh contexts, which is what the e",
+      "link": "https://github.com/advisories/GHSA-j3v4-xfqw-7r96"
+    },
+    {
+      "id": "GHSA-3pfc-79r8-p8r7",
+      "title": "Ray Data read_numpy deserialization of untrusted data via hardcoded allow_pickle=True",
+      "published": "2026-12-09T22:53:03Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\nRay is a distributed computing framework for AI and Python workloads. In Ray versions prior to 2.57.0, the `NumpyDatasource` used by the public `ray.data.read_numpy()` API calls `numpy.load()` with `allow_pickle=True` unconditionally on file contents, causing Python pickle streams embed",
+      "link": "https://github.com/advisories/GHSA-3pfc-79r8-p8r7"
+    },
+    {
+      "id": "GHSA-9vfc-p7x6-xxwh",
+      "title": "MapFish Print: Unauthenticated SSRF and File Read via mapfish-print Legends Icon URL",
+      "published": "2026-12-09T22:52:41Z",
+      "ecosystem": "maven",
+      "summary": "The GeoServer printing extension (mapfish-print) allowed an unauthenticated print request to supply legend icon URLs that were fetched without checking the `hosts:` allowlist in the print `config.yaml`. This allowed server-side requests to arbitrary hosts and reading local image files with `file://`",
+      "link": "https://github.com/advisories/GHSA-9vfc-p7x6-xxwh"
+    },
+    {
+      "id": "GHSA-9j5h-q8xc-hppq",
+      "title": "GeoServer ACL Module Access Restriction Bypass via Spoofed Source IP",
+      "published": "2026-12-09T22:50:59Z",
+      "ecosystem": "maven",
+      "summary": "### Description\n\nThe ACL community module provides fine-grained access control for GeoServer, deciding whether a request\nis allowed based on users, roles, services, layers, source IP addresses, and other conditions.\n\nThe module supports source-IP rules, such as allowing only a specific internal addr",
+      "link": "https://github.com/advisories/GHSA-9j5h-q8xc-hppq"
+    },
+    {
+      "id": "GHSA-37mm-jp7f-64jp",
+      "title": "GeoServer GeoFence Access Control Bypass via Spoofed Source IP",
+      "published": "2026-12-09T22:50:23Z",
+      "ecosystem": "maven",
+      "summary": "### Description\n\nGeoFence is an official GeoServer extension that provides fine-grained access control for layers, services, and\nworkspaces.\n\nGeoFence supports source-IP-based access control rules, such as allowing only a specific internal address to access a\ngiven layer. However, when processing re",
+      "link": "https://github.com/advisories/GHSA-37mm-jp7f-64jp"
+    },
+    {
+      "id": "GHSA-5v3x-f56f-2xm8",
+      "title": "GeoServer: Unauthenticated SSRF and Arbitrary File Read via WPS Inline VRT to Native GDAL",
+      "published": "2026-12-09T22:50:01Z",
+      "ecosystem": "maven",
+      "summary": "### Description\n\nThe WPS GeoTIFF input decoder wrote inline raster input to a temporary file, and offered it to every registered\nraster format to find a reader. When the GDAL extension and native GDAL are installed, this includes GDAL formats,\nwhich identify files by content.\n\nA GDAL virtual raster ",
+      "link": "https://github.com/advisories/GHSA-5v3x-f56f-2xm8"
+    },
+    {
+      "id": "GHSA-wc3v-48j7-xf57",
+      "title": "GeoServer: Remote Code Execution via SQLite JDBC Extension Loading in GeoServer JDBC Security Configuration",
+      "published": "2026-12-09T22:49:25Z",
+      "ecosystem": "maven",
+      "summary": "GeoServer's JDBC user/group service, role service and authentication provider accepted an administrator supplied JDBC connection URL and DML/DDL property file paths without validation. Choosing the SQLite driver with the `enable_load_extension=true` connection parameter, together with a DML file con",
+      "link": "https://github.com/advisories/GHSA-wc3v-48j7-xf57"
+    },
+    {
+      "id": "GHSA-vv34-hm2r-7h59",
+      "title": "GeoServer JWT Headers Module Allows Low-Privilege Users to Forge Roles and Escalate to Administrator",
+      "published": "2026-12-09T22:48:08Z",
+      "ecosystem": "maven",
+      "summary": "### Description\n\nThe JWT Headers community module identifies users and roles from JWT or JSON information in request headers.\n\nWhen configured with separate user identity and roles headers, the module validated the identity JWT (signature,\nexpiration and audience), but trusted the roles header witho",
+      "link": "https://github.com/advisories/GHSA-vv34-hm2r-7h59"
+    },
+    {
+      "id": "GHSA-8w5h-q76f-7mc7",
+      "title": "GeoServer Raw Data Can Still Be Directly Downloaded After Raw Data Download Is Disabled",
+      "published": "2026-12-09T22:47:38Z",
+      "ecosystem": "maven",
+      "summary": "### Description\n\nThe CSW extension DirectDownload operation can be disabled globally or per layer. When disabled, the\ndownload link was removed from CSW records, but a DirectDownload request for the layer still worked.\n\n### Impact\n\nA user able to access a file based raster layer can download its ori",
+      "link": "https://github.com/advisories/GHSA-8w5h-q76f-7mc7"
+    },
+    {
+      "id": "GHSA-3x82-qq72-g4p3",
+      "title": "GeoServer: Unauthenticated SSRF via WPS `gs:DownloadMap` (`wps-download` extension)",
+      "published": "2026-12-09T22:47:14Z",
+      "ecosystem": "maven",
+      "summary": "GeoServer's `wps-download` extension provides the `gs:DownloadMap` and `gs:DownloadAnimation` processes, used to build a composite map image from a list of layers. Layers can reference the local WMS, or a remote WMS server by giving the process a `Capabilities` URL. The `Capabilities` URL was fetche",
+      "link": "https://github.com/advisories/GHSA-3x82-qq72-g4p3"
+    },
+    {
+      "id": "GHSA-3hmc-phch-vq53",
+      "title": "d9: Directus Vulnerable to Unauthenticated Denial of Service via GraphQL Alias Amplification of Expensive Health Check Resolver",
+      "published": "2026-12-09T22:46:27Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-6q22-g298-grjh](https://github.com/advisories/GHSA-6q22-g298-grjh). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #468, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25.\n\n## Summary\n\nThe GraphQL specification permits a single query to repeat ",
+      "link": "https://github.com/advisories/GHSA-3hmc-phch-vq53"
+    },
+    {
+      "id": "GHSA-7w35-v7pm-5hfg",
+      "title": "d9: Directus Has GraphQL Alias Amplification Denial of Service Due to Missing Query Cost/Complexity Limits",
+      "published": "2026-12-09T22:46:11Z",
+      "ecosystem": "npm",
+      "summary": "> Port of upstream [GHSA-ph52-67fq-75wj](https://github.com/advisories/GHSA-ph52-67fq-75wj) (CVE-2026-35441). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #476, released in `@wbce-d9/api` 12.7.3, `@wbce-d9/directus9` 12.0.25.\n\n### Summary\n\nDirectus' GraphQL endpoints (`/graphql` a",
+      "link": "https://github.com/advisories/GHSA-7w35-v7pm-5hfg"
+    },
     {
       "id": "GHSA-m9x7-h9px-p447",
       "title": "CircleCI MCP Server: Unauthenticated command injection in run_evaluation_tests leads to RCE in the CircleCI runner",
@@ -686,126 +806,6 @@
       "ecosystem": "pip",
       "summary": "### Summary\nThe management endpoints `PATCH /api/v1/users/{user_id}/scopes` and `GET /api/v1/users/{user_id}/access` authenticate via `_extract_basic_auth`, which validates **only that the Basic-auth username equals the `{user_id}` path segment — the password is never checked**. An attacker who know",
       "link": "https://github.com/advisories/GHSA-x88r-fhx7-52h6"
-    },
-    {
-      "id": "GHSA-h9jm-vfr6-ppcp",
-      "title": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
-      "published": "2026-12-07T22:48:48Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nA pre-authentication LDAP filter injection in the LDAP IAM backend allows any unauthenticated network attacker to extract the S3 secret key of any LDAP-backed user (including admin-role users) via a blind boolean oracle, and subsequently authenticate to the gateway as that user with ful",
-      "link": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp"
-    },
-    {
-      "id": "GHSA-4j3m-92w4-89g3",
-      "title": "Versity Gateway: CopyObject/UploadPartCopy object-key path traversal",
-      "published": "2026-12-07T22:42:44Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nversitygw validates the `X-Amz-Copy-Source` header with one parser (`utils.ValidateCopySource`) but the POSIX/ScoutFS storage backend re-parses the very same header with a *different* parser (`backend.ParseCopySource`) before joining it onto the on-disk path. The two parsers disagree abo",
-      "link": "https://github.com/advisories/GHSA-4j3m-92w4-89g3"
-    },
-    {
-      "id": "GHSA-q4wx-wj4j-4657",
-      "title": "OpenDJ Unbounded VLV offset array allocation → memory-exhaustion DoS",
-      "published": "2026-12-07T22:41:50Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nA VLV by-offset request carries attacker-controlled `beforeCount`, `afterCount` and `offset` integers. `VLVRequestControl.decode` reads them with no range validation, and the by-offset evaluation computes `count = 1 + beforeCount + afterCount` and allocates `new long[count]` without clam",
-      "link": "https://github.com/advisories/GHSA-q4wx-wj4j-4657"
-    },
-    {
-      "id": "GHSA-qj63-3vrg-vcfx",
-      "title": "OpenDJ: OpenAM JMX MBean-argument deserialization without a serial filter",
-      "published": "2026-12-07T22:41:25Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nThe CVE-2026-46495 fix scoped its JEP 290 deserialization filter to the JMX authentication credentials only (`jmx.remote.rmi.server.credentials.filter.pattern`). No connector-wide `jmx.remote.rmi.server.serial.filter.pattern` and no JVM-wide `jdk.serialFilter` are configured. As a result",
-      "link": "https://github.com/advisories/GHSA-qj63-3vrg-vcfx"
-    },
-    {
-      "id": "GHSA-fpxw-qr53-pxfp",
-      "title": "LLM Council: verify() transmits committed credential files (.env, .npmrc, .yarnrc) to third-party LLM providers",
-      "published": "2026-12-07T22:40:50Z",
-      "ecosystem": "pip",
-      "summary": "### Impact\n\n`llm-council-core`'s `verify()` assembles a prompt from file contents read out of a git snapshot and sends it to the configured third-party LLM provider(s) (OpenRouter, Anthropic, OpenAI, …). Two independent defects caused **committed credential files to be included in that prompt**, and",
-      "link": "https://github.com/advisories/GHSA-fpxw-qr53-pxfp"
-    },
-    {
-      "id": "GHSA-2756-j7rr-9464",
-      "title": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass",
-      "published": "2026-12-07T22:12:24Z",
-      "ecosystem": "npm",
-      "summary": "A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory.\n\nAlthough CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that do",
-      "link": "https://github.com/advisories/GHSA-2756-j7rr-9464"
-    },
-    {
-      "id": "GHSA-grm3-hcqf-hm28",
-      "title": "EverOS: Path traversal in the knowledge document upload via unvalidated filename",
-      "published": "2026-12-07T20:17:25Z",
-      "ecosystem": "pip",
-      "summary": "**Action: upgrade to `everos` 1.2.1.** Every release except `1.1.4` is affected — see the table below for the exact ranges.\n\n### Impact\n\nThe knowledge document upload used the client-supplied filename to build the path where the original file is stored, without validating it. A filename containing `",
-      "link": "https://github.com/advisories/GHSA-grm3-hcqf-hm28"
-    },
-    {
-      "id": "GHSA-rh46-vc3j-w2w3",
-      "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
-      "published": "2026-12-07T20:15:04Z",
-      "ecosystem": "go",
-      "summary": "### Impact\n\nOpenBao's request handling mechanism did not validate operation type when non-HTTP API requests were created, such as with inline authentication and workflows. Certain internal operation types would result in token issues when handled as a login request. While these operations would by d",
-      "link": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3"
-    },
-    {
-      "id": "GHSA-5qxq-cgm8-6j7r",
-      "title": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
-      "published": "2026-12-07T15:34:40Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nnode-tar's default asynchronous extractor (`tar.extract({file})` and the `Unpack` stream) serializes overlapping filesystem operations through a `PathReservations` system. For a symbolic-link or hardlink entry, the filesystem check reserves both the entry path and its link target (`entry",
-      "link": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r"
-    },
-    {
-      "id": "GHSA-343g-5v7x-x325",
-      "title": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
-      "published": "2026-12-07T15:34:18Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n`tar`'s asynchronous extract path (`tar.x`, `tar.extract`, `new Unpack()`) runs an uncapped, quadratic `PathReservations.getDirs()` over `entry.linkpath`. An attacker who supplies a tar archive with a deeply-nested link target (delivered via a GNU `'K'` long-linkpath meta entry, bounded o",
-      "link": "https://github.com/advisories/GHSA-343g-5v7x-x325"
-    },
-    {
-      "id": "GHSA-9239-v992-p74f",
-      "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
-      "published": "2026-12-05T00:16:01Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nThe `maxDecompressionRatio` guard `tar` added for GHSA-23hp-3jrh-7fpw is evaluated *after* node zlib has already materialized the inflated output, so it observes an allocation rather than bounding one. A remote, unauthenticated party who can hand `tar.t()`/`tar.x()` an archive can deny ",
-      "link": "https://github.com/advisories/GHSA-9239-v992-p74f"
-    },
-    {
-      "id": "GHSA-jjv7-h974-mjch",
-      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
-      "published": "2026-12-04T23:01:14Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nA URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone, ignoring the ASN.1 class and the constru",
-      "link": "https://github.com/advisories/GHSA-jjv7-h974-mjch"
-    },
-    {
-      "id": "GHSA-2crx-44xc-8wq7",
-      "title": "Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions",
-      "published": "2026-12-04T23:00:04Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nIn ambient mode, `istiod` does not correctly convert the `trustDomains` and `notTrustDomains` source fields, or the `source.trustDomain` condition, of an `AuthorizationPolicy` into the policy that ztunnel enforces. As a result, a `DENY` rule that relies on them can have no effect, and a",
-      "link": "https://github.com/advisories/GHSA-2crx-44xc-8wq7"
-    },
-    {
-      "id": "GHSA-g435-phf9-7g5m",
-      "title": "Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint",
-      "published": "2026-12-04T22:59:18Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nIn ambient mode, a DNS or DNS_ROUND_ROBIN ServiceEntry that is enrolled in a waypoint but resolves to no endpoints makes istiod panic with a nil pointer dereference while generating the waypoint's inbound clusters. Any user who can create a ServiceEntry in a namespace that uses a waypoi",
-      "link": "https://github.com/advisories/GHSA-g435-phf9-7g5m"
-    },
-    {
-      "id": "GHSA-r567-vfff-9c27",
-      "title": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
-      "published": "2026-12-04T22:57:53Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nA discovery request with error_detail set (an xDS NACK) for a resource type the stream never subscribed to makes istiod dereference a nil pointer and exit. Both the state-of-the-world and delta ADS paths are affected. The plaintext xDS port 15010 requires no authentication, so any workl",
-      "link": "https://github.com/advisories/GHSA-r567-vfff-9c27"
     }
   ]
 }
