@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T15:45:45Z",
-  "snapshot_id": "sha256:d58ac24ae61889bc0378b4083483533c",
+  "updated_at": "2026-12-09T17:46:04Z",
+  "snapshot_id": "sha256:ae99590575caf33c44dcb38551695051",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,10 +9,10 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 3308,
-    "items_available": 3308,
+    "total": 3303,
+    "items_available": 3303,
     "normalisation_failures": [],
-    "items_parsed": 3308,
+    "items_parsed": 3303,
     "items": [
       {
         "id": "CVE-2026-48400",
@@ -33042,56 +33042,6 @@
         "score": 9.3,
         "cvss_version": "40",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145810",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-93466",
-        "published": "2026-12-06T16:17:55Z",
-        "description": "The BBRAM system call verifiers z_vrfy_bbram_read() and z_vrfy_bbram_write() in drivers/bbram/bbram_handlers.c validated the device object and the user buffer but never validated the caller-supplied offset and size. Range checking was left to the individual BBRAM drivers (bbram_emul, bbram_it8xxx2, ",
-        "severity": "HIGH",
-        "score": 7.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-93466",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-107467",
-        "published": "2026-12-06T16:17:53Z",
-        "description": "The Bluetooth Mesh Firmware Distribution Server handles Receivers Get in handle_receivers_get() (subsys/bluetooth/mesh/dfd_srv.c). This handler limits the number of returned entries with MIN(cnt, srv->target_cnt - first), where first is the First Index taken from the message. When first is greater t",
-        "severity": "MEDIUM",
-        "score": 6.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107467",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-107468",
-        "published": "2026-12-06T16:17:53Z",
-        "description": "The RFC 6528 initial sequence number (ISN) generator in the Zephyr TCP stack (subsys/net/ip/tcp.c, tcpv4_init_isn() / tcpv6_init_isn()) asked psa_hash_compute() for a SHA-256 digest into a 16-byte buffer and ignored the return status. SHA-256 needs 32 bytes, so the call always failed with PSA_ERROR_",
-        "severity": "MEDIUM",
-        "score": 4.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107468",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-107469",
-        "published": "2026-12-06T16:17:53Z",
-        "description": "The LwM2M client in subsys/net/lib/lwm2m enforces authorization in handle_request() only against the path in the CoAP request URI: the per-server access control list (CONFIG_LWM2M_ACCESS_CONTROL_ENABLE) and the LwM2M rule that a non-bootstrap server must not operate on the Security object (Object 0)",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107469",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-107470",
-        "published": "2026-12-06T16:17:53Z",
-        "description": "The WINC1500 Wi-Fi offload driver (drivers/wifi/winc1500/wifi_winc1500.c) keeps per-socket state in w1500_data.socket_data[], sized by CONFIG_WIFI_WINC1500_OFFLOAD_MAX_SOCKETS (default 2). The socket event callback winc1500_socket_cb() and the accept handler handle_socket_msg_accept() indexed this a",
-        "severity": "MEDIUM",
-        "score": 6.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107470",
         "kev": false
       }
     ]
