@@ -1,12 +1,116 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T16:45:35Z",
-  "snapshot_id": "sha256:5f3e73f11f74ec694b3bd03dfe714bce",
+  "updated_at": "2026-12-09T19:46:12Z",
+  "snapshot_id": "sha256:aa2223a7426ebc7e15c497484fc4596a",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-r2vf-x7cg-3g52",
+      "title": "Enclave: Protection Mechanism Failure in @enclave-vm/core",
+      "published": "2026-12-09T19:38:10Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nTwo weaknesses in the code:\n1. Object property access is not sanitized properly (see `c` and `F` variable declarations)\n2. Proxy access is limited by depth of 10, which can be bypassed by accessing Function.prototype.bind many times.\n\n### Impact\nSandbox escape vulnerability in enclave-vm",
+      "link": "https://github.com/advisories/GHSA-r2vf-x7cg-3g52"
+    },
+    {
+      "id": "GHSA-gr6h-4wpf-xp52",
+      "title": "Apollo Router: Stack overflow (DoS) in query planner via duplicate `@defer` labels",
+      "published": "2026-12-09T19:37:09Z",
+      "ecosystem": "rust",
+      "summary": "### Impact\nThis is a denial-of-service vulnerability. It does not permit unauthorized access to data, does not allow modification of data, and does not permit code execution.\n\nWhen an operation contains two nested `@defer` inline fragments sharing an identical `label` value, the query planner enters",
+      "link": "https://github.com/advisories/GHSA-gr6h-4wpf-xp52"
+    },
+    {
+      "id": "GHSA-m5q4-q9rr-m3vr",
+      "title": "Apollo Router Demand Control Vulnerable to Cost-Limit Bypass via Negative and Oversized List Sizes",
+      "published": "2026-12-09T19:36:25Z",
+      "ecosystem": "rust",
+      "summary": "## Summary\n\nA vulnerability in Apollo Router allowed certain operations to bypass configured demand control cost limits. A client-supplied `@listSize` slicing argument provided as a negative value — and, separately, a configured list size exceeding the signed 32-bit integer range — could drive an op",
+      "link": "https://github.com/advisories/GHSA-m5q4-q9rr-m3vr"
+    },
+    {
+      "id": "GHSA-8j6q-96xg-96rr",
+      "title": "Apollo Router leaks composed schema SDL in input-object variable validation errors",
+      "published": "2026-12-09T19:35:01Z",
+      "ecosystem": "rust",
+      "summary": "### Impact\nAn unauthenticated client able to send GraphQL operations can extract internal supergraph details — subgraph names and composition/`@tag` metadata for any input-object type it can name — without introspection access. \n\nWhen an Apollo Router client sends an operation containing an input-ob",
+      "link": "https://github.com/advisories/GHSA-8j6q-96xg-96rr"
+    },
+    {
+      "id": "GHSA-6p7q-4gq4-4vf7",
+      "title": "Apollo Router information disclosure via improper validation of GraphQL values in supergraph schemas",
+      "published": "2026-12-09T19:34:36Z",
+      "ecosystem": "rust",
+      "summary": "### Impact\n\nImproper input validation that can result in information disclosure.\n\nApollo Router validates a supergraph schema's structure when loading it, but not that the GraphQL values within it (such as default values) are valid for that schema. Rust-native composition does not error on or omit i",
+      "link": "https://github.com/advisories/GHSA-6p7q-4gq4-4vf7"
+    },
+    {
+      "id": "GHSA-69r6-7hv4-h9f2",
+      "title": "Apollo Router forwards @inaccessible input-object fields and enum values supplied through GraphQL variables",
+      "published": "2026-12-09T19:28:40Z",
+      "ecosystem": "rust",
+      "summary": "Apollo Router validates GraphQL variable values during coercion against the internal supergraph schema rather than the client-facing API schema. The API schema is the supergraph schema with `@inaccessible` elements removed, and is the schema operation documents are validated against. Because coercio",
+      "link": "https://github.com/advisories/GHSA-69r6-7hv4-h9f2"
+    },
+    {
+      "id": "GHSA-6mpw-63xj-mghh",
+      "title": "Enclave: Sandbox Escape - return-value sanitizer leaks host callback via Proxy .map()",
+      "published": "2026-12-09T19:28:04Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nhttps://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/value-sanitizer.ts#L158-L165\n\n`sanitizeValue`, in its array branch, calls `.map()` with a host callback on an untrusted return value -> the attacker Proxy's `map` trap reads the host callba",
+      "link": "https://github.com/advisories/GHSA-6mpw-63xj-mghh"
+    },
+    {
+      "id": "GHSA-grmc-r8vw-226r",
+      "title": "Enclave: Sandbox Escape - callTool().then() leaks unwrapped host Promise",
+      "published": "2026-12-09T19:27:28Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nhttps://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L1139-L1144\n\nhttps://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L860-L980\n\n`",
+      "link": "https://github.com/advisories/GHSA-grmc-r8vw-226r"
+    },
+    {
+      "id": "GHSA-ccv3-xq4j-5gw7",
+      "title": "FitTrackee: Map/route privacy bypass: precise GPS coordinates of a private route exposed via the chart_data API",
+      "published": "2026-12-09T19:25:49Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\nFitTrackee lets a workout owner set independent visibility for the route map (`map_visibility`) and the performance charts (`analysis_visibility`), and is explicitly designed to allow the map to be stricter than the analysis (e.g. \"share my charts publicly, but keep my route private\" — t",
+      "link": "https://github.com/advisories/GHSA-ccv3-xq4j-5gw7"
+    },
+    {
+      "id": "GHSA-6w35-hmhh-pv63",
+      "title": "django-email-learning: IDOR in CourseView allows any authenticated org member to view another organization's course",
+      "published": "2026-12-09T19:25:19Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\n\n`CourseView` (`django_email_learning/platform/views/courses.py`) exposes course details at `courses/<int:course_id>/` with no `organization_id` segment in the URL. Its authorization decorator and its database query are both scoped to the wrong organization, allowing any authenticated mem",
+      "link": "https://github.com/advisories/GHSA-6w35-hmhh-pv63"
+    },
+    {
+      "id": "GHSA-6wwm-chj6-h3p2",
+      "title": "httpsign: Remote unauthenticated panic in VerifyRequest/VerifyResponse via crafted Signature-Input component parameters",
+      "published": "2026-12-09T19:24:51Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n`httpsign` parses the client-supplied `Signature-Input` header as an RFC 8941 inner list and later iterates the attacker's component list to build the signature base. Several `field` accessors (`associatedRequest`, `structuredField`, `binarySequence`, `trailer`, `optional`) perform unche",
+      "link": "https://github.com/advisories/GHSA-6wwm-chj6-h3p2"
+    },
+    {
+      "id": "GHSA-hw87-7mx2-47cw",
+      "title": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload",
+      "published": "2026-12-09T19:22:31Z",
+      "ecosystem": "maven",
+      "summary": "An administrator could use the REST API to create an ImageMosaic coverage store whose location is any directory the\nGeoServer process can write to, and then upload a file with an arbitrary name and content to that store. Uploading a\nJSP file into a web application directory of the servlet container,",
+      "link": "https://github.com/advisories/GHSA-hw87-7mx2-47cw"
+    },
+    {
+      "id": "GHSA-699m-v2jh-245p",
+      "title": "Microsoft.Identity.Web mishandles identity context handling for web applications",
+      "published": "2026-12-09T19:11:13Z",
+      "ecosystem": "nuget",
+      "summary": "### Impact\n\nThis update improves user-context isolation for ASP.NET Core and OWIN web applications that use `Microsoft.Identity.Web` for interactive sign-in and delegated calls to downstream APIs.\n\nApplications using the affected sign-in and downstream API flow should upgrade. The potential impact d",
+      "link": "https://github.com/advisories/GHSA-699m-v2jh-245p"
+    },
     {
       "id": "GHSA-vwcw-r26r-22cc",
       "title": "Delegated django CMS administrators can take over superuser accounts",
@@ -702,110 +806,6 @@
       "ecosystem": "pip",
       "summary": "## Impact\n\nOn Windows, a local account with read access to an idle `StrictSoftFileLock` sentinel can delay acquisition beyond the requested timeout. A Windows opportunistic lock (oplock) on the sentinel can keep the caller’s thread waiting inside the operating system, including during a nonblocking ",
       "link": "https://github.com/advisories/GHSA-f37p-fqrx-f498"
-    },
-    {
-      "id": "GHSA-q5j8-xrw5-8mhf",
-      "title": "filelock: Writable strict sentinel can admit a soft lock beside its holder",
-      "published": "2026-12-04T22:21:35Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn POSIX, a new `StrictSoftFileLock` sentinel can inherit group or other write permission. An account with that access can change the sentinel so that a `SoftFileLock` client enters the protected section while the strict lock remains held. This affects applications sharing a path between ",
-      "link": "https://github.com/advisories/GHSA-q5j8-xrw5-8mhf"
-    },
-    {
-      "id": "GHSA-8gxc-gmm5-cjc4",
-      "title": "filelock: Failed async release can unlock under a later holder",
-      "published": "2026-12-04T22:21:11Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nAn async lock can lose mutual exclusion after executor submission raises during release. A thread pool may already have queued the release. If the application reuses the same lock instance, that release can run during a later hold and allow another process to enter. On Linux, a local acco",
-      "link": "https://github.com/advisories/GHSA-8gxc-gmm5-cjc4"
-    },
-    {
-      "id": "GHSA-jw9g-h6rh-jp8v",
-      "title": "filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
-      "published": "2026-12-04T22:20:30Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn POSIX, `SoftReadWriteLock` can accept a protocol directory whose owner it trusts but whose permissions allow another account to write. In a shared sticky lock location, an account with control over such a directory can cause two processes to hold write locks concurrently without a comp",
-      "link": "https://github.com/advisories/GHSA-jw9g-h6rh-jp8v"
-    },
-    {
-      "id": "GHSA-6w8w-m5rc-xhvp",
-      "title": "filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
-      "published": "2026-12-04T22:20:00Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn POSIX, a `StrictSoftFileLock` holder and a soft-lock client using the same path could both enter their critical sections if another account owned the sentinel in a shared sticky directory. This compromises mutual exclusion during a mixed-client migration. The report established overlap",
-      "link": "https://github.com/advisories/GHSA-6w8w-m5rc-xhvp"
-    },
-    {
-      "id": "GHSA-fff3-xpx8-wvvv",
-      "title": "filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
-      "published": "2026-12-04T22:19:41Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn Linux, two processes can both hold a `SoftReadWriteLock` write lock after its protocol directory is removed while a lock instance remains alive. This requires another account able to replace directories in the shared location and filesystem reuse of a previously trusted inode number. T",
-      "link": "https://github.com/advisories/GHSA-fff3-xpx8-wvvv"
-    },
-    {
-      "id": "GHSA-22wc-j8c9-7gxg",
-      "title": "filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
-      "published": "2026-12-04T22:19:18Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn POSIX, another account with rename access in a shared, non-sticky lock directory can redirect a SQLite-backed `ReadWriteLock` operation to a file writable by the locking process. A cross-account overwrite was confirmed on Linux. The affected setup also required a victim-owned directory",
-      "link": "https://github.com/advisories/GHSA-22wc-j8c9-7gxg"
-    },
-    {
-      "id": "GHSA-qhq2-c99f-cqjv",
-      "title": "filelock: Read-only handles can strand strict lock claims on Windows",
-      "published": "2026-12-04T22:18:54Z",
-      "ecosystem": "pip",
-      "summary": "## Impact\n\nOn Windows, a process with read access to strict-lock claims can cause `StrictSoftFileLock.release()` to fail. A published claim can continue blocking later acquisitions after the reader closes its handle. The handle behavior was confirmed on Windows 11.\n\n## Affected version and mitigatio",
-      "link": "https://github.com/advisories/GHSA-qhq2-c99f-cqjv"
-    },
-    {
-      "id": "GHSA-386w-3w6q-9c53",
-      "title": "FileLock on Unix lets two processes hold one lock after another user removes the lock file",
-      "published": "2026-12-04T22:16:18Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nOn Unix, `FileLock` locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as `/tmp` that account owns the file and may remove it while a process holds the lock. The next process to acquire the lock creates an",
-      "link": "https://github.com/advisories/GHSA-386w-3w6q-9c53"
-    },
-    {
-      "id": "GHSA-786j-gfwp-vhm5",
-      "title": "Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
-      "published": "2026-12-04T22:15:28Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n sanitizes the translated HTML with `sanitizeTranslatedHtml()`. The sanitizer reads tags in the same way as the HTML tokenizer, but it does not follow how elements open and close. An element that a tran",
-      "link": "https://github.com/advisories/GHSA-786j-gfwp-vhm5"
-    },
-    {
-      "id": "GHSA-9qc3-h48f-7h96",
-      "title": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
-      "published": "2026-12-04T22:14:08Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank` — but only for attributes it can recognize. Both recognition",
-      "link": "https://github.com/advisories/GHSA-9qc3-h48f-7h96"
-    },
-    {
-      "id": "GHSA-9gqj-583v-mpqp",
-      "title": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound",
-      "published": "2026-12-04T22:11:59Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\n`AuthorizationPolicy` `source.ipBlocks`, `source.notIpBlocks` and the `source.ip` condition on ambient waypoints, and on sidecars receiving HBONE traffic, match the Envoy internal listener address, not the client IP. `DENY` rules on `ipBlocks` fail open, `notIpBlocks` rules match every ",
-      "link": "https://github.com/advisories/GHSA-9gqj-583v-mpqp"
-    },
-    {
-      "id": "GHSA-7m6f-j3gp-2r53",
-      "title": "Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
-      "published": "2026-12-04T22:11:32Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nAn AuthorizationPolicy `when` condition on `request.headers[:authority]` (or `request.headers[host]`) is matched case-sensitively, so a request with a differently-cased host bypasses it.\n\n### Details\n\n`to.operation.hosts` has been matched case-insensitively since CVE-2021-39155, and GHS",
-      "link": "https://github.com/advisories/GHSA-7m6f-j3gp-2r53"
-    },
-    {
-      "id": "GHSA-cxwg-46mx-q8hf",
-      "title": "Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
-      "published": "2026-12-04T22:10:42Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nIstio TPROXY mode: mTLS/AuthorizationPolicy bypass via conntrack ESTABLISHED fast path on ephemeral port reuse\n\n### Details\n\nIn Istio sidecars using TPROXY interception mode, the inbound iptables chain  ISTIO_INBOUND  contains the rule  -p tcp -m conntrack --ctstate RELATED,ESTABLISHED ",
-      "link": "https://github.com/advisories/GHSA-cxwg-46mx-q8hf"
     }
   ]
 }
