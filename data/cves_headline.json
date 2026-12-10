@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T21:15:51Z",
-  "snapshot_id": "sha256:4f5d9142881c48e7fb336d7b1b08dc45",
+  "updated_at": "2026-12-10T21:30:48Z",
+  "snapshot_id": "sha256:4ce3557f40fc11229c976c2c4e0abf3c",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,61 @@
   ],
   "note": "Bounded slice of cves.json for the homepage. Use /data/cves.json for the full window.",
   "normalisation_failures": [],
-  "recent_total": 4743,
+  "recent_total": 4714,
   "kev_total": 116,
   "kev_catalog_total": 1821,
   "total": 25,
   "items": [
+    {
+      "id": "CVE-2026-149877",
+      "published": "2026-12-10T21:17:37Z",
+      "description": "The extension did not bind every refresh destination to the Postiz web origin that configured it and did not revalidate previously stored destinations before use. Version 2.0.1 checks both the requesting origin and refresh destination.",
+      "severity": "MEDIUM",
+      "score": 6.1,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149877",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149867",
+      "published": "2026-12-10T21:17:36Z",
+      "description": "Postiz did not prevent other sites from framing its OAuth consent screen. A signed-in user could be misled about an authorization action. The fix restricts framing of consent pages while allowing the intended documentation embed separately.",
+      "severity": "MEDIUM",
+      "score": 5.4,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149867",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149870",
+      "published": "2026-12-10T21:17:36Z",
+      "description": "Postiz did not invalidate earlier reset links after a successful password reset. The fix gives new reset links a 20-minute validity period and checks that the link was issued after the account’s last invalidation time.",
+      "severity": "HIGH",
+      "score": 7.4,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149870",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149876",
+      "published": "2026-12-10T21:17:36Z",
+      "description": "Postiz exposed the organization API key to administrators without distinguishing a platform-super-admin-owned organization. The fix checks both the requesting user’s privileges and the organization’s ownership before returning the key.",
+      "severity": "MEDIUM",
+      "score": 6.5,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149876",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-137352",
+      "published": "2026-12-10T21:17:28Z",
+      "description": "LimeSurvey Community Edition versions 7.12.1 through 7.13.1 contain a stored cross-site scripting vulnerability in Map questions. An unauthenticated participant can save a crafted map answer that is later rendered without HTML attribute encoding when a saved response is resumed. A victim who opens t",
+      "severity": "HIGH",
+      "score": 7.4,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137352",
+      "kev": false
+    },
     {
       "id": "CVE-2026-92691",
       "published": "2026-12-10T20:21:36Z",
@@ -212,56 +262,6 @@
       "score": 8.5,
       "cvss_version": "40",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149840",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149841",
-      "published": "2026-12-10T20:21:26Z",
-      "description": "Postiz accepted a mobile sign-in credential on web pages outside the handoff it was meant for. Some authenticated requests also preferred a request-supplied credential over the browser’s session cookie. The audit found that these identity-handling weaknesses, combined with other web control gaps, co",
-      "severity": "HIGH",
-      "score": 8.1,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149841",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149842",
-      "published": "2026-12-10T20:21:26Z",
-      "description": "The consent screen needed only the app image path, but Postiz returned the broader media record. Approved-app responses also included fields outside the intended response. The fix narrows both responses and checks ownership when an app image is set.",
-      "severity": "MEDIUM",
-      "score": 4.3,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149842",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149833",
-      "published": "2026-12-10T20:21:25Z",
-      "description": "gptme before 0.39.0 contains an incomplete disallowed input check in the shell tool's auto-approval hook that lets attackers bypass confirmation via bash ${var@P} parameter transformations. Attackers using prompt injection can make the agent emit commands like echo '$(CMD)' && echo \"${_@P}\" that pas",
-      "severity": "HIGH",
-      "score": 7.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149833",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149834",
-      "published": "2026-12-10T20:21:25Z",
-      "description": "LibreYOLO through 1.8.0 contains an unsafe deserialization vulnerability in per-family model classes such as LibreUNet and LibreYOLONAS, which call torch.load() with weights_only=False on caller-supplied model_path. Attackers can share a crafted checkpoint file, for example through a model hub, to e",
-      "severity": "HIGH",
-      "score": 8.5,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149834",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149835",
-      "published": "2026-12-10T20:21:25Z",
-      "description": "ScopeFoundry through 2.4.0 contains a code injection vulnerability in generate_loaders() that writes unescaped HDF5 dataset names into the generated h5_data_loaders.py file. Attackers who place a crafted HDF5 file in a data folder can name a dataset with a Python expression that executes when the ge",
-      "severity": "HIGH",
-      "score": 8.5,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149835",
       "kev": false
     }
   ]
