@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T11:15:50Z",
-  "snapshot_id": "sha256:e6e8060196fc6fab2a36273d2fa3e984",
+  "updated_at": "2026-12-10T11:31:11Z",
+  "snapshot_id": "sha256:a02070ca2673afc203b4a3ec7e7dd067",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,471 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 4431,
-    "items_available": 4431,
+    "total": 4468,
+    "items_available": 4468,
     "normalisation_failures": [],
-    "items_parsed": 4431,
+    "items_parsed": 4468,
     "items": [
+      {
+        "id": "CVE-2026-149247",
+        "published": "2026-12-10T11:17:59Z",
+        "description": "zip4j applies no limit to the directory depth of entry names before resolving them and creating directories, and the cost of those operations grows much faster than the depth. An 11 KB archive with entries nested thousands of levels deep can stall extraction for minutes. This issue affects versions ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149247",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149321",
+        "published": "2026-12-10T11:17:59Z",
+        "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149321",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149322",
+        "published": "2026-12-10T11:17:59Z",
+        "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149322",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149323",
+        "published": "2026-12-10T11:17:59Z",
+        "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149323",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-2574",
+        "published": "2026-12-10T11:17:59Z",
+        "description": "A flaw was found in glib-networking. A malicious Transport Layer Security (TLS) server can exploit an out-of-bounds read and invalid free vulnerability when a client using the OpenSSL backend connects. By advertising a specially crafted client-CA list, the server can trigger an issue where memory is",
+        "severity": "MEDIUM",
+        "score": 5.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-2574",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149241",
+        "published": "2026-12-10T11:17:58Z",
+        "description": "A ZIP archive containing a symbolic-link entry followed by a regular-file entry with the same name causes zip4j to write a file outside the directory it is extracting into. The path-traversal check is bypassed because it does not resolve a symlink whose target does not yet exist. The attacker contro",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149241",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149242",
+        "published": "2026-12-10T11:17:58Z",
+        "description": "When reading a zip64 archive, zip4j allocates a buffer whose size is taken directly from a field in the archive, without comparing it to the actual file size. A 98-byte archive can request an allocation of about 2 GiB, causing an out-of-memory error and denial of service in any application that open",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149242",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149243",
+        "published": "2026-12-10T11:17:58Z",
+        "description": "When extracting an entry marked as a symbolic link, zip4j allocates a buffer sized from the entry's declared uncompressed size without any upper limit. A 117-byte archive declaring a link target of about 2 GiB causes an out-of-memory error during extraction, regardless of the configured Java heap si",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149243",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149244",
+        "published": "2026-12-10T11:17:58Z",
+        "description": "zip4j does not check whether several central-directory entries point at the same local file header. An archive with one small compressed payload and many entries referencing it makes zip4j decompress the same data repeatedly, consuming CPU and disk-write capacity far out of proportion to the archive",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149244",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149245",
+        "published": "2026-12-10T11:17:58Z",
+        "description": "zip4j creates and keeps an object in memory for every extra-data record of every entry while reading an archive's headers, with no limit on their number. Each few bytes in the archive hold roughly twelve times as much memory, so a crafted archive of about 26 MB can exhaust a 256 MB Java heap in any ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149245",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149246",
+        "published": "2026-12-10T11:17:58Z",
+        "description": "zip4j keeps a decoded string for every entry name and comment, with no limit on individual or total length. Names made of non-ASCII bytes take about 2.3 times their on-disk size in memory, so a large archive of long names (about 128 MB) can exhaust a 256 MB Java heap. The amplification is small, and",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149246",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145927",
+        "published": "2026-12-10T11:17:57Z",
+        "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxen/blkback: avoid freeing xenbus-device before end of use\n\nThe struct xen_blkif memory is freed by xen_blkif_free() via a worker\nthread. xen_blkif_free() calls xen_blkif_disconnect(), which might\nuse the xenbus-device.\n\nAvoid to f",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145927",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147165",
+        "published": "2026-12-10T11:17:57Z",
+        "description": "In lwIP, dhcp_recv() (src/core/ipv4/dhcp.c) binds a RENEWING or REBINDING DHCP ACK without restarting Address Conflict Detection (ACD). If the ACK carries a different yiaddr, the lease moves to the new address but ACD keeps defending the old one. An attacker on the same link who answers the renew wi",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147165",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147166",
+        "published": "2026-12-10T11:17:57Z",
+        "description": "In lwIP, tcp_receive() (src/core/tcp_in.c) queues an out-of-order TCP segment on the ooseq queue without trimming it to the right edge of the receive window when TCP_QUEUE_OOSEQ is enabled (the default). A remote, unauthenticated attacker on an established connection can send one out-of-order segmen",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147166",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-148995",
+        "published": "2026-12-10T11:17:57Z",
+        "description": "In the lwIP MQTT client (src/apps/mqtt/mqtt.c), two places call an application request callback and then keep using the client object: mqtt_tcp_sent_cb() and mqtt_request_time_elapsed() (called from mqtt_cyclic_timer()). If the callback frees the client, a pattern the earlier fix for bug #68893 (com",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148995",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144044",
+        "published": "2026-12-10T11:17:56Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in annastaa annasta Woocommerce Product Filters annasta-woocommerce-product-filters allows DOM-Based XSS.This issue affects annasta Woocommerce Product Filters: from n/a through 1.8.5.",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144044",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144065",
+        "published": "2026-12-10T11:17:56Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Saiful Islam Product Table for WooCommerce woo-product-table allows Stored XSS.This issue affects Product Table for WooCommerce: from n/a through 6.1.7.",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144065",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144113",
+        "published": "2026-12-10T11:17:56Z",
+        "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mamunur Rashid ShopBuilder – Elementor WooCommerce Builder Addons shopbuilder allows Stored XSS.This issue affects ShopBuilder – Elementor WooCommerce Builder Addons: from n/a before 3.4.6.",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144113",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-144156",
+        "published": "2026-12-10T11:17:56Z",
+        "description": "Cross-Site Request Forgery (CSRF) vulnerability in Arraytics WP Event Solution wp-event-solution allows Cross Site Request Forgery.This issue affects WP Event Solution: from n/a before 4.1.32.",
+        "severity": "HIGH",
+        "score": 8.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144156",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141264",
+        "published": "2026-12-10T11:17:55Z",
+        "description": "Deserialization of Untrusted Data vulnerability in shared secret device authentication in nerves-hub nerves_hub_web allows a holder of a device or product shared secret to exhaust the atom table of a node, and to have a struct of their choice inspected, via a crafted x-nh-signature token. The device",
+        "severity": "MEDIUM",
+        "score": 6.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141264",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141371",
+        "published": "2026-12-10T11:17:55Z",
+        "description": "Joomla Extension - joomunited.com - Missing authorization and CSRF checks in preview generation actions in Dropfiles extension 1.0.0-6.5.13 - The preview generation actions did not check the user's permissions or the form token.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141371",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141958",
+        "published": "2026-12-10T11:17:55Z",
+        "description": "Joomla Extension - extensionsforjoomla.com - XSS in custom field popup link in VikAppointments extension 1.0.0-1.7.11 - The popup link of checkbox custom fields was output without escaping, leading to cross-site scripting.",
+        "severity": "MEDIUM",
+        "score": 4.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141958",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141961",
+        "published": "2026-12-10T11:17:55Z",
+        "description": "Joomla Extension - extensionsforjoomla.com - Stored XSS in tel and mailto attributes in VikAppointments extension 1.0.0-1.7.9 - Phone and email values were output in tel and mailto link attributes without escaping, leading to stored cross-site scripting.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141961",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141202",
+        "published": "2026-12-10T11:17:54Z",
+        "description": "Joomla Extension - aimy-extensions.com - Update server over unencrypted HTTP allows code execution via man-in-the-middle in Aimy extensions - The extensions registered their Joomla update server with an http:// URL, allowing an attacker in a man-in-the-middle position to replace the update informati",
+        "severity": "HIGH",
+        "score": 8.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141202",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141210",
+        "published": "2026-12-10T11:17:54Z",
+        "description": "Joomla Extension - joomboost.com - Unauthenticated execution of grab tasks in JoomGrabber extension 1.0.0-6.1.7 - The unused site tasks runaddon and rungrab did not require authentication, allowing unauthenticated users to trigger grab and addon runs. The tasks have been removed.",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141210",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141216",
+        "published": "2026-12-10T11:17:54Z",
+        "description": "Joomla Extension - joomunited.com - CSRF in file deletion and move actions in Dropfiles extension 1.0.0-6.5.13 - Deleting and moving files did not check the form token, making these actions vulnerable to cross-site request forgery.",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141216",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-138171",
+        "published": "2026-12-10T11:17:53Z",
+        "description": "Joomla Extension - joomboost.com - Log files accessible to unauthenticated users in JoomGrabber extension 1.0.0-6.1.7 - The log folder was not protected against direct web access, allowing unauthenticated users to read log files.",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138171",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137800",
+        "published": "2026-12-10T11:17:52Z",
+        "description": "An unauthenticated remote attacker in a man-in-the-middle position is able to read and modify OPC UA PubSub communication between the affected devices.",
+        "severity": "CRITICAL",
+        "score": 9.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137800",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136713",
+        "published": "2026-12-10T11:17:51Z",
+        "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136713",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136714",
+        "published": "2026-12-10T11:17:51Z",
+        "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136714",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-133944",
+        "published": "2026-12-10T11:17:49Z",
+        "description": "In lwIP (when LWIP_DNS is enabled), dns_compare_name() (src/core/dns.c) compares the question name of a DNS response with the stored query name (entry->name) but never bounds the walk to the stored name. The loop stops only at the end of the pbuf, a byte mismatch, or a compression pointer; the 2018 ",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133944",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104207",
+        "published": "2026-12-10T11:17:47Z",
+        "description": "In PCRComputeCurrentDigest of PCR.c and TPMS_PCR_SELECTION_Unmarshal of Marshal.c, there is a possible bypass of attestation and policy verification due to improper input validation of Platform Configuration Register selections. This could lead to local escalation of privilege with System execution ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104207",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104208",
+        "published": "2026-12-10T11:17:47Z",
+        "description": "In rma_challenge.rs, there is a possible replay of a Return Merchandise Authorization unlock code due to a logic error that fails to invalidate authentication state after use. This could lead to local escalation of privilege with System execution privileges needed. User interaction is needed for exp",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104208",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104209",
+        "published": "2026-12-10T11:17:47Z",
+        "description": "In tpm_disable_and_wipe.rs, there is a possible retention of in-memory PinWeaver state and key material across a security wipe due to a logic error. This could lead to physical information disclosure with no additional execution privileges needed. User interaction is not needed for exploitation.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104209",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104210",
+        "published": "2026-12-10T11:17:47Z",
+        "description": "In tpm_disable_and_wipe.rs, there is a possible retention of platform owner entropy across a physical security wipe due to a logic error. This could lead to physical information disclosure with no additional execution privileges needed. User interaction is not needed for exploitation.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104210",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104211",
+        "published": "2026-12-10T11:17:47Z",
+        "description": "In reset_factory.rs, there is a possible bypass of physical presence checks when enabling factory mode due to a missing capability check. This could lead to physical escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104211",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104212",
+        "published": "2026-12-10T11:17:47Z",
+        "description": "In write of weaver.rs, there is a possible bypass of lock screen credential rate limiting due to a hardcoded, non-escalating delay schedule. This could lead to local information disclosure with System execution privileges needed. User interaction is not needed for exploitation.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104212",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104174",
+        "published": "2026-12-10T11:17:46Z",
+        "description": "In smmuv2_cbar_write of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to an incomplete bitmask check. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104174",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104175",
+        "published": "2026-12-10T11:17:46Z",
+        "description": "In smmuv2_s2cr_write of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to a missing bounds check. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104175",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104176",
+        "published": "2026-12-10T11:17:46Z",
+        "description": "In smmuv2_write_global_region_0 of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to improper input validation. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104176",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104177",
+        "published": "2026-12-10T11:17:46Z",
+        "description": "In arm_smmu_tlb_add_page_s2 and arm_smmu_tlb_inv_walk_s2 of smmuv2_nesting.c, there is a possible bypass of hypervisor memory isolation due to incomplete translation lookaside buffer invalidation. This could lead to local escalation of privilege with System execution privileges needed. User interact",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104177",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104178",
+        "published": "2026-12-10T11:17:46Z",
+        "description": "In qcom_smmu_nesting_idmap of qcom_smmu_dispatcher.c, there is a possible bypass of hypervisor memory isolation due to improper error handling when a memory pool is exhausted. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104178",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104179",
+        "published": "2026-12-10T11:17:46Z",
+        "description": "In CryptSecretEncrypt of CryptUtil.c, there is a possible out of bounds stack write due to an incorrect buffer size calculation. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104179",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104180",
+        "published": "2026-12-10T11:17:46Z",
+        "description": "In update_engine.rs, there is a possible bypass of firmware anti-rollback protection due to improper input validation of the update base address. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104180",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104206",
+        "published": "2026-12-10T11:17:46Z",
+        "description": "In fw_update_ep_impl.rs, there is a possible unauthorized execution of security chip vendor commands over the Universal Serial Bus firmware update endpoint due to a missing command-source restriction. This could lead to physical escalation of privilege with no additional execution privileges needed.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104206",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104173",
+        "published": "2026-12-10T11:17:45Z",
+        "description": "In the device tree configuration, there is a possible bypass of hypervisor memory isolation due to an unrestricted Data Capture and Compare debug peripheral. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104173",
+        "kev": false
+      },
       {
         "id": "CVE-2026-94303",
         "published": "2026-12-10T10:17:34Z",
@@ -33887,7 +34347,7 @@
       {
         "id": "CVE-2026-5945",
         "published": "2026-12-08T17:17:41Z",
-        "description": "On Arm C1-Pro, unprivileged software may infer data belonging to a higher privilege level within the same translation regime.",
+        "description": "On Arm C1-Pro and Arm Neoverse N4, unprivileged software may infer data belonging to a higher privilege level within the same translation regime.",
         "severity": null,
         "score": null,
         "cvss_version": null,
@@ -44232,96 +44692,6 @@
         "score": 4.7,
         "cvss_version": "31",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130566",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145883",
-        "published": "2026-12-07T11:17:34Z",
-        "description": "A security vulnerability has been detected in Tenda AC8 02.03.01.90_multi. This issue affects some unknown processing of the file /goform/setWifi. The manipulation of the argument wifiPwd leads to stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been disclo",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145883",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145884",
-        "published": "2026-12-07T11:17:34Z",
-        "description": "A vulnerability was detected in samanhappy MCPHub up to 1.0.45. Impacted is the function createTransportFromConfig of the file src/services/mcpService.ts of the component MCP Server Configuration Expansion. The manipulation results in information disclosure. The attack can be executed remotely. Upgr",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145884",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145885",
-        "published": "2026-12-07T11:17:34Z",
-        "description": "A flaw has been found in chrisvel tududi up to 1.5.0. The affected element is the function fetchTasksDueToday/fetchOverdueTasks of the file backend/modules/tasks/queries/metrics-queries.js of the component Task Metrics Handler. This manipulation of the argument uid causes sql injection. The attack i",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145885",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-140848",
-        "published": "2026-12-07T11:17:33Z",
-        "description": "On certain Nokia 7750 SR platforms (SR-2s, SR-2se, SR-1x, SR-1se), a sustained flood of control-plane traffic may cause control protocol session flaps, resulting in a denial of service",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140848",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141995",
-        "published": "2026-12-07T11:17:33Z",
-        "description": "This vulnerability exists in the eSSL eTimeTrackLite due to insufficient validation and sanitization of user supplied input in the parameter of an API endpoint. An unauthenticated remote attacker could exploit this vulnerability by sending a specially crafted SQL query through the affected parameter",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141995",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145882",
-        "published": "2026-12-07T11:17:33Z",
-        "description": "A weakness has been identified in Zhouc02 PHP_Library_Management_System up to aa983c2944e9aba29ef6184cd685d6424c4df491. This vulnerability affects unknown code of the file changeAct.php. Executing a manipulation can lead to sql injection. The attack may be launched remotely. The exploit has been mad",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145882",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-134132",
-        "published": "2026-12-07T11:17:32Z",
-        "description": "Little Snitch for macOS before 6.6 allows a local user without administrator rights to make changes that require administrator authentication, such as turning off the network filter, unlocking the configuration for rule editing, or changing managed rule groups, without entering an administrator pass",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134132",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-134133",
-        "published": "2026-12-07T11:17:32Z",
-        "description": "Little Snitch for macOS 6.0 before 6.6 allows a local user without administrator rights to turn on or off a rule group that contains rules for all users or for other users, without entering an administrator password, when \"Allow Global Rule Editing\" is turned off.",
-        "severity": "MEDIUM",
-        "score": 4.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134133",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-134134",
-        "published": "2026-12-07T11:17:32Z",
-        "description": "Little Snitch for macOS 6.0 before 6.6 allows a local user without administrator rights to turn all blocklists on or off at once, without entering an administrator password, when \"Allow Global Rule Editing\" is turned off.",
-        "severity": "MEDIUM",
-        "score": 4.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134134",
         "kev": false
       }
     ]
