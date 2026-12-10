@@ -1,12 +1,28 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T23:30:54Z",
-  "snapshot_id": "sha256:65e02908ace01a97b7b721545233088e",
+  "updated_at": "2026-12-10T23:45:51Z",
+  "snapshot_id": "sha256:7ae630525b0873f1b4b56498610eea92",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-fq9x-gv3c-8fxr",
+      "title": "Microsoft Security Advisory CVE-2026-133289 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T23:34:16Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nCostly Unicode normalization in ASP.NET Core Identity can be triggered with crafted inp",
+      "link": "https://github.com/advisories/GHSA-fq9x-gv3c-8fxr"
+    },
+    {
+      "id": "GHSA-cxwx-m655-xx65",
+      "title": "Microsoft Security Advisory CVE-2026-133291 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T23:31:30Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nMVC XML formatter registration can mishandle validation of System.Xml.Linq.XObject and ",
+      "link": "https://github.com/advisories/GHSA-cxwx-m655-xx65"
+    },
     {
       "id": "GHSA-c5cf-gf4q-92vj",
       "title": "MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens",
@@ -790,22 +806,6 @@
       "ecosystem": "npm",
       "summary": "### Summary\n\n`frontmcp install <source>` reads the `name` and `bundle` fields from the fetched package's `*.manifest.json` and uses them to build filesystem paths with no validation. A manifest with `\"name\": \"../..\"` moves the install directory from `~/.frontmcp/apps/<name>` to the user's home direc",
       "link": "https://github.com/advisories/GHSA-h8wf-g76c-wjwg"
-    },
-    {
-      "id": "GHSA-34rq-ghfm-r98r",
-      "title": "HTML Minifier Next: JSON script minification decodes `\\u003C` escapes, allowing payload breakout from `<script>`",
-      "published": "2026-12-08T21:16:09Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nJSON script content is minified by round-tripping it through `JSON.parse()`/`JSON.stringify()`. `JSON.stringify()` writes `<` and `/` literally, so any `\\u003C` escaping in the source is lost.\n\nFrameworks seem to add that escaping (Nuxt, Next.js, and JSON-LD generators) precisely so that",
-      "link": "https://github.com/advisories/GHSA-34rq-ghfm-r98r"
-    },
-    {
-      "id": "GHSA-f5mx-f697-fcp9",
-      "title": "ESPHome: XSS via malformed SSID in the captive portal",
-      "published": "2026-12-08T20:34:22Z",
-      "ecosystem": "pip",
-      "summary": "> **Who should care:** This is a targeted, close range attack that most operators will never face. Every outcome, including the theft of the home WiFi credentials, requires an attacker physically within WiFi range of one specific device for the whole attack: in range to broadcast the fake networks t",
-      "link": "https://github.com/advisories/GHSA-f5mx-f697-fcp9"
     }
   ]
 }
