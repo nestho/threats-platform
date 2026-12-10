@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T22:16:09Z",
-  "snapshot_id": "sha256:4ce3557f40fc11229c976c2c4e0abf3c",
+  "updated_at": "2026-12-10T22:30:48Z",
+  "snapshot_id": "sha256:763ce04354cec45156463d507f63fde0",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,121 @@
   ],
   "note": "Bounded slice of cves.json for the homepage. Use /data/cves.json for the full window.",
   "normalisation_failures": [],
-  "recent_total": 4714,
+  "recent_total": 4709,
   "kev_total": 116,
   "kev_catalog_total": 1821,
   "total": 25,
   "items": [
+    {
+      "id": "CVE-2026-97044",
+      "published": "2026-12-10T22:21:08Z",
+      "description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-97044",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-97047",
+      "published": "2026-12-10T22:21:08Z",
+      "description": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-97047",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-97048",
+      "published": "2026-12-10T22:21:08Z",
+      "description": "A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-97048",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-97049",
+      "published": "2026-12-10T22:21:08Z",
+      "description": "A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-97049",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-97050",
+      "published": "2026-12-10T22:21:08Z",
+      "description": "When using the ReportErrorsWithLegacySemantics(true) option (always set by encoding/json, off by default in encoding/json/v2), a malicious input could cause decoding to construct a large number of error values, leading to CPU and/or memory consumption disproportionate to the input size.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-97050",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-97053",
+      "published": "2026-12-10T22:21:08Z",
+      "description": "Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was impro",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-97053",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-73527",
+      "published": "2026-12-10T22:21:06Z",
+      "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority.",
+      "severity": null,
+      "score": null,
+      "cvss_version": null,
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-73527",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147819",
+      "published": "2026-12-10T22:21:03Z",
+      "description": "Zerogic SMS Forwarder for Android prior to 10.09.24 contains a missing authentication vulnerability in the PC Sync feature that allows adjacent-network attackers and co-located Android applications to read and send SMS messages without authorization. When PC Sync is enabled, the app runs an HTTP ser",
+      "severity": "HIGH",
+      "score": 7.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147819",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149920",
+      "published": "2026-12-10T22:21:03Z",
+      "description": "If you have a Craft site with a public GraphQL endpoint that allows anonymous queries, you should update immediately.\n\n\n\nIf you can’t update right away, disable the public GraphQL schema or block anonymous access to the GraphQL API.\n\n\n\nPreconditions:\n\n  *  The GraphQL API is reachable, and the publi",
+      "severity": "CRITICAL",
+      "score": 9.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149920",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-139933",
+      "published": "2026-12-10T22:20:31Z",
+      "description": "Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.",
+      "severity": "CRITICAL",
+      "score": 9.1,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139933",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-137676",
+      "published": "2026-12-10T22:20:29Z",
+      "description": "LimeSurvey Community Edition versions 7.12.1 through 7.14.0 contain a stored cross-site scripting vulnerability in the Central Participant Database attribute editor. An authenticated user with participant-panel create permission can submit an arbitrary key in the ParticipantAttributeNameLanguages ar",
+      "severity": "HIGH",
+      "score": 7.2,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137676",
+      "kev": false
+    },
     {
       "id": "CVE-2026-149877",
       "published": "2026-12-10T21:17:37Z",
@@ -152,116 +262,6 @@
       "score": 4.3,
       "cvss_version": "31",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85989",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-85991",
-      "published": "2026-12-10T20:21:34Z",
-      "description": "deja-vu is a local memory and search tool for coding-agent session histories. Prior to 0.13.0, backupOnce and writeIfChanged in cmd/deja/install.go create credentials-bearing agent configuration backups and new configuration files with mode 0644, allowing other local users on multi-user Unix systems",
-      "severity": "MEDIUM",
-      "score": 6.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85991",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-75515",
-      "published": "2026-12-10T20:21:33Z",
-      "description": "async-upnp-client is an asynchronous UPnP client library for Python. Prior to 0.47.1, automatic UPnP discovery accepts controlURL, SCPDURL, and eventSubURL values from a device description without ensuring that the resolved URLs remain on the device-description host, while is_valid_location() uses b",
-      "severity": "LOW",
-      "score": 3.1,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-75515",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-71431",
-      "published": "2026-12-10T20:21:32Z",
-      "description": "SamWaf is a lightweight, open-source web application firewall. Prior to 1.3.21-beta.8, the authenticated SQL query API accepted user-supplied SELECT statements after only a prefix check and keyword blacklist, without table- or column-level authorization. A systemAdmin could query any database table ",
-      "severity": "HIGH",
-      "score": 7.2,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-71431",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-71432",
-      "published": "2026-12-10T20:21:32Z",
-      "description": "SamWaf is a lightweight, open-source web application firewall. Prior to 1.3.21-beta.8, the management console hashes administrator passwords with MD5 and a single static salt shared by all accounts, without a per-user salt. An attacker who obtains the SamWaf database file can recover administrator p",
-      "severity": "MEDIUM",
-      "score": 4.4,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-71432",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-62678",
-      "published": "2026-12-10T20:21:30Z",
-      "description": "Kanban is a local web application for running CLI agents in parallel. Prior to 0.1.66, the localhost runtime server did not validate Host or Origin headers before routing requests to the unauthenticated runtime.runCommand tRPC endpoint, which executed supplied commands with shell interpretation enab",
-      "severity": "HIGH",
-      "score": 7.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-62678",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-55492",
-      "published": "2026-12-10T20:21:28Z",
-      "description": "OpenWrt mdnsd is a multicast DNS daemon used by OpenWrt. Prior to commit 1b5e7bf1cec775b89f1a6068dc0b9df3593b5986, umdns caches unsolicited mDNS answers without an entry limit, relies only on TTL-based eviction, accepts attacker-controlled extreme TTL values, and dereferences unchecked cache_answer(",
-      "severity": "MEDIUM",
-      "score": 6.5,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-55492",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149843",
-      "published": "2026-12-10T20:21:27Z",
-      "description": "Postiz did not reliably invalidate earlier session tokens when a password changed through account recovery. The fix rejects sessions issued before the account’s invalidation time and gives newly issued session tokens a defined lifetime.",
-      "severity": "HIGH",
-      "score": 7.4,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149843",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-39913",
-      "published": "2026-12-10T20:21:27Z",
-      "description": "IRAD Inteli RIS contains a missing authentication vulnerability in its web portal that allows unauthenticated remote attackers to retrieve patient medical records by sending requests to endpoints that do not validate the user session. Attackers can supply a medical order accession number in the nume",
-      "severity": "HIGH",
-      "score": 8.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-39913",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149838",
-      "published": "2026-12-10T20:21:26Z",
-      "description": "CellProfiler through 4.2.9 contains an eval injection vulnerability in Joiner.parse() that allows attackers to execute code via crafted pipeline or project settings. Attackers can craft .cppipe or .cpproj files that escape the empty builtins namespace through object subclasses, executing code with t",
-      "severity": "HIGH",
-      "score": 8.5,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149838",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149839",
-      "published": "2026-12-10T20:21:26Z",
-      "description": "OCELOT through 26.6.1 contains a code injection vulnerability in read_lattice_elegant() in ocelot/adaptors/elegant2ocelot.py that passes lattice table values to eval() without neutralization. Attackers can craft elegant .flo or .par files with Python expressions in s, Z, or parameter value cells to ",
-      "severity": "HIGH",
-      "score": 8.5,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149839",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149840",
-      "published": "2026-12-10T20:21:26Z",
-      "description": "OCELOT through 26.6.1 contains a code injection vulnerability in the MAD-X lattice importer that allows attackers to execute code by supplying crafted sequence files. The madx2ocelot() function rewrites MAD-X assignment lines into Python source with minimal transformation and runs it via exec(), exe",
-      "severity": "HIGH",
-      "score": 8.5,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149840",
       "kev": false
     }
   ]
