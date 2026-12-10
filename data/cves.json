@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T06:15:51Z",
-  "snapshot_id": "sha256:997a7f96e9b4ca38b2d94a119fd5f571",
+  "updated_at": "2026-12-10T06:30:48Z",
+  "snapshot_id": "sha256:ffc661e1289ecbd72c43c90a883c8616",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,461 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 4353,
-    "items_available": 4353,
+    "total": 4398,
+    "items_available": 4398,
     "normalisation_failures": [],
-    "items_parsed": 4353,
+    "items_parsed": 4398,
     "items": [
+      {
+        "id": "CVE-2026-5117",
+        "published": "2026-12-10T06:17:03Z",
+        "description": "The Everest Forms plugin for WordPress is vulnerable to Missing Authorization in all versions up to and including 3.4.8. This is due to a flawed check_admin_permissions() method in the EVF_Site_Assistant REST API controller (includes/RestApi/controllers/version1/class-evf-site-assistant.php). The me",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-5117",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-81157",
+        "published": "2026-12-10T06:17:03Z",
+        "description": "The Robo Gallery  WordPress plugin before 6.0.0 does not enforce its private gallery access restriction in one of its access modes, allowing unauthenticated visitors to view the content of galleries an administrator has marked as private.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81157",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-94362",
+        "published": "2026-12-10T06:17:03Z",
+        "description": "The NetPay Checkout WordPress plugin before 2.01.06 does not verify that a payment confirmation notification actually originated from the payment processor before marking the associated order as paid, allowing unauthenticated attackers to forge payment confirmations for any order that has not yet co",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-94362",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-94363",
+        "published": "2026-12-10T06:17:03Z",
+        "description": "The Greenpay Payment Gateway WordPress plugin before 4.0.10 does not verify the authenticity of a payment confirmation before marking a guest-created order as paid, allowing unauthenticated attackers to obtain the ordered goods without making any payment.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-94363",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141386",
+        "published": "2026-12-10T06:17:02Z",
+        "description": "The AI Engine  WordPress plugin before 3.9.9 does not validate the video ID passed to its video helper REST routes before appending it to an OpenAI API URL that carries the site's stored API key, allowing users with the Editor role and above to read and delete arbitrary files and other objects in th",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141386",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141420",
+        "published": "2026-12-10T06:17:02Z",
+        "description": "The UsersWP  WordPress plugin before 1.2.85 does not use an unpredictable name for the temporary file it writes while exporting users in chunks, and leaves that file in a publicly accessible location until the export completes, which could allow unauthenticated attackers to download the user data wr",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141420",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145497",
+        "published": "2026-12-10T06:17:02Z",
+        "description": "The Payoneer Checkout WordPress plugin before 4.0.0 does not properly verify payment notifications sent to its webhook endpoint, allowing unauthenticated attackers to mark unpaid orders as paid on stores using the legacy WooCommerce order storage.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145497",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145498",
+        "published": "2026-12-10T06:17:02Z",
+        "description": "The Easy SVG WordPress plugin before 4.2 does not sanitise SVG animation elements that can rewrite a link target, allowing users with the Author role and above to upload SVG files containing JavaScript that runs when a victim using Safari clicks a link in the file.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145498",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145499",
+        "published": "2026-12-10T06:17:02Z",
+        "description": "The Safe SVG WordPress plugin before 2.5.2 does not properly sanitise SMIL animation elements in uploaded SVG files, allowing users with the Author role and above to upload SVG files containing JavaScript that runs when a victim using Safari clicks a link in the file.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145499",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145500",
+        "published": "2026-12-10T06:17:02Z",
+        "description": "The Easy SVG WordPress plugin before 4.2.2 does not sanitise SVG files on every upload path, including files with an uppercase extension, allowing users with the Author role and above to store SVG files containing JavaScript that executes when the file is viewed.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145500",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145501",
+        "published": "2026-12-10T06:17:02Z",
+        "description": "The PayTR Sanal POS WooCommerce  WordPress plugin before 3.2.2 does not reject payment notifications when its merchant key and salt are empty, which is their state until the merchant enters them, allowing unauthenticated attackers to compute a valid notification signature and mark pending or failed ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145501",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145502",
+        "published": "2026-12-10T06:17:02Z",
+        "description": "The PayTR Sanal POS WooCommerce  WordPress plugin before 3.2.2 does not protect its payment callback error log from public access and writes into it the signature it expected whenever a payment notification fails verification, allowing unauthenticated attackers to obtain a valid signature for a noti",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145502",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-145537",
+        "published": "2026-12-10T06:17:02Z",
+        "description": "The LifterLMS  WordPress plugin before 10.3.1 does not check that the order identified by a submitted order key belongs to the user placing the checkout before reassigning it, allowing authenticated users with Subscriber-level access who know another customer's order key to take over that order and ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145537",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-14218",
+        "published": "2026-12-10T06:17:02Z",
+        "description": "The Booking for Appointments and Events Calendar  WordPress plugin before 2.4.1 does not verify that the appointment being rescheduled belongs to the requesting customer for one-on-one services, allowing an authenticated customer to reschedule another customer's appointment.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-14218",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137804",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The LifterLMS  WordPress plugin before 11.1.2 does not check that a user can manage the content they are previewing before honouring its \"view as student\" mode, allowing users with the Instructor's Assistant role and above to read other instructors' paid lessons and membership-restricted pages witho",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137804",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137805",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The Autopay WordPress plugin before 5.1.2 does not verify that a visitor owns an order before returning that order's secret key, allowing unauthenticated users to obtain the order key of any order paid through the gateway, view recent guest orders' billing details and mark any such order as failed.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137805",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137806",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The Travelly  WordPress plugin before 2.3.17 does not check whether the user is allowed to publish posts before publishing the places it lets them create, allowing users with a role as low as Contributor to publish place entries on the site without the editorial review WordPress normally requires fo",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137806",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-140881",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The WP Data Access  WordPress plugin before 5.5.94 does not validate or escape certain column names used in one of its front-end data table queries, allowing users with a role as low as Contributor to perform SQL injection attacks on sites where an administrator has made at least one table available",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140881",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-140882",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The SupportCandy  WordPress plugin before 3.5.7 does not verify that a guest ticket submitter owns the email address they provide before saving submitted customer profile fields to the matching existing customer, allowing unauthenticated users to overwrite other customers' profile data when a custom",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140882",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141102",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The Business Directory Plugin  WordPress plugin before 6.4.29 does not restrict the upload of directory  packages to users allowed to install , nor validate the file types those packages contain, allowing site administrators on a multisite network, who cannot install  or Business Directory Plugin  W",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141102",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141103",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The Paid Membership Subscriptions  WordPress plugin before 3.1.6 does not check that the user role submitted when a subscription plan is saved is one the plan editor is allowed to assign, allowing users who have been delegated access to subscription plans, which can include Subscribers, to make ever",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141103",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141105",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce WordPress plugin before 2.0.1 does not properly verify that a request comes from an authenticated department lead before allowing access to leave request management, allowing unauthenticated users to read all employees' leave request",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141105",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141106",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The Booking Package WordPress plugin before 1.7.45 does not check that the booking slot submitted belongs to the calendar being booked, allowing unauthenticated users to book slots of another calendar beyond their capacity and have those bookings filed under a different calendar.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141106",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141108",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The Compath Choir Rehearsal WordPress plugin before 0.4.75 does not verify that the items submitted as tracks when a song is saved belong to that song or can be edited by the current user, allowing users with the Voice Leader role to convert any post or page on the site into a track and then permane",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141108",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141109",
+        "published": "2026-12-10T06:17:01Z",
+        "description": "The TwinCart Create Generic File Feed for Various Marketplaces WordPress plugin before 1.0.1 does not restrict a product feed's file type to an allowed list before using it as the extension of the generated file in a publicly accessible directory, allowing users with the Shop Manager role and above ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141109",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137619",
+        "published": "2026-12-10T06:17:00Z",
+        "description": "The Redux Framework WordPress plugin before 4.5.16 does not check a user profile field's capability restriction against the user actually saving the profile, allowing users with at least the Subscriber role to save values into their own profile for fields that a  or Redux Framework WordPress plugin ",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137619",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137625",
+        "published": "2026-12-10T06:17:00Z",
+        "description": "The Product Enquiry for WooCommerce WordPress plugin before 3.2.1 does not escape product names before outputting them inside an inline JavaScript string on variable product pages, which could allow users with the Shop Manager role to perform Stored Cross-Site Scripting attacks against any visitor o",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137625",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137633",
+        "published": "2026-12-10T06:17:00Z",
+        "description": "The PiWeb Disable payment method / Partial payment for WooCommerce WordPress plugin before 1.1.10.14 does not verify that the requester owns an order before updating its payment details, and exposes each order's secret key to any visitor of that order's payment page, allowing unauthenticated attacke",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137633",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137641",
+        "published": "2026-12-10T06:17:00Z",
+        "description": "The Starter Templates: AI-Powered Website Templates for Elementor & Gutenberg WordPress plugin before 4.7.12 does not restrict its Spectra settings import to administrators, allowing users with a role as low as Contributor to re-apply the Spectra settings of an administrator-selected template and ov",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137641",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137720",
+        "published": "2026-12-10T06:17:00Z",
+        "description": "The WCPOS  WordPress plugin before 1.11.1 does not restrict the host of the redirect destination used by its POS login page, so it sends the logged-in user's API access tokens to an attacker-controlled site, allowing unauthenticated attackers to take over the account of any user who can open the POS",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137720",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137778",
+        "published": "2026-12-10T06:17:00Z",
+        "description": "The WCPOS  WordPress plugin before 2.0.6 does not prevent unauthenticated users from consuming the single-use verification token it exposes while it registers with its Cloud Print relay, allowing them to make the site's relay registration fail.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137778",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137784",
+        "published": "2026-12-10T06:17:00Z",
+        "description": "The Newsletter  WordPress plugin before 9.5.9 does not reject tracking link signatures computed against its legacy signing key when that key is empty, which is its default state on new installations, allowing unauthenticated users to forge click tracking requests and record fake clicks for any subsc",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137784",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137797",
+        "published": "2026-12-10T06:17:00Z",
+        "description": "The Premium Packages  WordPress plugin before 7.3.1 does not check that the PayPal subscription used to pay for an order belongs to that order, allowing unauthenticated users to mark orders as paid with any active subscription in the store's PayPal account and download the purchased products without",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137797",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137802",
+        "published": "2026-12-10T06:17:00Z",
+        "description": "The Mollie Forms WordPress plugin before 2.11.4 does not verify that the price option submitted with a form exists and belongs to that form before using it to calculate the amount due, allowing unauthenticated users to register at the price of an option configured on another form, or to have a regis",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137802",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136741",
+        "published": "2026-12-10T06:16:59Z",
+        "description": "The LifterLMS  WordPress plugin before 11.1.0 does not check that a user has any rights over the courses they add to a membership's automatic enrollment list, allowing users with the Instructor role to give anyone who joins one of their own memberships access to any course on the site, including pai",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136741",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136742",
+        "published": "2026-12-10T06:16:59Z",
+        "description": "The LifterLMS  WordPress plugin before 11.1.0 does not escape quiz question image and video source fields when rendering them in the Course Builder, allowing users with an instructor-tier role to store attribute-breakout payloads that execute in the session of an administrator who opens the course i",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136742",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136747",
+        "published": "2026-12-10T06:16:59Z",
+        "description": "The LifterLMS  WordPress plugin before 10.0.8 does not check that the user creating or editing an API key is allowed to manage the user the key is assigned to, allowing users with the LMS Manager role to create API keys owned by an administrator and use them to give themselves the administrator role",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136747",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136750",
+        "published": "2026-12-10T06:16:59Z",
+        "description": "The Autopay WordPress plugin before 5.1.0 does not verify the hash of incoming Autopay payment notifications before saving the reported payment status for an order, allowing unauthenticated attackers to mark in-progress orders as already settled so that the genuine payment notification is acknowledg",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136750",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137113",
+        "published": "2026-12-10T06:16:59Z",
+        "description": "LimeSurvey 7.10.0–7.14.0 is affected by stored cross-site scripting in the LSA survey-archive import and quota-administration data flow. An authenticated principal holding global Surveys: Create permission can supply HTML in Question.title. The archiveimport scenario excludes the normal alphanumeric",
+        "severity": "HIGH",
+        "score": 7.4,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137113",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137610",
+        "published": "2026-12-10T06:16:59Z",
+        "description": "The Starter Templates: AI-Powered Website Templates for Elementor & Gutenberg WordPress plugin before 4.7.8 does not sanitise uploaded SVG files whose extension is not written in lowercase, which could allow users with a role as low as Author to upload SVG files containing malicious scripts and perf",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137610",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137611",
+        "published": "2026-12-10T06:16:59Z",
+        "description": "The Orbit Fox: Duplicate Page, Menu Icons, SVG Support, Cookie Notice, Custom Fonts & More WordPress plugin before 3.0.13 does not properly sanitize uploaded SVG files when its SVG upload support is enabled, allowing users with the Author role and above to store an SVG containing a JavaScript link t",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137611",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137612",
+        "published": "2026-12-10T06:16:59Z",
+        "description": "The PiWeb Disable payment method / Partial payment for WooCommerce WordPress plugin before 1.1.10.12 does not verify that a visitor holds the key of an order before redirecting them to that order's parent order confirmation page with the parent's order key, allowing unauthenticated users who enumera",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137612",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137616",
+        "published": "2026-12-10T06:16:59Z",
+        "description": "The Starter Templates: AI-Powered Website Templates for Elementor & Gutenberg WordPress plugin before 4.7.8 does not validate the destination of attachment URLs in imported WXR files before fetching them, and publishes the fetched content in the media library, allowing users with the Administrator r",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137616",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137617",
+        "published": "2026-12-10T06:16:59Z",
+        "description": "The Redux Framework WordPress plugin before 4.5.15 does not restrict the keys it saves from its post metabox options to the fields actually declared, allowing users with the Contributor role and above to write arbitrary meta keys, including protected underscore-prefixed keys WordPress itself refuses",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137617",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-105000",
+        "published": "2026-12-10T06:16:58Z",
+        "description": "The Mine CloudVod plugin for WordPress is vulnerable to Authentication Bypass in all versions up to, and including, 2.6.5 via the `mcv_login` function. This is due to the SMS verification-code check being wrapped in a conditional block gated on the Aliyun `accessKeyID` and `accessKeySecret` credenti",
+        "severity": "HIGH",
+        "score": 8.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105000",
+        "kev": false
+      },
       {
         "id": "CVE-2026-94182",
         "published": "2026-12-10T05:20:13Z",
