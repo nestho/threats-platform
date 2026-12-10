@@ -1,12 +1,44 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T00:15:51Z",
-  "snapshot_id": "sha256:d39e931dfe053c7954697ab117d00732",
+  "updated_at": "2026-12-10T00:30:50Z",
+  "snapshot_id": "sha256:556cac57ac4ce0f32f9f7bf88d887d06",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-8965-ccpx-x224",
+      "title": "Microsoft Security Advisory CVE-2026-133287 - .NET Information Disclosure Vulnerability",
+      "published": "2026-12-10T00:29:20Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nWinHttpHandler can send default credentials to a different server after following a redirect, d",
+      "link": "https://github.com/advisories/GHSA-8965-ccpx-x224"
+    },
+    {
+      "id": "GHSA-xvjv-g278-r2pg",
+      "title": "Microsoft Security Advisory CVE-2026-136572 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T00:27:26Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nBlazor static server-side rendering client validation can retain unbounded data for att",
+      "link": "https://github.com/advisories/GHSA-xvjv-g278-r2pg"
+    },
+    {
+      "id": "GHSA-7r29-2rcm-vc52",
+      "title": "Microsoft Security Advisory CVE-2026-136580 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T00:22:11Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nSignalR connections hosted in IIS in-process can be disrupted by an attacker, causing a",
+      "link": "https://github.com/advisories/GHSA-7r29-2rcm-vc52"
+    },
+    {
+      "id": "GHSA-r8j6-g85r-97q8",
+      "title": "Microsoft Security Advisory CVE-2026-133295 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T00:19:37Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\ngRPC JSON transcoding processing of crafted Any values can allocate excessive memory an",
+      "link": "https://github.com/advisories/GHSA-r8j6-g85r-97q8"
+    },
     {
       "id": "GHSA-8r59-977p-9r4v",
       "title": "Microsoft Security Advisory CVE-2026-133286 - .NET Denial of Service Vulnerability",
@@ -728,6 +760,38 @@
       "link": "https://github.com/advisories/GHSA-mgh6-c957-m897"
     },
     {
+      "id": "GHSA-prp7-g49j-8qgw",
+      "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-136580 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-08T18:37:37Z",
+      "ecosystem": "nuget",
+      "summary": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-7r29-2rcm-vc52. This link is maintained to preserve external references.\n\n### Original Description\nUse after free in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
+      "link": "https://github.com/advisories/GHSA-prp7-g49j-8qgw"
+    },
+    {
+      "id": "GHSA-8pv9-hr23-qgx9",
+      "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-136572 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-08T18:37:34Z",
+      "ecosystem": "nuget",
+      "summary": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-xvjv-g278-r2pg. This link is maintained to preserve external references.\n\n### Original Description\nAllocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny se",
+      "link": "https://github.com/advisories/GHSA-8pv9-hr23-qgx9"
+    },
+    {
+      "id": "GHSA-c5w4-q8w3-p9g4",
+      "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-133295 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-08T18:36:57Z",
+      "ecosystem": "nuget",
+      "summary": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-r8j6-g85r-97q8. This link is maintained to preserve external references.\n\n### Original Description\nInefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a netwo",
+      "link": "https://github.com/advisories/GHSA-c5w4-q8w3-p9g4"
+    },
+    {
+      "id": "GHSA-hwvw-m6xq-h925",
+      "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-133287 - .NET Information Disclosure Vulnerability",
+      "published": "2026-12-08T18:36:55Z",
+      "ecosystem": "nuget",
+      "summary": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-8965-ccpx-x224. This link is maintained to preserve external references.\n\n### Original Description\nInsufficiently protected credentials in .NET allows an unauthorized attacker to disclose information over a net",
+      "link": "https://github.com/advisories/GHSA-hwvw-m6xq-h925"
+    },
+    {
       "id": "GHSA-gxr8-rrgx-433v",
       "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-133286 - .NET Denial of Service Vulnerability",
       "published": "2026-12-08T18:36:54Z",
@@ -742,70 +806,6 @@
       "ecosystem": "pip",
       "summary": "### Impact\npygeoapi.provider.ogr.OGRProvider constructs `OGRLayer.SetAttributeFilter()` expressions by directly interpolating unescaped user input from OGC API - Features query parameters and item identifiers.  For SQLite/GeoPackage and relational database data sources, this allows SQL injection int",
       "link": "https://github.com/advisories/GHSA-6x95-wq6m-qwpf"
-    },
-    {
-      "id": "GHSA-8w7m-q6hg-mfqm",
-      "title": "imgproxy source-address guard permits CGNAT addresses",
-      "published": "2026-12-08T18:20:05Z",
-      "ecosystem": "go",
-      "summary": "## Affected product\n\nimgproxy's HTTP/HTTPS source-image fetcher when `IMGPROXY_ALLOW_PRIVATE_SOURCE_ADDRESSES=false` and an untrusted party can select a source URL.\n\n## Summary\n\nThe source-address guard permits addresses in `100.64.0.0/10` because `VerifySourceNetwork` relies on Go's `net.IP.IsPriva",
-      "link": "https://github.com/advisories/GHSA-8w7m-q6hg-mfqm"
-    },
-    {
-      "id": "GHSA-776f-wxg7-434f",
-      "title": "d9: Directus Vulnerable to User Enumeration via Password Reset Timing Attack",
-      "published": "2026-12-08T18:11:00Z",
-      "ecosystem": "npm",
-      "summary": "> Port of upstream [GHSA-jr94-gj3h-c8rf](https://github.com/advisories/GHSA-jr94-gj3h-c8rf) (CVE-2026-26185). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #437, released in `@wbce-d9/api` 12.7.0 and `@wbce/directus9` 12.0.22.\n\n### Summary\n\nA timing-based user enumeration vulnerabi",
-      "link": "https://github.com/advisories/GHSA-776f-wxg7-434f"
-    },
-    {
-      "id": "GHSA-636h-q6wh-5978",
-      "title": "d9: Directus' insufficient permission checks can enable unauthenticated users to manually trigger Flows",
-      "published": "2026-12-08T18:10:03Z",
-      "ecosystem": "npm",
-      "summary": "> Port of upstream [GHSA-7cvf-pxgp-42fc](https://github.com/advisories/GHSA-7cvf-pxgp-42fc) (CVE-2025-53889). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #424, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n### Summary\n\nDirectus Flows with a manual trigger are ",
-      "link": "https://github.com/advisories/GHSA-636h-q6wh-5978"
-    },
-    {
-      "id": "GHSA-3xcw-6mj4-4c25",
-      "title": "d9: Directus' Authenticated Users Can Extract Concealed Fields via Aggregate Queries",
-      "published": "2026-12-08T18:09:00Z",
-      "ecosystem": "npm",
-      "summary": "> Port of upstream [GHSA-38hg-ww64-rrwc](https://github.com/advisories/GHSA-38hg-ww64-rrwc) (CVE-2026-35442). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n### Summary\n\nAggregate functions (`min`, `max`) applie",
-      "link": "https://github.com/advisories/GHSA-3xcw-6mj4-4c25"
-    },
-    {
-      "id": "GHSA-wc4h-jrwv-c2rx",
-      "title": "d9: Directus' conceal fields are searchable if read permissions enabled",
-      "published": "2026-12-08T18:06:11Z",
-      "ecosystem": "npm",
-      "summary": "> Port of upstream [GHSA-8jpw-gpr4-8cmh](https://github.com/advisories/GHSA-8jpw-gpr4-8cmh) (CVE-2025-64748). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n## Summary\n\nA vulnerability allows authenticated users",
-      "link": "https://github.com/advisories/GHSA-wc4h-jrwv-c2rx"
-    },
-    {
-      "id": "GHSA-xvm9-4w4p-2x45",
-      "title": "d9: Directus' exact version number is exposed by the OpenAPI Spec",
-      "published": "2026-12-08T18:05:47Z",
-      "ecosystem": "npm",
-      "summary": "> Port of upstream [GHSA-rmjh-cf9q-pv7q](https://github.com/advisories/GHSA-rmjh-cf9q-pv7q) (CVE-2025-53887). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #426, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n### Summary\n\nThe exact Directus version number is inco",
-      "link": "https://github.com/advisories/GHSA-xvm9-4w4p-2x45"
-    },
-    {
-      "id": "GHSA-8f7q-f7xm-6c38",
-      "title": "d9: Directus Has Improper Permission Handling on Deleted Fields",
-      "published": "2026-12-08T17:54:48Z",
-      "ecosystem": "npm",
-      "summary": "> Port of upstream [GHSA-9x5g-62gj-wqf2](https://github.com/advisories/GHSA-9x5g-62gj-wqf2) (CVE-2025-64746). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #429, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n### Summary\nDirectus does not properly clean up field-",
-      "link": "https://github.com/advisories/GHSA-8f7q-f7xm-6c38"
-    },
-    {
-      "id": "GHSA-hcvx-6gpv-2x44",
-      "title": "Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF)",
-      "published": "2026-12-08T17:15:57Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nTerragrunt's provider cache server runs a local HTTP server so that OpenTofu/Terraform can fetch providers through a shared on-disk cache. Its provider registry API routes are gated by a per-run bearer token, but in affected versions the provider download route, `GET /downloads/<remote_",
-      "link": "https://github.com/advisories/GHSA-hcvx-6gpv-2x44"
     }
   ]
 }
