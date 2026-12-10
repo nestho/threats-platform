@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T02:15:50Z",
-  "snapshot_id": "sha256:64d2d5326b1cb6d267ff5dafdeb2eba5",
+  "updated_at": "2026-12-10T02:31:00Z",
+  "snapshot_id": "sha256:88bc274aeadd0cfa38fac5a40a37a99e",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,211 @@
   ],
   "note": "Bounded slice of cves.json for the homepage. Use /data/cves.json for the full window.",
   "normalisation_failures": [],
-  "recent_total": 4727,
+  "recent_total": 4330,
   "kev_total": 110,
   "kev_catalog_total": 1815,
   "total": 25,
   "items": [
+    {
+      "id": "CVE-2026-149212",
+      "published": "2026-12-10T02:17:34Z",
+      "description": "Taskview Community before 1.57.0 contains a permissive CORS vulnerability in api/src/middlewares/cors.ts that accepts the 'null' origin with credentials, allowing attackers to read refresh token responses cross-origin. Attackers can host a page with a sandboxed iframe sending credentialed requests t",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149212",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149213",
+      "published": "2026-12-10T02:17:34Z",
+      "description": "Webmin before 2.680 and Usermin before 2.580 contain a CRLF injection vulnerability in validate_external_user in miniserv-lib.pl that allows unauthenticated remote attackers to log in as other users. Attackers can send HTTP Basic passwords containing newlines to desynchronize the shared extauth help",
+      "severity": "CRITICAL",
+      "score": 9.2,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149213",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149214",
+      "published": "2026-12-10T02:17:34Z",
+      "description": "ZipGenius X Console through 10.0.2.201 on Windows contains a protection mechanism failure that fails to propagate the Zone.Identifier stream to extracted files. Attackers can persuade victims to extract downloaded archives with zg -extract so contained executables or scripts run without SmartScreen ",
+      "severity": "MEDIUM",
+      "score": 4.8,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149214",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149215",
+      "published": "2026-12-10T02:17:34Z",
+      "description": "ReportLab before 5.1.3 contains an excessive memory allocation vulnerability in the rl_safe_eval sandbox that leaves shift operators and integer multiplication unbounded. Attackers supplying expressions through rl_safe_eval, rl_safe_exec, or DocAssign, DocExec, DocPara and similar flowables can subm",
+      "severity": "HIGH",
+      "score": 8.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149215",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149218",
+      "published": "2026-12-10T02:17:34Z",
+      "description": "ReportLab before 5.1.3 contains an inadequate encryption strength vulnerability because the encryptionStrength setting in rl_settings.py defaults to 40-bit RC4. Attackers who obtain PDFs encrypted via StandardEncryption without an explicit strength can brute-force the 40-bit key offline to read prot",
+      "severity": "HIGH",
+      "score": 8.2,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149218",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149207",
+      "published": "2026-12-10T02:17:33Z",
+      "description": "@platformatic/mcp 1.1.0 before 2.5.3 contains an open redirect vulnerability in its OAuth routes that allows unauthenticated attackers to steal access tokens via an unvalidated redirect_uri parameter. Attackers can lure victims to a crafted /oauth/authorize link, causing the /oauth/callback handler ",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149207",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149208",
+      "published": "2026-12-10T02:17:33Z",
+      "description": "Openship 0.6.6 before 0.7.1 contains a server-side request forgery vulnerability in verifyDockerRegistry that allows organization admins to make the control plane send requests to internal destinations via caller-supplied registry hosts. Attackers can create a docker-registry credential or call POST",
+      "severity": "MEDIUM",
+      "score": 5.1,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149208",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149209",
+      "published": "2026-12-10T02:17:33Z",
+      "description": "KiwiFS 0.3.0 before 0.19.65 and 0.20.0 contains a missing authentication vulnerability because Server.setupRoutes applies authMiddleware only to the /api/kiwi route group, leaving /raw/*, /llms.txt and /llms-full.txt unprotected. Unauthenticated attackers can read raw page and file contents includin",
+      "severity": "HIGH",
+      "score": 8.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149209",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149210",
+      "published": "2026-12-10T02:17:33Z",
+      "description": "Corteza before 2026.9.0 contains a missing authorization vulnerability in the Compose attachment Read and Delete handlers that allows any authenticated user to access attachments in unauthorized namespaces. Attackers can enumerate Sonyflake attachment ids via GET or DELETE requests to obtain signed ",
+      "severity": "HIGH",
+      "score": 7.1,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149210",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149211",
+      "published": "2026-12-10T02:17:33Z",
+      "description": "chatery_whatsapp before 2.1.0 contains a missing authentication vulnerability in its Socket.IO server and WebSocket stats endpoint that lets unauthenticated attackers receive other sessions' WhatsApp events. Attackers can read session ids from /api/websocket/stats and send subscribe events to join s",
+      "severity": "HIGH",
+      "score": 8.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149211",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149202",
+      "published": "2026-12-10T02:17:32Z",
+      "description": "nopCommerce 4.70.0 before 5.00.2 contains a stored cross-site scripting vulnerability in the admin order list renderColumnCustomer renderer, which inserts billing e-mail addresses without encoding. Unauthenticated attackers can place guest checkout orders with crafted quoted local-part e-mail addres",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149202",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149203",
+      "published": "2026-12-10T02:17:32Z",
+      "description": "Vendure 3.6.0 before 3.7.4 contains a missing authorization vulnerability in the rotateApiKey Admin API mutation that allows low-privileged administrators to escalate privileges. Administrators holding only UpdateApiKey permission can rotate a higher-privileged key, such as one bound to SuperAdmin, ",
+      "severity": "HIGH",
+      "score": 8.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149203",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149204",
+      "published": "2026-12-10T02:17:32Z",
+      "description": "LaraPaper before 0.46.0 contains a server-side template injection vulnerability that allows authenticated users to execute PHP code by supplying Blade markup compiled via Blade::render(). Attackers can self-register, then submit malicious markup in plugin recipes or the POST /api/display/update mark",
+      "severity": "HIGH",
+      "score": 8.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149204",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149205",
+      "published": "2026-12-10T02:17:32Z",
+      "description": "numcodecs 0.1.0 before 0.15.2, 0.16.0 before 0.16.6, and 0.17.0 before 0.17.1 contains a deserialization of untrusted data vulnerability in Pickle.decode that passes chunk bytes directly to pickle.loads. Attackers can publish arrays whose metadata, such as a Zarr v2 .zarray file, names the default-r",
+      "severity": "HIGH",
+      "score": 8.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149205",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149206",
+      "published": "2026-12-10T02:17:32Z",
+      "description": "Ever Gauzy before 111.44.4 contains a server-side request forgery vulnerability in the ai-chat plugin that allows authenticated users with AI_CHAT_SETTINGS permission to reach internal addresses. Attackers can set an AI-provider credential baseUrl to loopback, internal, or cloud metadata hosts and t",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149206",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149045",
+      "published": "2026-12-10T02:17:31Z",
+      "description": "A weakness has been identified in bifteki-crew GodotPlay up to 0.1.1. This affects the function godot_launch of the file src/godotplay-mcp/src/index.ts of the component godotplay-mcp. Executing a manipulation of the argument godotPath/projectPath/scene can lead to os command injection. The attack ca",
+      "severity": "MEDIUM",
+      "score": 4.8,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149045",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149046",
+      "published": "2026-12-10T02:17:31Z",
+      "description": "A vulnerability was found in DAFoam dafoam_mcp_server up to 9b807a7e8e00addd3220556befcf0ac2046ec6ae. The impacted element is the function airfoil_view_flow_field/wing_view_flow_field/view_cfd_convergence of the file dafoam_mcp_server.py. Performing a manipulation of the argument flow_field/log_file",
+      "severity": "LOW",
+      "score": 1.9,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149046",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149047",
+      "published": "2026-12-10T02:17:31Z",
+      "description": "A vulnerability was determined in omec-project amf up to 3.3.2. This affects the function Decode of the file nas/nas_security/security.go of the component NAS Handler. Executing a manipulation can lead to out-of-bounds read. It is possible to launch the attack remotely. The exploit has been publicly",
+      "severity": "LOW",
+      "score": 2.1,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149047",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149201",
+      "published": "2026-12-10T02:17:31Z",
+      "description": "nopCommerce before 5.00.2 contains an incorrect authorization vulnerability in the CustomerController Edit and RemoveBindMFA actions that allows staff users to modify administrator accounts. Attackers holding customer edit permission can change an administrator's e-mail, clear their MFA provider, an",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149201",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147812",
+      "published": "2026-12-10T02:17:30Z",
+      "description": "OpenJPEG through 2.5.4 contains an infinite loop vulnerability in the OpenJPIP server's receive_stream() function in src/lib/openjpip/sock_manager.c that allows remote attackers to cause a denial of service by half-closing a TCP connection before expected data arrives. Attackers can establish a JPIP",
+      "severity": "HIGH",
+      "score": 8.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147812",
+      "kev": false
+    },
     {
       "id": "CVE-2026-149044",
       "published": "2026-12-10T01:17:38Z",
@@ -62,206 +262,6 @@
       "score": 1.9,
       "cvss_version": "40",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149043",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-138608",
-      "published": "2026-12-10T01:17:36Z",
-      "description": "Missing authorization in the RemoteUserService.getReadOnlyPluginConfig method in openEQUELLA allows any authenticated non-guest user to retrieve sensitive configuration data via Spring HTTP Invoker endpoints. An attacker can use the disclosed signing key to forge authentication tokens and impersonat",
-      "severity": "HIGH",
-      "score": 8.6,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138608",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-138609",
-      "published": "2026-12-10T01:17:36Z",
-      "description": "Missing authorization in the RemoteTLEUserService.searchUsers method in openEQUELLA before 2026.1 allows any authenticated non-guest user to retrieve the complete internal user directory via Spring HTTP Invoker endpoints leading an attacker to attempt to recover credentials from the disclosed passwo",
-      "severity": "HIGH",
-      "score": 8.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138609",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-138612",
-      "published": "2026-12-10T01:17:36Z",
-      "description": "A path traversal vulnerability in the IMS/SCORM package processing of openEQUELLA before 2026.1.1 allows authenticated users with content contribution privileges to read arbitrary well-formed XML files from the server filesystem, including item metadata from other institutions on the same server, vi",
-      "severity": "HIGH",
-      "score": 7.1,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138612",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-138613",
-      "published": "2026-12-10T01:17:36Z",
-      "description": "Improper authorization in the REST entity-list API in openEQUELLA allows authenticated users to bypass entity-level access controls by supplying a caller-controlled privilege parameter allowing an attacker to retrieve OAuth client details leading to account takeover.",
-      "severity": "HIGH",
-      "score": 8.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138613",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148988",
-      "published": "2026-12-10T00:18:54Z",
-      "description": "Incorrect Authorization vulnerability in Drupal Webform allows Forceful Browsing. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148988",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148980",
-      "published": "2026-12-10T00:18:53Z",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148980",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148981",
-      "published": "2026-12-10T00:18:53Z",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148981",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148982",
-      "published": "2026-12-10T00:18:53Z",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148982",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148983",
-      "published": "2026-12-10T00:18:53Z",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148983",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148984",
-      "published": "2026-12-10T00:18:53Z",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148984",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148985",
-      "published": "2026-12-10T00:18:53Z",
-      "description": "Server-Side Request Forgery (SSRF) vulnerability in Drupal Webform allows Server Side Request Forgery. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148985",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148986",
-      "published": "2026-12-10T00:18:53Z",
-      "description": "User Interface (UI) Misrepresentation of Critical Information vulnerability in Drupal Webform allows Content Spoofing. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148986",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148987",
-      "published": "2026-12-10T00:18:53Z",
-      "description": "Incorrect Authorization vulnerability in Drupal Webform allows Forceful Browsing. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148987",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148971",
-      "published": "2026-12-10T00:18:52Z",
-      "description": "Incorrect Authorization vulnerability in Drupal Webform allows Forceful Browsing. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148971",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148972",
-      "published": "2026-12-10T00:18:52Z",
-      "description": "Improper Neutralization of Special Elements Used in a Template Engine vulnerability in Drupal Webform allows Code Injection. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148972",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148973",
-      "published": "2026-12-10T00:18:52Z",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148973",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148974",
-      "published": "2026-12-10T00:18:52Z",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148974",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148975",
-      "published": "2026-12-10T00:18:52Z",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148975",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148976",
-      "published": "2026-12-10T00:18:52Z",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148976",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148977",
-      "published": "2026-12-10T00:18:52Z",
-      "description": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Webform allows Stored XSS. This issue affects Webform versions: from 0.0.0 to 6.2.13, from 6.3.0 to 6.3.2.",
-      "severity": null,
-      "score": null,
-      "cvss_version": null,
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148977",
       "kev": false
     }
   ]
