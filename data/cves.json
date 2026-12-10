@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T14:15:49Z",
-  "snapshot_id": "sha256:7a59788dbafc6bb725a8bcb82299a3b7",
+  "updated_at": "2026-12-10T14:30:50Z",
+  "snapshot_id": "sha256:a88882a6d0ddb3d88735d38df32ef672",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,121 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 4540,
-    "items_available": 4540,
+    "total": 4551,
+    "items_available": 4551,
     "normalisation_failures": [],
-    "items_parsed": 4540,
+    "items_parsed": 4551,
     "items": [
+      {
+        "id": "CVE-2026-93632",
+        "published": "2026-12-10T14:18:25Z",
+        "description": "An authenticated server-side request forgery vulnerability in the data-source testing functionality of Zimbra Collaboration Suite (ZCS) allows an ordinary user with account options enabled to probe otherwise unreachable services. TestDataSourceRequest accepts attacker-selected hosts and ports withou",
+        "severity": "MEDIUM",
+        "score": 5.0,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-93632",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-148590",
+        "published": "2026-12-10T14:18:24Z",
+        "description": "OAuth access tokens minted from a user remained active even after that user is disabled.",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148590",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-148668",
+        "published": "2026-12-10T14:18:24Z",
+        "description": "When an OAuth app is authorized for read-only access, it was still able to see the initialization tokens of devices. This matches the behavior that was normal before the introduction of our new permission model in version 2026.3.0, but not the behavior of all other authentication channels where read",
+        "severity": "LOW",
+        "score": 2.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148668",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149304",
+        "published": "2026-12-10T14:18:24Z",
+        "description": "A vulnerability was detected in Fangcun-AI SkillWard up to 7e406b78dcc18a1cb95cd6a616c3b9f5928d4345. Affected by this issue is the function _reconstruct_ast of the file skill-scanner/skill_scanner/core/analyzers/bytecode_analyzer.py of the component BytecodeAnalyzer. Performing a manipulation result",
+        "severity": "LOW",
+        "score": 0.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149304",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-148586",
+        "published": "2026-12-10T14:18:23Z",
+        "description": "A feature in the backend allows to bulk-revert many selected check-ins. Before the action is completed, a preview is shown with the number of records that will be changed. The system did not correctly check permissions for this preview page, meaning a user with access to the event but without access",
+        "severity": "LOW",
+        "score": 1.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148586",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-148588",
+        "published": "2026-12-10T14:18:23Z",
+        "description": "When authorizing an OAuth app, users can select which organizers the app should have access to. This restriction was not properly respected in two places:\n\n\n\n  *  OAuth apps were able to use events from other organizers as a template for creating new events.\n\n  *  OAuth apps were able to see data fr",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148588",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-148589",
+        "published": "2026-12-10T14:18:23Z",
+        "description": "When creating vouchers through the API, the system did not correctly verify that the selected date belongs to the correct event series. This could cause an attacker to gain access to meta data (name, date, location) of the referenced date.",
+        "severity": "LOW",
+        "score": 0.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148589",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141126",
+        "published": "2026-12-10T14:18:21Z",
+        "description": "In Eclipse Hono versions 2.0.0 through 2.7.0, the JDBC based Device Registry does not enforce authentication for its HTTP based Device Registry Management API even when authentication is required by configuration. The registry does not install an authentication handler for the management endpoint. A",
+        "severity": "CRITICAL",
+        "score": 9.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141126",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-142340",
+        "published": "2026-12-10T14:18:21Z",
+        "description": "InHand Networks IR302 prior to 3.5.120 and IR305 and IR315 prior to 1.0.130 contain an OS command injection vulnerability in the Portal configuration function that allows authenticated attackers with configuration privileges to execute arbitrary commands as root. Attackers can place $() command subs",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142340",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-143855",
+        "published": "2026-12-10T14:18:21Z",
+        "description": "Inefficient Algorithmic Complexity vulnerability in dashbitco nimble_csv allows an attacker to exhaust CPU via a CSV row with many quoted fields.\n\nThe row parser that NimbleCSV.define/2 generates in lib/nimble_csv.ex appends each quoted field to the row under construction with ++, which copies the w",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143855",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-131172",
+        "published": "2026-12-10T14:18:18Z",
+        "description": "The team management interface in the backend allowed to request the removal of users from a team even if they were not a member of the team referencing the numerical ID of a user. This did not cause any changes to the team, but created a log record that includes the email address of the user. Theore",
+        "severity": "LOW",
+        "score": 1.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131172",
+        "kev": false
+      },
       {
         "id": "CVE-2026-80468",
         "published": "2026-12-10T13:17:57Z",
@@ -4637,7 +4747,7 @@
       {
         "id": "CVE-2026-149134",
         "published": "2026-12-09T22:17:57Z",
-        "description": "A concurrent execution using shared resource with improper synchronization ('race condition') vulnerability in Fortinet FortiAnalyzer 8.0.0 through 8.0.3, FortiAnalyzer 7.6.0 through 7.6.9, FortiAnalyzer Cloud 8.0.0 through 8.0.2, FortiAnalyzer Cloud 7.6.0 through 7.6.8, FortiManager 8.0.0 through 8",
+        "description": "A concurrent execution using shared resource with improper synchronization ('race condition') vulnerability in Fortinet FortiAnalyzer 8.0.0 through 8.0.2, FortiAnalyzer 7.6.0 through 7.6.9, FortiAnalyzer Cloud 8.0.0 through 8.0.2, FortiAnalyzer Cloud 7.6.0 through 7.6.8, FortiManager 8.0.0 through 8",
         "severity": "HIGH",
         "score": 7.5,
         "cvss_version": "31",
