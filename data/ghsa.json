@@ -1,12 +1,44 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-09T23:45:57Z",
-  "snapshot_id": "sha256:9f5f5f86bd940b35179586549902eaa8",
+  "updated_at": "2026-12-10T00:01:21Z",
+  "snapshot_id": "sha256:db3eb3526300749a91c7cd32e0cd7332",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-vmv4-587g-282m",
+      "title": "Open WebUI: Attacker-chosen notes and prompts created in a signed-in user's account via a crafted link",
+      "published": "2026-12-10T00:00:48Z",
+      "ecosystem": "pip",
+      "summary": "## Summary\nOpen WebUI performed state-changing actions from URL query parameters as soon as a page loaded. A signed-in user who opened a link from another site had a note created in their account, or an attacker-chosen prompt submitted as them, without any further interaction. The missing control wa",
+      "link": "https://github.com/advisories/GHSA-vmv4-587g-282m"
+    },
+    {
+      "id": "GHSA-vr58-973w-rrxh",
+      "title": "protobufjs: Unbounded recursion in Any.fromObject conversion",
+      "published": "2026-12-09T23:59:50Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nAffected versions of protobufjs did not apply a recursion limit when converting plain objects through the `google.protobuf.Any` `fromObject` wrapper. A `@type` resolving to `google.protobuf.Any` itself could repeatedly re-enter the wrapper until the JavaScript call stack was exhausted.\n\n",
+      "link": "https://github.com/advisories/GHSA-vr58-973w-rrxh"
+    },
+    {
+      "id": "GHSA-85hq-9rm8-3w8q",
+      "title": "protobufjs: Malformed protobuf input can be decoded across field and message boundaries",
+      "published": "2026-12-09T23:59:17Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nAffected versions of protobufjs did not consistently stop decoding at the active boundary of a field or nested message. Malformed nested messages, map entries, packed fields, groups, or unknown fields could therefore consume bytes belonging to following fields or outer messages, provided",
+      "link": "https://github.com/advisories/GHSA-85hq-9rm8-3w8q"
+    },
+    {
+      "id": "GHSA-v773-3wx6-qc35",
+      "title": "protobufjs: Denial of service from oversized integer literals in ProtoJSON and Text Format",
+      "published": "2026-12-09T23:58:53Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nAffected versions of protobufjs did not bound the length of textual integer values before passing them to the native `BigInt` constructor. A crafted ProtoJSON or Text Format message containing an oversized integer value or map key could therefore consume disproportionate CPU time during ",
+      "link": "https://github.com/advisories/GHSA-v773-3wx6-qc35"
+    },
     {
       "id": "GHSA-5554-xpxf-j3jr",
       "title": "Mongoose: sanitizeProjection does not strip projection expressions, allowing field values to be read under other keys",
@@ -774,38 +806,6 @@
       "ecosystem": "npm",
       "summary": "### Summary\nThe response cache key is derived only from version, user, path and query. Share-token requests leave `user` as `null`, so anonymous requests, share-session requests and all public-role requests collapse onto the same cache key. With caching enabled, a response generated for one context ",
       "link": "https://github.com/advisories/GHSA-2mh4-2jfx-3h7r"
-    },
-    {
-      "id": "GHSA-m823-94r5-rmmj",
-      "title": "Dragonfly: Content-Disposition CRLF Header Injection",
-      "published": "2026-12-07T23:00:49Z",
-      "ecosystem": "rubygems",
-      "summary": "### Impact\nMalicious users could potentially upload files with filenames containing `\\r\\n` characters. If Dragonfly happens to be running in a server that is not checking/sanitizing headers for CRLF characters then it could be used to inject new headers, given that responses from Dragonfly include t",
-      "link": "https://github.com/advisories/GHSA-m823-94r5-rmmj"
-    },
-    {
-      "id": "GHSA-647v-fx48-f595",
-      "title": "whatsapp-api-js: Pre-auth Unbounded Webhook Body Buffering DoS",
-      "published": "2026-12-07T22:59:37Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nThe `whatsapp-api-js` library's built-in `node:http` and `vercel` webhook middlewares buffer the entire HTTP POST body into server memory before verifying the WhatsApp `x-hub-signature-256` signature. An unauthenticated remote attacker can POST an arbitrarily large body to the webhook en",
-      "link": "https://github.com/advisories/GHSA-647v-fx48-f595"
-    },
-    {
-      "id": "GHSA-5r4m-2pw8-7gvw",
-      "title": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter",
-      "published": "2026-12-07T22:58:45Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nexpress-restify-mongoose accepts arbitrary MongoDB query operators from HTTP query parameters without sanitization. An unauthenticated remote attacker can inject `$where` (or `$function`/`$accumulator` in aggregate contexts) to execute server-side JavaScript on the MongoDB instance, enab",
-      "link": "https://github.com/advisories/GHSA-5r4m-2pw8-7gvw"
-    },
-    {
-      "id": "GHSA-4h7c-rcfg-mqmw",
-      "title": "phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros",
-      "published": "2026-12-07T22:57:50Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n`GetNationalSignificantNumber()` allocates a byte slice whose length is taken directly from the `number_of_leading_zeros` field of the `PhoneNumber` protobuf message, with no upper bound. This function is called transitively by `Format`, `FormatByPattern`, `IsValidNumber`, `GetNumberType",
-      "link": "https://github.com/advisories/GHSA-4h7c-rcfg-mqmw"
     }
   ]
 }
