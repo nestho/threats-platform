@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T20:15:48Z",
-  "snapshot_id": "sha256:1e02883009320c5fd3e08cef45d8d84d",
+  "updated_at": "2026-12-10T20:31:03Z",
+  "snapshot_id": "sha256:0785001523962d36652654e7c386a13e",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,381 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 4744,
-    "items_available": 4744,
+    "total": 4743,
+    "items_available": 4743,
     "normalisation_failures": [],
-    "items_parsed": 4744,
+    "items_parsed": 4743,
     "items": [
+      {
+        "id": "CVE-2026-92691",
+        "published": "2026-12-10T20:21:36Z",
+        "description": "FromChat is a messaging platform with a Python backend service. Prior to 1.1.1, when YANDEX_OAUTH_REQUIRED is enabled, the legacy POST /register route in src/main/routes/account.py remains reachable without the Yandex proof enforced by POST /auth/steps/register/confirm. An unauthenticated attacker c",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-92691",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-92696",
+        "published": "2026-12-10T20:21:36Z",
+        "description": "HAProxy OpenManager is a web-based platform for centrally managing and monitoring HAProxy environments. Prior to 1.8.10, sensitive routes in backend/routers/agent.py, backend/routers/health.py, backend/routers/dashboard_stats.py, backend/routers/ssl.py, and backend/routers/configuration.py do not co",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-92696",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-93415",
+        "published": "2026-12-10T20:21:36Z",
+        "description": "HAProxy OpenManager is a web-based platform for centrally managing and monitoring HAProxy environments. Prior to 1.8.10, POST /api/agents/script-templates/{platform} in backend/routers/agent.py allows any authenticated JWT holder, including the viewer role, to replace script_content in agent_script_",
+        "severity": "CRITICAL",
+        "score": 9.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-93415",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-93416",
+        "published": "2026-12-10T20:21:36Z",
+        "description": "HAProxy OpenManager is a web-based platform for centrally managing and monitoring HAProxy environments. Prior to 1.8.10, the GET /api/settings/acme/test-connection?directory_url= endpoint in backend/routers/settings.py allows an administrator to supply an arbitrary URL to test_acme_connection withou",
+        "severity": "MEDIUM",
+        "score": 6.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-93416",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-92264",
+        "published": "2026-12-10T20:21:35Z",
+        "description": "Lutece Blobstore is a filesystem-backed blob storage plugin for Lutece applications. Prior to 2.1.3, the unauthenticated /jsp/site/plugins/blobstore/DoDownloadBlob.jsp endpoint built a served file path directly from its blob_key parameter without path sanitization or a signed-request check. An unaut",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-92264",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-85273",
+        "published": "2026-12-10T20:21:34Z",
+        "description": "Braintrust is a JavaScript tracing and evaluation library. From 0.4.0 until 3.23.1, Claude Agent SDK instrumentation added an apiKey passed through query({ options: { apiKey } }) to Braintrust span metadata. The key was transmitted to Braintrust and stored in customer traces, where users with access",
+        "severity": "HIGH",
+        "score": 7.7,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85273",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-85276",
+        "published": "2026-12-10T20:21:34Z",
+        "description": "Braintrust is a platform and SDK for tracing, evaluating, and improving AI applications. From 0.2.0 until 0.28.0, Braintrust LiteLLM instrumentation through wrap_litellm(), patch_litellm(), or braintrust.auto_instrument() copies most keyword arguments passed directly to instrumented LiteLLM calls in",
+        "severity": "HIGH",
+        "score": 7.7,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85276",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-85722",
+        "published": "2026-12-10T20:21:34Z",
+        "description": "tinyhttp is a minimal, fast web framework for Node.js intended as an Express alternative. Prior to 2.2.6, the @tinyhttp/send res.sendFile() and res.download() functions validate upward traversal only when the root option is supplied. An application that constructs an absolute path from attacker-cont",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85722",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-85989",
+        "published": "2026-12-10T20:21:34Z",
+        "description": "tinyhttp is a minimal, fast web framework for Node.js intended as an Express alternative. From 2.2.11 until 2.2.13, the @tinyhttp/res setLocationHeader function used by res.redirect() and res.location() in packages/res/src/headers.ts leaves a backslash delimiter in the authority portion of a URL une",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85989",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-85991",
+        "published": "2026-12-10T20:21:34Z",
+        "description": "deja-vu is a local memory and search tool for coding-agent session histories. Prior to 0.13.0, backupOnce and writeIfChanged in cmd/deja/install.go create credentials-bearing agent configuration backups and new configuration files with mode 0644, allowing other local users on multi-user Unix systems",
+        "severity": "MEDIUM",
+        "score": 6.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85991",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-75515",
+        "published": "2026-12-10T20:21:33Z",
+        "description": "async-upnp-client is an asynchronous UPnP client library for Python. Prior to 0.47.1, automatic UPnP discovery accepts controlURL, SCPDURL, and eventSubURL values from a device description without ensuring that the resolved URLs remain on the device-description host, while is_valid_location() uses b",
+        "severity": "LOW",
+        "score": 3.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-75515",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-71431",
+        "published": "2026-12-10T20:21:32Z",
+        "description": "SamWaf is a lightweight, open-source web application firewall. Prior to 1.3.21-beta.8, the authenticated SQL query API accepted user-supplied SELECT statements after only a prefix check and keyword blacklist, without table- or column-level authorization. A systemAdmin could query any database table ",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-71431",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-71432",
+        "published": "2026-12-10T20:21:32Z",
+        "description": "SamWaf is a lightweight, open-source web application firewall. Prior to 1.3.21-beta.8, the management console hashes administrator passwords with MD5 and a single static salt shared by all accounts, without a per-user salt. An attacker who obtains the SamWaf database file can recover administrator p",
+        "severity": "MEDIUM",
+        "score": 4.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-71432",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-62678",
+        "published": "2026-12-10T20:21:30Z",
+        "description": "Kanban is a local web application for running CLI agents in parallel. Prior to 0.1.66, the localhost runtime server did not validate Host or Origin headers before routing requests to the unauthenticated runtime.runCommand tRPC endpoint, which executed supplied commands with shell interpretation enab",
+        "severity": "HIGH",
+        "score": 7.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-62678",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-55492",
+        "published": "2026-12-10T20:21:28Z",
+        "description": "OpenWrt mdnsd is a multicast DNS daemon used by OpenWrt. Prior to commit 1b5e7bf1cec775b89f1a6068dc0b9df3593b5986, umdns caches unsolicited mDNS answers without an entry limit, relies only on TTL-based eviction, accepts attacker-controlled extreme TTL values, and dereferences unchecked cache_answer(",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-55492",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149843",
+        "published": "2026-12-10T20:21:27Z",
+        "description": "Postiz did not reliably invalidate earlier session tokens when a password changed through account recovery. The fix rejects sessions issued before the account’s invalidation time and gives newly issued session tokens a defined lifetime.",
+        "severity": "HIGH",
+        "score": 7.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149843",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-39913",
+        "published": "2026-12-10T20:21:27Z",
+        "description": "IRAD Inteli RIS contains a missing authentication vulnerability in its web portal that allows unauthenticated remote attackers to retrieve patient medical records by sending requests to endpoints that do not validate the user session. Attackers can supply a medical order accession number in the nume",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-39913",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149838",
+        "published": "2026-12-10T20:21:26Z",
+        "description": "CellProfiler through 4.2.9 contains an eval injection vulnerability in Joiner.parse() that allows attackers to execute code via crafted pipeline or project settings. Attackers can craft .cppipe or .cpproj files that escape the empty builtins namespace through object subclasses, executing code with t",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149838",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149839",
+        "published": "2026-12-10T20:21:26Z",
+        "description": "OCELOT through 26.6.1 contains a code injection vulnerability in read_lattice_elegant() in ocelot/adaptors/elegant2ocelot.py that passes lattice table values to eval() without neutralization. Attackers can craft elegant .flo or .par files with Python expressions in s, Z, or parameter value cells to ",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149839",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149840",
+        "published": "2026-12-10T20:21:26Z",
+        "description": "OCELOT through 26.6.1 contains a code injection vulnerability in the MAD-X lattice importer that allows attackers to execute code by supplying crafted sequence files. The madx2ocelot() function rewrites MAD-X assignment lines into Python source with minimal transformation and runs it via exec(), exe",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149840",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149841",
+        "published": "2026-12-10T20:21:26Z",
+        "description": "Postiz accepted a mobile sign-in credential on web pages outside the handoff it was meant for. Some authenticated requests also preferred a request-supplied credential over the browser’s session cookie. The audit found that these identity-handling weaknesses, combined with other web control gaps, co",
+        "severity": "HIGH",
+        "score": 8.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149841",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149842",
+        "published": "2026-12-10T20:21:26Z",
+        "description": "The consent screen needed only the app image path, but Postiz returned the broader media record. Approved-app responses also included fields outside the intended response. The fix narrows both responses and checks ownership when an app image is set.",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149842",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149833",
+        "published": "2026-12-10T20:21:25Z",
+        "description": "gptme before 0.39.0 contains an incomplete disallowed input check in the shell tool's auto-approval hook that lets attackers bypass confirmation via bash ${var@P} parameter transformations. Attackers using prompt injection can make the agent emit commands like echo '$(CMD)' && echo \"${_@P}\" that pas",
+        "severity": "HIGH",
+        "score": 7.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149833",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149834",
+        "published": "2026-12-10T20:21:25Z",
+        "description": "LibreYOLO through 1.8.0 contains an unsafe deserialization vulnerability in per-family model classes such as LibreUNet and LibreYOLONAS, which call torch.load() with weights_only=False on caller-supplied model_path. Attackers can share a crafted checkpoint file, for example through a model hub, to e",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149834",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149835",
+        "published": "2026-12-10T20:21:25Z",
+        "description": "ScopeFoundry through 2.4.0 contains a code injection vulnerability in generate_loaders() that writes unescaped HDF5 dataset names into the generated h5_data_loaders.py file. Attackers who place a crafted HDF5 file in a data folder can name a dataset with a Python expression that executes when the ge",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149835",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149836",
+        "published": "2026-12-10T20:21:25Z",
+        "description": "DSI through 1.2.8 contains an eval injection vulnerability in Sqlite.find_cell() that allows attackers to execute Python code by crafting SQLite column names containing unescaped double quotes. Attackers can supply a malicious SQLite database whose column names use char() concatenation, so that when",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149836",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149837",
+        "published": "2026-12-10T20:21:25Z",
+        "description": "pynapple 0.3.5 through 0.11.4 contains an unsafe deserialization vulnerability in its NPZ loader that unpickles object arrays via np.load with allow_pickle=True. Attackers can trick users into loading a crafted .npz file with load_file() to execute arbitrary code with that user's privileges.",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149837",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149828",
+        "published": "2026-12-10T20:21:24Z",
+        "description": "DjVuLibre through 3.5.30.1 contains an allocation of resources without limits vulnerability in DjVuTXT::Zone::decode() that allows attackers to exhaust memory via unbounded hidden-text zone child counts. Attackers can supply a small crafted DjVu file whose BZZ-compressed TXTz chunk declares huge chi",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149828",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149829",
+        "published": "2026-12-10T20:21:24Z",
+        "description": "DjVuLibre through 3.5.30.1 contains a path traversal vulnerability that allows attackers to read local files by supplying crafted DIRM component ids in indirect multi-file documents. Attackers can use absolute paths or ../ sequences with a decoy basename to make djvm, ddjvu, or djvmcvt read files, w",
+        "severity": "MEDIUM",
+        "score": 4.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149829",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149830",
+        "published": "2026-12-10T20:21:24Z",
+        "description": "Kima before 6.4.3 contains an uncontrolled search path element vulnerability in KimaResults.load() that allows attackers to execute code via crafted zipped results folders. Attackers can supply a zip whose kima_model_setup.txt names showresults.py as a data file, which gets imported when load_result",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149830",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149831",
+        "published": "2026-12-10T20:21:24Z",
+        "description": "PyMeasure 0.8.0 through 0.16.0 contains an eval injection vulnerability in SequenceHandler.eval_string() that allows attackers to escape the restricted eval namespace via the exposed sorted builtin. Attackers can supply a crafted sequence file using sorted.__self__.__import__ that, when loaded and q",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149831",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149832",
+        "published": "2026-12-10T20:21:24Z",
+        "description": "RouteE-Powertrain 1.2.0 before 2.1.0 contains an unsafe deserialization vulnerability in NGBoostEstimator.from_bytes() that passes model estimator binaries to the pickle-based joblib.load(). Attackers can supply a crafted model archive whose metadata.json selects the NGBoost estimator and omits or r",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149832",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149819",
+        "published": "2026-12-10T20:21:23Z",
+        "description": "An authentication bypass vulnerability exists in multiple versions of OpenNMS Meridian and Horizon when Kerberos LDAP login is enabled from the shipped skeleton configuration. The default configuration is not affected. The Kerberos authentication provider accepts a principal from any Kerberos realm ",
+        "severity": "HIGH",
+        "score": 8.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149819",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149822",
+        "published": "2026-12-10T20:21:23Z",
+        "description": "A missing authorization vulnerability exists in multiple versions of OpenNMS Meridian and Horizon. Several state-changing actions in the legacy web user interface do not check the user role. The web interface hides the controls from read-only users, but the request handlers accept the action when th",
+        "severity": "MEDIUM",
+        "score": 5.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149822",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149826",
+        "published": "2026-12-10T20:21:23Z",
+        "description": "DjVuLibre through 3.5.30.1 contains a memory allocation with excessive size vulnerability in JPEGDecoder::decode() that allows attackers to exhaust memory by supplying JPEG chunks with oversized declared dimensions. Attackers can supply a crafted DjVu file under one kilobyte declaring a 32767 x 3276",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149826",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149827",
+        "published": "2026-12-10T20:21:23Z",
+        "description": "DjVuLibre through 3.5.30.1 contains a memory allocation with excessive size vulnerability in the IW44 wavelet decoder in libdjvu/IW44Image.cpp that trusts unchecked image dimensions. Attackers can supply a crafted 130-byte DjVu file with oversized width and height in BG44, FG44, BM44 or PM44 chunks ",
+        "severity": "MEDIUM",
+        "score": 4.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149827",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-105519",
+        "published": "2026-12-10T20:17:48Z",
+        "description": "Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network.",
+        "severity": "HIGH",
+        "score": 8.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+        "kev": false
+      },
       {
         "id": "CVE-2026-96785",
         "published": "2026-12-10T19:22:06Z",
@@ -337,7 +707,7 @@
       {
         "id": "CVE-2026-73115",
         "published": "2026-12-10T19:21:58Z",
-        "description": "STMicroelectronics STM32Cube USB Host Library (stm32-mw-usb-host) prior to 3.5.6 contains a heap-based buffer overflow vulnerability in the MTP/PTP class functions USBH_PTP_GetObject() and USBH_PTP_Process() that allows physically present attackers to corrupt host memory by connecting a malicious MT",
+        "description": "STMicroelectronics STM32Cube USB Host Library (stm32-mw-usb-host) prior to 3.5.6 contains a heap-based buffer overflow vulnerability in USBH_PTP_GetObject() and USBH_PTP_Process() in Class/MTP/Src/usbh_mtp_ptp.c that allows physically present attackers to corrupt host memory by connecting a maliciou",
         "severity": "MEDIUM",
         "score": 4.6,
         "cvss_version": "40",
@@ -32897,7 +33267,7 @@
       {
         "id": "CVE-2026-128315",
         "published": "2026-12-08T18:21:10Z",
-        "description": "Heap-based buffer overflow in Windows Failover Cluster allows an authorized attacker to elevate privileges locally.",
+        "description": "Heap-based buffer overflow in Windows Failover Cluster allows an authorized attacker to execute code locally.",
         "severity": "HIGH",
         "score": 7.0,
         "cvss_version": "31",
@@ -47072,386 +47442,6 @@
         "score": 5.3,
         "cvss_version": "40",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-102644",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-95407",
-        "published": "2026-12-07T20:18:12Z",
-        "description": "In kvm_iommu_detach_dev_nested of common/ack/arch/arm64/kvm/hyp/nvhe/iommu/iommu.c, there is a possible Use After Free due to a use after free. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
-        "severity": "MEDIUM",
-        "score": 6.7,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-95407",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-95465",
-        "published": "2026-12-07T20:18:12Z",
-        "description": "In send_cmd_thread_fn of drivers/edgetpu/edgetpu-ikv.c, there is a possible Logic error due to a logic error in the code. This could lead to local escalation of privilege with User execution privileges needed. User interaction is not needed for exploitation.",
-        "severity": "HIGH",
-        "score": 7.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-95465",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-64854",
-        "published": "2026-12-07T20:18:11Z",
-        "description": "Versity Gateway is an S3 object storage server for filesystems. Prior to 1.7.0, when LDAP IAM is configured through --iam-ldap-*, LdapIAMService.buildSearchFilter() in auth/iam_ldap.go interpolates an unescaped access-key ID into an LDAP filter before the request signature is verified. Presigned URL",
-        "severity": "CRITICAL",
-        "score": 9.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64854",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-67533",
-        "published": "2026-12-07T20:18:11Z",
-        "description": "FrontMCP is a TypeScript-first framework for the Model Context Protocol (MCP). Prior to 1.5.6, the OpenAPI adapter's OpenApiSpecPoller.doFetch() in libs/adapters/src/openapi/openapi-spec-poller.ts uses raw fetch() to repeatedly request a spec URL, bypassing the safeFetch and assertUrlSafe protection",
-        "severity": "MEDIUM",
-        "score": 5.9,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-67533",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-67534",
-        "published": "2026-12-07T20:18:11Z",
-        "description": "FrontMCP is a TypeScript-first framework for the Model Context Protocol (MCP). Prior to 1.5.7, frontmcp install <source> reads a fetched package's *.manifest.json without validating its name and bundle fields. In libs/cli/src/commands/package/install.ts, the unvalidated name is passed to appDir and ",
-        "severity": "HIGH",
-        "score": 8.4,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-67534",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-77304",
-        "published": "2026-12-07T20:18:11Z",
-        "description": "LLM Council is a multi-LLM council system with peer review and synthesis. From 0.22.0 until 0.39.0, verify() reads files from a Git snapshot and sends their contents in prompts to configured third-party LLM providers. When target_paths=None, the default verification and MCP verify path uses git diff",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-77304",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-95406",
-        "published": "2026-12-07T20:18:11Z",
-        "description": "In kvm_iommu_free_domain of arch/arm64/kvm/hyp/nvhe/iommu/iommu.c, there is a possible Use After Free due to a use after free. This could lead to local escalation of privilege with System execution privileges needed. User interaction is not needed for exploitation.",
-        "severity": "MEDIUM",
-        "score": 6.7,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-95406",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-64853",
-        "published": "2026-12-07T20:18:10Z",
-        "description": "Versity Gateway is an S3 object storage server for filesystems. Prior to 1.7.0, the CopyObject and UploadPartCopy operations parse the X-Amz-Copy-Source header differently during validation and in the POSIX and ScoutFS backends. utils.ValidateCopySource decodes the header before splitting the ?versi",
-        "severity": "HIGH",
-        "score": 7.7,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64853",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141206",
-        "published": "2026-12-07T20:18:02Z",
-        "description": "Joomla Extension - joomboost.com - Open redirect in media linking and editor return URL in JoomMedia extension 1.0.0-6.1.6 - The Finish link after linking media and the return URL of the administrator media editor were not restricted to the own site, leading to an open redirect.",
-        "severity": "MEDIUM",
-        "score": 5.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141206",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141207",
-        "published": "2026-12-07T20:18:02Z",
-        "description": "Joomla Extension - joomboost.com - CSRF in legacy Flash upload endpoint in JoomMedia extension 1.0.0-6.1.6 - The legacy Flash upload endpoint did not check the session token, allowing cross-site request forgery of media uploads.",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141207",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141208",
-        "published": "2026-12-07T20:18:02Z",
-        "description": "Joomla Extension - joomboost.com - Stored XSS in client data and invoice lists in JoomInvoice extension 1.0.0-6.6.1 - Client details, item SKU and quantity, the My invoices lists and the administrator invoice and quote edit form were output without escaping, leading to stored cross-site scripting. T",
-        "severity": "MEDIUM",
-        "score": 5.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141208",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141209",
-        "published": "2026-12-07T20:18:02Z",
-        "description": "Joomla Extension - joomboost.com - Owner email address disclosure in project list in JoomProject extension 1.0.0-6.3.0 - The project list used by search boxes returned the owner's name and email address, allowing visitors who can see a project to read the owner's email address.",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141209",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137439",
-        "published": "2026-12-07T20:18:01Z",
-        "description": "Joomla Extension - joomboost.com - Access control bypass for knowledge base attachments in JoomHelpdesk extension 1.0.0-6.5.37 - Knowledge base attachments did not respect the access level of their article, allowing unauthorized users to download attachments of restricted articles.",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137439",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138661",
-        "published": "2026-12-07T20:18:01Z",
-        "description": "Joomla Extension - joomboost.com - Stored XSS in JoomHelpdesk extension 1.0.0-6.5.37 - Insufficient output escaping in reports, translations, ticket message headers and comments leads to cross-site scripting vulnerabilities.",
-        "severity": "MEDIUM",
-        "score": 5.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138661",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138662",
-        "published": "2026-12-07T20:18:01Z",
-        "description": "Joomla Extension - joomboost.com - Unauthenticated access to cron URL in JoomHelpdesk extension 1.0.0-6.5.37 - The cron URL did not require a secret key, allowing unauthenticated users to trigger scheduled helpdesk tasks.",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138662",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138706",
-        "published": "2026-12-07T20:18:01Z",
-        "description": "Joomla Extension - joomboost.com - Mail server passwords exposed in edit forms in JoomHelpdesk extension 1.0.0-6.5.37 - Stored mail account passwords were sent back to the browser in the administrator edit forms.",
-        "severity": "MEDIUM",
-        "score": 5.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138706",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-138707",
-        "published": "2026-12-07T20:18:01Z",
-        "description": "Joomla Extension - joomboost.com - Missing authorization in legacy Huru importer in JoomHelpdesk extension 1.0.0-6.5.37 - The legacy Huru importer did not properly check permissions and could empty the priority, status and category tables. The importer has been removed.",
-        "severity": "HIGH",
-        "score": 7.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138707",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141203",
-        "published": "2026-12-07T20:18:01Z",
-        "description": "Joomla Extension - joomboost.com - Unauthenticated arbitrary file deletion in JoomRecipe extension 1.0.0-6.10.2 - The review image removal action did not restrict the file name to the review's own images and was available to guests, allowing unauthenticated users to delete arbitrary files on the sit",
-        "severity": "HIGH",
-        "score": 8.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141203",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141204",
-        "published": "2026-12-07T20:18:01Z",
-        "description": "Joomla Extension - joomboost.com - Ownership bypass in frontend edit forms in JoomMedia extension 1.0.0-6.1.6 - Frontend edit forms for media, albums, groups, playlists, channels and categories trusted the owner value submitted in the form, allowing users to edit items owned by other users.",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141204",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141205",
-        "published": "2026-12-07T20:18:01Z",
-        "description": "Joomla Extension - joomboost.com - Stored XSS in thumbnails and media titles in JoomMedia extension 1.0.0-6.1.6 - Thumbnail URLs were not restricted to http(s) and thumbnails and media titles were output without escaping, leading to stored cross-site scripting.",
-        "severity": "MEDIUM",
-        "score": 5.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141205",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137438",
-        "published": "2026-12-07T20:18:00Z",
-        "description": "Joomla Extension - joomboost.com - Missing authorization and CSRF checks in moderation and site editing in JoomHelpdesk extension 1.0.0-6.5.37 - Comment and testimonial moderation did not require a moderator, group admin actions did not check the session token, and site editing of FAQs, announcement",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137438",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137401",
-        "published": "2026-12-07T20:17:59Z",
-        "description": "Joomla Extension - joomboost.com - Missing authorization and CSRF checks in ticket actions in JoomHelpdesk extension 1.0.0-6.5.37 - Agent and customer ticket actions such as reply, status, priority, CC, attachments, merge, batch, ratings and opening tickets did not check the session token or the use",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137401",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137399",
-        "published": "2026-12-07T20:17:58Z",
-        "description": "Joomla Extension - joomboost.com - SQL injection via synchronized Google event titles in Easy Services Booking extension 1.0.0-6.2.3 - Titles of events from a linked Google calendar were used in SQL queries without proper escaping, leading to SQL injection.",
-        "severity": "CRITICAL",
-        "score": 9.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137399",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-137400",
-        "published": "2026-12-07T20:17:58Z",
-        "description": "Joomla Extension - joomboost.com - SQL injection in ticket password list, glossary and CC removal in JoomHelpdesk extension 1.0.0-6.5.37 - The ticket password list, the glossary and the CC user removal did not properly validate input before using it in SQL queries, leading to SQL injection.",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137400",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136385",
-        "published": "2026-12-07T20:17:55Z",
-        "description": "Joomla Extension - joomboost.com - Authenticated SQL injection in JoomCRM extension 1.0.0-6.4.7 - Calendar and event filters, list ordering and several report, deal, contact, company, note, document and team requests were not properly validated before being used in SQL queries, allowing CRM users to",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136385",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136386",
-        "published": "2026-12-07T20:17:55Z",
-        "description": "Joomla Extension - joomboost.com - Modification of arbitrary user accounts via contact save in JoomCRM extension 1.0.0-6.4.7 - Saving a contact used a user-controlled reference to the linked Joomla user account, allowing CRM users to change the name and email address of other user accounts, includin",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136386",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136387",
-        "published": "2026-12-07T20:17:55Z",
-        "description": "Joomla Extension - joomboost.com - Missing authorization for booking diary data in Easy Services Booking extension 1.0.0-6.2.3 - Booking diary data was returned without checking the Manage Diaries permission.",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136387",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136798",
-        "published": "2026-12-07T20:17:55Z",
-        "description": "Joomla Extension - joomboost.com - Missing authorization and CSRF checks in booking actions in Easy Services Booking extension 1.0.0-6.2.3 - Creating, verifying and editing bookings did not check the user's permissions or the session token.",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136798",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136799",
-        "published": "2026-12-07T20:17:55Z",
-        "description": "Joomla Extension - joomboost.com - Unauthenticated booking confirmation without key in Easy Services Booking extension 1.0.0-6.2.3 - Booking confirmation links did not contain a secret key, allowing unauthenticated users to confirm arbitrary bookings by changing the booking identifier.",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136799",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136800",
-        "published": "2026-12-07T20:17:55Z",
-        "description": "Joomla Extension - joomboost.com - CSRF in Google and Outlook calendar linking in Easy Services Booking extension 1.0.0-6.2.3 - The OAuth flow for linking Google and Outlook accounts did not use a one-time state value, allowing an attacker to link an attacker-controlled calendar account.",
-        "severity": "MEDIUM",
-        "score": 5.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136800",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136801",
-        "published": "2026-12-07T20:17:55Z",
-        "description": "Joomla Extension - joomboost.com - HTML injection in notification emails in Easy Services Booking extension 1.0.0-6.2.3 - Customer-supplied booking values were inserted into notification emails without escaping, allowing HTML injection into emails sent by the site.",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136801",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136379",
-        "published": "2026-12-07T20:17:54Z",
-        "description": "Joomla Extension - joomboost.com - Unauthenticated SQL injection in JoomMap extension 1.0.0-6.0.1 - SEF URL segments and the location type list were not properly validated before being used in SQL queries, allowing unauthenticated SQL injection.",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136379",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136380",
-        "published": "2026-12-07T20:17:54Z",
-        "description": "Joomla Extension - joomboost.com - Stored XSS in map and location data in JoomMap extension 1.0.0-6.0.1 - Address, phone, title and info box fields of maps and locations were output without escaping, leading to stored cross-site scripting.",
-        "severity": "MEDIUM",
-        "score": 5.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136380",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136381",
-        "published": "2026-12-07T20:17:54Z",
-        "description": "Joomla Extension - joomboost.com - Exposure of unpublished maps and locations in JoomMap extension 1.0.0-6.0.1 - Unpublished maps and locations were not filtered by their publishing state, allowing unauthenticated visitors to view them.",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136381",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136382",
-        "published": "2026-12-07T20:17:54Z",
-        "description": "Joomla Extension - joomboost.com - Missing authorization for publishing from site form in JoomMap extension 1.0.0-6.0.1 - Items submitted through the site form could be published without the Edit State permission, bypassing the Auto Approve setting.",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136382",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136383",
-        "published": "2026-12-07T20:17:54Z",
-        "description": "Joomla Extension - joomboost.com - Missing authorization and CSRF checks in location type change in JoomMap extension 1.0.0-6.0.1 - Changing the location type in a form did not check the session token or the user's permissions and wrote the change to the database.",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136383",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-136384",
-        "published": "2026-12-07T20:17:54Z",
-        "description": "Joomla Extension - joomboost.com - Unrestricted file upload in site form in JoomMap extension 1.0.0-6.0.1 - Image uploads from the site form did not validate file type, size and content, allowing upload of files with dangerous types.",
-        "severity": "CRITICAL",
-        "score": 9.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136384",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-108391",
-        "published": "2026-12-07T20:17:53Z",
-        "description": "Mobile Next is an MCP server for mobile development and automation. Prior to 0.0.51, starting mobile-mcp in SSE mode using --port causes app.listen(port, callback) to bind to 0.0.0.0 without authentication or access controls while the log indicates localhost. An attacker on the same network can invo",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-108391",
         "kev": false
       }
     ]
