@@ -1,12 +1,20 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T19:01:24Z",
-  "snapshot_id": "sha256:df312696b096c315875474b9830b3164",
+  "updated_at": "2026-12-10T19:15:53Z",
+  "snapshot_id": "sha256:8018a5d08df0ca5f662bb34663a4ed66",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-c5hg-8685-jpp7",
+      "title": "Microsoft Security Advisory CVE-2026-133296 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T19:15:05Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nKestrel request-body minimum data rate enforcement for HTTP/2 and HTTP/3 can be evaded ",
+      "link": "https://github.com/advisories/GHSA-c5hg-8685-jpp7"
+    },
     {
       "id": "GHSA-c35g-x539-955v",
       "title": "Microsoft Security Advisory CVE-2026-133298 - ASP.NET Core Denial of Service Vulnerability",
@@ -798,14 +806,6 @@
       "ecosystem": "pip",
       "summary": "### Summary\n\nThe `move_plugin` admin endpoint copies an arbitrary plugin's content into a placeholder the requester controls, without checking the requester's permission on the placeholder the plugin is copied from. Any staff user can read the content of any plugin in the installation, including pag",
       "link": "https://github.com/advisories/GHSA-x6qc-fv74-f8r2"
-    },
-    {
-      "id": "GHSA-2grc-qr7q-6m36",
-      "title": "Gogs: Arbitrary file write via git diff --output argument injection in DiffBinary",
-      "published": "2026-12-08T19:30:28Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nThe `DiffBinary()` function in gogs/git-module passes user-controlled branch names to `git diff --full-index --binary <base> <head>` without `--end-of-options`. An attacker who pushes a branch named `--output=/path/to/target` can trigger arbitrary file writes on the server by creating a ",
-      "link": "https://github.com/advisories/GHSA-2grc-qr7q-6m36"
     }
   ]
 }
