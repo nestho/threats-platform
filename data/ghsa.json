@@ -1,12 +1,20 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T23:00:52Z",
-  "snapshot_id": "sha256:8018a5d08df0ca5f662bb34663a4ed66",
+  "updated_at": "2026-12-10T23:15:53Z",
+  "snapshot_id": "sha256:65e02908ace01a97b7b721545233088e",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-c5cf-gf4q-92vj",
+      "title": "MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens",
+      "published": "2026-12-10T23:11:32Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nNode.js applications that accept connection strings from less trusted sources (e.g., the user) may share bearer tokens with the domain specified in the connection string, even if that domain is not allowed to receive these tokens.\n\nWhen constructing a `MongoClient`, a Node.js application",
+      "link": "https://github.com/advisories/GHSA-c5cf-gf4q-92vj"
+    },
     {
       "id": "GHSA-c5hg-8685-jpp7",
       "title": "Microsoft Security Advisory CVE-2026-133296 - ASP.NET Core Denial of Service Vulnerability",
@@ -798,14 +806,6 @@
       "ecosystem": "pip",
       "summary": "> **Who should care:** This is a targeted, close range attack that most operators will never face. Every outcome, including the theft of the home WiFi credentials, requires an attacker physically within WiFi range of one specific device for the whole attack: in range to broadcast the fake networks t",
       "link": "https://github.com/advisories/GHSA-f5mx-f697-fcp9"
-    },
-    {
-      "id": "GHSA-x6qc-fv74-f8r2",
-      "title": "django CMS: Paste-a-copy IDOR discloses unauthorized plugin content",
-      "published": "2026-12-08T20:24:29Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\n\nThe `move_plugin` admin endpoint copies an arbitrary plugin's content into a placeholder the requester controls, without checking the requester's permission on the placeholder the plugin is copied from. Any staff user can read the content of any plugin in the installation, including pag",
-      "link": "https://github.com/advisories/GHSA-x6qc-fv74-f8r2"
     }
   ]
 }
