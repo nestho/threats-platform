@@ -1,12 +1,52 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T01:30:50Z",
-  "snapshot_id": "sha256:1524c8519b6d632142c716497ad76bd2",
+  "updated_at": "2026-12-10T01:45:51Z",
+  "snapshot_id": "sha256:6d8d7876342a7a03e787de7d99bd2bd1",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-v6gj-8rrw-2vg5",
+      "title": "Microsoft Security Advisory CVE-2026-133285 - .NET Denial of Service Vulnerability",
+      "published": "2026-12-10T01:45:22Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nCrafted size metadata for a stored ZIP archive entry can bypass length checks and cause a denia",
+      "link": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5"
+    },
+    {
+      "id": "GHSA-jhxf-6qff-p2jg",
+      "title": "Microsoft Security Advisory CVE-2026-128145 - .NET Denial of Service Vulnerability",
+      "published": "2026-12-10T01:42:20Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nValidating crafted JSON or CBOR input can consume excessive CPU, allowing an unauthenticated at",
+      "link": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+    },
+    {
+      "id": "GHSA-47mj-p88x-hjwc",
+      "title": "Microsoft Security Advisory CVE-2026-133299 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T01:38:03Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nSignalR WebSocket transport may not complete connection input after a non-graceful clos",
+      "link": "https://github.com/advisories/GHSA-47mj-p88x-hjwc"
+    },
+    {
+      "id": "GHSA-vq9m-jrff-ch65",
+      "title": "Microsoft Security Advisory CVE-2026-133302 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T01:33:51Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nBlazor component output caching can under-account cached content size, allowing memory ",
+      "link": "https://github.com/advisories/GHSA-vq9m-jrff-ch65"
+    },
+    {
+      "id": "GHSA-rqwp-67g9-2w53",
+      "title": "Microsoft Security Advisory CVE-2026-136568 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T01:31:22Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nQuadratic error accumulation during ASP.NET Core validation can be triggered with craft",
+      "link": "https://github.com/advisories/GHSA-rqwp-67g9-2w53"
+    },
     {
       "id": "GHSA-33rp-vg57-m8mm",
       "title": "Microsoft Security Advisory CVE-2026-133297 - ASP.NET Core Information Disclosure Vulnerability",
@@ -766,46 +806,6 @@
       "ecosystem": "maven",
       "summary": "## Summary\nApollo ConfigService's deprecated v1 notification endpoint is mapped at bare `/notifications`, but the `ClientAuthenticationFilter` (which enforces AccessKey signatures) is registered for only `/configs/*`, `/configfiles/*`, `/notifications/v2`, and `/notifications/v2/*`. As a result, the",
       "link": "https://github.com/advisories/GHSA-hc48-gfrw-vp96"
-    },
-    {
-      "id": "GHSA-xgxf-49p8-rqqp",
-      "title": "Portainer: Authorization Bypass in Docker Dashboard Endpoint",
-      "published": "2026-12-08T19:03:05Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nPortainer's Docker dashboard endpoint returns aggregate statistics for a Docker environment. The route that serves it, `/api/docker/{id}/dashboard`, was registered without the environment-level access check that Portainer's access control model relies on, so any authenticated user — incl",
-      "link": "https://github.com/advisories/GHSA-xgxf-49p8-rqqp"
-    },
-    {
-      "id": "GHSA-mgh6-c957-m897",
-      "title": "Terragrunt: CAS Git source `ref` values can execute local commands through `git fetch`",
-      "published": "2026-12-08T19:00:52Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nTerragrunt's Content Addressable Storage (CAS) path for Git sources took the `?ref=` value from a module source URL and passed it to `git fetch` as a positional argument without first ending Git's option parsing. Git treats an argument that begins with `-` as an option even when it appe",
-      "link": "https://github.com/advisories/GHSA-mgh6-c957-m897"
-    },
-    {
-      "id": "GHSA-prp7-g49j-8qgw",
-      "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-136580 - ASP.NET Core Denial of Service Vulnerability",
-      "published": "2026-12-08T18:37:37Z",
-      "ecosystem": "nuget",
-      "summary": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-7r29-2rcm-vc52. This link is maintained to preserve external references.\n\n### Original Description\nUse after free in ASP.NET Core allows an unauthorized attacker to deny service over a network.",
-      "link": "https://github.com/advisories/GHSA-prp7-g49j-8qgw"
-    },
-    {
-      "id": "GHSA-74m3-h28h-2hxv",
-      "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-136581 - ASP.NET Core Denial of Service Vulnerability",
-      "published": "2026-12-08T18:37:37Z",
-      "ecosystem": "nuget",
-      "summary": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-47j5-f64q-w7xc. This link is maintained to preserve external references.\n\n### Original Description\nAllocation of resources without limits or throttling in ASP.NET Core allows an authorized attacker to deny serv",
-      "link": "https://github.com/advisories/GHSA-74m3-h28h-2hxv"
-    },
-    {
-      "id": "GHSA-8pv9-hr23-qgx9",
-      "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-136572 - ASP.NET Core Denial of Service Vulnerability",
-      "published": "2026-12-08T18:37:34Z",
-      "ecosystem": "nuget",
-      "summary": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-xvjv-g278-r2pg. This link is maintained to preserve external references.\n\n### Original Description\nAllocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny se",
-      "link": "https://github.com/advisories/GHSA-8pv9-hr23-qgx9"
     }
   ]
 }
