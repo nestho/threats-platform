@@ -1,12 +1,28 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T01:45:51Z",
-  "snapshot_id": "sha256:6d8d7876342a7a03e787de7d99bd2bd1",
+  "updated_at": "2026-12-10T02:00:52Z",
+  "snapshot_id": "sha256:df312696b096c315875474b9830b3164",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-c35g-x539-955v",
+      "title": "Microsoft Security Advisory CVE-2026-133298 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T01:48:27Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nMVC model binding of collection indexes that differ only by case can consume excessive ",
+      "link": "https://github.com/advisories/GHSA-c35g-x539-955v"
+    },
+    {
+      "id": "GHSA-ffhp-5cmr-mj35",
+      "title": "Microsoft Security Advisory CVE-2026-133292 - ASP.NET Core Denial of Service Vulnerability",
+      "published": "2026-12-10T01:46:58Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nNewtonsoft.Json-based MVC input deserialization continues after the maximum number of m",
+      "link": "https://github.com/advisories/GHSA-ffhp-5cmr-mj35"
+    },
     {
       "id": "GHSA-v6gj-8rrw-2vg5",
       "title": "Microsoft Security Advisory CVE-2026-133285 - .NET Denial of Service Vulnerability",
@@ -790,22 +806,6 @@
       "ecosystem": "go",
       "summary": "## Summary\n\nThe `DiffBinary()` function in gogs/git-module passes user-controlled branch names to `git diff --full-index --binary <base> <head>` without `--end-of-options`. An attacker who pushes a branch named `--output=/path/to/target` can trigger arbitrary file writes on the server by creating a ",
       "link": "https://github.com/advisories/GHSA-2grc-qr7q-6m36"
-    },
-    {
-      "id": "GHSA-mxrh-2rxr-6mqc",
-      "title": "Gogs repository API revision argument injection exposes internal details to logs",
-      "published": "2026-12-08T19:26:05Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nMultiple Gogs API endpoints pass user-controlled input to `git rev-parse` without the `--end-of-options` separator. An authenticated user can inject git CLI options like `--absolute-git-dir` through parameters meant for commit SHAs or branch references, leaking the server's full filesys",
-      "link": "https://github.com/advisories/GHSA-mxrh-2rxr-6mqc"
-    },
-    {
-      "id": "GHSA-hc48-gfrw-vp96",
-      "title": "Apollo ConfigService v1 /notifications endpoint outside ClientAuthenticationFilter allows unauthenticated change-detection oracl",
-      "published": "2026-12-08T19:16:41Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\nApollo ConfigService's deprecated v1 notification endpoint is mapped at bare `/notifications`, but the `ClientAuthenticationFilter` (which enforces AccessKey signatures) is registered for only `/configs/*`, `/configfiles/*`, `/notifications/v2`, and `/notifications/v2/*`. As a result, the",
-      "link": "https://github.com/advisories/GHSA-hc48-gfrw-vp96"
     }
   ]
 }
