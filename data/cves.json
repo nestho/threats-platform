@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-10T07:15:50Z",
-  "snapshot_id": "sha256:ffc661e1289ecbd72c43c90a883c8616",
+  "updated_at": "2026-12-10T07:31:11Z",
+  "snapshot_id": "sha256:6182ac09a37d43ccc9148a64fe70b0f5",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,431 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 4398,
-    "items_available": 4398,
+    "total": 4440,
+    "items_available": 4440,
     "normalisation_failures": [],
-    "items_parsed": 4398,
+    "items_parsed": 4440,
     "items": [
+      {
+        "id": "CVE-2026-149254",
+        "published": "2026-12-10T07:18:08Z",
+        "description": "DSpace before 8.5, 9.4, and 10.1 allows a submitter to trigger directory traversal (for write operations) via traversal sequences in a bitstream name.",
+        "severity": "HIGH",
+        "score": 7.6,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149254",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-85404",
+        "published": "2026-12-10T07:18:08Z",
+        "description": "The WP Sort Order plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'order' parameter in all versions up to, and including, 1.3.5 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and a",
+        "severity": "MEDIUM",
+        "score": 6.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85404",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-87934",
+        "published": "2026-12-10T07:18:08Z",
+        "description": "The WP Ghost (Hide My WP Ghost) – Security & Firewall plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions via the getRequest. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-87934",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147426",
+        "published": "2026-12-10T07:18:07Z",
+        "description": "`HttpPostMultipartRequestDecoder` in `netty-codec-http` is vulnerable to algorithmic complexity abuse through long multipart boundaries. The method `io.netty.handler.codec.http.multipart.HttpPostBodyUtil.findDelimiter` finds each occurrence of the delimiter's first byte and compares the candidate po",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147426",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147427",
+        "published": "2026-12-10T07:18:07Z",
+        "description": "`HttpPostStandardRequestDecoder` in `netty-codec-http` streams a URL-encoded form value into a mixed `Attribute` that can spill to disk. When the field completes, `setFinalBuffer` calls `currentAttribute.getByteBuf()` on the entire attribute before percent decoding. For disk-backed data, this reads ",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147427",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147428",
+        "published": "2026-12-10T07:18:07Z",
+        "description": "`OcspClient` in `io.netty:netty-handler-ssl-ocsp` mishandles a malformed OCSP response. If the outer `OCSPResp` envelope parses successfully but the inner `BasicOCSPResponse` is corrupt, `getResponseObject()` throws an `OCSPException`. The error handler then calls `responsePromise.setFailure(future.",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147428",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147578",
+        "published": "2026-12-10T07:18:07Z",
+        "description": "A flaw was found in JBoss Virtual File System (VFS). The component creates temporary directories with insecure, world-readable permissions without verifying ownership or access restrictions. A local unprivileged user can exploit this vulnerability to traverse temporary directories and read sensitive",
+        "severity": "MEDIUM",
+        "score": 5.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147578",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147417",
+        "published": "2026-12-10T07:18:06Z",
+        "description": "`DnsNameResolver` in `netty-resolver-dns` authenticates UDP DNS responses only by nameserver address, UDP source port and the 16-bit transaction id. It did not support the additional protections recommended by RFC 5452 (0x20 case randomization of the query name) or RFC 7873 (DNS cookies). The OPT ps",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147417",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147418",
+        "published": "2026-12-10T07:18:06Z",
+        "description": "Netty's HTTP/2 codec contains an unbounded queue of unacknowledged SETTINGS frames. When an application disables automatic SETTINGS acknowledgment with `autoAckSettingsFrame(false)` on `Http2FrameCodecBuilder`, `Http2MultiplexCodecBuilder` or `Http2ConnectionHandlerBuilder`, `DefaultHttp2ConnectionE",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147418",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147421",
+        "published": "2026-12-10T07:18:06Z",
+        "description": "`OcspServerCertificateValidator` in `netty-handler-ssl-ocsp` performs an OCSP revocation check on the peer's leaf certificate after a TLS handshake. It takes the issuer certificate from `SSLSession.getPeerCertificates()[1]`, which is the chain exactly as the peer sent it. It never verifies that this",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147421",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147422",
+        "published": "2026-12-10T07:18:06Z",
+        "description": "A use-after-free exists in the QUIC codec's offloaded SSL task path. `QuicheQuicConnection.free()` can run on the event loop while an SSL task for the same connection is still executing on the configured `sslTaskExecutor`. The only liveness guard is a non-volatile `connection` field, read outside an",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147422",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147402",
+        "published": "2026-12-10T07:18:05Z",
+        "description": "`HAProxyMessage` validates PROXY protocol V1 `TCP6` addresses only with `NetUtil.isValidIpV6Address`, which does not check anything after the `%` that introduces an IPv6 zone id. `HAProxyMessageEncoder` then writes the address into the V1 header unchanged, including any CR, LF and space characters. ",
+        "severity": "MEDIUM",
+        "score": 5.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147402",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147408",
+        "published": "2026-12-10T07:18:05Z",
+        "description": "When the QPACK dynamic table is enabled in `netty-codec-http3` (`disableQpackDynamicTable = false` on `Http3ClientConnectionHandler` or `Http3ServerConnectionHandler`), `QpackEncoder` sizes its dynamic table from the peer's `SETTINGS_QPACK_MAX_TABLE_CAPACITY` with no local limit. The only check is t",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147408",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147412",
+        "published": "2026-12-10T07:18:05Z",
+        "description": "`QuicCodecDispatcher.channelRead` in Netty's QUIC codec (`netty-codec-classes-quic`) calls `getDestinationConnectionId` without a `try`/`finally` or `catch`. When a short-header datagram is too short to contain the expected connection ID, `QuicHeaderParser.sliceCid` throws a `QuicException`. The exc",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147412",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147414",
+        "published": "2026-12-10T07:18:05Z",
+        "description": "A remote HTTP/3 peer can cause excessive CPU consumption in Netty's QPACK header encoder by advertising a very large `SETTINGS_QPACK_MAX_TABLE_CAPACITY`. In `Http3ControlStreamInboundHandler.handleHttp3SettingsFrame`, the peer-supplied value is passed to `QpackEncoder.configureDynamicTable` and stor",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147414",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147415",
+        "published": "2026-12-10T07:18:05Z",
+        "description": "`QpackEncoderHandler` in `netty-codec-http3` keeps no decode state between reads when an \"Insert With Literal Name\" instruction on the QPACK encoder stream arrives in several fragments. If the value is incomplete, the handler rewinds to the start of the instruction and decodes the name again on the ",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147415",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146568",
+        "published": "2026-12-10T07:18:04Z",
+        "description": "A flaw was found in Envoy when built with OpenSSL. The network external authorization filter can be configured to send a TLS alert when a connection is denied. In the OpenSSL compatibility layer, that path terminates the Envoy process instead of closing only the denied connection. A remote client wh",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146568",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146716",
+        "published": "2026-12-10T07:18:04Z",
+        "description": "A flaw was found in rsyslog. The RainerScript replace() function, also used by the three-argument form of wrap(), calculates the expanded output length in a 32-bit unsigned integer. A result of 2^32 bytes wraps that length to zero, and the following write goes past the allocated buffer. A remote sen",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146716",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147155",
+        "published": "2026-12-10T07:18:04Z",
+        "description": "A flaw was found in the Keycloak Operator, which is used to manage Keycloak deployments on Kubernetes and OpenShift. When the Operator is configured with proxy settings containing credentials stored in a Secret, it incorrectly copies those credentials as plain text into the environment variables of ",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147155",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147387",
+        "published": "2026-12-10T07:18:04Z",
+        "description": "A flaw was found in Feast's offline Arrow Flight server. The get_historical_features\nAPI checks authorization by iterating the request's feature_view_names list, while the\nfeatures returned are selected by feature_refs. feature_view_names is only required to\nbe present, not non-empty. An authenticat",
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147387",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137278",
+        "published": "2026-12-10T07:18:03Z",
+        "description": "The Ultimate Classified Listings – Classifieds, Directory & Marketplace plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 2.5 This is due to the `allow_attachment_actions()` function being registered as a global filter on WordPress Core's `user_has_cap`",
+        "severity": "HIGH",
+        "score": 8.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137278",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-13017",
+        "published": "2026-12-10T07:18:03Z",
+        "description": "A flaw was found in grub2. The LUKS2 parser accepts keyslots/N/key_size and keyslots/N/area/key_size from on-disk JSON without bounding them to GRUB_CRYPTODISK_MAX_KEYLEN (128). During cryptomount or boot-time unlock, an oversized keyslot key_size can cause a stack buffer overflow in AF_merge() when",
+        "severity": "MEDIUM",
+        "score": 6.6,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-13017",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-141461",
+        "published": "2026-12-10T07:18:03Z",
+        "description": "The Ajaxify WordPress plugin for WordPress is vulnerable to Cross-Site Request Forgery leading to Arbitrary File Upload in versions up to, and including, 1.0. This is due to missing nonce validation on the ajaxify_options() settings handler combined with the complete absence of any MIME type or exte",
+        "severity": "MEDIUM",
+        "score": 4.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141461",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136585",
+        "published": "2026-12-10T07:18:02Z",
+        "description": "The Page Title Splitter plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'author' parameter in all versions up to, and including, 2.5.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web sc",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136585",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-136609",
+        "published": "2026-12-10T07:18:02Z",
+        "description": "The Culqi plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'data.client.name (also data.client.lastName/address/country, data.description, data.source.tokenClient fields — any property stored in the object)' parameter in all versions up to, and including, 3.1.4 due to insuff",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136609",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-125057",
+        "published": "2026-12-10T07:18:01Z",
+        "description": "The Material Dashboard plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 1.4.13 via the '_avatar' parameter parameter. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125057",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-125310",
+        "published": "2026-12-10T07:18:01Z",
+        "description": "The CFDB Form Notifier plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the cfdb_form_notifier_delete_submission function in all versions up to, and including, 2.5.2 This makes it possible for unauthenticated attackers to delete arbitrary file",
+        "severity": "HIGH",
+        "score": 8.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125310",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-130009",
+        "published": "2026-12-10T07:18:01Z",
+        "description": "The QRcdr – Frontend Generator for Custom and Dynamic QR Codes plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 1.2.5 via the 'style[optionlogo]' parameter parameter. This makes it possible for unauthenticated attackers to read the contents of arbitrary",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130009",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-130636",
+        "published": "2026-12-10T07:18:01Z",
+        "description": "The Infocob CRM Forms plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 2.7.0 via the persistOneFile function. This is due to missing file-type validation in the persistOneFile function, which copies every raw $_FILES entry without any field-name white",
+        "severity": "CRITICAL",
+        "score": 9.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130636",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-118978",
+        "published": "2026-12-10T07:18:00Z",
+        "description": "A flaw was found in CUPS. The cupsd service does not properly handle stalled connections when processing chunked HTTP requests, which can lead to a denial of service (DoS). An attacker able to connect to the service—locally by default, or remotely if network access is enabled—can open multiple conne",
+        "severity": "MEDIUM",
+        "score": 5.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118978",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-121718",
+        "published": "2026-12-10T07:18:00Z",
+        "description": "The Shibboleth plugin for WordPress is vulnerable to Authentication Bypass by Alternate Channel in all versions up to, and including, 2.5.4 The plugin's \"Disable Local Authentication\" enforcement is implemented exclusively in `shibboleth_disable_login()`, hooked to `login_init`, which only fires on ",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121718",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-121719",
+        "published": "2026-12-10T07:18:00Z",
+        "description": "The Shibboleth plugin for WordPress is vulnerable to Authentication Bypass via HTTP Header Spoofing in versions up to, and including, 2.5.4 The vulnerability exists because the `shibboleth_session_active()` function only applies its mandatory Spoof Key anti-spoofing check inside the `'http'` access-",
+        "severity": "HIGH",
+        "score": 8.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121719",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-123826",
+        "published": "2026-12-10T07:18:00Z",
+        "description": "The fancyBox 3 for WordPress plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'img[alt]' parameter in all versions up to, and including, 1.2.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123826",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-115809",
+        "published": "2026-12-10T07:17:59Z",
+        "description": "The LuckyWP Table of Contents plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.1.14 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrar",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115809",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-115872",
+        "published": "2026-12-10T07:17:59Z",
+        "description": "A heap out-of-bounds read/write flaw was found in GRUB2's LUKS1 key recovery. luks_recover_key() allocates an anti-forensic split-key buffer of exactly keysize * stripes bytes, then decrypts it in place with grub_cryptodisk_decrypt(), which always processes whole 512-byte sectors. When keysize * str",
+        "severity": "MEDIUM",
+        "score": 4.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115872",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-116625",
+        "published": "2026-12-10T07:17:59Z",
+        "description": "The LocateAndFilter plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 1.7.1 via the 'locate-anything-marker-symbol' parameter. This is due to missing authentication and nonce validation on both the directly accessible preview partial and the nopriv get",
+        "severity": "CRITICAL",
+        "score": 9.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-116625",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-113747",
+        "published": "2026-12-10T07:17:58Z",
+        "description": "A use-after-free write flaw was found in GRUB2's IPv4 fragment reassembly. In grub_net_recv_ip4_packets() (grub-core/net/ip.c), a predecessor list-link pointer is retained across free_old_fragments(), which may free the predecessor reassembly node. Later unlink operations on allocation-failure or re",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-113747",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-107628",
+        "published": "2026-12-10T07:17:57Z",
+        "description": "The Social Feed Gallery plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'caption (Instagram Graph API field)' parameter in all versions up to, and including, 5.0.14 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attack",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107628",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-110727",
+        "published": "2026-12-10T07:17:57Z",
+        "description": "The JAY Login & Register plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 2.6.10 This is due to an incomplete fix applied in response to CVE-2025-15100, where the `jay_login_register_ajax_submit_inline_details_callback()` function — accessible to any a",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-110727",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-111741",
+        "published": "2026-12-10T07:17:57Z",
+        "description": "The MASS Users Password Reset plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'metakey (chooses which meta column is read; the stored value is the taint)' parameter in all versions up to, and including, 2.2.0 due to insufficient input sanitization and output escaping. This ",
+        "severity": "MEDIUM",
+        "score": 6.4,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-111741",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-100165",
+        "published": "2026-12-10T07:17:56Z",
+        "description": "The WPCargo Track & Trace plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 8.0.5 via the 'shipmentID' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to enumerate internal W",
+        "severity": "HIGH",
+        "score": 7.5,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-100165",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-104336",
+        "published": "2026-12-10T07:17:56Z",
+        "description": "The Leaky Paywall plugin for WordPress is vulnerable to Stored Cross-Site Scripting in all versions up to, and including, 5.3.1 due to insufficient input sanitization and output escaping on registration parameters like 'first_name'. This makes it possible for unauthenticated attackers to inject arbi",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104336",
+        "kev": false
+      },
       {
         "id": "CVE-2026-5117",
         "published": "2026-12-10T06:17:03Z",
