@@ -1,12 +1,132 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T00:15:59Z",
-  "snapshot_id": "sha256:34ac0ceab7a750496e5bc746429f9cd2",
+  "updated_at": "2026-12-11T00:30:52Z",
+  "snapshot_id": "sha256:8537c394a32ee41feb6631e831cb510c",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-q3p5-v4g2-85hm",
+      "title": "Bracex: Denial of Service via Omission of Empty Comma-Slot Counting",
+      "published": "2026-12-11T00:29:07Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nAn empty slot in a group (produced by `,,`, a lea",
+      "link": "https://github.com/advisories/GHSA-q3p5-v4g2-85hm"
+    },
+    {
+      "id": "GHSA-88pj-cgpg-492r",
+      "title": "Bracex: Denial of Service via Uncontrolled Recursion When Gathering Literals",
+      "published": "2026-12-11T00:28:31Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nThe library gathers a run of literal characters b",
+      "link": "https://github.com/advisories/GHSA-88pj-cgpg-492r"
+    },
+    {
+      "id": "GHSA-c84m-p8px-4wpx",
+      "title": "Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
+      "published": "2026-12-11T00:27:41Z",
+      "ecosystem": "composer",
+      "summary": "## Impact\n\nThe HTTP session component takes the session id straight from the client-supplied `sid` cookie. The id validator `Session::validID()` was inert because it compared the result of `preg_match()` with `!== false`: `preg_match()` returns `1` on match, `0` on no match and `false` only on an en",
+      "link": "https://github.com/advisories/GHSA-c84m-p8px-4wpx"
+    },
+    {
+      "id": "GHSA-mq5m-fmj8-28hr",
+      "title": "Micronaut gRPC JSON proxy aggregates unbounded server-streaming responses into memory",
+      "published": "2026-12-11T00:26:08Z",
+      "ecosystem": "maven",
+      "summary": "### Summary\nThe JSON-to-gRPC proxy in `protobuff-json-support` can aggregate an unbounded server-streaming response in memory. A request to an exposed streaming method is collected into a `List<Message>`, then converted into a second list of JSON strings and one joined JSON array before the HTTP res",
+      "link": "https://github.com/advisories/GHSA-mq5m-fmj8-28hr"
+    },
+    {
+      "id": "GHSA-xx8h-gw9m-m95p",
+      "title": "Kargo: Privilege escalation via Generic Resource Creation API Endpoints",
+      "published": "2026-12-11T00:25:37Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nGHSA-wp4p-hr79-q4g8 fixed a privilege-escalation flaw in Kargo's project-scoped RBAC API by adding a per-request check that verifies a requester already holds every permission they confer. That check lives in Kargo's dedicated Role-management layer. It is **not** reached by Kargo's gener",
+      "link": "https://github.com/advisories/GHSA-xx8h-gw9m-m95p"
+    },
+    {
+      "id": "GHSA-f72x-6fm6-94rq",
+      "title": "Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints",
+      "published": "2026-12-11T00:24:54Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nKargo's authorization model includes a `promote` verb -- a non-standard Kubernetes [\"dolphin verb\"](https://www.aquasec.com/blog/kubernetes-verbs/) -- that controls which `Stage`s a user may promote `Freight` to. It exists to grant promotion access on a per-`Stage` basis: standard `creat",
+      "link": "https://github.com/advisories/GHSA-f72x-6fm6-94rq"
+    },
+    {
+      "id": "GHSA-33x2-jv8j-4cxv",
+      "title": "Kanban: Command Execution via `runCommand` API is possible through DNS Rebinding",
+      "published": "2026-12-11T00:24:15Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe `runCommand` tRPC endpoint executes arbitrary shell commands with `shell: true`. The server does not validate the `Host` header, making it vulnerable to DNS rebinding. Using DNS rebinding, a remote attacker with zero access can reach this endpoint. Requires tricking the user into vis",
+      "link": "https://github.com/advisories/GHSA-33x2-jv8j-4cxv"
+    },
+    {
+      "id": "GHSA-qfq7-8jgh-2272",
+      "title": "secon-tool: Sender Impersonation via Certificate Issuer Validation Gap",
+      "published": "2026-12-11T00:23:57Z",
+      "ecosystem": "maven",
+      "summary": "### Impact\n\nCertificate‑issuer validation gap leading to sender impersonation.\n\nA Sender Impersonation flaw enables an enrolled participant (i.e. a legitimate user whose certificate is stored in the recipient’s directory) to forge a SECON message that the receiver authenticates as coming from any ot",
+      "link": "https://github.com/advisories/GHSA-qfq7-8jgh-2272"
+    },
+    {
+      "id": "GHSA-2c7x-4vwq-c58v",
+      "title": "secon-tool: Signature Verification Bypass via Unsigned CMS Message",
+      "published": "2026-12-11T00:22:27Z",
+      "ecosystem": "maven",
+      "summary": "### Impact\nA signature‑verification bypass accepts unsigned CMS messages as genuine.\n\nWho is impacted?\n– Any client that uses secon‑tool ≤ v1.2.1 to process inbound messages signed and encrypted using the GKV SECON security interface (Anlage 16)\n– Deployments that gate submission at the transport la",
+      "link": "https://github.com/advisories/GHSA-2c7x-4vwq-c58v"
+    },
+    {
+      "id": "GHSA-2r59-v6hw-47v8",
+      "title": "DevGuard: Cross-tenant write to vulnerability events: missing object-level authorization on dependency-vuln event creation",
+      "published": "2026-12-11T00:21:15Z",
+      "ecosystem": "go",
+      "summary": "### Impact\n\nThe endpoint that creates vulnerability events (status changes and comments) does not\nverify that the targeted vulnerability belongs to the asset in the request path, and the\nroute is missing the object-level role check that all comparable mutating routes enforce.\n\n```\nPOST /organization",
+      "link": "https://github.com/advisories/GHSA-2r59-v6hw-47v8"
+    },
+    {
+      "id": "GHSA-55x7-cxhh-m8j3",
+      "title": "DevGuard: Path traversal in in-toto supply-chain link upload allows authenticated project members to write arbitrary files on the DevGuard server",
+      "published": "2026-12-11T00:20:38Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n \nThe in-toto supply-chain attestation endpoint accepts a free-form `filename` field that is stored verbatim and later used to write files to disk without sanitization, enabling any authenticated project member to write attacker-controlled bytes to an arbitrary path writable by the DevGu",
+      "link": "https://github.com/advisories/GHSA-55x7-cxhh-m8j3"
+    },
+    {
+      "id": "GHSA-xwh8-95w6-jjqc",
+      "title": "Laravel Forum: Stored XSS in Pending Approval queue (blade-tailwind preset)",
+      "published": "2026-12-11T00:20:24Z",
+      "ecosystem": "composer",
+      "summary": "Summary\n-------\nContent submitted to a moderated category is stored without\nsanitization and later displayed without escaping in the moderator's\nPending Approval review queue. Every other view in the package escapes\npost content via a Forum::render() helper - these two views don't.\n\nAffected files\n-",
+      "link": "https://github.com/advisories/GHSA-xwh8-95w6-jjqc"
+    },
+    {
+      "id": "GHSA-mr7c-36pq-2g89",
+      "title": "Microsoft Security Advisory CVE-2026-136570 - .NET Denial of Service Vulnerability",
+      "published": "2026-12-11T00:19:08Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nUnbounded caching of JSON property names in System.Text.Json can exhaust memory and cause a den",
+      "link": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+    },
+    {
+      "id": "GHSA-jwwr-vjj5-fwh3",
+      "title": "Microsoft Security Advisory CVE-2026-133301 - .NET Security Feature Bypass Vulnerability",
+      "published": "2026-12-11T00:17:32Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nIncorrect TLS channel-binding calculation on Linux can weaken authentication protections.\n\n## A",
+      "link": "https://github.com/advisories/GHSA-jwwr-vjj5-fwh3"
+    },
+    {
+      "id": "GHSA-qq45-j3hf-6c4j",
+      "title": "Microsoft Security Advisory CVE-2026-133284 - .NET Security Feature Bypass Vulnerability",
+      "published": "2026-12-11T00:16:22Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nImproper OCSP response validation on Linux can allow TLS certificate authentication to be bypas",
+      "link": "https://github.com/advisories/GHSA-qq45-j3hf-6c4j"
+    },
     {
       "id": "GHSA-h75v-rcgg-854x",
       "title": "Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability",
@@ -686,126 +806,6 @@
       "ecosystem": "pip",
       "summary": "## Summary\n\nOn installations running with `CMS_PERMISSION = True`, a non-superuser delegate whose\nonly elevated right is `can_change_permissions` can use the *Page global permissions*\nadmin to grant themselves — or any other account — page rights they do not hold,\nincluding `can_publish`, `can_delet",
       "link": "https://github.com/advisories/GHSA-cx9c-3cc5-gg94"
-    },
-    {
-      "id": "GHSA-g52p-phr3-hvx9",
-      "title": "Django-cms page-add authorization bypass",
-      "published": "2026-12-09T00:36:50Z",
-      "ecosystem": "pip",
-      "summary": "### Impact\n\nIn installations running with `CMS_PERMISSION = True` (delegated page-permission mode), a staff user whose page permissions are confined to one part of the page tree can create pages **anywhere in the tree**, including at the **root level**.\n\nWhen adding a page, `PageAdmin._has_add_permi",
-      "link": "https://github.com/advisories/GHSA-g52p-phr3-hvx9"
-    },
-    {
-      "id": "GHSA-79vf-xh44-8cpm",
-      "title": "django CMS allows staff users to disclose restricted plugin content via an unscoped parent lookup",
-      "published": "2026-12-09T00:34:22Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\n\nA staff user with permission to edit a single placeholder can read the rendered content of any plugin in the installation, including plugins on pages and in clipboards they have no permission for. The same request also creates a plugin whose parent lies outside its own placeholder, corr",
-      "link": "https://github.com/advisories/GHSA-79vf-xh44-8cpm"
-    },
-    {
-      "id": "GHSA-ppqv-h89f-6q9p",
-      "title": "Django CMS wizard permits cross-site page creation through an unvalidated parent",
-      "published": "2026-12-08T23:48:56Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\n\nThe django CMS page-creation wizard accepts an origin page from another Django Site and can authorize creation against the current site's permissions while attaching the new page to a parent on the other site.\n\n### Impact\n\nIn a multi-site installation with `CMS_PERMISSION = True`, an au",
-      "link": "https://github.com/advisories/GHSA-ppqv-h89f-6q9p"
-    },
-    {
-      "id": "GHSA-976q-w6ch-6w82",
-      "title": "Django-cms Page-tree copy, duplicate and move can disclose view-restricted pages and discard their view restrictions",
-      "published": "2026-12-08T23:45:22Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nWith `CMS_PERMISSION=True`, three page-tree operations relocate pages without preserving the view restrictions that protected them, and two of them authorize only the entry point of the subtree they act on. In each case content protected by per-page view restrictions can end up readable ",
-      "link": "https://github.com/advisories/GHSA-976q-w6ch-6w82"
-    },
-    {
-      "id": "GHSA-7fqg-chmv-c89g",
-      "title": "django CMS page creation can disclose cross-site or restricted page-type content",
-      "published": "2026-12-08T23:39:59Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nWith `CMS_PERMISSION=True`, the *Page type* field of the add-page form accepts any page type in the database, on any site, including ones the requesting user is not allowed to view. The chosen page type's placeholders, plugins and extensions are copied into the new page, and the copy is ",
-      "link": "https://github.com/advisories/GHSA-7fqg-chmv-c89g"
-    },
-    {
-      "id": "GHSA-m7hp-ffpv-6jhv",
-      "title": "django-cms permission cache exposes other sites' page-tree metadata",
-      "published": "2026-12-08T23:33:23Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nWith `CMS_PERMISSION=True` on a multi-site installation, the per-user page-permission cache key does not include the site, while the values it caches are computed per site. After a user's permissions have been cached for a site they legitimately work on, the same cached value is served f",
-      "link": "https://github.com/advisories/GHSA-m7hp-ffpv-6jhv"
-    },
-    {
-      "id": "GHSA-qmhq-mh7j-xr7c",
-      "title": "MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain",
-      "published": "2026-12-08T23:20:41Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\nUsers of `mongodb+srv://` are susceptible to a crafted SRV record (specifically its `target`) that would redirect their traffic through an attacker-controlled host. TLS does not mitigate this: the driver verifies the certificate against the host it was redirected to, which the attacker ow",
-      "link": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c"
-    },
-    {
-      "id": "GHSA-77w5-j825-v4qm",
-      "title": "MongoDB Node.js driver timeout can expose other users’ database replies",
-      "published": "2026-12-08T23:19:11Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nApplications that set `timeoutMS` (the experimental Client-Side Operation Timeout feature) are affected. If a write uses almost all of its `timeoutMS` budget on a slow link to the database, the driver throws `MongoOperationTimeoutError` after the command was already sent, but in versions",
-      "link": "https://github.com/advisories/GHSA-77w5-j825-v4qm"
-    },
-    {
-      "id": "GHSA-783c-g97w-mq7q",
-      "title": "d9 webhook flow error responses can expose sensitive data",
-      "published": "2026-12-08T23:16:34Z",
-      "ecosystem": "npm",
-      "summary": "> Port of upstream [GHSA-fm3h-p9wm-h74h](https://github.com/advisories/GHSA-fm3h-p9wm-h74h) (CVE-2025-30353). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #400, released in `@wbce-d9/api` 12.5.11.\n\n### Describe the Bug\n\nIn Directus, when a **Flow** with the \"_Webhook_\" trigger and",
-      "link": "https://github.com/advisories/GHSA-783c-g97w-mq7q"
-    },
-    {
-      "id": "GHSA-f35j-rhxv-rf2j",
-      "title": "d9 exposes query-string access tokens in raw logs",
-      "published": "2026-12-08T23:13:55Z",
-      "ecosystem": "npm",
-      "summary": "> Port of upstream [GHSA-vw58-ph65-6rxp](https://github.com/advisories/GHSA-vw58-ph65-6rxp) (CVE-2024-47822). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #444, released in `@wbce-d9/api` 12.7.0 and `@wbce-d9/directus9` 12.0.22.\n\n### Summary\nAn access token in the query string is ",
-      "link": "https://github.com/advisories/GHSA-f35j-rhxv-rf2j"
-    },
-    {
-      "id": "GHSA-qgpj-xrc4-vf62",
-      "title": "d9 exposes GraphQL schema metadata when introspection is disabled",
-      "published": "2026-12-08T23:03:43Z",
-      "ecosystem": "npm",
-      "summary": "> Port of upstream [GHSA-wxwm-3fxv-mrvx](https://github.com/advisories/GHSA-wxwm-3fxv-mrvx) (CVE-2026-35413). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #441, released in `@wbce-d9/api` 12.7.0 and `@wbce-d9/directus9` 12.0.22.\n\n## Summary\n\nWhen `GRAPHQL_INTROSPECTION=false` is c",
-      "link": "https://github.com/advisories/GHSA-qgpj-xrc4-vf62"
-    },
-    {
-      "id": "GHSA-3j9g-mpfq-47pc",
-      "title": "d9 exposes sensitive hash fields in item revision history",
-      "published": "2026-12-08T23:00:10Z",
-      "ecosystem": "npm",
-      "summary": "> Port of upstream [GHSA-mvv8-v4jj-g47j](https://github.com/advisories/GHSA-mvv8-v4jj-g47j) (CVE-2026-39943). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #427, released in `@wbce-d9/api` 12.6.1 and `@wbce-d9/directus9` 12.0.21.\n\n### Summary\n\nDirectus stores revision records (in `",
-      "link": "https://github.com/advisories/GHSA-3j9g-mpfq-47pc"
-    },
-    {
-      "id": "GHSA-68x5-h4fj-7x4j",
-      "title": "Syliud PayPal Plugin: Access token leak and SSRF via unauthenticated PayPal refund webhook",
-      "published": "2026-12-08T21:19:35Z",
-      "ecosystem": "composer",
-      "summary": "### Impact\n\nAn unauthenticated attacker could leak a store's PayPal OAuth 2.0 access token and use the server as an SSRF proxy.\n\nThe refund webhook endpoint (`POST /paypal-webhook/api/`, route `sylius_paypal_webhook_refund_order`) did not verify that requests actually originated from PayPal. It read",
-      "link": "https://github.com/advisories/GHSA-68x5-h4fj-7x4j"
-    },
-    {
-      "id": "GHSA-2cjj-h43h-m6xj",
-      "title": "dcap-qvl: Unauthenticated CRL handling in the JavaScript verifier allows DCAP certificate-revocation bypass",
-      "published": "2026-12-08T21:19:00Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nThe pure-JavaScript `@phala/dcap-qvl` verifier does not authenticate the CRLs supplied in DCAP collateral. It decodes each CRL and scans `revokedCertificates`, but it never verifies the CRL signature, never validates the CRL issuer or uses the `pck_crl_issuer_chain` the fetcher already r",
-      "link": "https://github.com/advisories/GHSA-2cjj-h43h-m6xj"
-    },
-    {
-      "id": "GHSA-qchr-fph4-5x9f",
-      "title": "Terragrunt: Engine ZIP archive extraction has no size or file-count limits, enabling decompression bomb DoS",
-      "published": "2026-12-08T21:17:40Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nTerragrunt's experimental IaC engine feature downloads an engine archive from the location given by the `engine.source` value in your Terragrunt configuration and extracts it locally. When that source is a direct URL, Terragrunt unpacks the returned ZIP archive without limiting the size",
-      "link": "https://github.com/advisories/GHSA-qchr-fph4-5x9f"
     }
   ]
 }

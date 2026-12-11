@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T00:15:58Z",
-  "snapshot_id": "sha256:17209d7fa98eb39cc319103076df3c0a",
+  "updated_at": "2026-12-11T00:30:50Z",
+  "snapshot_id": "sha256:6e5728e2657dc47a3b0d2c7c19c34a33",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,471 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 4716,
-    "items_available": 4716,
+    "total": 4759,
+    "items_available": 4759,
     "normalisation_failures": [],
-    "items_parsed": 4716,
+    "items_parsed": 4759,
     "items": [
+      {
+        "id": "CVE-2026-149996",
+        "published": "2026-12-11T00:17:22Z",
+        "description": "Postiz checks the URL of the webhook test request and of an RSS Auto Post feed before fetching it, but fetched with a client that followed redirects and looked the host up again when connecting. A URL that passed the check could redirect to, or later resolve to, an internal address such as a cloud m",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149996",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-18407",
+        "published": "2026-12-11T00:17:22Z",
+        "description": "node-wkhtmltopdf versions 0.3.0 through 0.4.0 derive command-line option names from arbitrary options-object keys and, on macOS and Linux, join the resulting arguments into a command interpreted by a shell. An attacker who can cause a consuming application to pass an attacker-controlled options obje",
+        "severity": "CRITICAL",
+        "score": 9.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-18407",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149987",
+        "published": "2026-12-11T00:17:21Z",
+        "description": "AdventureLog 0.12.0 before 0.14.0 contains a server-side request forgery vulnerability in remote image import because _is_safe_url() validates a resolved address that download_remote_image() then re-resolves through requests.get(). Authenticated attackers controlling DNS can return a public address ",
+        "severity": "LOW",
+        "score": 2.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149987",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149988",
+        "published": "2026-12-11T00:17:21Z",
+        "description": "Databasus before 3.65.0 contains an incorrect authorization vulnerability in the POST /api/v1/notifiers/direct-test endpoint that allows workspace viewers to send test notifications using attacker-supplied notifier settings. Attackers can supply a webhook URL to make the server request internal netw",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149988",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149989",
+        "published": "2026-12-11T00:17:21Z",
+        "description": "Semaphore UI before 2.19.22 contains an incorrect authorization vulnerability in AddRepository() that allows authenticated project managers to create repositories in other projects by supplying a mismatched project_id. Attackers can send a POST to the project repositories endpoint with another proje",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149989",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149990",
+        "published": "2026-12-11T00:17:21Z",
+        "description": "Worklenz before 3.4.3 contains an authorization bypass vulnerability that allows authenticated guests to modify or delete tasks because verifyBulkTaskAccess ignores guest roles and project membership. Attackers who know a task UUID can call PUT /api/v1/tasks/bulk/start-date or /api/v1/tasks/bulk/del",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149990",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149991",
+        "published": "2026-12-11T00:17:21Z",
+        "description": "Ocelot through 25.0.3 contains an incorrect comparison vulnerability in IPSecurityPolicy.Security that allows unauthenticated remote attackers to bypass route IPBlockedList restrictions by connecting over dual-stack listeners. Kestrel reports blocked IPv4 clients as IPv4-mapped IPv6 addresses that f",
+        "severity": "CRITICAL",
+        "score": 9.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149991",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149982",
+        "published": "2026-12-11T00:17:20Z",
+        "description": "Rejetto HFS 3.1.0 before 3.4.1 contains an incorrect authorization vulnerability in the WebDAV PUT handler in src/webdav.ts that lets unauthenticated attackers delete files without can_delete permission. Attackers can send a PUT with a WebDAV user agent within the ten-second overwrite grace, keyed o",
+        "severity": "MEDIUM",
+        "score": 6.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149982",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149983",
+        "published": "2026-12-11T00:17:20Z",
+        "description": "Worklenz before 3.4.1 contains an authorization bypass vulnerability in the GET /api/v1/task-comments/download endpoint that lacks task access middleware and project access checks. Authenticated team members or guests who know an attachment UUID can obtain presigned download URLs to read task commen",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149983",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149984",
+        "published": "2026-12-11T00:17:20Z",
+        "description": "Monoscope 0.6.26 before 0.6.32 contains a missing authorization vulnerability in apiKeyAuthHandler() that accepts unauthenticated requests naming the nil-UUID demo project in the X-Project-Id header. Attackers can send POST /api/v1/api_keys and PATCH /api/v1/project with this header to mint active d",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149984",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149985",
+        "published": "2026-12-11T00:17:20Z",
+        "description": "Modoboa before 2.13.0 contains an incorrect authorization vulnerability in the quarantine mark_selection API that allows domain administrators or resellers to train the global SpamAssassin Bayesian database. Attackers can POST to /api/v2/amavis/quarantine/mark_selection/ with database set to global ",
+        "severity": "MEDIUM",
+        "score": 5.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149985",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149986",
+        "published": "2026-12-11T00:17:20Z",
+        "description": "Mailu before 2024.06.74 contains an incorrect authorization vulnerability in its Nginx configuration that allows unauthenticated attackers to bypass the /internal route restriction via the unanchored ~ /api regex location. Attackers can request /internal/rspamd/vault/v1/dkim/ paths for domains begin",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149986",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149976",
+        "published": "2026-12-11T00:17:19Z",
+        "description": "LibrePhotos 1.5.0 before 1.6.0 contains an incorrect authorization vulnerability in the GET /api/sync/photos/ endpoint that exposes withheld photo metadata to share recipients. Authenticated users directly shared a photo can read GPS coordinates, search location, rating and favorite status despite r",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149976",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149977",
+        "published": "2026-12-11T00:17:19Z",
+        "description": "Tandoor Recipes 2.6.0 before 2.7.9 contains an incorrect authorization vulnerability caused by stale household membership caching after UserSpaceViewSet.batch_update() moves users. Authenticated former housemates in the same Space can query GET /api/meal-plan/ for up to five minutes to read the move",
+        "severity": "LOW",
+        "score": 2.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149977",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149978",
+        "published": "2026-12-11T00:17:19Z",
+        "description": "Bastillion before 6.0.5 contains an insufficient session expiration vulnerability in the /admin/terms.ws terminal WebSocket because SecureShellWS checks authentication only in onOpen(). Users with an already open WebSocket can keep sending commands to cached SSH sessions after account deletion, sess",
+        "severity": "HIGH",
+        "score": 7.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149978",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149979",
+        "published": "2026-12-11T00:17:19Z",
+        "description": "AdventureLog before 0.14.0 contains an authorization bypass vulnerability in ItineraryViewSet.create() that allows authenticated attackers to modify other users' collections by supplying a foreign collection id to POST /api/itinerary/. Attackers can insert itinerary items into another user's collect",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149979",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149980",
+        "published": "2026-12-11T00:17:19Z",
+        "description": "Bastillion before 6.0.4 contains an authorization bypass vulnerability in UploadAndPushKtrl that allows authenticated users to access other users' uploaded files by naming them in the uploadFileName parameter. Attackers with an assigned SSH target can push another user's staged upload from the globa",
+        "severity": "MEDIUM",
+        "score": 6.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149980",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149981",
+        "published": "2026-12-11T00:17:19Z",
+        "description": "gptme before 0.38.0 contains a stored cross-site scripting vulnerability in the GET /api/v2/conversations/<id>/files/<path> endpoint, which serves workspace files inline without a sandboxing Content-Security-Policy. Attackers who place HTML or SVG files into a conversation workspace can execute scri",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149981",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149971",
+        "published": "2026-12-11T00:17:18Z",
+        "description": "Mission Control 2.2.0 before 2.4.0 contains an incorrect authorization vulnerability that allows strict-workspace users to reach deployment-wide resources because POST handlers for /api/nodes, /api/openclaw/update, /api/openclaw/doctor and /api/pty/setup skip workspace scoping checks. Confined opera",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149971",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149972",
+        "published": "2026-12-11T00:17:18Z",
+        "description": "Ryot before 10.6.0 contains a server-side request forgery vulnerability that allows authenticated users to make the server send requests by supplying an unchecked notification platform base_url. Attackers, including self-registered accounts, can create a Discord notification platform targeting loopb",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149972",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149973",
+        "published": "2026-12-11T00:17:18Z",
+        "description": "MaxKB 2.10.2 before 2.10.9 contains a server-side request forgery vulnerability that allows unauthenticated attackers to make the server fetch arbitrary URLs through the Gemini image-to-video model. Attackers can send an image_list item URL to a public chat whose image-to-video node uses it as first",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149973",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149974",
+        "published": "2026-12-11T00:17:18Z",
+        "description": "Hanko 3.0.0 before 3.2.0 contains an incorrect authorization vulnerability that allows attackers to log in through disabled SAML identity providers because GetByEntityID() ignores the provider's enabled flag. Attackers with a validly signed assertion from a disabled provider can complete IdP-initiat",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149974",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149975",
+        "published": "2026-12-11T00:17:18Z",
+        "description": "PgBackWeb through 0.5.2 contains an improper restriction of excessive authentication attempts vulnerability in the RateLimit middleware protecting POST /auth/login. Unauthenticated attackers can rotate the X-Forwarded-For header value, trusted by c.RealIP() without an IPExtractor, to reset attempt c",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149975",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149966",
+        "published": "2026-12-11T00:17:17Z",
+        "description": "Rejetto HFS 3.4.0 before 3.4.2 contains a stored cross-site scripting vulnerability that allows users with upload permission to bypass the upload approval check for active content when the fs-x-attributes module cannot load. Attackers, including anonymous users where uploads are public, can upload H",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149966",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149967",
+        "published": "2026-12-11T00:17:17Z",
+        "description": "Pangolin before 1.27.0 contains an incorrect authorization vulnerability in createTarget() and updateTarget() that fails to verify the supplied site belongs to the resource's organization. Attackers holding an API key with target creation rights can bind a resource to another organization's site via",
+        "severity": "CRITICAL",
+        "score": 9.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149967",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149968",
+        "published": "2026-12-11T00:17:17Z",
+        "description": "Monoscope before 0.6.32 contains a login cross-site request forgery vulnerability that allows attackers to sign victims into attacker-controlled accounts because the /auth_callback handler never validates the OAuth state parameter. Attackers holding an Auth0 identity can lure victims to /auth_callba",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149968",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149969",
+        "published": "2026-12-11T00:17:17Z",
+        "description": "django-import-export before 4.4.6 contains an authorization bypass vulnerability in the import row update path that allows authenticated users to overwrite out-of-scope records by reassigning primary keys. Attackers with import permission can supply an in-scope import_id_fields identifier alongside ",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149969",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149970",
+        "published": "2026-12-11T00:17:17Z",
+        "description": "asciinema-server 20250509 before 20261206 contains a path traversal vulnerability that allows recording uploaders to write files outside the upload directory via unsanitized env header values in UPLOAD_PATH_TPL. Attackers, including unregistered CLI clients under default settings, can set an env val",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149970",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149960",
+        "published": "2026-12-11T00:17:16Z",
+        "description": "Authorizer 2.4.0-rc.5 before 2.4.8 contains an incorrect authorization vulnerability in the SCIM PATCH /scim/v2/Users/{id} endpoint that allows changing the global email of multi-organization users. Attackers holding one organization's SCIM token can set a shared user's email to an address they cont",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149960",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149961",
+        "published": "2026-12-11T00:17:16Z",
+        "description": "ProjectSend 2.5.0 before 2.8.0 contains a missing authorization vulnerability that allows authenticated client users to access and revoke staff-created public share links on files they uploaded. Clients with edit_files but without upload_public can read the /s/{token} bearer URL from GET /my-files/{",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149961",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149962",
+        "published": "2026-12-11T00:17:16Z",
+        "description": "Zerobyte before 0.44.1 contains a cross-site request forgery vulnerability in its cookie-authenticated /api/v1 API that lacks CSRF token or Origin checks on SameSite=Lax session cookies. Attackers controlling a same-site origin can lure a signed-in operator into submitting a form to POST /api/v1/bac",
+        "severity": "LOW",
+        "score": 2.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149962",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149963",
+        "published": "2026-12-11T00:17:16Z",
+        "description": "Semaphore UI before 2.19.20 contains an authorization bypass vulnerability that allows authenticated Manager-role users to hijack other projects' template vault bindings by supplying foreign binding IDs. Attackers can send POST /api/project/{project_id}/templates or update their own templates with a",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149963",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149964",
+        "published": "2026-12-11T00:17:16Z",
+        "description": "GPT-Load 2.0.0-beta.1 before 2.0.0-rc.64 contains an authorization bypass vulnerability in its OpenAI Responses gateway that skips response ownership checks on /v1/responses/{id} resource paths. Attackers holding a valid AccessKey sharing an upstream credential can send GET, DELETE, or cancel reques",
+        "severity": "MEDIUM",
+        "score": 6.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149964",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149965",
+        "published": "2026-12-11T00:17:16Z",
+        "description": "AdventureLog 0.12.1 before 0.14.0 contains an improper authentication vulnerability that allows deactivated users to keep authenticating because APIKey.authenticate() skips the is_active check. Deactivated users can present API keys issued before deactivation to read and modify account data through ",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149965",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149955",
+        "published": "2026-12-11T00:17:15Z",
+        "description": "FreeScout before 1.8.248 contains an allocation of resources without limits vulnerability in the POST /polycast/receive endpoint that lets authenticated users grow the shared conv_view cache. Low-privileged attackers can send unique unvalidated conversation_id values to unboundedly expand the cache,",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149955",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149956",
+        "published": "2026-12-11T00:17:15Z",
+        "description": "aiortc before 1.17.0 contains an infinite loop vulnerability in decode_params() that allows remote WebRTC peers to exhaust memory by sending zero-length SCTP chunk parameters. Attackers completing the DTLS handshake can send a single INIT or RE-CONFIG packet with a zero-length parameter to block the",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149956",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149957",
+        "published": "2026-12-11T00:17:15Z",
+        "description": "VoidAuth 1.18.1 before 1.19.2 contains an infinite loop vulnerability in its optional LDAP server where readLength() decodes four-byte BER lengths into negative values. Unauthenticated attackers can send a six-byte frame with length 0x80000000 before binding, causing processBuffer() to loop without ",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149957",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149958",
+        "published": "2026-12-11T00:17:15Z",
+        "description": "Exarch 0.2.4 before 0.8.0 contains a link following vulnerability in TAR and ZIP extraction because DirCache::ensure_dir() trusts pre-existing directory symlinks and skips path canonicalization. Attackers can supply archives with a directory entry and nested file matching an existing destination sym",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149958",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149959",
+        "published": "2026-12-11T00:17:15Z",
+        "description": "Kite before 0.19.0 contains a cross-site WebSocket hijacking vulnerability because the shared upgrader in pkg/wsutil/wsutil.go accepts every request origin. Attackers controlling a same-site page can lure signed-in users to open log and terminal WebSockets, reading pod logs and driving pod, node or ",
+        "severity": "CRITICAL",
+        "score": 9.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149959",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149950",
+        "published": "2026-12-11T00:17:14Z",
+        "description": "WWBN AVideo before 29.13.0 contains an incorrect authorization vulnerability in the AutoPostOnSocialMedia plugin endpoints post.json.php and autopost.json.php that accept any valid application token. Unauthenticated attackers can read the globalToken exposed by head.php and replay it with a same-sit",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149950",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149951",
+        "published": "2026-12-11T00:17:14Z",
+        "description": "WWBN AVideo before 29.13.0 contains a missing authorization vulnerability in view/mini-upload-form/upload.php that allows authenticated uploaders to change other users' video status without ownership checks. Attackers can send a /fileUpload request naming another user's videos_id, triggering Video::",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149951",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149952",
+        "published": "2026-12-11T00:17:14Z",
+        "description": "Pangolin 1.19.3 before 1.27.2 contains a missing authorization vulnerability in the /rdp, /ssh and /vnc browser gateway pages that trusts the client-supplied p-host header. Unauthenticated attackers who know a resource's domain can request the /rdp page with p-host set to it to obtain the decrypted ",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149952",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149953",
+        "published": "2026-12-11T00:17:14Z",
+        "description": "VoidAuth before 1.19.2 contains an incorrect authorization vulnerability in the registration handlers of server/routes/interaction.ts that accepts invalid invitation challenges when open signup is enabled. Unauthenticated attackers knowing an unredeemed invitation ID can register an account with the",
+        "severity": "MEDIUM",
+        "score": 6.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149953",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149954",
+        "published": "2026-12-11T00:17:14Z",
+        "description": "smolvm before 1.36.0 contains a link following vulnerability in safe_unpack_skipping() that allows attackers to escape the extraction root via symlinks planted in earlier layers of multi-layer .smolmachine packs. Attackers can supply a crafted .smolmachine file whose .wh. whiteout or .wh..wh..opq ma",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149954",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149948",
+        "published": "2026-12-11T00:17:13Z",
+        "description": "WWBN AVideo before 29.13.0 contains an incorrect authorization vulnerability that allows restricted administrators to bypass disableAdvancedConfigurations by renaming plugin rows via pluginSwitch.json.php. Attackers can rename a plugin so getDangerousConfigKeys() returns no locked keys, then save at",
+        "severity": "HIGH",
+        "score": 7.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149948",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149949",
+        "published": "2026-12-11T00:17:13Z",
+        "description": "WWBN AVideo before 29.13.0 contains an incorrect authorization vulnerability in objects/videoAddNew.json.php that allows authenticated uploaders to create videos owned by other users. Attackers can submit a new video with users_id set to any user with an active affiliation to publish attacker-chosen",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149949",
+        "kev": false
+      },
       {
         "id": "CVE-2026-96779",
         "published": "2026-12-10T23:17:34Z",
@@ -47142,36 +47602,6 @@
         "score": 8.7,
         "cvss_version": "40",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144465",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-146691",
-        "published": "2026-12-08T00:18:29Z",
-        "description": "A vulnerability was found in eosphoros-ai DB-GPT up to 0.8.3. This affects the function table_simple_info of the file packages/dbgpt-ext/src/dbgpt_ext/datasource/rdbms/conn_postgresql.py of the component RDBMS PostgreSQL Connector. Performing a manipulation results in information disclosure. The att",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146691",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-146692",
-        "published": "2026-12-08T00:18:29Z",
-        "description": "A vulnerability was determined in eosphoros-ai DB-GPT up to 0.8.2. This impacts the function list_tasks of the file packages/dbgpt-serve/src/dbgpt_serve/scheduled_task/api/endpoints.py of the component Scheduled Task Serve API. Executing a manipulation can lead to missing authentication. The attack ",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146692",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-146694",
-        "published": "2026-12-08T00:18:29Z",
-        "description": "A vulnerability was identified in TedLiangHK/dushan1980 JQP-Admin up to 6b028c92b4a13501aea1052bf558bafccf0410ad. Affected is the function saveOrUpdate of the file CommonController.java of the component Menu Management. The manipulation of the argument menuCode leads to sql injection. Remote exploit",
-        "severity": "LOW",
-        "score": 2.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146694",
         "kev": false
       }
     ]
