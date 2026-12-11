@@ -1,12 +1,20 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T00:01:55Z",
-  "snapshot_id": "sha256:7ae630525b0873f1b4b56498610eea92",
+  "updated_at": "2026-12-11T00:15:59Z",
+  "snapshot_id": "sha256:34ac0ceab7a750496e5bc746429f9cd2",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-h75v-rcgg-854x",
+      "title": "Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability",
+      "published": "2026-12-11T00:06:57Z",
+      "ecosystem": "nuget",
+      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nOn Linux, Negotiate authentication can fail to bind LDAP security identifiers to the au",
+      "link": "https://github.com/advisories/GHSA-h75v-rcgg-854x"
+    },
     {
       "id": "GHSA-fq9x-gv3c-8fxr",
       "title": "Microsoft Security Advisory CVE-2026-133289 - ASP.NET Core Denial of Service Vulnerability",
@@ -798,14 +806,6 @@
       "ecosystem": "go",
       "summary": "### Summary\n\nTerragrunt's experimental IaC engine feature downloads an engine archive from the location given by the `engine.source` value in your Terragrunt configuration and extracts it locally. When that source is a direct URL, Terragrunt unpacks the returned ZIP archive without limiting the size",
       "link": "https://github.com/advisories/GHSA-qchr-fph4-5x9f"
-    },
-    {
-      "id": "GHSA-h8wf-g76c-wjwg",
-      "title": "frontmcp install writes outside ~/.frontmcp via manifest name path traversal",
-      "published": "2026-12-08T21:16:40Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\n`frontmcp install <source>` reads the `name` and `bundle` fields from the fetched package's `*.manifest.json` and uses them to build filesystem paths with no validation. A manifest with `\"name\": \"../..\"` moves the install directory from `~/.frontmcp/apps/<name>` to the user's home direc",
-      "link": "https://github.com/advisories/GHSA-h8wf-g76c-wjwg"
     }
   ]
 }
