@@ -1,12 +1,92 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T00:30:52Z",
-  "snapshot_id": "sha256:8537c394a32ee41feb6631e831cb510c",
+  "updated_at": "2026-12-11T00:45:51Z",
+  "snapshot_id": "sha256:74571d44f59d169fca4f6fe7b713ab29",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-8q4p-mhxr-fq83",
+      "title": "tinyhttp: Open Redirect via Backslash Preservation in @tinyhttp/res",
+      "published": "2026-12-11T00:38:47Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n_A vulnerability exists in the `@tinyhttp/res` package where the `setLocationHeader` function fails to properly encode or reject backslash (`\\`) characters in the authority portion of a URL. This can lead to an Open Redirect when user-controlled input is passed to `res.redirect()` or `re",
+      "link": "https://github.com/advisories/GHSA-8q4p-mhxr-fq83"
+    },
+    {
+      "id": "GHSA-6j45-w2wp-gg6g",
+      "title": "tinyhttp: Path Traversal in `res.sendFile()` and `res.download()` when `root` option is not specified.",
+      "published": "2026-12-11T00:37:22Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`res.sendFile()` and `res.download()` in `@tinyhttp/send` v2.2.5 fail to check for directory traversal sequences (`../`) when the `root` option is omitted. This allows an attacker to read **any file on the server filesystem** accessible to the Node.js process (including `/etc/passwd`).\n\n",
+      "link": "https://github.com/advisories/GHSA-6j45-w2wp-gg6g"
+    },
+    {
+      "id": "GHSA-xwg7-7579-vg67",
+      "title": "Braintrust: LiteLLM instrumentation may record provider credentials in Braintrust trace metadata",
+      "published": "2026-12-11T00:36:09Z",
+      "ecosystem": "pip",
+      "summary": "### Impact\n\nAn implementation bug in Braintrust-maintained LiteLLM instrumentation caused most keyword arguments passed directly to instrumented LiteLLM calls to be included in Braintrust span metadata.\n\nThis could include provider credentials and cloud secrets such as:\n\n- `api_key`\n- authorization ",
+      "link": "https://github.com/advisories/GHSA-xwg7-7579-vg67"
+    },
+    {
+      "id": "GHSA-h8xp-g5cq-35xw",
+      "title": "Braintrust: Claude Agent SDK instrumentation may record API keys in Braintrust trace metadata",
+      "published": "2026-12-11T00:35:49Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nAn implementation bug in Braintrust-maintained Claude Agent SDK instrumentation caused API keys passed directly through `query({ options: { apiKey } })` to be included in Braintrust span metadata. This was not the result of a supply chain attack or a compromise of the npm package, build,",
+      "link": "https://github.com/advisories/GHSA-h8xp-g5cq-35xw"
+    },
+    {
+      "id": "GHSA-r7g8-78wq-m666",
+      "title": "Kubeflow Model Registry allows cross-tenant access through an overly broad Istio authorization policy",
+      "published": "2026-12-11T00:34:16Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nThe Kubeflow Model Registry core REST server performs no authentication or authorization of its own. It never reads the caller identity; the only Authorization reference anywhere in the server is a CORS allowlist. Tenancy is meant to be enforced by deploying one Model Registry per profil",
+      "link": "https://github.com/advisories/GHSA-r7g8-78wq-m666"
+    },
+    {
+      "id": "GHSA-f5rx-pv38-28f9",
+      "title": "Bracex: Denial of Service via Exponential-Time Backtracking on Unbalanced Braces",
+      "published": "2026-12-11T00:33:22Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nWhen the parser encounters a `{` that does not fo",
+      "link": "https://github.com/advisories/GHSA-f5rx-pv38-28f9"
+    },
+    {
+      "id": "GHSA-m735-6r63-9h7q",
+      "title": "OpenA2A AIM: Delegation verification does not enforce the signed expiry window (expired delegations verify as valid)",
+      "published": "2026-12-11T00:32:17Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\n`verifyDelegation` and `verifyDelegationChain` in `@opena2a/aim-sdk` verified a delegation's Ed25519 signature, delegator-to-key identity binding, and scope narrowing, but never evaluated the delegation's signed `expiresAt` / `createdAt` window. As a result an **expired delegation still ",
+      "link": "https://github.com/advisories/GHSA-m735-6r63-9h7q"
+    },
+    {
+      "id": "GHSA-82ww-mx23-fmq6",
+      "title": "Holocron: Remote code execution via git ext:: transport in a crafted webhook clone URL (holocron-sync --webhook)",
+      "published": "2026-12-11T00:31:35Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\n\nThe webhook listener passes the push event's repository.clone_url unsanitized into git clone (sync_one_repo → _ensure_local_mirror in src/holocron/mirror.py). Because the value is not restricted to an http(s) URL, a clone_url using git's ext:: transport — e.g. ext::sh -c \"id\" — causes git",
+      "link": "https://github.com/advisories/GHSA-82ww-mx23-fmq6"
+    },
+    {
+      "id": "GHSA-fcw5-h6vw-hqqh",
+      "title": "Holocron: GitHub token exfiltration via a crafted webhook clone URL host (holocron-sync --webhook)",
+      "published": "2026-12-11T00:31:16Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\nGitHubProvider.get_remote_url (src/holocron/providers/github.py) injects the configured GitHub OAuth token into the clone URL's host without verifying the host. A crafted clone_url such as https://attacker.example/x.git causes Holocron to send oauth2:<GITHUB_TOKEN>@attacker.example, disclo",
+      "link": "https://github.com/advisories/GHSA-fcw5-h6vw-hqqh"
+    },
+    {
+      "id": "GHSA-wwxm-35r5-c6vw",
+      "title": "Holocron: Path traversal / arbitrary file write via a crafted webhook repository name (holocron-sync --webhook)",
+      "published": "2026-12-11T00:30:57Z",
+      "ecosystem": "pip",
+      "summary": "## Impact\nrepository.name is used as a filesystem path component (os.path.join(storage, f\"{name}.git\") in src/holocron/mirror.py) with no validation. A crafted name containing ../ or an absolute path escapes the configured storage directory, causing git to write a mirror (and optional sidecar checko",
+      "link": "https://github.com/advisories/GHSA-wwxm-35r5-c6vw"
+    },
     {
       "id": "GHSA-q3p5-v4g2-85hm",
       "title": "Bracex: Denial of Service via Omission of Empty Comma-Slot Counting",
@@ -726,86 +806,6 @@
       "ecosystem": "rust",
       "summary": "Apollo Router validates GraphQL variable values during coercion against the internal supergraph schema rather than the client-facing API schema. The API schema is the supergraph schema with `@inaccessible` elements removed, and is the schema operation documents are validated against. Because coercio",
       "link": "https://github.com/advisories/GHSA-69r6-7hv4-h9f2"
-    },
-    {
-      "id": "GHSA-6mpw-63xj-mghh",
-      "title": "Enclave: Sandbox Escape - return-value sanitizer leaks host callback via Proxy .map()",
-      "published": "2026-12-09T19:28:04Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nhttps://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/value-sanitizer.ts#L158-L165\n\n`sanitizeValue`, in its array branch, calls `.map()` with a host callback on an untrusted return value -> the attacker Proxy's `map` trap reads the host callba",
-      "link": "https://github.com/advisories/GHSA-6mpw-63xj-mghh"
-    },
-    {
-      "id": "GHSA-grmc-r8vw-226r",
-      "title": "Enclave: Sandbox Escape - callTool().then() leaks unwrapped host Promise",
-      "published": "2026-12-09T19:27:28Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nhttps://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L1139-L1144\n\nhttps://github.com/agentfront/enclave/blob/05915178eec54180dbb96079f31f074b3168d49f/libs/core/src/double-vm/parent-vm-bootstrap.ts#L860-L980\n\n`",
-      "link": "https://github.com/advisories/GHSA-grmc-r8vw-226r"
-    },
-    {
-      "id": "GHSA-ccv3-xq4j-5gw7",
-      "title": "FitTrackee: Map/route privacy bypass: precise GPS coordinates of a private route exposed via the chart_data API",
-      "published": "2026-12-09T19:25:49Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\nFitTrackee lets a workout owner set independent visibility for the route map (`map_visibility`) and the performance charts (`analysis_visibility`), and is explicitly designed to allow the map to be stricter than the analysis (e.g. \"share my charts publicly, but keep my route private\" — t",
-      "link": "https://github.com/advisories/GHSA-ccv3-xq4j-5gw7"
-    },
-    {
-      "id": "GHSA-6w35-hmhh-pv63",
-      "title": "django-email-learning: IDOR in CourseView allows any authenticated org member to view another organization's course",
-      "published": "2026-12-09T19:25:19Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\n`CourseView` (`django_email_learning/platform/views/courses.py`) exposes course details at `courses/<int:course_id>/` with no `organization_id` segment in the URL. Its authorization decorator and its database query are both scoped to the wrong organization, allowing any authenticated mem",
-      "link": "https://github.com/advisories/GHSA-6w35-hmhh-pv63"
-    },
-    {
-      "id": "GHSA-6wwm-chj6-h3p2",
-      "title": "httpsign: Remote unauthenticated panic in VerifyRequest/VerifyResponse via crafted Signature-Input component parameters",
-      "published": "2026-12-09T19:24:51Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n`httpsign` parses the client-supplied `Signature-Input` header as an RFC 8941 inner list and later iterates the attacker's component list to build the signature base. Several `field` accessors (`associatedRequest`, `structuredField`, `binarySequence`, `trailer`, `optional`) perform unche",
-      "link": "https://github.com/advisories/GHSA-6wwm-chj6-h3p2"
-    },
-    {
-      "id": "GHSA-hw87-7mx2-47cw",
-      "title": "GeoServer: ImageMosaic Remote Code Execution vulnerability via file upload",
-      "published": "2026-12-09T19:22:31Z",
-      "ecosystem": "maven",
-      "summary": "An administrator could use the REST API to create an ImageMosaic coverage store whose location is any directory the\nGeoServer process can write to, and then upload a file with an arbitrary name and content to that store. Uploading a\nJSP file into a web application directory of the servlet container,",
-      "link": "https://github.com/advisories/GHSA-hw87-7mx2-47cw"
-    },
-    {
-      "id": "GHSA-699m-v2jh-245p",
-      "title": "Microsoft.Identity.Web mishandles identity context handling for web applications",
-      "published": "2026-12-09T19:11:13Z",
-      "ecosystem": "nuget",
-      "summary": "### Impact\n\nThis update improves user-context isolation for ASP.NET Core and OWIN web applications that use `Microsoft.Identity.Web` for interactive sign-in and delegated calls to downstream APIs.\n\nApplications using the affected sign-in and downstream API flow should upgrade. The potential impact d",
-      "link": "https://github.com/advisories/GHSA-699m-v2jh-245p"
-    },
-    {
-      "id": "GHSA-vwcw-r26r-22cc",
-      "title": "Delegated django CMS administrators can take over superuser accounts",
-      "published": "2026-12-09T00:46:30Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nWhen the CMS permission system is enabled (`CMS_PERMISSION = True`), a staff user who has been delegated user management rights can change the password of a **superuser** account through the \"Users (page)\" admin, and then log in as that superuser. This converts a scoped, delegated admini",
-      "link": "https://github.com/advisories/GHSA-vwcw-r26r-22cc"
-    },
-    {
-      "id": "GHSA-8rrx-5c4m-whxc",
-      "title": "django-cms missing authorization exposes non-PageContent plugin content",
-      "published": "2026-12-09T00:43:27Z",
-      "ecosystem": "pip",
-      "summary": "### Impact\n\nThe frontend-editing object endpoints `render_object_preview` and `render_object_edit` performed no object-level authorization for objects that are not `PageContent`. Both are registered through `admin_site.admin_view()`, which only requires an active staff account, so **any authenticate",
-      "link": "https://github.com/advisories/GHSA-8rrx-5c4m-whxc"
-    },
-    {
-      "id": "GHSA-cx9c-3cc5-gg94",
-      "title": "django-cms privilege escalation via global page permissions",
-      "published": "2026-12-09T00:41:22Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nOn installations running with `CMS_PERMISSION = True`, a non-superuser delegate whose\nonly elevated right is `can_change_permissions` can use the *Page global permissions*\nadmin to grant themselves — or any other account — page rights they do not hold,\nincluding `can_publish`, `can_delet",
-      "link": "https://github.com/advisories/GHSA-cx9c-3cc5-gg94"
     }
   ]
 }
