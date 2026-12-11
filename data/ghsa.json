@@ -1,12 +1,52 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T17:45:50Z",
-  "snapshot_id": "sha256:74571d44f59d169fca4f6fe7b713ab29",
+  "updated_at": "2026-12-11T18:00:52Z",
+  "snapshot_id": "sha256:2cd77112cb8fd39cd08757adde42bc3d",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-qh3v-q696-68m4",
+      "title": "middleware-if-unless: Route Cache Collision Enables Authentication Middleware Bypass",
+      "published": "2026-12-11T17:59:31Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThe `fastHashEndpoints()` function in `middleware-if-unless` v1.6.0 (`index.js:20–34`) computes router cache keys using only the endpoint array's length, first element, and last element. Two arrays that share the same length, first, and last endpoints but differ in any middle element pr",
+      "link": "https://github.com/advisories/GHSA-qh3v-q696-68m4"
+    },
+    {
+      "id": "GHSA-g5mh-6738-qgh9",
+      "title": "sdns: CD-bit query poisons shared cache - Bogus records served to validating (CD=0) clients",
+      "published": "2026-12-11T17:58:38Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nA validating sdns instance (dnssec = \"on\") does not isolate the DNSSEC validation state of cached data across the CD (Checking Disabled) bit. A single query with CD=1 for a Bogus (validation-failing) name causes sdns to cache the unvalidated answer and then serve it as NOERROR to subseq",
+      "link": "https://github.com/advisories/GHSA-g5mh-6738-qgh9"
+    },
+    {
+      "id": "GHSA-mqfw-f48p-2vc8",
+      "title": "sdns: Ghost-domain attack with prefetch after parent delegation withdrawal",
+      "published": "2026-12-11T17:54:42Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nThere appears to be a ghost-domain behavior in SDNS when cache prefetch is enabled.\n\nIn a local Docker lab, after the parent zone had already withdrawn the delegation for `loop.ghostzone.` and was returning `NXDOMAIN` for descendants, SDNS still refreshed the former child-side `NS` RRset",
+      "link": "https://github.com/advisories/GHSA-mqfw-f48p-2vc8"
+    },
+    {
+      "id": "GHSA-hvvp-67p3-j379",
+      "title": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
+      "published": "2026-12-11T17:53:21Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\n`verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology — a token's own claimed issuer is always accepted — allowing any ",
+      "link": "https://github.com/advisories/GHSA-hvvp-67p3-j379"
+    },
+    {
+      "id": "GHSA-x885-hr98-9crg",
+      "title": "deja-vu: Agent config backups can expose credentials and crafted session IDs can alter resume commands",
+      "published": "2026-12-11T17:49:50Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nTwo security weaknesses were found while reviewing deja-vu's trust boundaries around agent-config installation and session resume. Both are present in the current v0.12.0 release and in `main` at `0134378914a99f989f14ed8089fa88cc075e4663` (2026-07-18).\n\n1. `deja install` creates long-liv",
+      "link": "https://github.com/advisories/GHSA-x885-hr98-9crg"
+    },
     {
       "id": "GHSA-8q4p-mhxr-fq83",
       "title": "tinyhttp: Open Redirect via Backslash Preservation in @tinyhttp/res",
@@ -766,46 +806,6 @@
       "ecosystem": "npm",
       "summary": "### Summary\nTwo weaknesses in the code:\n1. Object property access is not sanitized properly (see `c` and `F` variable declarations)\n2. Proxy access is limited by depth of 10, which can be bypassed by accessing Function.prototype.bind many times.\n\n### Impact\nSandbox escape vulnerability in enclave-vm",
       "link": "https://github.com/advisories/GHSA-r2vf-x7cg-3g52"
-    },
-    {
-      "id": "GHSA-gr6h-4wpf-xp52",
-      "title": "Apollo Router: Stack overflow (DoS) in query planner via duplicate `@defer` labels",
-      "published": "2026-12-09T19:37:09Z",
-      "ecosystem": "rust",
-      "summary": "### Impact\nThis is a denial-of-service vulnerability. It does not permit unauthorized access to data, does not allow modification of data, and does not permit code execution.\n\nWhen an operation contains two nested `@defer` inline fragments sharing an identical `label` value, the query planner enters",
-      "link": "https://github.com/advisories/GHSA-gr6h-4wpf-xp52"
-    },
-    {
-      "id": "GHSA-m5q4-q9rr-m3vr",
-      "title": "Apollo Router Demand Control Vulnerable to Cost-Limit Bypass via Negative and Oversized List Sizes",
-      "published": "2026-12-09T19:36:25Z",
-      "ecosystem": "rust",
-      "summary": "## Summary\n\nA vulnerability in Apollo Router allowed certain operations to bypass configured demand control cost limits. A client-supplied `@listSize` slicing argument provided as a negative value — and, separately, a configured list size exceeding the signed 32-bit integer range — could drive an op",
-      "link": "https://github.com/advisories/GHSA-m5q4-q9rr-m3vr"
-    },
-    {
-      "id": "GHSA-8j6q-96xg-96rr",
-      "title": "Apollo Router leaks composed schema SDL in input-object variable validation errors",
-      "published": "2026-12-09T19:35:01Z",
-      "ecosystem": "rust",
-      "summary": "### Impact\nAn unauthenticated client able to send GraphQL operations can extract internal supergraph details — subgraph names and composition/`@tag` metadata for any input-object type it can name — without introspection access. \n\nWhen an Apollo Router client sends an operation containing an input-ob",
-      "link": "https://github.com/advisories/GHSA-8j6q-96xg-96rr"
-    },
-    {
-      "id": "GHSA-6p7q-4gq4-4vf7",
-      "title": "Apollo Router information disclosure via improper validation of GraphQL values in supergraph schemas",
-      "published": "2026-12-09T19:34:36Z",
-      "ecosystem": "rust",
-      "summary": "### Impact\n\nImproper input validation that can result in information disclosure.\n\nApollo Router validates a supergraph schema's structure when loading it, but not that the GraphQL values within it (such as default values) are valid for that schema. Rust-native composition does not error on or omit i",
-      "link": "https://github.com/advisories/GHSA-6p7q-4gq4-4vf7"
-    },
-    {
-      "id": "GHSA-69r6-7hv4-h9f2",
-      "title": "Apollo Router forwards @inaccessible input-object fields and enum values supplied through GraphQL variables",
-      "published": "2026-12-09T19:28:40Z",
-      "ecosystem": "rust",
-      "summary": "Apollo Router validates GraphQL variable values during coercion against the internal supergraph schema rather than the client-facing API schema. The API schema is the supergraph schema with `@inaccessible` elements removed, and is the schema operation documents are validated against. Because coercio",
-      "link": "https://github.com/advisories/GHSA-69r6-7hv4-h9f2"
     }
   ]
 }
