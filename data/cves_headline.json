@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T15:15:52Z",
-  "snapshot_id": "sha256:420988f117ca19fb620e4beae5b520f7",
+  "updated_at": "2026-12-11T15:31:56Z",
+  "snapshot_id": "sha256:91d19b7dd2f47ad47c6d3aa932e890f6",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,211 @@
   ],
   "note": "Bounded slice of cves.json for the homepage. Use /data/cves.json for the full window.",
   "normalisation_failures": [],
-  "recent_total": 4370,
+  "recent_total": 4335,
   "kev_total": 116,
   "kev_catalog_total": 1825,
   "total": 25,
   "items": [
+    {
+      "id": "CVE-2026-56105",
+      "published": "2026-12-11T15:19:50Z",
+      "description": "Iocharger firmware before 20261027 contains an OS command injection vulnerability that allows a malicious OCPP backend to execute root commands via vendor-specific DataTransfer requests. Attackers who redirect the charger, intercept non-TLS connections, or compromise the Central System can run shell",
+      "severity": "CRITICAL",
+      "score": 9.2,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56105",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-56106",
+      "published": "2026-12-11T15:19:50Z",
+      "description": "Iocharger firmware before 20261027 contains a missing authentication vulnerability in the ctrl202 driver board control service, which accepts checksum-only UDP messages on all interfaces. Attackers on the charger network or default Wi-Fi hotspot can broadcast packets to start or stop charging, unloc",
+      "severity": "HIGH",
+      "score": 7.2,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56106",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-56107",
+      "published": "2026-12-11T15:19:50Z",
+      "description": "Iocharger firmware before 20261027 contains a missing authentication vulnerability that allows unauthenticated network attackers to enable the ctrl202 manufacturing test mode via a crafted UDP message. Attackers on the charger network or default Wi-Fi hotspot can control power relays, protective ear",
+      "severity": "HIGH",
+      "score": 7.2,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56107",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-22668",
+      "published": "2026-12-11T15:19:49Z",
+      "description": "Iocharger firmware before 20261027 contains a remote code execution vulnerability that allows authenticated Bluetooth LE users to run commands as root via an exposed remote management function. Attackers within range can register the first administrator account on factory-default chargers, then send",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22668",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-22669",
+      "published": "2026-12-11T15:19:49Z",
+      "description": "Iocharger firmware before 20261027 contains an OS command injection vulnerability in a Bluetooth LE transaction record management command that incorporates a user-supplied filename into a shell command. Attackers within Bluetooth range can register as the first administrator on factory-default charg",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22669",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-22670",
+      "published": "2026-12-11T15:19:49Z",
+      "description": "Iocharger firmware before 20261027 contains a remote code execution vulnerability that allows authenticated Bluetooth LE users to run code as root by uploading unsigned update archives. Attackers within Bluetooth range can register as the first administrator on factory-default chargers, then upload ",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22670",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-22671",
+      "published": "2026-12-11T15:19:49Z",
+      "description": "Iocharger firmware before 20261027 contains a path traversal vulnerability that allows authenticated Bluetooth users to write arbitrary files by supplying crafted upload filenames. Attackers within Bluetooth range can register as administrator on factory-default chargers, then overwrite scripts or b",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22671",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-35017",
+      "published": "2026-12-11T15:19:49Z",
+      "description": "Iocharger firmware before 20261027 contains an OS command injection vulnerability that allows authenticated users to execute commands as root by submitting crafted input to the embedded web management interface. Attackers near the charger can connect through the default-enabled Wi-Fi hotspot and inj",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-35017",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149999",
+      "published": "2026-12-11T15:19:48Z",
+      "description": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 contains a server-side request forgery vulnerability in the content_attach/uploadUrl AJAX method that allows registered users to read local files. Attackers can redirect the fetch to a file:// URL, which bypasses check",
+      "severity": "HIGH",
+      "score": 7.1,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149999",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150000",
+      "published": "2026-12-11T15:19:48Z",
+      "description": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 contains a cross-site request forgery vulnerability in the Admin CP because core/admincp/global.php checks the adminhash token only for POST requests. Attackers can lure a logged-in administrator to a page that issues ",
+      "severity": "HIGH",
+      "score": 7.2,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150000",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150001",
+      "published": "2026-12-11T15:19:48Z",
+      "description": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 contains a stored cross-site scripting vulnerability in video posts because getVideoFromUrl() lacks an end anchor and video_edit prints URLs unescaped. Registered users can post a YouTube link followed by HTML via /aja",
+      "severity": "HIGH",
+      "score": 8.6,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150001",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150108",
+      "published": "2026-12-11T15:19:48Z",
+      "description": "A flaw was found in 389 Directory Server. Failed authentication attempts made using Simple Authentication and Security Layer (SASL) PLAIN binds are not recorded in the password failure counter, allowing account lockout limits to be bypassed. A remote attacker with network access to the directory ser",
+      "severity": "MEDIUM",
+      "score": 5.9,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150108",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-22667",
+      "published": "2026-12-11T15:19:48Z",
+      "description": "Iocharger firmware before 20261027 contains an unauthenticated OS command injection vulnerability in the Bluetooth LE user registration handler on factory-default chargers. Attackers within Bluetooth range can register with crafted account details to execute commands as root and steal OCPP backend c",
+      "severity": "HIGH",
+      "score": 8.7,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22667",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149781",
+      "published": "2026-12-11T15:19:43Z",
+      "description": "Two paths in Pydantic AI converted data back into its file types by its shape. A mapping that a tool returned as data, that a CodeMode snippet built, or that an external answer to a deferred tool call carried, could come back as a file that the next model request downloads or references. A third par",
+      "severity": "MEDIUM",
+      "score": 6.8,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149781",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147483",
+      "published": "2026-12-11T15:19:09Z",
+      "description": "When http.client parsed a server response with multiple Content-Length headers, it arbitrarily chose one to accept. This could enable response splitting attacks if the client is behind a proxy or similarly deployed.",
+      "severity": "MEDIUM",
+      "score": 6.9,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147483",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147820",
+      "published": "2026-12-11T15:19:09Z",
+      "description": "chibisafe from 6.3.0 prior to 7.0.0 contains a missing authorization vulnerability in the bulk file delete endpoint that allows authenticated users to delete files belonging to other users. The POST /api/files/delete handler in packages/backend/src/routes/files/BulkDeleteFiles.ts removes file record",
+      "severity": "HIGH",
+      "score": 7.2,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147820",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-137331",
+      "published": "2026-12-11T15:19:08Z",
+      "description": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 contains a type juggling vulnerability in validateDelete() that allows unauthenticated guests to bypass delete permission checks. Attackers can send a nodeid with an appended letter to content delete AJAX API methods u",
+      "severity": "HIGH",
+      "score": 8.8,
+      "cvss_version": "40",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137331",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-143989",
+      "published": "2026-12-11T15:19:08Z",
+      "description": "Incorrect Privilege Assignment vulnerability in Jonathan Daggerhart OpenID Connect Generic Client daggerhart-openid-connect-generic allows Privilege Escalation.This issue affects OpenID Connect Generic Client: from n/a before 3.11.7.",
+      "severity": "CRITICAL",
+      "score": 9.8,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143989",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-120972",
+      "published": "2026-12-11T15:19:07Z",
+      "description": "A **missing check** of the session user during SMB reauthentication has been found in the smbd_smb2_reauth_generic_return() function in smb2_sesssetup.c of the SMB file server in the **Samba** package. This occurs because reauthentication keeps the session the first client opened and assigns that se",
+      "severity": "HIGH",
+      "score": 8.3,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120972",
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-110175",
+      "published": "2026-12-11T15:19:06Z",
+      "description": "When send_buf() fails in the Bluetooth host's bt_conn_tx_processor() (subsys/bluetooth/host/conn.c), the TX processor calls bt_conn_disconnect() inline. For a connected link this calls bt_hci_cmd_send_sync() for HCI Disconnect, which queues the command and waits for it to complete. With CONFIG_BT_TX",
+      "severity": "MEDIUM",
+      "score": 5.3,
+      "cvss_version": "31",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-110175",
+      "kev": false
+    },
     {
       "id": "CVE-2026-18033",
       "published": "2026-12-11T13:18:03Z",
@@ -62,206 +262,6 @@
       "score": 5.3,
       "cvss_version": "31",
       "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147708",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-147723",
-      "published": "2026-12-11T13:17:57Z",
-      "description": "@fastify/session is a session plugin for the Fastify web framework. In versions through 11.2.1, when the session cookie is configured with secure set to 'auto', a session first created over plain HTTP stores the cookie attributes resolved for that request, without the Secure flag, and later HTTPS re",
-      "severity": "MEDIUM",
-      "score": 6.8,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147723",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-147299",
-      "published": "2026-12-11T13:17:52Z",
-      "description": "Cross-Site Request Forgery (CSRF) vulnerability in Stéphane Bouey Falang multilanguage falang allows Cross Site Request Forgery.This issue affects Falang multilanguage: from n/a before 1.4.10.",
-      "severity": "HIGH",
-      "score": 8.8,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147299",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-144046",
-      "published": "2026-12-11T13:17:51Z",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Dylan Kuhn  Geo Mashup geo-mashup allows Reflected XSS.This issue affects  Geo Mashup: from n/a before 1.13.28.",
-      "severity": "HIGH",
-      "score": 7.1,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144046",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-144092",
-      "published": "2026-12-11T13:17:51Z",
-      "description": "Authentication Bypass by Primary Weakness vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Authentication Abuse.This issue affects Simple Cloudflare Turnstile: from n/a before 1.44.8.",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144092",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-141082",
-      "published": "2026-12-11T13:17:49Z",
-      "description": "Deserialization of Untrusted Data vulnerability in Ruben Garcia AutomatorWP automatorwp allows Object Injection.This issue affects AutomatorWP: from n/a before 6.1.6.",
-      "severity": "CRITICAL",
-      "score": 9.8,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141082",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-133326",
-      "published": "2026-12-11T13:17:47Z",
-      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.0.0 through 5.12.8, when an async hook rejects a request by sending a response, such as an authentication hook returning a 401, and a later async hook that performs I/O still holds the response, fastify treats the reply as s",
-      "severity": "HIGH",
-      "score": 7.5,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133326",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-135218",
-      "published": "2026-12-11T13:17:47Z",
-      "description": "fastify is a fast and low overhead web framework for Node.js. In versions 5.0.0 through 5.12.8, fastify keeps every received request body chunk in memory until the body is complete, while bodyLimit only counts bytes and not chunks, so a client that sends a body in very small pieces, for example one ",
-      "severity": "HIGH",
-      "score": 7.5,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135218",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-125674",
-      "published": "2026-12-11T13:17:46Z",
-      "description": "A use-after-free flaw was found in GStreamer's MPEG Transport Stream (MPEG-TS) parser (the tsparse element in the gst-plugins-bad mpegtsdemux plugin). When a crafted MPEG-TS stream is processed by an application that has configured tsparse to filter a specific program onto its own output pad, an int",
-      "severity": "LOW",
-      "score": 3.1,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125674",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-116547",
-      "published": "2026-12-11T13:17:45Z",
-      "description": "The NEX-Forms – Ultimate Forms Plugin for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'page' parameter in all versions up to, and including, 9.3.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers ",
-      "severity": "HIGH",
-      "score": 7.2,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-116547",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149715",
-      "published": "2026-12-11T12:19:59Z",
-      "description": "In Eclipse BaSyx Go Components versions v1.0.0-rc.2 through v1.1.6, nested representations can expose protected data. Path listings can disclose descendants of masked containers, generated semantic references can repeat masked keys, and combining partial READ grants can reveal a field that neither g",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149715",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149716",
-      "published": "2026-12-11T12:19:59Z",
-      "description": "In Eclipse BaSyx Go Components versions v1.0.0-rc.6 through v1.1.6, the Digital Product Passport API can return the current passport to a caller authorized only for historical reads. The dated view can return current data even when the ordinary current view denies the same caller.\n\n\n\nThe issue is fi",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149716",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149717",
-      "published": "2026-12-11T12:19:59Z",
-      "description": "In Eclipse BaSyx Go Components versions v1.0.0-rc.1 through v1.1.6, conditional Discovery write permissions can be bypassed when modifying or deleting stored asset links. A caller can change which assets a Shell is associated with outside its grant.\n\n\n\nThe issue is fixed in Eclipse BaSyx Go Componen",
-      "severity": "MEDIUM",
-      "score": 5.1,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149717",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149761",
-      "published": "2026-12-11T12:19:59Z",
-      "description": "The MaxGalleria plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'maxgallery_lightbox_close_text_image_tiles' parameter in all versions up to, and including, 6.5.6 due to insufficient input sanitization and output escaping. This makes it possible for authenticated ",
-      "severity": "MEDIUM",
-      "score": 6.4,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149761",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-146853",
-      "published": "2026-12-11T12:19:58Z",
-      "description": "In Eclipse BaSyx Go Components versions v1.0.0-rc.1 through v1.1.6, pagination can disclose identifiers or links excluded by a READ policy. Incoming cursors can signal that a hidden resource exists. Shell reference pages can return protected link data or advertise a continuation consisting entirely ",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146853",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-147461",
-      "published": "2026-12-11T12:19:58Z",
-      "description": "In Eclipse BaSyx Go Components versions v1.0.0-rc.1 through v1.1.6, responses for Submodel paths, element references or embedded descriptor lists can disclose whether a hidden parent exists. The status or cache validator distinguishes a stored hidden parent from a missing one.\n\n\n\nThe issue is fixed ",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147461",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148133",
-      "published": "2026-12-11T12:19:58Z",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in FluxPress Easy Optimizer – PageSpeed, Cache &amp; Core Web Vitals (Unused CSS, Delay JS, Lazy Load) easy-optimizer allows Stored XSS.This issue affects Easy Optimizer – PageSpeed, Cache &amp; Core W",
-      "severity": "HIGH",
-      "score": 7.1,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148133",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-148825",
-      "published": "2026-12-11T12:19:58Z",
-      "description": "A flaw was found in 389 Directory Server. When processing Virtual List View (VLV) search requests using precomputed indexes, the server fails to perform per-entry and per-attribute access control evaluations. An authenticated attacker with permissions to issue VLV search requests can exploit this is",
-      "severity": "MEDIUM",
-      "score": 4.9,
-      "cvss_version": "31",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148825",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149234",
-      "published": "2026-12-11T12:19:58Z",
-      "description": "In Eclipse BaSyx Go Components versions v1.0.0-rc.1 through v1.1.6, the Registry can delete a child descriptor excluded by the caller’s policy. When two historical embedded descriptors have the same ID under one parent, the service can authorize one sibling and delete the other.\n\n\n\nThe issue is fixe",
-      "severity": "LOW",
-      "score": 2.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149234",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-149714",
-      "published": "2026-12-11T12:19:58Z",
-      "description": "In Eclipse BaSyx Go Components versions v1.0.0-rc.1 through v1.1.6, error responses to denied Shell creation, Submodel value updates or Shell deletion can disclose whether a hidden identifier exists. The affected operations distinguish a hidden target through their response status or diagnostic.\n\n\n\n",
-      "severity": "MEDIUM",
-      "score": 5.3,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149714",
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-12603",
-      "published": "2026-12-11T12:19:57Z",
-      "description": "In Eclipse Implementation of JAXB versions before 4.0.8 and using Java 8-23, it is possible to supply a XML with many nested elements which cause that the recursive traversal exhausts the JVM thread stack, throwing StackOverflowError and crashing the processing thread.",
-      "severity": "HIGH",
-      "score": 8.7,
-      "cvss_version": "40",
-      "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-12603",
       "kev": false
     }
   ]

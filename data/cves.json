@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T15:15:52Z",
-  "snapshot_id": "sha256:77eecf5d0510e5a719395919052ccd29",
+  "updated_at": "2026-12-11T15:31:56Z",
+  "snapshot_id": "sha256:088b9d54d02eff3a47ebf24d2367abb1",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,211 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 4370,
-    "items_available": 4370,
+    "total": 4335,
+    "items_available": 4335,
     "normalisation_failures": [],
-    "items_parsed": 4370,
+    "items_parsed": 4335,
     "items": [
+      {
+        "id": "CVE-2026-56105",
+        "published": "2026-12-11T15:19:50Z",
+        "description": "Iocharger firmware before 20261027 contains an OS command injection vulnerability that allows a malicious OCPP backend to execute root commands via vendor-specific DataTransfer requests. Attackers who redirect the charger, intercept non-TLS connections, or compromise the Central System can run shell",
+        "severity": "CRITICAL",
+        "score": 9.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56105",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-56106",
+        "published": "2026-12-11T15:19:50Z",
+        "description": "Iocharger firmware before 20261027 contains a missing authentication vulnerability in the ctrl202 driver board control service, which accepts checksum-only UDP messages on all interfaces. Attackers on the charger network or default Wi-Fi hotspot can broadcast packets to start or stop charging, unloc",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56106",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-56107",
+        "published": "2026-12-11T15:19:50Z",
+        "description": "Iocharger firmware before 20261027 contains a missing authentication vulnerability that allows unauthenticated network attackers to enable the ctrl202 manufacturing test mode via a crafted UDP message. Attackers on the charger network or default Wi-Fi hotspot can control power relays, protective ear",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-56107",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-22668",
+        "published": "2026-12-11T15:19:49Z",
+        "description": "Iocharger firmware before 20261027 contains a remote code execution vulnerability that allows authenticated Bluetooth LE users to run commands as root via an exposed remote management function. Attackers within range can register the first administrator account on factory-default chargers, then send",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22668",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-22669",
+        "published": "2026-12-11T15:19:49Z",
+        "description": "Iocharger firmware before 20261027 contains an OS command injection vulnerability in a Bluetooth LE transaction record management command that incorporates a user-supplied filename into a shell command. Attackers within Bluetooth range can register as the first administrator on factory-default charg",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22669",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-22670",
+        "published": "2026-12-11T15:19:49Z",
+        "description": "Iocharger firmware before 20261027 contains a remote code execution vulnerability that allows authenticated Bluetooth LE users to run code as root by uploading unsigned update archives. Attackers within Bluetooth range can register as the first administrator on factory-default chargers, then upload ",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22670",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-22671",
+        "published": "2026-12-11T15:19:49Z",
+        "description": "Iocharger firmware before 20261027 contains a path traversal vulnerability that allows authenticated Bluetooth users to write arbitrary files by supplying crafted upload filenames. Attackers within Bluetooth range can register as administrator on factory-default chargers, then overwrite scripts or b",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22671",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-35017",
+        "published": "2026-12-11T15:19:49Z",
+        "description": "Iocharger firmware before 20261027 contains an OS command injection vulnerability that allows authenticated users to execute commands as root by submitting crafted input to the embedded web management interface. Attackers near the charger can connect through the default-enabled Wi-Fi hotspot and inj",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-35017",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149999",
+        "published": "2026-12-11T15:19:48Z",
+        "description": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 contains a server-side request forgery vulnerability in the content_attach/uploadUrl AJAX method that allows registered users to read local files. Attackers can redirect the fetch to a file:// URL, which bypasses check",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149999",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150000",
+        "published": "2026-12-11T15:19:48Z",
+        "description": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 contains a cross-site request forgery vulnerability in the Admin CP because core/admincp/global.php checks the adminhash token only for POST requests. Attackers can lure a logged-in administrator to a page that issues ",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150000",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150001",
+        "published": "2026-12-11T15:19:48Z",
+        "description": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 contains a stored cross-site scripting vulnerability in video posts because getVideoFromUrl() lacks an end anchor and video_edit prints URLs unescaped. Registered users can post a YouTube link followed by HTML via /aja",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150001",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150108",
+        "published": "2026-12-11T15:19:48Z",
+        "description": "A flaw was found in 389 Directory Server. Failed authentication attempts made using Simple Authentication and Security Layer (SASL) PLAIN binds are not recorded in the password failure counter, allowing account lockout limits to be bypassed. A remote attacker with network access to the directory ser",
+        "severity": "MEDIUM",
+        "score": 5.9,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150108",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-22667",
+        "published": "2026-12-11T15:19:48Z",
+        "description": "Iocharger firmware before 20261027 contains an unauthenticated OS command injection vulnerability in the Bluetooth LE user registration handler on factory-default chargers. Attackers within Bluetooth range can register with crafted account details to execute commands as root and steal OCPP backend c",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-22667",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149781",
+        "published": "2026-12-11T15:19:43Z",
+        "description": "Two paths in Pydantic AI converted data back into its file types by its shape. A mapping that a tool returned as data, that a CodeMode snippet built, or that an external answer to a deferred tool call carried, could come back as a file that the next model request downloads or references. A third par",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149781",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147483",
+        "published": "2026-12-11T15:19:09Z",
+        "description": "When http.client parsed a server response with multiple Content-Length headers, it arbitrarily chose one to accept. This could enable response splitting attacks if the client is behind a proxy or similarly deployed.",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147483",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-147820",
+        "published": "2026-12-11T15:19:09Z",
+        "description": "chibisafe from 6.3.0 prior to 7.0.0 contains a missing authorization vulnerability in the bulk file delete endpoint that allows authenticated users to delete files belonging to other users. The POST /api/files/delete handler in packages/backend/src/routes/files/BulkDeleteFiles.ts removes file record",
+        "severity": "HIGH",
+        "score": 7.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147820",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137331",
+        "published": "2026-12-11T15:19:08Z",
+        "description": "vBulletin before 6.2.2 Patch Level 2, 6.2.3 Patch Level 2 and 6.2.4 Patch Level 2 contains a type juggling vulnerability in validateDelete() that allows unauthenticated guests to bypass delete permission checks. Attackers can send a nodeid with an appended letter to content delete AJAX API methods u",
+        "severity": "HIGH",
+        "score": 8.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137331",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-143989",
+        "published": "2026-12-11T15:19:08Z",
+        "description": "Incorrect Privilege Assignment vulnerability in Jonathan Daggerhart OpenID Connect Generic Client daggerhart-openid-connect-generic allows Privilege Escalation.This issue affects OpenID Connect Generic Client: from n/a before 3.11.7.",
+        "severity": "CRITICAL",
+        "score": 9.8,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143989",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-120972",
+        "published": "2026-12-11T15:19:07Z",
+        "description": "A **missing check** of the session user during SMB reauthentication has been found in the smbd_smb2_reauth_generic_return() function in smb2_sesssetup.c of the SMB file server in the **Samba** package. This occurs because reauthentication keeps the session the first client opened and assigns that se",
+        "severity": "HIGH",
+        "score": 8.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120972",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-110175",
+        "published": "2026-12-11T15:19:06Z",
+        "description": "When send_buf() fails in the Bluetooth host's bt_conn_tx_processor() (subsys/bluetooth/host/conn.c), the TX processor calls bt_conn_disconnect() inline. For a connected link this calls bt_hci_cmd_send_sync() for HCI Disconnect, which queues the command and waits for it to complete. With CONFIG_BT_TX",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-110175",
+        "kev": false
+      },
       {
         "id": "CVE-2026-18033",
         "published": "2026-12-11T13:18:03Z",
@@ -3318,8 +3518,8 @@
         "id": "CVE-2026-147818",
         "published": "2026-12-10T19:21:18Z",
         "description": "Open-Generative-AI desktop (Electron) through build 2.1.0, prior to commit 33a4c53, contains a DOM-based cross-site scripting vulnerability that allows an attacker controlling or intercepting the configured Wan2GP MCP server to inject unescaped progress status strings into the generate button's inne",
-        "severity": "MEDIUM",
-        "score": 6.0,
+        "severity": "HIGH",
+        "score": 7.0,
         "cvss_version": "40",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147818",
         "kev": false
@@ -13078,8 +13278,8 @@
         "id": "CVE-2026-149088",
         "published": "2026-12-09T20:24:59Z",
         "description": "Archestra Platform through 1.4.48 contains a server-side request forgery vulnerability that allows authenticated users to reach internal or policy-blocked addresses because the MCP connector OAuth flow skips outbound destination validation by default. Attackers can serve crafted protected-resource m",
-        "severity": "LOW",
-        "score": 2.3,
+        "severity": "MEDIUM",
+        "score": 5.3,
         "cvss_version": "40",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149088",
         "kev": false
@@ -13717,10 +13917,10 @@
       {
         "id": "CVE-2026-148920",
         "published": "2026-12-09T20:24:43Z",
-        "description": "OpenEMR before 8.6.0 contains an improper authorization vulnerability in interface/patient_file/history/encounters.php that prints issue titles before checking access rights. Logged-in users without encounter or medical rights can enumerate the issue parameter to read any patient's problem, allergy,",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
+        "description": "Rejected reason: This CVE ID has been rejected or withdrawn by its CVE Numbering Authority as a duplicate of CVE-2026-148137.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148920",
         "kev": false
       },
@@ -43162,556 +43362,6 @@
         "score": 5.1,
         "cvss_version": "40",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-15592",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-71412",
-        "published": "2026-12-08T15:18:08Z",
-        "description": "The proprietary 2.4G radio protocol used by the Natec Octopus 2 wireless keyboard and mouse set lacks encryption and authentication for communication between the keyboard and the USB receiver. An unauthenticated attacker within radio range (a few meters) can intercept keystrokes transmitted in clear",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-71412",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147394",
-        "published": "2026-12-08T15:18:04Z",
-        "description": "Psono Server Enterprise Edition versions 1.2.0 through 7.4.3 accepted arbitrary return_to_url values during SAML login initiation and used the returned RelayState as a redirect destination at the assertion consumer service without a destination allowlist. After accepting a valid SAML response, the s",
-        "severity": "HIGH",
-        "score": 8.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147394",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147395",
-        "published": "2026-12-08T15:18:04Z",
-        "description": "Psono Server Enterprise Edition versions 1.8.0 through 7.4.3 could disclose OIDC login tokens through improperly validated return URLs. The server unconditionally appended WEB_CLIENT_URL to each provider's OIDC_ALLOWED_REDIRECT_URLS. When WEB_CLIENT_URL was empty, the prefix-based check accepted eve",
-        "severity": "HIGH",
-        "score": 8.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147395",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147396",
-        "published": "2026-12-08T15:18:04Z",
-        "description": "Psono App for Android versions 2.5.0 through 3.3.4 did not bind passkey response origins to the identity of the application requesting credentials. The Android credential-provider flow received callingAppInfo but did not use its signing information or an allowlist-verified browser origin. The Dart p",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147396",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147397",
-        "published": "2026-12-08T15:18:04Z",
-        "description": "Psono Image Updater before commit 49c573f1817ebb3a4707f8377b3dab11045bedde passes the DEBUG environment variable directly to Flask's app.run debug argument. Non-empty strings, including False, false, 0, no, and off, are interpreted as true, unintentionally enabling the Werkzeug interactive debugger ",
-        "severity": "HIGH",
-        "score": 8.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147397",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147388",
-        "published": "2026-12-08T15:18:03Z",
-        "description": "Psono Client browser extension versions 3.0.6 through 4.8.1 accepted WebAuthn request messages from arbitrary JavaScript running in an HTTP(S) page and trusted the origin supplied in the message payload. The background passkey handlers validated the relying-party identifier against that attacker-con",
-        "severity": "HIGH",
-        "score": 8.0,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147388",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147389",
-        "published": "2026-12-08T15:18:03Z",
-        "description": "Psono Client browser extension versions 1.1.11 through 4.8.1 sent sensitive autofill messages to every content-script frame in the active browser tab instead of only the frame where autofill was requested. Because Psono content scripts run in all frames, an attacker-controlled frame could receive th",
-        "severity": "MEDIUM",
-        "score": 6.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147389",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147390",
-        "published": "2026-12-08T15:18:03Z",
-        "description": "Psono Client browser extension versions 2.1.0 through 4.8.1 accepted SAML and OIDC callback URLs without verifying that the authentication flow had been initiated by the extension. A content script detected navigation to https://psono.com/redirect and forwarded the URL fragment to the extension back",
-        "severity": "MEDIUM",
-        "score": 5.4,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147390",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147391",
-        "published": "2026-12-08T15:18:03Z",
-        "description": "Psono App for Android versions 2.5.0 through 3.3.3 handled password and passkey provider requests in its exported MainActivity. The activity accepted ACTION_SEND intents containing caller-controlled routing and credential request data without requiring the request to originate from Android Credentia",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147391",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147392",
-        "published": "2026-12-08T15:18:03Z",
-        "description": "Psono App for Android versions 1.6.1 through 3.3.3 accepted SAML and OIDC callback URLs without binding the callback to the login flow that initiated it. The app extracted a token identifier using string replacement and did not validate a client-generated state value, the flow type, or the exact cal",
-        "severity": "MEDIUM",
-        "score": 6.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147392",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147393",
-        "published": "2026-12-08T15:18:03Z",
-        "description": "Psono App for Android versions 1.6.1 through 3.3.3 received SAML and OIDC callbacks through the custom com.psono.psono URI scheme. Android does not provide exclusive ownership of custom URI schemes, so another installed application could register the same scheme and receive a callback containing the",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147393",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147290",
-        "published": "2026-12-08T15:18:02Z",
-        "description": "Spina CMS 2.16.0 through 2.21.0 contains a stored cross-site scripting vulnerability that allows authenticated non-administrator users to inject javascript: URIs into custom URL navigation items lacking scheme validation. When an administrator clicks the link in the admin navigation editor or a visi",
-        "severity": "MEDIUM",
-        "score": 5.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147290",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147291",
-        "published": "2026-12-08T15:18:02Z",
-        "description": "RT-Thread through 5.3.0 contains a use-after-free vulnerability in the Serial V2 driver where rt_serial_rx_disable() and rt_serial_tx_disable() wake blocked threads then free RX/TX FIFOs. A local RT-Smart user process can block one thread in read() on a serial device and close it from another, crash",
-        "severity": "HIGH",
-        "score": 8.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147291",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147292",
-        "published": "2026-12-08T15:18:02Z",
-        "description": "RT-Thread through 5.3.0 contains a use-after-free vulnerability in rt_mb_delete(), rt_mq_delete() and rt_mp_delete() that frees objects while readied waiters still reference them. Unprivileged RT-Smart user processes can create a mailbox or message queue, block threads on it, and delete it via syste",
-        "severity": "HIGH",
-        "score": 7.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147292",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147374",
-        "published": "2026-12-08T15:18:02Z",
-        "description": "tgt through 1.0.99 contains a heap buffer overflow in iscsi_rx_handler()/do_recv() in usr/iscsi/iscsid.c that allows logged-in initiators to overwrite heap memory. Attackers can send Logout, Task Management, or zero-length SCSI Command PDUs with oversized data segments to crash tgtd, alter served di",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147374",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147285",
-        "published": "2026-12-08T15:18:01Z",
-        "description": "qpdf before 12.4.3 contains a denial of service vulnerability in QPDF_linearization.cc that allows attackers to trigger huge memory allocations via unbounded shared object counts in hint tables. Attackers can supply a small crafted linearized PDF with large nshared_total or nshared_objects values an",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147285",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147286",
-        "published": "2026-12-08T15:18:01Z",
-        "description": "Contiki-NG through 5.2 contains an out-of-bounds read vulnerability in icmp_in() in os/net/ipv6/multicast/mpl.c that allows MPL domain attackers to read past uip_buf by sending malformed control messages. Attackers can end an MPL ICMPv6 control message with a 10-byte S=2 or truncated S=3 seed-info r",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147286",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147287",
-        "published": "2026-12-08T15:18:01Z",
-        "description": "RT-Thread through 5.3.0 contains a use-after-free vulnerability in the DFS v2 file layer that allows local user processes to access freed struct dfs_file objects by closing a descriptor during blocked I/O. Attackers can call close() from another thread while read() or write() blocks on a pipe or ser",
-        "severity": "HIGH",
-        "score": 8.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147287",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147288",
-        "published": "2026-12-08T15:18:01Z",
-        "description": "RT-Thread through 5.3.0 contains a type confusion vulnerability in mqueue.c that allows local RT-Smart user processes to read and write kernel memory by passing non-mqueue descriptors to mq_*() functions. Attackers can pass a signalfd whose user-controlled sigmask plants a fake rt_mq_t pointer, then",
-        "severity": "HIGH",
-        "score": 8.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147288",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147289",
-        "published": "2026-12-08T15:18:01Z",
-        "description": "Contiki-NG through 5.2 contains an out-of-bounds read vulnerability in ra_input() in os/net/ipv6/uip-nd6.c that allows same-link attackers to trigger over-long memory comparisons via unchecked prefix lengths. Attackers can send a crafted Router Advertisement with a prefix length above 128 to read up",
-        "severity": "LOW",
-        "score": 2.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147289",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147280",
-        "published": "2026-12-08T15:18:00Z",
-        "description": "Contiki-NG through 5.2 contains an out-of-bounds write vulnerability in uip_icmp6_error_output() that allows remote attackers to overflow uip_buf when the buffer is smaller than the link MTU. Attackers can send near-buffer-size IPv6 packets triggering ICMPv6 errors so memmove writes up to 48 bytes p",
-        "severity": "HIGH",
-        "score": 8.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147280",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147281",
-        "published": "2026-12-08T15:18:00Z",
-        "description": "Contiki-NG through 5.2 contains an infinite loop vulnerability in RPL-Lite insert_srh_header() that allows network attackers to hang a non-storing root by creating a cyclic parent chain. Attackers can send unauthenticated DAO messages making a node its own parent and attaching the root's entry, caus",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147281",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147282",
-        "published": "2026-12-08T15:18:00Z",
-        "description": "Contiki-NG through 5.2 contains an out-of-bounds read vulnerability in accept() in os/net/ipv6/multicast/mpl.c that walks IPv6 extension headers without bounds checks against uip_len. Attackers in the MPL domain can send data messages lacking a UDP header or with oversized extension lengths, causing",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147282",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147283",
-        "published": "2026-12-08T15:18:00Z",
-        "description": "Worklenz before 3.4.3 contains a missing authorization vulnerability that allows any authenticated user to delete arbitrary projects by supplying an unchecked targetProjectId to the imports API. Attackers can create an import job targeting a known project UUID and send a rejected ingest payload, tri",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147283",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147284",
-        "published": "2026-12-08T15:18:00Z",
-        "description": "Worklenz before 3.4.3 contains a missing authorization vulnerability in the task template import endpoint that allows authenticated users to add tasks to projects they cannot access. Attackers can supply a victim project's UUID with a template from their own team to insert arbitrary tasks and subtas",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147284",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147275",
-        "published": "2026-12-08T15:17:59Z",
-        "description": "ProcessWire before 3.0.260 contains an incorrect authorization vulnerability in ProcessPageClone that allows authenticated users to copy unpublished pages they cannot view. Attackers holding page-clone and page-create permissions can clone non-viewable pages or descendants via page-clone-tree, obtai",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147275",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147276",
-        "published": "2026-12-08T15:17:59Z",
-        "description": "ProcessWire 3.0.166 before 3.0.260 contains an incorrect authorization vulnerability that allows requesters who can view a page to download restricted image derivatives by bypassing field-level checks. Attackers can request known or guessed filenames of existing resize variations or WebP copies, whi",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147276",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147277",
-        "published": "2026-12-08T15:17:59Z",
-        "description": "ProcessWire before 3.0.260 contains a stored cross-site scripting vulnerability in AdminThemeUikit main.js that lets authenticated page editors inject script via page titles. Labels longer than 30 characters are entity-decoded, truncated, and rewritten with jQuery html(), executing script in another",
-        "severity": "HIGH",
-        "score": 8.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147277",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147278",
-        "published": "2026-12-08T15:17:59Z",
-        "description": "ProcessWire before 3.0.260 contains an authorization bypass vulnerability in ListerBookmarks::isBookmarkEditable() that allows authenticated Page Lister users to open other users' shared bookmark edit forms. Attackers can request the edit form by bookmark id to read the owner's hidden bookmark descr",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147278",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147279",
-        "published": "2026-12-08T15:17:59Z",
-        "description": "Atom through 7.0 contains an authorization bypass vulnerability in the Custom Components API that allows attackers to access other users' private components by supplying a victim's ID in the user_id query parameter. Attackers who know a victim's user ID can read, enumerate, overwrite, roll back, del",
-        "severity": "CRITICAL",
-        "score": 9.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147279",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147270",
-        "published": "2026-12-08T15:17:58Z",
-        "description": "InternLM LMDeploy through 0.18.0 contains an uncontrolled resource consumption vulnerability in _load_http_url() that allows unauthenticated remote attackers to exhaust server memory by supplying a media URL. Attackers can submit chat completions requests with an image_url, video_url or audio_url po",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147270",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147271",
-        "published": "2026-12-08T15:17:58Z",
-        "description": "InternLM LMDeploy through 0.18.0 contains a local file disclosure vulnerability that allows unauthenticated remote clients to read server-local media files by supplying file URLs or raw paths. Attackers can reference absolute paths in image_url, video_url, or audio_url chat request items, which load",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147271",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147272",
-        "published": "2026-12-08T15:17:58Z",
-        "description": "ProcessWire before 3.0.260 contains a missing authorization vulnerability in ProcessPageSearchLive::findPages() that allows authenticated users to infer view-restricted field values through a blind oracle. Attackers can send template.field^=value queries to the admin live search endpoint and observe",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147272",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147273",
-        "published": "2026-12-08T15:17:58Z",
-        "description": "ProcessWire before 3.0.260 contains an eval injection vulnerability that allows non-superusers with the template-admin permission to plant PHP code via template import. Attackers can import fieldgroupContexts setting a Page Reference field's findPagesCode, which InputfieldPage passes to eval() when ",
-        "severity": "HIGH",
-        "score": 8.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147273",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147274",
-        "published": "2026-12-08T15:17:58Z",
-        "description": "ProcessWire before 3.0.260 contains a missing authorization vulnerability in the PageFrontEdit save handler that allows authenticated front-end editors to read restricted field values. Attackers can submit arbitrary pageID__fieldName keys to action=PageFrontEditSave and receive raw stored values of ",
-        "severity": "HIGH",
-        "score": 7.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147274",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147268",
-        "published": "2026-12-08T15:17:57Z",
-        "description": "InternLM LMDeploy 0.12.3 through 0.18.0 contains an uncontrolled resource consumption vulnerability that allows remote attackers to remove the video frame-sampling limit by supplying media_io_kwargs.video num_frames in chat completions requests. Unauthenticated attackers can submit small, highly com",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147268",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147269",
-        "published": "2026-12-08T15:17:57Z",
-        "description": "InternLM LMDeploy 0.13.0 through 0.18.0 contains an uncontrolled resource consumption vulnerability that allows remote attackers to bypass configured image size limits by supplying mm_processor_kwargs min_pixels/max_pixels values. Attackers can send chat completion requests with huge pixel limits pr",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147269",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-146984",
-        "published": "2026-12-08T15:17:50Z",
-        "description": "A security vulnerability has been detected in IOMAD up to 4.5.16/5.0.11/5.1.0/5.2.5. This issue affects some unknown processing in the library local/iomad_learningpath/externallib.php. The manipulation leads to information disclosure. Remote exploitation of the attack is possible. A logged in user w",
-        "severity": "LOW",
-        "score": 2.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146984",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-146442",
-        "published": "2026-12-08T15:17:49Z",
-        "description": "A Disk Exhaustion issue exists in Thinkst Applied Research's Canarytokens service for self-hosted deployments up to, but excluding, container tag sha-9204804.\n\n\n\n\nThis only affects self-hosted Canarytokens instances, the hosted canarytokens.org service has already been updated.\n\n\n\n\nThis issues could",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146442",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-146983",
-        "published": "2026-12-08T15:17:49Z",
-        "description": "A weakness has been identified in IOMAD up to 4.5.16/5.1.9/5.2.5. This vulnerability affects the function local_iomad_pluginfile in the library public/local/iomad/lib.php. Executing a manipulation can lead to information disclosure. The attack may be launched remotely. For a user who is not a compan",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146983",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144222",
-        "published": "2026-12-08T15:17:48Z",
-        "description": "A maliciously crafted script or add-in, when executed in the Autodesk Fusion desktop application, can trigger an Exposed Dangerous Method or Function vulnerability through an exposed text command. A malicious actor may leverage this vulnerability to obtain a valid authentication token and establish ",
-        "severity": "HIGH",
-        "score": 8.1,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144222",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144223",
-        "published": "2026-12-08T15:17:48Z",
-        "description": "An unauthenticated local process, when accessing the embedded WebView debugging interface in the Autodesk Fusion desktop application, can trigger an Improper Access Control vulnerability. A malicious actor may leverage this vulnerability to execute arbitrary JavaScript within the WebView, read local",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144223",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144308",
-        "published": "2026-12-08T15:17:48Z",
-        "description": "A maliciously crafted webpage, when visited by a user with the Autodesk Fusion desktop application running, can trigger an Information Exposure vulnerability in the application's local WebSocket service. A malicious actor may leverage this vulnerability to obtain authentication tokens, access sensit",
-        "severity": "HIGH",
-        "score": 8.0,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144308",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132189",
-        "published": "2026-12-08T15:17:45Z",
-        "description": "In SmartOS 10.8.12.1 and prior versions, an attacker on an adjacent network can SSH into a clish interface using the admin, support or ISP subscriber accounts where the tcl command runs arbitrary commands as root.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132189",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132190",
-        "published": "2026-12-08T15:17:45Z",
-        "description": "In SmartOS 10.8.12.1 and prior versions, an attacker on adjacent network can SSH into a clish interface using the admin, support or ISP subscriber accounts where the \"show config\" command is vulnerable to path traversal and allows them to arbitrarily read files on the device.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132190",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132191",
-        "published": "2026-12-08T15:17:45Z",
-        "description": "In SmartOS 26.6.7.1 and prior versions, a weak, hard-coded key is used to encrypt/decrypt firmware images and CDTs. Additionally, only a single round of MD5 is used for the key derivation function, making it extremely vulnerable to offline dictionary attacks.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132191",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132613",
-        "published": "2026-12-08T15:17:45Z",
-        "description": "CWE-522: Insufficiently Protected Credentials vulnerability exists that could allow a local low-privileged user to recover sensitive database credentials due to insufficient protection of stored credential material.",
-        "severity": "HIGH",
-        "score": 8.4,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132613",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-126260",
-        "published": "2026-12-08T15:17:44Z",
-        "description": "A server-side request forgery (ssrf) vulnerability in Fortinet FortiAnalyzer 8.0.0, FortiAnalyzer 7.6.0 through 7.6.7, FortiAnalyzer 7.4.0 through 7.4.11, FortiManager 8.0.0, FortiManager 7.6.0 through 7.6.7, FortiManager 7.4.0 through 7.4.11 may allow an attacker that can reach the oftp port to exe",
-        "severity": "CRITICAL",
-        "score": 9.8,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126260",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132152",
-        "published": "2026-12-08T15:17:44Z",
-        "description": "In SmartOS 26.6.7.1 and prior versions, the login JSON-RPC method is vulnerable to OS command injection, allowing unauthenticated attackers to run arbitrary commands as root. The cause of this vulnerability is unsanitized user-supplied parameters being passed to a system() call by the JSON-RPC over ",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132152",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132179",
-        "published": "2026-12-08T15:17:44Z",
-        "description": "In SmartOS 12.5.5.1 and prior versions, the write method from the /file JSON-RPC endpoint allows attackers with access to the admin, support or ISP subscriber accounts to arbitrarily write to files on the device allowing for remote code execution.",
-        "severity": "HIGH",
-        "score": 7.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132179",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132183",
-        "published": "2026-12-08T15:17:44Z",
-        "description": "In SmartOS 10.8.8.1 and prior versions, the /cgi-bin/status endpoint allows unauthenticated attackers to view sensitive device hardware identifiers, as well as connected device activity timestamps and sent/received bytes and packets.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132183",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132184",
-        "published": "2026-12-08T15:17:44Z",
-        "description": "In SmartOS 12.5.5.1 and prior versions, the /cgi-bin/juci-download endpoint allows unauthenticated attackers to arbitrarily read files on the device.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132184",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132186",
-        "published": "2026-12-08T15:17:44Z",
-        "description": "In SmartOS 26.6.7.1 and prior versions, an unauthenticated attacker can rapidly call the list JSON-RPC method without reading responses, causing a DoS via memory exhaustion by orangerpcd. The cause of this vulnerabilitity is the JSON-RPC over websocket server, orangerpcd, not tracking and limiting t",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132186",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132187",
-        "published": "2026-12-08T15:17:44Z",
-        "description": "In SmartOS 26.6.7.1 and prior versions, an unauthenticated attacker can poll /cgi-bin/wifi-quickstart-complete endpoint multiple times in rapid succession, which brings down the wireless interface until a manual reboot is performed.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132187",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-132188",
-        "published": "2026-12-08T15:17:44Z",
-        "description": "In SmartOS 10.8.12.1 and prior versions, the default WPA2/WPA3 Pre-Shared-Key (PSK) is derived using a non-cryptographic, linear transformation of the MAC address and last 8 digits of the serial number. An attacker can obtain the MAC address from a BSSID frame, capture a 4-way handshake, and brute-f",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132188",
         "kev": false
       }
     ]
