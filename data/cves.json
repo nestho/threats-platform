@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T17:15:49Z",
-  "snapshot_id": "sha256:b1e9be6cf8c702ffe4a35ca49eb67808",
+  "updated_at": "2026-12-11T17:30:48Z",
+  "snapshot_id": "sha256:dbd4cd433bf301f15b9b693c4e9234e8",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -9,11 +9,521 @@
   ],
   "recent": {
     "lookback_days": 3,
-    "total": 4264,
-    "items_available": 4264,
+    "total": 4232,
+    "items_available": 4232,
     "normalisation_failures": [],
-    "items_parsed": 4264,
+    "items_parsed": 4232,
     "items": [
+      {
+        "id": "CVE-2026-93553",
+        "published": "2026-12-11T17:20:59Z",
+        "description": "Rejected reason: This CVE ID is a duplicate of CVE-2026-149638. All references and descriptions in this record have been removed to prevent accidental usage. Use CVE-2026-149638 instead.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-93553",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-96517",
+        "published": "2026-12-11T17:20:59Z",
+        "description": "A flaw was found in scap-security-guide (ComplianceAsCode/content). The Ansible remediation playbooks for the accounts_users_home_files_ownership and accounts_users_home_files_groupownership rules use ansible.builtin.file with recurse: yes but without setting follow: false. Since Ansible defaults to",
+        "severity": "HIGH",
+        "score": 7.3,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-96517",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-91031",
+        "published": "2026-12-11T17:20:57Z",
+        "description": "The affected product is vulnerable to command injection as root through a vulnerable Common Gateway Interface script. This vulnerability can be exploited by an unauthenticated user and allows a malicious user to execute arbitrary commands on the target device.",
+        "severity": "CRITICAL",
+        "score": 9.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-91031",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-73521",
+        "published": "2026-12-11T17:20:55Z",
+        "description": "gopcua opcua before 0.9.4 contains an uncontrolled recursion vulnerability in ReadStruct in ua/buffer.go that decodes nested Variant, DataValue and DiagnosticInfo values without a depth limit. A malicious OPC UA server or on-path attacker using SecurityPolicy None can send deeply nested values to ov",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-73521",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-73520",
+        "published": "2026-12-11T17:20:54Z",
+        "description": "SDL_image 3.4.0 through 3.4.10 contains an uninitialized memory use vulnerability in the ANI cursor loader in src/IMG_ani.c that allows attackers to disclose heap memory. Attackers can supply a crafted .ani file with truncated INAM or IART chunks, exposing previously freed heap contents through the ",
+        "severity": "MEDIUM",
+        "score": 4.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-73520",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150264",
+        "published": "2026-12-11T17:20:52Z",
+        "description": "OpenSpout 3.4.0 before 5.15.5 contains a memory allocation with excessive size value vulnerability in the ODS reader's RowIterator that allows attackers to exhaust memory by supplying unbounded table:number-columns-repeated values. Attackers can submit a small crafted .ods file with a cell repeated ",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150264",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150265",
+        "published": "2026-12-11T17:20:52Z",
+        "description": "OpenSpout 3.4.0 before 5.15.5 contains an excessive iteration vulnerability in the ODS reader's RowIterator::processRowEndingNode() due to an unbounded table:number-rows-repeated attribute. Attackers can supply a small crafted .ods file with huge, zero, or negative repeat counts to cause endless row",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150265",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150266",
+        "published": "2026-12-11T17:20:52Z",
+        "description": "Bruno 3.3.0 before 4.4.0 contains an insufficiently protected credentials vulnerability in the renderer:clone-git-repository IPC handler, which attaches the user's GitHub token to any clone URL. Attackers can lure users into opening a bruno git import deep link to an attacker-controlled server and c",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150266",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-24424",
+        "published": "2026-12-11T17:20:52Z",
+        "description": "sane-airscan through 0.99.38 contains an out-of-bounds write vulnerability in wsdd_finding_get_metadata() that allows unauthenticated local network attackers to overflow the static wsdd_buf buffer via unbounded sprintf(). Attackers can send crafted WS-Discovery Hello or ProbeMatches multicast datagr",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-24424",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150259",
+        "published": "2026-12-11T17:20:51Z",
+        "description": "ngx-cookie-service from 1.0.0 before 22.2.2 contains a cookie prefix bypass in CookieService.getAll() because it URL-decodes cookie names read from document.cookie. Attackers who can set ordinary cookies, such as from a sibling subdomain, can set %5F_Host-csrf to shadow genuine __Host- cookies and s",
+        "severity": "LOW",
+        "score": 2.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150259",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150260",
+        "published": "2026-12-11T17:20:51Z",
+        "description": "@mantine/form from 5.0.0 before 9.9.1 contains a prototype pollution vulnerability in the setPath function that allows attackers to modify shared built-in objects by traversing inherited properties in dot-notation field paths. Attackers who control a field path passed to form.setFieldValue or getInp",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150260",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150261",
+        "published": "2026-12-11T17:20:51Z",
+        "description": "Agenta from 0.119.0 before 0.133.3 contains a server-side request forgery vulnerability in the LLM gateway Vertex AI authentication that validates service-account token_uri URLs only once. Authenticated workspace users can set token_uri to an allowed host that redirects or rebinds DNS to internal ad",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150261",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150262",
+        "published": "2026-12-11T17:20:51Z",
+        "description": "Stoatchat before 0.16.6 contains an incorrect authorization vulnerability in the set_role_permissions handler that allows privileged members to bypass channel restrictions by validating overrides against server-wide role permissions. Members with ManagePermissions who outrank a role can send PUT req",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150262",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150263",
+        "published": "2026-12-11T17:20:51Z",
+        "description": "Concord-mcp from 0.3.0 before 0.7.2 contains an encryption downgrade vulnerability that allows a malicious Concord server to disable end-to-end encryption by reporting e2ee=false in room info responses. Attackers controlling the server can make concord_join, concord_await_approval, or the CLI join c",
+        "severity": "MEDIUM",
+        "score": 6.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150263",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150206",
+        "published": "2026-12-11T17:20:50Z",
+        "description": "Seafile Seafevents through 13.0.32 and 14.0.0 through 14.0.12 contains an SQL injection vulnerability in create_fileuuidmap_by_uuid() that allows authenticated users to read arbitrary database values via crafted Markdown filenames. Attackers owning a legacy wiki can upload a file named with a quote ",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150206",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150207",
+        "published": "2026-12-11T17:20:50Z",
+        "description": "Strawberry GraphQL 0.78.0 before 0.343.3 contains an inefficient algorithmic complexity vulnerability in the QueryDepthLimiter and MaxAliasesLimiter extensions that re-walk fragment bodies on every spread without caching. Unauthenticated attackers can send a small query of chained fragments each spr",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150207",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150208",
+        "published": "2026-12-11T17:20:50Z",
+        "description": "NASA-AMMOS BSL main-branch commits 40d6ee6 before 8fab038 contain a heap out-of-bounds write vulnerability in BSLX_CoseSc_ExtractIV() that allows unauthenticated remote attackers to corrupt heap memory. Attackers can send a BPv7 bundle with a crafted Bundle Confidentiality Block whose COSE Partial I",
+        "severity": "HIGH",
+        "score": 8.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150208",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150257",
+        "published": "2026-12-11T17:20:50Z",
+        "description": "Laravel-S from 3.7.22 before 3.7.45 and from 3.8.0 before 3.8.10 contains an improper output escaping vulnerability in Exporter::render() that writes metric label values unescaped. Unauthenticated remote attackers can request unrouted paths containing double quotes or backslashes, which become the u",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150257",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150258",
+        "published": "2026-12-11T17:20:50Z",
+        "description": "f-ck_data_brokers from 1.0.0.post202612051237 before 1.0.0.post202612102153 contains a server-side request forgery vulnerability in persona.fetch_robots() that follows unvalidated robots.txt redirects. A malicious website named in a persona can redirect the robots.txt request to localhost, private n",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150258",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150137",
+        "published": "2026-12-11T17:20:49Z",
+        "description": "CESNET libnetconf2 2.0.1 through 4.6.4 contains a type confusion vulnerability in nc_server_recv_hello_io() and nc_client_recv_hello_io() that allows heap out-of-bounds reads by never validating the hello root element. Authenticated SSH clients can send a known data tree such as yang-library on the ",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150137",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150202",
+        "published": "2026-12-11T17:20:49Z",
+        "description": "DokuWiki before 2026-07-14d contains a reflected cross-site scripting vulnerability that allows unauthenticated attackers to inject script via the at parameter in doku.php. Attackers can send crafted links whose at value is digits followed by HTML markup, which MobileMenu::getDropdown() prints unesc",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150202",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150203",
+        "published": "2026-12-11T17:20:49Z",
+        "description": "Avo before 3.35.7 and 4.0.0.beta.1 before 4.5.11 contains an uncontrolled resource consumption vulnerability that allows authenticated users to exhaust server resources via an unbounded per_page parameter. Attackers can request resource index or association tables with huge per_page values, persiste",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150203",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150204",
+        "published": "2026-12-11T17:20:49Z",
+        "description": "Cyberduck through 9.6.0 contains an XML external entity injection vulnerability in SaxPropFindResponseHandler getMultistatus() that allows malicious servers to read local files by returning crafted PROPFIND responses. Attackers operating a malicious WebDAV, Nextcloud, or ownCloud server can embed ex",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150204",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150205",
+        "published": "2026-12-11T17:20:49Z",
+        "description": "Tinyhttp @tinyhttp/res before 2.3.3 and @tinyhttp/app before 3.0.19 contain a path traversal vulnerability in res.download() because path.resolve() runs before the sendFile() '..' check. Unauthenticated remote attackers can supply '../' or '%2e%2e%2f' sequences in request values concatenated into do",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150205",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150133",
+        "published": "2026-12-11T17:20:48Z",
+        "description": "libcaca through 0.99.beta20 contains an integer overflow vulnerability in import_caca() in caca/codec/import.c that allows attackers to trigger an out-of-bounds read via crafted .caca files. Attackers can supply frame dimensions whose 32-bit width * height * 8 product wraps to zero, crashing applica",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150133",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150134",
+        "published": "2026-12-11T17:20:48Z",
+        "description": "libcaca through 0.99.beta20 contains an out-of-bounds read vulnerability in caca_import_canvas_from_memory() BIN format autodetection that allows attackers to read past the input buffer via odd-length input. Attackers can supply crafted odd-length data to applications importing untrusted content wit",
+        "severity": "MEDIUM",
+        "score": 4.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150134",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150135",
+        "published": "2026-12-11T17:20:48Z",
+        "description": "Sudo 1.9.8 through 1.9.17p2 contains a NULL pointer dereference vulnerability in sudo_logsrvd that allows unauthenticated remote attackers to crash the log server. Attackers can send an AlertMessage followed by two AcceptMessages, or an AcceptMessage and RejectMessage, on one connection to trigger s",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150135",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150136",
+        "published": "2026-12-11T17:20:48Z",
+        "description": "libnetconf2 3.5.1 through 4.6.4 contains an access of uninitialized pointer vulnerability in build_module_info_yl() that leaves features and submodules pointers of an added nc-notifications entry holding stale heap contents. Malicious NETCONF servers can advertise the notification capability while o",
+        "severity": "HIGH",
+        "score": 7.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150136",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150128",
+        "published": "2026-12-11T17:20:47Z",
+        "description": "Open5GS through 2.8.0 contains a use-after-free vulnerability in the UDM that allows a network function peer on the SBI to corrupt memory by answering a request after session removal. A UDR peer delaying its nudr-dr smf-registrations reply triggers an 8-byte write into freed session memory via ogs_s",
+        "severity": "HIGH",
+        "score": 8.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150128",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150129",
+        "published": "2026-12-11T17:20:47Z",
+        "description": "faye-websocket 0.11.0 before 0.13.1 contains an improper certificate validation vulnerability in Faye::WebSocket::Client that sends the WebSocket handshake before verifying the server's TLS certificate. Attackers who route a client's wss: connection to a server they control can capture credentials o",
+        "severity": "HIGH",
+        "score": 8.2,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150129",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150130",
+        "published": "2026-12-11T17:20:47Z",
+        "description": "Seafile Seahub 9.0.7 before 13.0.31 and 14.0.0 before 14.0.11 contains a stored cross-site scripting vulnerability in format_markdown_file_content() that allows authenticated users to inject JavaScript into published legacy wiki pages. Attackers can name a directory with a double quote and event han",
+        "severity": "MEDIUM",
+        "score": 5.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150130",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150131",
+        "published": "2026-12-11T17:20:47Z",
+        "description": "GLPI 11.0.0 through 11.0.14 and 12.0.0 through 12.0.3 contains a missing authorization vulnerability in the form destination 'Supervisor of the user who filled the form' actor strategy. Authenticated Self-Service users can post an arbitrary delegation_users_id to SubmitAnswerController to make anoth",
+        "severity": "MEDIUM",
+        "score": 5.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150131",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150132",
+        "published": "2026-12-11T17:20:47Z",
+        "description": "libcaca through 0.99.beta20 contains an integer overflow vulnerability in import_caca() in caca/codec/import.c that allows attackers to trigger a heap out-of-bounds read via crafted .caca files. Attackers can supply a frame count like 0x08000000 that wraps the control size check to zero, causing app",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150132",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150005",
+        "published": "2026-12-11T17:20:46Z",
+        "description": "ITK itk-ioscanco 1.0.1 before 1.0.3 contains a heap-based buffer overflow in AIMHeaderIO::ReadHeader() that copies an unchecked m_ImgStructSize length from the AIM pre-header into fixed-size structures. Attackers can supply a crafted Scanco .aim file opened via itk::ImageFileReader or itk.imread to ",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150005",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150006",
+        "published": "2026-12-11T17:20:46Z",
+        "description": "Webmin 2.003 before 2.660 contains an incorrect permission assignment vulnerability in syslog/save_log.cgi that allows System Logs module users to change any file's owner and mode as root. Attackers can save a log with a file destination pointing to files like /etc/shadow, applying mode 01204 before",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150006",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150007",
+        "published": "2026-12-11T17:20:46Z",
+        "description": "Open5GS through 2.8.0 contains a use-after-free vulnerability in the AMF that allows an SBI network function peer to corrupt memory by answering a request after session removal. A malicious or delayed SMF reply to an nsmf-pdusession request triggers ogs_sbi_xact_remove() on a stale sbi_object pointe",
+        "severity": "HIGH",
+        "score": 8.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150007",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150008",
+        "published": "2026-12-11T17:20:46Z",
+        "description": "Open5GS through 2.8.0 contains a use-after-free vulnerability in the PCF that allows SBI network function peers to corrupt PCF memory by answering requests after session removal. A UDR peer delaying nudr-dr sm-data replies past pcf_sess_remove() triggers an 8-byte write into freed session memory, co",
+        "severity": "HIGH",
+        "score": 8.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150008",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150002",
+        "published": "2026-12-11T17:20:45Z",
+        "description": "Tinyhttp @tinyhttp/send before 2.2.13 contains an uncaught exception vulnerability in sendFile() that allows unauthenticated remote attackers to crash the Node.js server process. Attackers can request a directory name such as '.' through res.sendFile(), triggering an unhandled EISDIR stream error th",
+        "severity": "HIGH",
+        "score": 8.7,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150002",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150003",
+        "published": "2026-12-11T17:20:45Z",
+        "description": "FFmpeg 8.0 through 9.1 contains a NULL pointer dereference vulnerability in gamut_from_colorspace() in libswscale/cms.c that allows attackers to crash applications converting attacker-supplied video. Attackers can supply crafted input, such as an AV1 file with unassigned color_primaries values 13 to",
+        "severity": "MEDIUM",
+        "score": 6.8,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150003",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-150004",
+        "published": "2026-12-11T17:20:45Z",
+        "description": "Mews/pos through 2.0.0 contains an observable timing discrepancy vulnerability in check3DHash() that allows remote attackers to recover a valid MAC for forged 3D Secure responses. Attackers can submit crafted callback data to a PosNet V1 handler and measure response times to guess the MAC byte by by",
+        "severity": "MEDIUM",
+        "score": 6.3,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150004",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149051",
+        "published": "2026-12-11T17:20:42Z",
+        "description": "The Amazon provider's AwsToAwsBaseOperator rendered its source connection id a second time as the unset dest_aws_conn_id. When a Dag passes a value a user controls (for example a Dag param) into source_aws_conn_id and leaves dest_aws_conn_id unset, a user who can trigger that Dag can run code on the",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149051",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149052",
+        "published": "2026-12-11T17:20:42Z",
+        "description": "The Google provider's BigQueryToMySqlOperator rendered its dataset_id and table_id template fields twice. When a Dag passes a value a user controls (a Dag param, the Dag run conf, or an upstream task's output) into one of these fields, a user who can trigger that Dag can run code on the worker and r",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149052",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149638",
+        "published": "2026-12-11T17:20:42Z",
+        "description": "The request size, file size and file count limits that a Vaadin Flow application configures for an upload, on an UploadHandler or on the legacy StreamReceiver, are only enforced for multipart/form-data requests. A request that sends the file as the raw request body skips every check, and the stream ",
+        "severity": "MEDIUM",
+        "score": 6.0,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149638",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-149639",
+        "published": "2026-12-11T17:20:42Z",
+        "description": "Vaadin Flow did not prevent application data from using the reserved keys of JSON objects passed as parameters of Element.executeJs, callJsFunction or a JsFunction capture. An application that passes a JsonNode, a Map or a bean whose keys come from data, such as a stored profile, settings or a CMS d",
+        "severity": "LOW",
+        "score": 2.1,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149639",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-146866",
+        "published": "2026-12-11T17:20:40Z",
+        "description": "In the Apache Airflow FAB auth manager, logout did not end the server-side session. Anyone holding a copy of a user's session cookie could keep using it after logout to obtain new API tokens for that user. Users are advised to upgrade apache-airflow-providers-fab to 3.12.0 or later.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146866",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-137152",
+        "published": "2026-12-11T17:20:37Z",
+        "description": "Allocation of Resources Without Limits or Throttling vulnerability in ericmj decimal allows Denial of Service.\n\nDecimal.parse/1, Decimal.new/1 and Decimal.cast/1 raise SystemLimitError on a well-formed decimal string of about 1.26 MB that is within the default parse limits (34 digits, exponent 6144)",
+        "severity": "MEDIUM",
+        "score": 6.9,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137152",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-125935",
+        "published": "2026-12-11T17:20:34Z",
+        "description": "In Sungrow Logger1000A, an attacker with access to affected management interfaces may be able to authenticate using publicly known credentials and gain unauthorized access to the device.",
+        "severity": "HIGH",
+        "score": 8.4,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125935",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-121840",
+        "published": "2026-12-11T17:20:33Z",
+        "description": "A flaw was found in the Quarkus HTTP security component, which is used to manage access controls for web applications. The issue occurs when the system incorrectly merges different security policies for the same web path, causing it to ignore required authentication rules in favor of public access r",
+        "severity": "CRITICAL",
+        "score": 9.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121840",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-121844",
+        "published": "2026-12-11T17:20:33Z",
+        "description": "A flaw was found in the Quarkus HTTP security component, which is used to protect web applications and services. The issue occurs because the security layer and the web router handle special characters in web addresses differently. An attacker can use specially crafted addresses with encoded slashes",
+        "severity": "CRITICAL",
+        "score": 9.1,
+        "cvss_version": "31",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121844",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-119676",
+        "published": "2026-12-11T17:20:32Z",
+        "description": "An attacker can execute arbitrary commands as root by placing a malicious configuration file on the target device. The file can be placed either by uploading a malicious XML file through the web management application, or by tricking an operator into importing a malicious configuration file. The att",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-119676",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-105819",
+        "published": "2026-12-11T17:20:28Z",
+        "description": "Sunhillo Sureline devices ship with a hard-coded secret used to compute the expected response to a challenge in the text-based technical support menu. Because the secret is a single static value identical across all firmware builds and devices, any user who can reach the menu, regardless of permissi",
+        "severity": "HIGH",
+        "score": 8.6,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105819",
+        "kev": false
+      },
       {
         "id": "CVE-2026-56105",
         "published": "2026-12-11T15:19:50Z",
@@ -19298,9 +19808,9 @@
         "id": "CVE-2026-147971",
         "published": "2026-12-09T07:23:09Z",
         "description": "Uninitialized resource in Skia in Google Chrome prior to 159.0.8154.58 allowed a remote attacker who had compromised the renderer process to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: Medium)",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
+        "severity": "MEDIUM",
+        "score": 6.5,
+        "cvss_version": "31",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147971",
         "kev": false
       },
@@ -41822,836 +42332,6 @@
         "score": 8.2,
         "cvss_version": "31",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103566",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-85283",
-        "published": "2026-12-08T17:17:43Z",
-        "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.15.0, sanitizeValue in libs/core/src/value-sanitizer.ts handled an array returned by sandboxed code by calling .map() on the untrusted value with a callback from the host realm. A script could return a Proxy",
-        "severity": "CRITICAL",
-        "score": 10.0,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85283",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-88936",
-        "published": "2026-12-08T17:17:43Z",
-        "description": "A session disclosure vulnerability in WatchGuard Fireware OS's Access Portal allows an attacker who can observe or control HTTPS traffic to a sibling subdomain of the portal's parent domain to obtain an authenticated user's Access Portal session token, because the portal scopes the reverse-proxy ses",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-88936",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-93887",
-        "published": "2026-12-08T17:17:43Z",
-        "description": "A heap overflow vulnerability in Fireware OS's IKEv2 EAP-MSCHAPv2 authentication process allows a remote, unauthenticated attacker to execute arbitrary code by sending specially crafted network traffic.",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-93887",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-76636",
-        "published": "2026-12-08T17:17:42Z",
-        "description": "Diamond Key International Omega 5000 versions prior to 10.8.2, and versions prior to 10.11.0 on later release lines, contain an authentication bypass vulnerability in the API getConnection() function that allows unauthenticated remote attackers to perform any application action by sending requests w",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-76636",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-76637",
-        "published": "2026-12-08T17:17:42Z",
-        "description": "Diamond Key International Omega 5000 versions prior to 10.8.2, and versions prior to 10.10.0 on later release lines, contain an unrestricted file upload vulnerability in the api/pages/company/upload.php and api/pages/product_asset/upload.php endpoints that allows authenticated attackers to execute a",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-76637",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-76638",
-        "published": "2026-12-08T17:17:42Z",
-        "description": "Diamond Key International Omega 5000 versions prior to 10.8.2, and versions prior to 10.11.0 on later release lines, contain an OS command injection vulnerability in the api/session/fa_auth.php two-factor authentication endpoint that allows unauthenticated remote attackers to execute arbitrary comma",
-        "severity": "CRITICAL",
-        "score": 9.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-76638",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-77576",
-        "published": "2026-12-08T17:17:42Z",
-        "description": "pygeoapi is a Python server implementation of the OGC API suite of standards. From 0.23.0 until 0.23.5, the OGRProvider in pygeoapi.provider.ogr constructs OGRLayer.SetAttributeFilter() expressions by directly interpolating unescaped user input from OGC API - Features query parameters and item ident",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-77576",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-85282",
-        "published": "2026-12-08T17:17:42Z",
-        "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.15.0, createSecureProxy in libs/core/src/double-vm/parent-vm-bootstrap.ts re-wrapped values obtained through its get trap but defined no apply trap, so the return value of a call to a wrapped function reache",
-        "severity": "CRITICAL",
-        "score": 10.0,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85282",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-5945",
-        "published": "2026-12-08T17:17:41Z",
-        "description": "On Arm C1-Pro and Arm Neoverse N4, unprivileged software may infer data belonging to a higher privilege level within the same translation regime.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-5945",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-6021",
-        "published": "2026-12-08T17:17:41Z",
-        "description": "Under certain microarchitectural conditions, PSTATE.SSBS can lose its protective effect on Arm C2-Ultra, C1-Ultra and C1-Premium CPUs. Speculative Store Bypass may then allow an attacker to read stale or sensitive data from memory.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-6021",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147535",
-        "published": "2026-12-08T17:17:39Z",
-        "description": "XWiki OpenID Connect is a set of extensions that make XWiki an OpenID Connect provider or let it authenticate its users with an external OpenID Connect provider.\n\nImpact\n\nThe OpenID Connect Provider extension does not validate the redirect_uri parameter of authorization requests against any value re",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147535",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147545",
-        "published": "2026-12-08T17:17:39Z",
-        "description": "XWiki Commons is a set of generic libraries and components used by XWiki Platform and other XWiki projects.\n\nImpact\n\nThe sanitizer in xwiki-commons-xml currently doesn't protect against DOM clobbering attacks. This can disrupt the execution of JavaScript code and lead to vulnerabilities. The worst i",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147545",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147561",
-        "published": "2026-12-08T17:17:39Z",
-        "description": "HID Global Mercury EP1502 door controller firmware through 1.24.1 contains a format string vulnerability that allows authenticated users to read and write memory via the comments parameter of ~hnotes_handler. Attackers can bypass client-side percent filtering with a crafted HTTP POST containing form",
-        "severity": "HIGH",
-        "score": 8.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147561",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-15987",
-        "published": "2026-12-08T17:17:39Z",
-        "description": "An improper input validation vulnerability in WatchGuard Fireware OS's configuration process (wgagent) allows an authenticated administrator to crash the management process by submitting a malformed configuration through the management interface.",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-15987",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147509",
-        "published": "2026-12-08T17:17:38Z",
-        "description": "Cloudpods through 4.1.0-rc.4 contains an insecure direct object reference vulnerability in SGuest.PerformAttachnetwork that allows authenticated project users to attach other tenants' private networks to their servers. Attackers can pass another tenant's network id to the attach-network action, obta",
-        "severity": "LOW",
-        "score": 2.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147509",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147510",
-        "published": "2026-12-08T17:17:38Z",
-        "description": "OpenC3 COSMOS before 7.4.0 contains a memory exhaustion vulnerability in LengthProtocol#reduce_to_single_packet that lets interface peers exhaust memory via an unbounded packet length field. Attackers acting as a tcpip_client or tcpip_server peer can declare a huge length and stream data indefinitel",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147510",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147524",
-        "published": "2026-12-08T17:17:38Z",
-        "description": "yt-dlp-web-ui through 4.0.0 contains an argument injection vulnerability in PlaylistDetect that allows unauthenticated attackers to inject yt-dlp options via the params array. Attackers can send crafted POST requests to /api/v1/execPlaylist, bypassing the argsSanitizer allowlist, to write files and ",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147524",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147525",
-        "published": "2026-12-08T17:17:38Z",
-        "description": "OpenC3 COSMOS before 7.4.0 contains a path traversal vulnerability in ConfigParser#read_file that allows administrators to read arbitrary files by referencing absolute or '..' paths in plugin configurations. Attackers able to install plugins can use TEMPLATE_FILE or ERB render partials to load crede",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147525",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147526",
-        "published": "2026-12-08T17:17:38Z",
-        "description": "OpenC3 COSMOS before 7.4.0 contains a path traversal vulnerability in Secrets#setup that allows administrators to read arbitrary files by supplying unrestricted paths in SECRET FILE directives. Attackers able to install plugins can specify absolute or '..' paths to load database credentials, SSH key",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147526",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147504",
-        "published": "2026-12-08T17:17:37Z",
-        "description": "Linphone SDK (mediastreamer2) 5.3.0 before 5.5.42 contains a heap buffer overflow vulnerability that allows attackers holding the outer SRTP key to corrupt memory by sending crafted RFC 8723 double-encrypted RTP packets. Attackers can set extension header length and CSRC count leaving no payload, ca",
-        "severity": "MEDIUM",
-        "score": 6.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147504",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147505",
-        "published": "2026-12-08T17:17:37Z",
-        "description": "jsdiff through 9.0.0 contains an uncontrolled recursion vulnerability in applyPatches() that allows attackers to exhaust the call stack via multi-file patches. Attackers can supply a patch with thousands of file sections, triggering a RangeError when callbacks complete synchronously and crashing the",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147505",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147506",
-        "published": "2026-12-08T17:17:37Z",
-        "description": "Yunion Cloudpods through 4.1.0-rc.4 contains an insecure direct object reference vulnerability that allows authenticated project users to bind forwards to other projects' SSH proxy endpoints by supplying a foreign proxy_endpoint id. Attackers knowing the target endpoint id can create or update cloud",
-        "severity": "LOW",
-        "score": 2.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147506",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147507",
-        "published": "2026-12-08T17:17:37Z",
-        "description": "Friendica through 2026.05-1 contains an information disclosure vulnerability in Module\\Photo::getPhotoById that allows unauthenticated attackers to retrieve media from private posts without permission checks. Attackers can enumerate sequential post-media and post-link ids via /photo/{media,preview,l",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147507",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147508",
-        "published": "2026-12-08T17:17:37Z",
-        "description": "Trudesk through 1.2.11 contains a missing authorization vulnerability that allows any authenticated user to list all groups by calling GET /api/v2/groups with type=all. Attackers with the low-privilege 'User' role can bypass per-group scoping to retrieve every member's username, full name, email, ro",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147508",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147478",
-        "published": "2026-12-08T17:17:36Z",
-        "description": "Mattermost versions 11.7.x <= 11.7.14, 12.0.x <= 12.0.1, 11.11.x <= 11.11.3, 11.10.x <= 11.10.4 fail to redact the Redis password from configuration change audit records which allows a party with access to the audit log to obtain the Redis authentication credential in plaintext via the audit event r",
-        "severity": "MEDIUM",
-        "score": 5.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147478",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147502",
-        "published": "2026-12-08T17:17:36Z",
-        "description": "NFS-Ganesha V4.0 through V15.14 contains a heap buffer overflow vulnerability in xdr_setaclargs that allows unauthenticated remote clients to corrupt heap memory via mismatched ACL entry counts. Attackers can send a single AUTH_NONE NFSACL v3 SETACL request with acl_access_count zero and 4096 entrie",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147502",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-147503",
-        "published": "2026-12-08T17:17:36Z",
-        "description": "DockPanel 2.16.0 before 2.242.5 contains a broken access control vulnerability in dns.rs handlers that allows authenticated administrators to access other administrators' DNS zones by id. Attackers can list, read, modify, import into, or delete victims' zones and records, altering live Cloudflare DN",
-        "severity": "HIGH",
-        "score": 8.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147503",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145349",
-        "published": "2026-12-08T17:17:31Z",
-        "description": "pldebugger before 1.11 is affected by a missing authorization vulnerability (CWE-862) in the path a debugger client uses to attach to a debug session. When the plugin_debugger library is loaded and a user is debugging a PL/pgSQL or SPL function, pldbg_attach_to_port() lets any database role attach t",
-        "severity": "HIGH",
-        "score": 7.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145349",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142613",
-        "published": "2026-12-08T17:17:30Z",
-        "description": "An improper null termination vulnerability in the Fireware OS fwdbg utility allows a local, authenticated attacker with the ability to run fwdbg to read a small portion of adjacent root process stack memory by supplying specially crafted input.",
-        "severity": "MEDIUM",
-        "score": 4.6,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142613",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142615",
-        "published": "2026-12-08T17:17:30Z",
-        "description": "A heap-based buffer overflow vulnerability in the Fireware OS fwdbg utility allows a local, authenticated attacker to crash the utility by supplying specially crafted input.",
-        "severity": "MEDIUM",
-        "score": 4.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142615",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142617",
-        "published": "2026-12-08T17:17:30Z",
-        "description": "An out-of-bounds stack write vulnerability in the WatchGuard Fireware OS fwdbg debug utility allows a local, low-privileged attacker to crash the process by supplying specially crafted input.",
-        "severity": "MEDIUM",
-        "score": 4.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142617",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142619",
-        "published": "2026-12-08T17:17:30Z",
-        "description": "An improper error handling vulnerability in Fireware OS's license update process allows an attacker positioned on-path between the device and the WatchGuard licensing systems to erase all of a device's feature-key licenses by returning a specially crafted response.",
-        "severity": "HIGH",
-        "score": 8.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142619",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142627",
-        "published": "2026-12-08T17:17:30Z",
-        "description": "An out-of-bounds read vulnerability in Fireware OS's BOVPN Virtual Interface GRE decapsulation processing allows an authenticated BOVPN peer, or a host on a network behind such a peer, to trigger a denial-of-service condition by sending a specially crafted request through an established BOVPN tunnel",
-        "severity": "MEDIUM",
-        "score": 6.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142627",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-144208",
-        "published": "2026-12-08T17:17:30Z",
-        "description": "An authentication bypass vulnerability in the listed NETGEAR D6400 router firmware allows an attacker authenticated to the Wi-Fi/WLAN or plugged into Local Area Network to access the router's SOAP management service without credentials, which can result in obtaining sensitive information, tampering ",
-        "severity": "MEDIUM",
-        "score": 6.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144208",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142521",
-        "published": "2026-12-08T17:17:29Z",
-        "description": "An insufficient input validation vulnerability in the listed NETGEAR models allows an attacker authenticated to the Wi-Fi or Local Area Network with administrator credentials to execute unauthorized commands on the device, which can result in obtaining sensitive information and tampering with system",
-        "severity": "MEDIUM",
-        "score": 4.4,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142521",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142577",
-        "published": "2026-12-08T17:17:29Z",
-        "description": "A format string vulnerability in Fireware OS's management CLI MUVPN export command allows a remote, authenticated low-privilege (read-only) user to trigger memory disclosure and potentially achieve code execution by submitting a specially crafted request.",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142577",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142599",
-        "published": "2026-12-08T17:17:29Z",
-        "description": "A missing authorization vulnerability in Fireware OS's CLI allows a remote, authenticated attacker holding only read-only (status) management credentials to execute privileged state-changing operations as root by submitting a specially crafted request.",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142599",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142602",
-        "published": "2026-12-08T17:17:29Z",
-        "description": "A stack-based buffer overflow vulnerability in the IKE daemon (iked) of WatchGuard Fireware OS allows a remote attacker holding a certificate that chains to a trusted CA to cause a denial of service or potentially execute arbitrary code by presenting a specially crafted certificate during IKEv1 cert",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142602",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142605",
-        "published": "2026-12-08T17:17:29Z",
-        "description": "A type confusion vulnerability in the WatchGuard Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to cause an out-of-bounds write and crash the process by presenting a specially crafted certificate during IKE negotiation.",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142605",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142606",
-        "published": "2026-12-08T17:17:29Z",
-        "description": "An out-of-bounds read vulnerability in the IKEv1 processing of the WatchGuard Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to cause the daemon to read memory beyond the bounds of a received network packet by sending a specially crafted IKEv1 message, potentially resulting ",
-        "severity": "HIGH",
-        "score": 8.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142606",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142465",
-        "published": "2026-12-08T17:17:28Z",
-        "description": "A link following vulnerability in WatchGuard Fireware OS's firewall daemon allows a local attacker with code execution as a low-privileged system process to truncate arbitrary files with root privileges, resulting in a denial of service, by planting a crafted file system object before a scheduled up",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142465",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142482",
-        "published": "2026-12-08T17:17:28Z",
-        "description": "A memory leak vulnerability in the Fireware OS Management Web UI allows a remote, unauthenticated attacker with access to the management interface to exhaust memory and crash the Web UI backend by sending repeated specially crafted login requests.",
-        "severity": "HIGH",
-        "score": 8.7,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142482",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142508",
-        "published": "2026-12-08T17:17:28Z",
-        "description": "A NULL pointer dereference vulnerability in the WatchGuard Fireware OS FTP proxy allows a remote, unauthenticated attacker who controls an FTP server, or uses one that allows transfers without login, to crash a proxy process.",
-        "severity": "MEDIUM",
-        "score": 6.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142508",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142510",
-        "published": "2026-12-08T17:17:28Z",
-        "description": "A stack-based buffer overflow vulnerability in Fireware OS's SIP proxy allows a remote, unauthenticated attacker to crash the proxy by sending a specially crafted SIP message through a policy that uses the SIP proxy.",
-        "severity": "CRITICAL",
-        "score": 9.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142510",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142511",
-        "published": "2026-12-08T17:17:28Z",
-        "description": "A missing authentication vulnerability in WatchGuard System Manager's Management Server agent interface allows a remote, unauthenticated attacker to retrieve sensitive configuration data and modify server configuration or credential store entries through an exposed management endpoint.",
-        "severity": "CRITICAL",
-        "score": 9.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142511",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142520",
-        "published": "2026-12-08T17:17:28Z",
-        "description": "An authentication bypass vulnerability in the listed NETGEAR RAX30 firmware version allows an adjacent attacker authenticated to the Wi-Fi or Local Area Network to gain administrative access of the device, including the ability to obtain sensitive information and modify device settings.",
-        "severity": "MEDIUM",
-        "score": 6.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142520",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142179",
-        "published": "2026-12-08T17:17:27Z",
-        "description": "A path traversal vulnerability in Fireware OS's certificate import and self-signed certificate generation feature allows an authenticated administrator to write certificate or key files to an arbitrary filesystem location by supplying a specially crafted request.",
-        "severity": "MEDIUM",
-        "score": 5.1,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142179",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142377",
-        "published": "2026-12-08T17:17:27Z",
-        "description": "An out-of-bounds read vulnerability in Fireware OS's device security netfilter module (xt_devsec) allows a local, low-privileged attacker with the ability to execute code on the Firebox to cause a kernel panic and denial of service by sending a specially crafted message.",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142377",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142378",
-        "published": "2026-12-08T17:17:27Z",
-        "description": "An out-of-bounds read vulnerability in Fireware OS's anti-spoofing netfilter module (xt_ipspoof) allows a local, low-privileged attacker with the ability to execute code on the Firebox to cause a kernel panic and denial of service by sending a specially crafted message.",
-        "severity": "MEDIUM",
-        "score": 6.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142378",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142380",
-        "published": "2026-12-08T17:17:27Z",
-        "description": "A NULL pointer dereference vulnerability in the WatchGuard Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to crash the iked process and disrupt all VPN tunnels on the Firebox by sending a specially crafted IKEv1 message.",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142380",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142437",
-        "published": "2026-12-08T17:17:27Z",
-        "description": "A missing authorization vulnerability in the Fireware OS command line interface (CLI) allows an authenticated attacker with read-only (status) credentials to perform a limited set of state-changing administrative actions by running specific CLI commands.",
-        "severity": "HIGH",
-        "score": 8.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142437",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142458",
-        "published": "2026-12-08T17:17:27Z",
-        "description": "A stack-based buffer overflow vulnerability in the Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker to crash the iked process, disrupting VPN connections, by sending a specially crafted IKEv1 Aggressive Mode message.",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142458",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142464",
-        "published": "2026-12-08T17:17:27Z",
-        "description": "An out-of-bounds write vulnerability in Fireware OS's FQDN policy feature allows a remote, unauthenticated attacker to crash the FQDN resolution service and disrupt FQDN-based policies by sending a specially crafted DNS message through the Firebox.",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142464",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-142128",
-        "published": "2026-12-08T17:17:26Z",
-        "description": "Multiple vulnerabilities in how Fireware OS handles responses from a Management Server connection allow an attacker who can impersonate a management server for a centrally managed Firebox to create a Denial of Service condition with a specially crafted response. Repeated exploitation prevents the Fi",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142128",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-133164",
-        "published": "2026-12-08T17:17:25Z",
-        "description": "A heap overflow vulnerability in WatchGuard Fireware OS's IKE daemon (iked) allows a remote, unauthenticated attacker to read out-of-bounds heap memory and potentially execute code by sending a specially crafted IKEv2 message.",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133164",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-133504",
-        "published": "2026-12-08T17:17:25Z",
-        "description": "An out-of-bounds write vulnerability in the Multi-WAN kernel module of WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message to the module’s management interface. The attacker must first be able to run cod",
-        "severity": "HIGH",
-        "score": 8.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133504",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-133507",
-        "published": "2026-12-08T17:17:25Z",
-        "description": "An out-of-bounds write vulnerability in the IP Spoofing kernel module of WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message to the module’s management interface. The attacker must first be able to run c",
-        "severity": "HIGH",
-        "score": 8.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133507",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-133517",
-        "published": "2026-12-08T17:17:25Z",
-        "description": "A double free and use-after-free vulnerability in the kernel netlink processing in WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message. The attacker must first be able to run code as an unprivileged proc",
-        "severity": "HIGH",
-        "score": 8.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133517",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-133523",
-        "published": "2026-12-08T17:17:25Z",
-        "description": "A race condition and use-after-free vulnerability in Fireware OS's PPTP GRE passthrough feature allows a remote, unauthenticated attacker to corrupt kernel memory and create a denial-of-service condition by sending specially crafted requests.",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133523",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-133527",
-        "published": "2026-12-08T17:17:25Z",
-        "description": "An incorrect permission assignment vulnerability in Fireware OS's kernel control interfaces, exposed through world-writable system control nodes, allows a local, non-root attacker to modify sensitive operational and security state, such as queue configuration, quota, debug level, and reset controls,",
-        "severity": "MEDIUM",
-        "score": 4.8,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133527",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129311",
-        "published": "2026-12-08T17:17:24Z",
-        "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.19.0, in the default configuration and at every security level, a sandboxed script could obtain a function object of the host realm and from it reach a working Function constructor. The membrane, implemented",
-        "severity": "CRITICAL",
-        "score": 10.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129311",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-12069",
-        "published": "2026-12-08T17:17:24Z",
-        "description": "When the Realm Management Extension (RME) is enabled on Arm Neoverse V3 or Neoverse V3AE, an attacker may be able to read certain memory entries after reassignment and potentially modify them.",
-        "severity": null,
-        "score": null,
-        "cvss_version": null,
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-12069",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-131692",
-        "published": "2026-12-08T17:17:24Z",
-        "description": "A race condition vulnerability in the FireCluster kernel module of WatchGuard Fireware OS can cause a use-after-free that crashes the Firebox kernel, resulting in a denial of service, when crafted cluster synchronization traffic is sent while a cluster member is being updated or removed.",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131692",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129106",
-        "published": "2026-12-08T17:17:23Z",
-        "description": "An out-of-bounds write vulnerability in the FireCluster kernel module of WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message to the module’s interface. The attacker must first be able to run code as an u",
-        "severity": "HIGH",
-        "score": 8.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129106",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129112",
-        "published": "2026-12-08T17:17:23Z",
-        "description": "An injection vulnerability in the WatchGuard System Manager (WSM) Management Server allows a remote authenticated attacker with network access to the management server to create an account with the Super Administrator role by sending specially crafted requests.",
-        "severity": "CRITICAL",
-        "score": 9.4,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129112",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129183",
-        "published": "2026-12-08T17:17:23Z",
-        "description": "A stack-based buffer overflow vulnerability in Fireware OS's Management Server connection allows an unauthenticated attacker with an on-path network position between a managed Firebox and its Management Server to crash the management connection process and potentially execute arbitrary code with roo",
-        "severity": "CRITICAL",
-        "score": 9.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129183",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129184",
-        "published": "2026-12-08T17:17:23Z",
-        "description": "An improper verification of cryptographic signature vulnerability in the Fireware OS IKE daemon (iked) allows a remote, unauthenticated attacker who has a copy of a trusted peer's certificate to bypass IKEv1 peer authentication and impersonate that peer by sending a specially crafted IKEv1 authentic",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129184",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129189",
-        "published": "2026-12-08T17:17:23Z",
-        "description": "A use-after-free vulnerability in Fireware OS's Management Server connection allows an unauthenticated attacker with an on-path network position between a managed Firebox and its Management Server to crash the management connection process and potentially execute arbitrary code with root privileges ",
-        "severity": "CRITICAL",
-        "score": 9.5,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129189",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129249",
-        "published": "2026-12-08T17:17:23Z",
-        "description": "An improper certificate validation vulnerability in the Fireware OS IKE daemon (iked) allows a remote attacker with a certificate issued by a certificate authority that the Firebox trusts to impersonate a configured VPN peer and establish a VPN tunnel by presenting a certificate whose identity only ",
-        "severity": "MEDIUM",
-        "score": 6.4,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129249",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129310",
-        "published": "2026-12-08T17:17:23Z",
-        "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.19.0, running scripts on Node.js 24 could crash the host process with a segmentation fault without any hostile script. The enclave runs a vm.Script repeatedly in fresh contexts, which instantiates the same c",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129310",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-103596",
-        "published": "2026-12-08T17:17:22Z",
-        "description": "A server-side request forgery (SSRF) vulnerability in Fireware OS's WebFTP proxy allows a remote attacker operating a malicious FTP server to cause the Firebox to attempt connections to arbitrary internal network addresses by returning a specially crafted response when a user connects to the attacke",
-        "severity": "CRITICAL",
-        "score": 9.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103596",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-103597",
-        "published": "2026-12-08T17:17:22Z",
-        "description": "A use-after-free vulnerability in Fireware OS's H.323 proxy allows a remote, unauthenticated attacker to bypass configured access control list rules by sending a specially crafted H.225 Setup message.",
-        "severity": "MEDIUM",
-        "score": 6.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103597",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-103599",
-        "published": "2026-12-08T17:17:22Z",
-        "description": "A missing input validation vulnerability in Fireware OS's FTP proxy allows a remote, unauthenticated attacker operating a malicious FTP server to redirect the proxy's data channel to an internal network address by returning a specially crafted response, provided a client behind the firewall connects",
-        "severity": "HIGH",
-        "score": 8.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103599",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-103632",
-        "published": "2026-12-08T17:17:22Z",
-        "description": "A type confusion vulnerability in Fireware OS's SIP/H.323 proxy allows a remote, unauthenticated attacker to crash the proxy or misdirect media traffic by sending specially crafted network traffic.",
-        "severity": "HIGH",
-        "score": 8.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103632",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-103633",
-        "published": "2026-12-08T17:17:22Z",
-        "description": "An incorrect calculation of buffer size vulnerability in the WatchGuard Fireware OS H.323 proxy allows a remote, unauthenticated attacker to cause a denial of service by sending specially crafted, fragmented H.323 network traffic.",
-        "severity": "HIGH",
-        "score": 8.2,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103633",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-103934",
-        "published": "2026-12-08T17:17:22Z",
-        "description": "Enclave is a secure JavaScript sandbox designed for safe AI agent code execution. Prior to 2.15.1, two weaknesses in the sandbox could be combined to escape it. Property names computed at runtime, such as a constructor string built with String.fromCharCode, were not checked by the static property ac",
-        "severity": "CRITICAL",
-        "score": 10.0,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103934",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-129093",
-        "published": "2026-12-08T17:17:22Z",
-        "description": "An improper authentication vulnerability in the WatchGuard System Manager (WSM) Management Server and other WSM servers allows a remote, unauthenticated attacker with network access to the server to modify logging and service settings, read stored Log Server encryption keys, and obtain CA-signed cer",
-        "severity": "CRITICAL",
-        "score": 9.3,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129093",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-102284",
-        "published": "2026-12-08T17:17:21Z",
-        "description": "Apollo Router Core is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. Prior to 2.10.5 and 2.16.1, Apollo Router validates GraphQL variable values during coercion against the internal supergraph schema rather than the client-facing API schema, whic",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-102284",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-102285",
-        "published": "2026-12-08T17:17:21Z",
-        "description": "Apollo Router Core is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. From 2.0.0 until 2.10.5 and 2.16.1, demand control in Apollo Router can be bypassed when it estimates operation cost. In enforce mode, demand control estimates an operation's co",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-102285",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-102286",
-        "published": "2026-12-08T17:17:21Z",
-        "description": "Apollo Router Core is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. From 2.12.0 until 2.16.1, when a client sends an operation containing an input-object typed variable and the supplied object includes a field that is not defined on that input t",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-102286",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-102287",
-        "published": "2026-12-08T17:17:21Z",
-        "description": "Apollo Router is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. From 1.8.0 until 2.10.5 and 2.16.1, the Apollo Router query planner enters unbounded recursion when an operation contains two nested @defer inline fragments that share an identical l",
-        "severity": "HIGH",
-        "score": 7.5,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-102287",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-103595",
-        "published": "2026-12-08T17:17:21Z",
-        "description": "A CRLF injection vulnerability in the WatchGuard Fireware OS FTP explicit proxy allows a remote, unauthenticated attacker to inject additional FTP commands into the backend FTP server's command stream by sending specially crafted FTP requests.",
-        "severity": "MEDIUM",
-        "score": 6.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103595",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-102283",
-        "published": "2026-12-08T17:17:20Z",
-        "description": "Apollo Router is a configurable graph router written in Rust to run a federated supergraph using Apollo Federation 2. In 2.16.0, Apollo Router validates a supergraph schema's structure when loading it, but not that the GraphQL values within it, such as default values, are valid for that schema. Rust",
-        "severity": "MEDIUM",
-        "score": 5.3,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-102283",
         "kev": false
       }
     ]
