@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-11T04:17:43Z",
-  "snapshot_id": "sha256:a2b30d080420b40e1f031686264f2f96",
+  "updated_at": "2026-12-11T04:31:06Z",
+  "snapshot_id": "sha256:ae5caa9207b3f80dc209ad5e05b7b9e2",
   "source": "NVD + CISA KEV",
   "source_url": [
     "https://services.nvd.nist.gov/rest/json/cves/2.0",
@@ -14,6 +14,36 @@
     "normalisation_failures": [],
     "items_parsed": 4729,
     "items": [
+      {
+        "id": "CVE-2026-104481",
+        "published": "2026-12-11T04:17:46Z",
+        "description": "A web page that contains unusual GPU shader code is loaded into the GPU compiler process and can trigger an  write on use-after-free in the GPU shader compiler library. On certain platforms, when the compiler process has system privileges this could enable further exploits on the device.",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104481",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-115945",
+        "published": "2026-12-11T04:17:46Z",
+        "description": "An OS command injection vulnerability in the Archer AX73 speed-test functionality allows an adjacent authenticated attacker to inject arbitrary shell commands due to insufficient input validation. \n\nSuccessful exploitation could result in arbitrary command execution and full control of the affected ",
+        "severity": "HIGH",
+        "score": 8.5,
+        "cvss_version": "40",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115945",
+        "kev": false
+      },
+      {
+        "id": "CVE-2026-84102",
+        "published": "2026-12-11T04:17:46Z",
+        "description": "Software installed and run as a non-privileged user may conduct improper GPU system calls to cause GPU page table memory to be released before the GPU has stopped using it. This can lead to a write use-after-free of physical memory through the GPU, which may allow kernel memory to be read or corrupt",
+        "severity": null,
+        "score": null,
+        "cvss_version": null,
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-84102",
+        "kev": false
+      },
       {
         "id": "CVE-2026-18913",
         "published": "2026-12-11T03:20:27Z",
@@ -47272,36 +47302,6 @@
         "score": 10.0,
         "cvss_version": "31",
         "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129559",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-141127",
-        "published": "2026-12-08T04:17:44Z",
-        "description": "Incorrect Authorization vulnerability in ash-project ash allows an actor to update, and with return_records?: true to read, records that the read policies hide from them.\n\nWhen a bulk update on a query allows both the :atomic and the :stream strategy and an update policy uses a check that requires t",
-        "severity": "MEDIUM",
-        "score": 5.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141127",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-145737",
-        "published": "2026-12-08T04:17:44Z",
-        "description": "In Solace Event Brokers before 10.26.11.15216, a stack-based buffer overflow in the SMF XA transaction control request parser in the message engine allows remote attackers to execute arbitrary code within the message engine or cause a denial of service (broker shutdown) because of mishandling of a s",
-        "severity": "CRITICAL",
-        "score": 9.9,
-        "cvss_version": "40",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145737",
-        "kev": false
-      },
-      {
-        "id": "CVE-2026-111361",
-        "published": "2026-12-08T04:17:42Z",
-        "description": "A flaw was found in the containers/image library. This flaw allows a remote attacker operating a malicious or compromised registry to bypass container image signature and digest verification checks. When parsing container manifests, the library computes the manifest digest using unverified header da",
-        "severity": "LOW",
-        "score": 3.9,
-        "cvss_version": "31",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-111361",
         "kev": false
       }
     ]
