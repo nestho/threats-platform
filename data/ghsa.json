@@ -1,12 +1,764 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-23T20:01:13Z",
-  "snapshot_id": "sha256:765782e1aa9070740a760e686eda7040",
+  "updated_at": "2026-12-30T13:17:30Z",
+  "snapshot_id": "sha256:c8c9c6ecade20b0957dd57a81c49537c",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-fqqw-8w82-9whr",
+      "title": "HTML Minifier: Template injection through escaped template delimiters that minification decodes",
+      "published": "2026-12-30T00:52:20Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nHTML Minifier decodes character references as well as CSS and JavaScript escapes. In doing so, it could write template delimiters that the source had escaped, for example `&lt;%` or `\\x3c%` as `<%`. If the output then goes through a template engine, untrusted text that was correctly esc",
+      "link": "https://github.com/advisories/GHSA-fqqw-8w82-9whr"
+    },
+    {
+      "id": "GHSA-xj2w-hgmw-33h3",
+      "title": "HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values",
+      "published": "2026-12-30T00:51:28Z",
+      "ecosystem": "npm",
+      "summary": "With `minifyJS` or `minifyCSS`, HTML Minifier could write escaped ampersands in attribute values (e.g., `\\u0026#34;` in event handlers) as character references, which browsers decode, so that untrusted text could end the string it’s in and run as code.\n\nThe same problem affects scripts (`minifyJS`) ",
+      "link": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3"
+    },
+    {
+      "id": "GHSA-2c5r-wgj8-9fr5",
+      "title": "Forge: pem.decode() reads a different PEM message than other parsers",
+      "published": "2026-12-30T00:50:51Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nFor some PEM strings with more than one message or body, `pem.decode()` skipped the first message and returned a later one with the same label, while OpenSSL and Node.js read the first one. An application that checks a certificate or CSR with node-forge and then passes the same PEM strin",
+      "link": "https://github.com/advisories/GHSA-2c5r-wgj8-9fr5"
+    },
+    {
+      "id": "GHSA-6jp5-wpxx-g65c",
+      "title": "Forge: Denial of service via many signature checks in certificate chain verification",
+      "published": "2026-12-30T00:49:31Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.verifyCertificateChain()` didn't limit the number of signature checks done with keys from an untrusted certificate chain. A chain of 47 certificates (64 KB) with large RSA public exponents blocks the event loop for 10 seconds or more. Checking name constraints with long directory na",
+      "link": "https://github.com/advisories/GHSA-6jp5-wpxx-g65c"
+    },
+    {
+      "id": "GHSA-gf9w-p28v-g2cc",
+      "title": "Forge: PKCS#12 and X.509 authentication bypass via ASN.1 BMPString values accepted as OCTET STRINGs",
+      "published": "2026-12-30T00:48:15Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nnode-forge accepted an ASN.1 BMPString in three places that require an OCTET STRING: chunked PKCS#7 data in a PKCS#12 file, the value of an X.509 certificate or CSR extension, and the certificate in a PKCS#12 certificate bag. A MAC or signature could then match although the parsed data d",
+      "link": "https://github.com/advisories/GHSA-gf9w-p28v-g2cc"
+    },
+    {
+      "id": "GHSA-w9q8-q27m-pgqx",
+      "title": "Forge: TLS client certificate requirement bypass via session resumption",
+      "published": "2026-12-30T00:47:04Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nA `forge.tls` server with `verifyClient` set to `true` resumed sessions that were established without a client certificate. Fixed in node-forge 1.4.6.\n\n### Details\nWhen a server resumes a session, the client doesn't send a certificate. The session cache didn't store whether the client ha",
+      "link": "https://github.com/advisories/GHSA-w9q8-q27m-pgqx"
+    },
+    {
+      "id": "GHSA-wh4r-fjr5-fj52",
+      "title": "Forge: TLS server certificate verification bypass via sessions of other hosts",
+      "published": "2026-12-30T00:46:16Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nA `forge.tls` client with a session cache offered a session of any host to a server. No certificate is verified when a session is resumed, so a host that the client had connected to before could impersonate another one. Fixed in node-forge 1.4.6.\n\n### Details\nIf `handshake()` was called ",
+      "link": "https://github.com/advisories/GHSA-wh4r-fjr5-fj52"
+    },
+    {
+      "id": "GHSA-7v6x-962f-pq9p",
+      "title": "Forge: TLS certificate verification bypass when replies are processed synchronously",
+      "published": "2026-12-30T00:45:55Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nWhen a `forge.tls` connection refused the certificate of its peer, it sent the fatal alert before it was marked as failed. If the application passes the peer's reply to `process()` before its `tlsDataReady` handler returns, a server with an untrusted certificate can ignore the alert, com",
+      "link": "https://github.com/advisories/GHSA-7v6x-962f-pq9p"
+    },
+    {
+      "id": "GHSA-54mv-5qqw-jjmg",
+      "title": "Forge: Denial of service via long host names in X.509 name constraint checks",
+      "published": "2026-12-30T00:45:06Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nIn node-forge 1.4.5, `pki.verifyCertificateChain()` can block for seconds on a certificate chain with a very long host name, if the chain has a CA certificate with name constraints. The chain doesn't need to be trusted, so an unauthenticated TLS peer can send one. Fixed in node-forge 1.4",
+      "link": "https://github.com/advisories/GHSA-54mv-5qqw-jjmg"
+    },
+    {
+      "id": "GHSA-h4px-73qx-fmc4",
+      "title": "node-tar: On Windows, extract() writes a file through a symbolic link whose target does not exist",
+      "published": "2026-12-30T00:44:21Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nSince 8.2.0, `extract()` and `extractSync()` make each file with an open that has `O_EXCL`, and call `lstat` only when that open fails with `EEXIST`. On Windows this open follows a symbolic link whose target does not exist. The target is created, the content is written there, and the li",
+      "link": "https://github.com/advisories/GHSA-h4px-73qx-fmc4"
+    },
+    {
+      "id": "GHSA-xwg2-h89f-j6f4",
+      "title": "HTML Minifier: Default `ignoreCustomFragment`s allows XSS by matching text in separate values as one template block",
+      "published": "2026-12-30T00:43:42Z",
+      "ecosystem": "npm",
+      "summary": "**Fixed in html-minifier 5.6.2.** Users of html-minifier-next should move to html-minifier 5.6.2 or later; users of html-minifier-terser can do so at their discretion, if there is no fix for html-minifier-terser.\n\nBeyond what’s reported below:\n\n* `<!-- htmlmin:ignore -->` comments in untrusted text ",
+      "link": "https://github.com/advisories/GHSA-xwg2-h89f-j6f4"
+    },
+    {
+      "id": "GHSA-p9q2-3w37-w9wr",
+      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "published": "2026-12-30T00:40:10Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nUnder default options (`optimizationLevel: 1`, `noext: false`), `Minimatch.mergeRows()` recomputes the full prefix/suffix key matrix via `this.#mergeKeys()` inside the per-column loop (`for (let k = 0; k < len; k++)`) on every column `k` that merges even a single pair of rows. This is a",
+      "link": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr"
+    },
+    {
+      "id": "GHSA-q375-c72j-q2hj",
+      "title": "node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()",
+      "published": "2026-12-30T00:37:53Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nWhen packing files or directories from disk with `platform: 'win32'` and default `preservePaths: false`, `PackBase.#finish()` in `src/pack.ts` calls `winchars.decode()` after `stripAbsolutePath()`. A source filename or directory starting with a drive letter followed by `U+F03A` (the `wi",
+      "link": "https://github.com/advisories/GHSA-q375-c72j-q2hj"
+    },
+    {
+      "id": "GHSA-wjh6-3hx9-jchm",
+      "title": "Vite+: Code execution via project registry settings forwarded by npm",
+      "published": "2026-12-30T00:21:53Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nWhen npm launches Vite+ inside a project, it can pass the project's registry settings to Vite+ through environment variables.\n\nVite+ trusted these settings when downloading managed package managers. A malicious repository could therefore redirect a package manager download to a registry",
+      "link": "https://github.com/advisories/GHSA-wjh6-3hx9-jchm"
+    },
+    {
+      "id": "GHSA-q3h3-j3ww-q67p",
+      "title": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request",
+      "published": "2026-12-30T00:21:02Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nA specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Apache Pinot or Dremio as a data source, or that connect to Amazon Athena through the JDBC driver. Depending on the data source and configuration, this may bypass row-level s",
+      "link": "https://github.com/advisories/GHSA-q3h3-j3ww-q67p"
+    },
+    {
+      "id": "GHSA-2292-gf72-4xc6",
+      "title": "Cube: SQL Injection in the Athena driver via a specially crafted request",
+      "published": "2026-12-30T00:18:35Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nA specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Amazon Athena as a data source. Depending on the configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belo",
+      "link": "https://github.com/advisories/GHSA-2292-gf72-4xc6"
+    },
+    {
+      "id": "GHSA-5cx5-32j5-vrmm",
+      "title": "Mongoose: Own `__proto__` keys in query and aggregate options inject inherited options, bypassing application-side option filtering",
+      "published": "2026-12-30T00:15:59Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThree Mongoose methods copy user-supplied options with plain assignment: `Query.prototype.setOptions()`, `Query.prototype.tailable()` and `Aggregate.prototype.option()`. If the options object has an own `__proto__` key, as objects produced by `JSON.parse()` can, the copy calls the `__pr",
+      "link": "https://github.com/advisories/GHSA-5cx5-32j5-vrmm"
+    },
+    {
+      "id": "GHSA-8qm5-hj8f-2jcg",
+      "title": "HTML Minifier: XSS through malformed markup read differently than in browsers",
+      "published": "2026-12-30T00:14:11Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nHTML Minifier read some malformed markup differently than browsers do. Text that browsers treat as part of a tag, a comment, or an attribute value could therefore become a tag in the output, and run scripts. Default options are affected.\n\n### Details\n\nWith default options:\n\n1. **End tag",
+      "link": "https://github.com/advisories/GHSA-8qm5-hj8f-2jcg"
+    },
+    {
+      "id": "GHSA-rhj3-8v7v-9x9v",
+      "title": "HTML Minifier: XSS through content of `noscript`, `noframes`, and `noembed` elements",
+      "published": "2026-12-30T00:10:01Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nBrowsers read the content of `noscript` (with scripting enabled), `noframes`, and `noembed` elements as text that ends at the first matching end tag, even one in an attribute value, comment, script, or style sheet. HTML Minifier processed this content as markup, without regard for such ",
+      "link": "https://github.com/advisories/GHSA-rhj3-8v7v-9x9v"
+    },
+    {
+      "id": "GHSA-8hjf-fpv2-qp3w",
+      "title": "HTML Minifier: Denial of service through quadratic processing time on crafted input",
+      "published": "2026-12-30T00:08:48Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nSeveral regular expressions in HTML Minifier take quadratic time on long runs of whitespace and other characters. Small crafted documents can block the process for seconds, and larger ones for minutes, even with default options.\n\n### Details\n\nDoubling the input takes about four times as",
+      "link": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w"
+    },
+    {
+      "id": "GHSA-64vc-xmc6-68xc",
+      "title": "HTML Minifier: `minifyURLs` origin confusion: same-origin URLs rewritten to `javascript:` (XSS) or cross-origin hosts",
+      "published": "2026-12-30T00:08:12Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\n`createUrlMinifier(site)` in `src/lib/urls.js` uses the WHATWG `URL` parser to decide whether a URL is same-origin, then shortens same-origin URLs to a path-relative or root-relative string. The parser operates on the raw HTML attribute text, not on the value a browser sees after HTML ch",
+      "link": "https://github.com/advisories/GHSA-64vc-xmc6-68xc"
+    },
+    {
+      "id": "GHSA-w94h-pxwq-2r67",
+      "title": "HTML Minifier: XSS through `processScripts` templates when `decodeEntities` or `minifyCSS` is enabled",
+      "published": "2026-12-30T00:06:35Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\n`processScripts` (documented for client-side template types such as `text/ng-template` and `text/x-handlebars-template`) minifies the body of a matching `<script>` as HTML and writes the result back between `<script …>` and `</script>`. That body is HTML raw text: the browser ends it at ",
+      "link": "https://github.com/advisories/GHSA-w94h-pxwq-2r67"
+    },
+    {
+      "id": "GHSA-ff83-cvp9-h5h3",
+      "title": "Vite+: Repository .npmrc can plant a shared pnpm binary that the global shim and other projects later execute",
+      "published": "2026-12-30T00:01:01Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nSince 1.5.1 (#3400, the fix for GHSA-5qr3-w62x-jmwx), a pinned package-manager install is verified and stored in a directory keyed by its pin and, for native managers, its registry origin. An **unpinned** install is still downloaded from whatever registry the current directory's npm conf",
+      "link": "https://github.com/advisories/GHSA-ff83-cvp9-h5h3"
+    },
+    {
+      "id": "GHSA-w3fr-4c3g-xhw3",
+      "title": "Vite+: Untrusted repository code execution —  `detectPackageMetadata()` unconditionally requires a repository-controlled `.pnp.cjs`",
+      "published": "2026-12-29T23:58:50Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThe Vite+ CLI reads package metadata with `detectPackageMetadata()` in `packages/cli/src/utils/package.ts`. When the requested package cannot be resolved from `node_modules`, the function searches upward from the project directory for a `.pnp.cjs` file and then executes it with `createR",
+      "link": "https://github.com/advisories/GHSA-w3fr-4c3g-xhw3"
+    },
+    {
+      "id": "GHSA-9hp4-wvx6-pwcw",
+      "title": "Vite+: Code execution via unverified user-selected package manager download from a repository-named registry",
+      "published": "2026-12-29T23:57:21Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nThe global `vp` CLI provisions and runs the package manager a project selects through its `packageManager` field. When `vp` resolves and downloads that package manager, it takes the registry from an `.npmrc` inside the project directory. A cloned repository therefore names the server tha",
+      "link": "https://github.com/advisories/GHSA-9hp4-wvx6-pwcw"
+    },
+    {
+      "id": "GHSA-h9gv-f842-2hfx",
+      "title": "Vite+: Repository-controlled vite-plus package executes during shell completion",
+      "published": "2026-12-29T23:54:58Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nVite+ 1.6.0 dynamically completes task names by launching the project-local `vite-plus` CLI. A repository can commit a minimal `node_modules/vite-plus/package.json` and `node_modules/vite-plus/dist/bin.js`; after a user clones the repository, pressing Tab after `vp run` or `vpr` execute",
+      "link": "https://github.com/advisories/GHSA-h9gv-f842-2hfx"
+    },
+    {
+      "id": "GHSA-p3g4-mcgr-866r",
+      "title": "python-arango: AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`",
+      "published": "2026-12-29T23:53:56Z",
+      "ecosystem": "pip",
+      "summary": "### Vendor advisory\n\n**Fixed in python-arango 8.3.4.**\n\nAffected: python-arango 7.6.1 through 8.3.3. In 7.6.0 and earlier, `Collection.find` sends the filters to `PUT /_api/simple/by-example` and no AQL is built from the keys, so those versions are not affected. python-arango-async has the same defe",
+      "link": "https://github.com/advisories/GHSA-p3g4-mcgr-866r"
+    },
+    {
+      "id": "GHSA-4fq2-59rh-c7cw",
+      "title": "node-tar creates a symlink pointing outside the extraction directory on Linux and macOS",
+      "published": "2026-12-29T23:48:59Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nAttacker model: the victim extracts an attacker-supplied archive with the default API (`tar.x` / `tar.extractSync`) on a non-Windows host. No `preservePaths`, no second process, no `platform`/`fs` mismatch.\n\nThe fix for GHSA-hqgx-p3r3-2cfg (8.0.0, commit `23b3681`) is incomplete. The sy",
+      "link": "https://github.com/advisories/GHSA-4fq2-59rh-c7cw"
+    },
+    {
+      "id": "GHSA-fv35-hr65-fh5c",
+      "title": "node-tar: Archive paths of repeated `c:` roots cost quadratic CPU on extraction",
+      "published": "2026-12-29T23:41:53Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nExtraction strips leading roots from each entry path. Up to 7.5.24, `stripAbsolutePath` re-parses the whole remaining path for every 1-2 character root it removes, so a PAX `path` of repeated `c:` roots costs time quadratic in its length. On 7.5.22 a 414-byte gzipped archive blocked the",
+      "link": "https://github.com/advisories/GHSA-fv35-hr65-fh5c"
+    },
+    {
+      "id": "GHSA-g43v-85q5-vxpx",
+      "title": "Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()",
+      "published": "2026-12-29T23:36:24Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.verifyCertificateChain()` compares host names with name constraints literally. A fully qualified host name with a trailing dot, such as `evil.com.`, is the same host as `evil.com` for host name matching, but it was not matched by an excluded subtree for `evil.com`. A name-constraine",
+      "link": "https://github.com/advisories/GHSA-g43v-85q5-vxpx"
+    },
+    {
+      "id": "GHSA-v534-89xw-5wvm",
+      "title": "Forge: Name constraints bypass via wildcard dNSNames in verifyCertificateChain()",
+      "published": "2026-12-29T23:35:34Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.verifyCertificateChain()` compares a wildcard dNSName such as `*.example.com` with excluded name constraint subtrees as written. Under a CA whose excluded subtrees contain `bank.example.com`, a certificate for `*.example.com` was accepted, although host name matching accepts it for ",
+      "link": "https://github.com/advisories/GHSA-v534-89xw-5wvm"
+    },
+    {
+      "id": "GHSA-hvfg-x766-5wj9",
+      "title": "Forge: ASN.1 quadratic parsing time via BIT STRING decoding",
+      "published": "2026-12-29T23:34:48Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`asn1.fromDer()` bounded its speculative decode of BIT STRING contents by the bytes left in the enclosing structure instead of by the BIT STRING's own length. A BIT STRING whose contents start an indefinite length SEQUENCE made the decoder read all of the following elements before giving",
+      "link": "https://github.com/advisories/GHSA-hvfg-x766-5wj9"
+    },
+    {
+      "id": "GHSA-6pgf-8pq2-6hv6",
+      "title": "Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys",
+      "published": "2026-12-29T23:34:25Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKC",
+      "link": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6"
+    },
+    {
+      "id": "GHSA-c8g7-6j84-27x3",
+      "title": "Forge: ASN.1 OID arcs not validated as decimal numbers in asn1.oidToDer",
+      "published": "2026-12-29T23:30:55Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`asn1.oidToDer()` read each arc of an OID string with `parseInt()`, so arcs with trailing characters, a minus sign, spaces, leading zeros or no digits were encoded as a different OID, e.g. `2.5.29.19abc` as basicConstraints (`2.5.29.19`). This can bypass OID-based decisions an applicatio",
+      "link": "https://github.com/advisories/GHSA-c8g7-6j84-27x3"
+    },
+    {
+      "id": "GHSA-fmgx-xj44-xhxr",
+      "title": "Forge: RSA public-key operations accept keys of any size",
+      "published": "2026-12-29T23:30:19Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nRSA public-key operations in node-forge (`verify()` and `encrypt()`) took time that grows with the sizes of the key's public exponent and modulus, with no limit, and the keys often come from untrusted input. `pki.verifyCertificateChain()` checks each certificate's signature with the issu",
+      "link": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr"
+    },
+    {
+      "id": "GHSA-2j99-9xr9-8qvj",
+      "title": "Forge: Incomplete PKCS#7 padding validation in RC2 decryption",
+      "published": "2026-12-29T23:29:42Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nRC2 decryption (`forge.rc2`) accepted malformed PKCS#7 padding: only a count larger than the output was rejected, so a zero count, counts larger than a block and mismatched padding bytes were accepted, and up to 255 bytes of plaintext could be silently removed. This affects encrypted pri",
+      "link": "https://github.com/advisories/GHSA-2j99-9xr9-8qvj"
+    },
+    {
+      "id": "GHSA-764j-84wf-2r33",
+      "title": "brotlic-sys has out-of-bounds write in bundled brotli C decoder",
+      "published": "2026-12-29T23:28:34Z",
+      "ecosystem": "rust",
+      "summary": "`brotlic-sys` bundles and compiles Google's brotli C library. All releases before 0.2.3 bundle a brotli version affected by CVE-2026-111497, an out-of-bounds write in the decoder's block-switch handling. A crafted brotli stream can corrupt memory, potentially leading to a crash or code execution in ",
+      "link": "https://github.com/advisories/GHSA-764j-84wf-2r33"
+    },
+    {
+      "id": "GHSA-c9gr-gmg4-2vqv",
+      "title": "github.com/andybalholm/brotli has a panic when decoding malformed brotli-compressed data",
+      "published": "2026-12-29T23:27:56Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nThis is the same bug as CVE-2026-111497, but since Go does bounds checking, it is just a panic or infinite loop (potential denial of service) instead of a buffer overflow and RCE.\n\n### Details\n\nAn invalid block-switch command in the compressed data could cause the decoder to read past t",
+      "link": "https://github.com/advisories/GHSA-c9gr-gmg4-2vqv"
+    },
+    {
+      "id": "GHSA-fqv4-87wh-p5jg",
+      "title": "blink-server: Agent-authenticated OTLP requests reach the Node.js Brotli decoder (CVE-2026-111497)",
+      "published": "2026-12-29T23:26:50Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThis advisory covers blink-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not blink-server. blink-server is affected for two reasons: its Docker images bundle a vulnerable Node.js version, ",
+      "link": "https://github.com/advisories/GHSA-fqv4-87wh-p5jg"
+    },
+    {
+      "id": "GHSA-jc59-wq3q-r794",
+      "title": "@coder/xum and mux have nauthenticated request bodies and server responses reach the Node.js Brotli decoder (CVE-2026-111497)",
+      "published": "2026-12-29T23:23:51Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThis advisory covers Xum's (formerly Mux) exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not Xum. Xum is affected for two reasons: the `ghcr.io/coder/mux` Docker image and the desktop app bundle an ",
+      "link": "https://github.com/advisories/GHSA-jc59-wq3q-r794"
+    },
+    {
+      "id": "GHSA-gcvg-jpfh-4xm8",
+      "title": "code-server has unauthenticated remote code execution through the bundled Node.js Brotli decoder (CVE-2026-111497)",
+      "published": "2026-12-29T23:22:19Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThis advisory covers code-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not code-server. code-server is affected for two reasons: its standalone releases and Docker images bundle a vulnera",
+      "link": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8"
+    },
+    {
+      "id": "GHSA-x524-jrqf-vwq6",
+      "title": "Brotli4j has out-of-bounds write in bundled Brotli decoder (CVE-2026-111497)",
+      "published": "2026-12-29T23:20:38Z",
+      "ecosystem": "maven",
+      "summary": "### Impact\n\nBrotli4j bundles its own native build of the Brotli C library. Every release up to and including 1.23.0 ships a decoder from Brotli 1.0.9, 1.1.0 or 1.2.0. All of them contain CVE-2026-111497, an out-of-bounds write in the decoder. A crafted compressed stream can corrupt memory in the pro",
+      "link": "https://github.com/advisories/GHSA-x524-jrqf-vwq6"
+    },
+    {
+      "id": "GHSA-ch2x-r546-f75q",
+      "title": "Forge: Denial of service in RSA key generation with an even public exponent or an invalid key size",
+      "published": "2026-12-29T23:19:58Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.rsa.generateKeyPair()` did not validate the public exponent `e`. With an even exponent, key generation never finishes and blocks the calling thread at 100% CPU; other invalid exponents (negative, 1, non-integer, strings) loop the same way or return unusable key pairs. Small or non-i",
+      "link": "https://github.com/advisories/GHSA-ch2x-r546-f75q"
+    },
+    {
+      "id": "GHSA-663w-cv8g-jj2p",
+      "title": "Bun's bundled brotli decoder has an out-of-bounds write (CVE-2026-111497)",
+      "published": "2026-12-29T23:16:53Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nBun bundles Google's brotli library. CVE-2026-111497 is an out-of-bounds write in the brotli decoder. The brotli project states that it permits remote code execution. Bun 1.4.3 and earlier bundle an affected version of brotli, and they decode brotli data from untrusted sources.\n\nBun 1.4",
+      "link": "https://github.com/advisories/GHSA-663w-cv8g-jj2p"
+    },
+    {
+      "id": "GHSA-xmcr-vgrj-vxj8",
+      "title": "UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver and Archos detection",
+      "published": "2026-12-29T23:15:30Z",
+      "ecosystem": "npm",
+      "summary": "The regular expression patterns used to recognize the `Naver` InApp browser and `Archos` devices can take a very long time to process certain specially crafted User-Agent strings, which can keep a server busy for a long time. \n\nOnly server-side use of UAParser.js is affected, and the impact is avail",
+      "link": "https://github.com/advisories/GHSA-xmcr-vgrj-vxj8"
+    },
+    {
+      "id": "GHSA-49pp-h3pg-v763",
+      "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+      "published": "2026-12-29T23:14:59Z",
+      "ecosystem": "go",
+      "summary": "### Summary\n\nThe OpenTelemetry Go OTLP exporters can place a string containing invalid UTF-8 into a protobuf string field. Protobuf marshaling then rejects the entire export request. In a reproduced trace configuration, an unauthenticated HTTP request supplies the malformed string through its `User-",
+      "link": "https://github.com/advisories/GHSA-49pp-h3pg-v763"
+    },
+    {
+      "id": "GHSA-fjhj-hvgg-j937",
+      "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+      "published": "2026-12-29T23:13:48Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nA retryable OTLP response can make the exporter retry loop bypass `RetryConfig.MaxElapsedTime`. In current HTTP exporter releases, a parseable `Retry-After` value of at least 9,223,372,037 seconds, or a sufficiently distant HTTP date, becomes `math.MaxInt64` as a `time.Duration`. The loo",
+      "link": "https://github.com/advisories/GHSA-fjhj-hvgg-j937"
+    },
+    {
+      "id": "GHSA-g3pw-h497-xqr9",
+      "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+      "published": "2026-12-29T23:12:04Z",
+      "ecosystem": "go",
+      "summary": "## Summary\n\nDuring OTLP exporter configuration, malformed header settings can place credentials in diagnostic output. In `otlploggrpc` and `otlploghttp`, one malformed entry in `OTEL_EXPORTER_OTLP_HEADERS` or `OTEL_EXPORTER_OTLP_LOGS_HEADERS` causes an error containing the **entire raw header settin",
+      "link": "https://github.com/advisories/GHSA-g3pw-h497-xqr9"
+    },
+    {
+      "id": "GHSA-82cr-xv6r-xmmx",
+      "title": "HTML Minifier: Cross-site scripting via decoded CSS escapes in minified `style` elements",
+      "published": "2026-12-29T23:10:45Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nWith `minifyCSS` enabled (including the comprehensive preset and the CLI’s `--zero` mode), CSS escapes in strings and `url()` values are decoded by Lightning CSS and the result is written back into `style` elements unchecked. CSS that spells `</style>` only through escapes (e.g., `\\3c /",
+      "link": "https://github.com/advisories/GHSA-82cr-xv6r-xmmx"
+    },
+    {
+      "id": "GHSA-8282-h5g3-523j",
+      "title": "node-tar ignores the ustar path prefix when the version field isn't '00', unlike GNU tar and Python",
+      "published": "2026-12-29T23:09:30Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\nnode-tar joins the 155-byte ustar `prefix` field onto the entry name only when the magic+version bytes exactly equal `ustar\\0` + ASCII `00`. A version field of two NUL bytes (`ustar\\0\\0\\0`) — which GNU tar 1.35 and Python `tarfile` both accept as valid ustar and for which they both honor ",
+      "link": "https://github.com/advisories/GHSA-8282-h5g3-523j"
+    },
+    {
+      "id": "GHSA-844h-fxvq-x544",
+      "title": "node-tar prefers a PAX path over a preceding GNU long name, unlike Python tarfile",
+      "published": "2026-12-29T23:08:20Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\nnode-tar aborts only when a GNU long-name/long-link entry follows a PAX header (the direction fixed in commit `e14c074`). The symmetric order — a GNU `L`/`K` entry *then* a PAX `x` header for the same entry — is not guarded. node-tar prefers the PAX value (agreeing with GNU tar), but Pyth",
+      "link": "https://github.com/advisories/GHSA-844h-fxvq-x544"
+    },
+    {
+      "id": "GHSA-p4w4-63wp-74wq",
+      "title": "node-tar: Trailing-slash regular-file header coerced to Directory discards native size, smuggling body bytes as extra entries past GNU tar",
+      "published": "2026-12-29T23:01:11Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\nWhen a ustar header declares typeflag `0` (regular file) but has a name ending in `/`, node-tar reclassifies it to a Directory and then force-zeros its size, discarding the non-zero native ustar size field. The parser then interprets the bytes the header declared as its body as the NEXT h",
+      "link": "https://github.com/advisories/GHSA-p4w4-63wp-74wq"
+    },
+    {
+      "id": "GHSA-5mp5-f8vr-fwgg",
+      "title": "node-tar: Oversized PAX header is silently ignored, causing a parser differential that hides archive entries from other tar implementations",
+      "published": "2026-12-29T22:58:20Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nWhen a PAX extended header (`x`) is larger than `maxMetaEntrySize` (1 MiB by default), node-tar silently ignores it and continues. If that header carried a `size` record for the next entry, node-tar uses the ustar `size` field instead, so it frames the archive differently from GNU tar a",
+      "link": "https://github.com/advisories/GHSA-5mp5-f8vr-fwgg"
+    },
+    {
+      "id": "GHSA-qm2x-gh7j-rqqf",
+      "title": "node-tar: After a header the parser refuses, its body is read as headers and its PAX fields go to the next entry",
+      "published": "2026-12-29T22:58:02Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThe README says that the parser reads archives in the same way as GNU tar and bsdtar, \"Thus an archive cannot show different entries to this package than to GNU tar or bsdtar\" (README.md, \"What extract() does\"). There is one exception in the code. When the parser refuses a header as TAR",
+      "link": "https://github.com/advisories/GHSA-qm2x-gh7j-rqqf"
+    },
+    {
+      "id": "GHSA-7vx5-x39w-q24g",
+      "title": "WooCommerce: Blind SQL Injection in Authenticated Webhook Search API",
+      "published": "2026-12-29T22:57:15Z",
+      "ecosystem": "composer",
+      "summary": "### Impact\nThis vulnerability impacts all WooCommerce sites running 3.3.0 or later of the WooCommerce plugin. Malicious actors (already) having admin access, or API keys to the WooCommerce site can exploit vulnerable endpoints of `/wp-json/wc/v3/webhooks`, `/wp-json/wc/v2/webhooks` and other webhook",
+      "link": "https://github.com/advisories/GHSA-7vx5-x39w-q24g"
+    },
+    {
+      "id": "GHSA-6946-mq52-g438",
+      "title": "Uproot: Code Injection via TStreamerInfo Metadata",
+      "published": "2026-12-29T20:59:43Z",
+      "ecosystem": "pip",
+      "summary": "Uproot dynamically generates Python class source from ROOT TStreamerInfo records and compiles it at runtime. Some file-controlled streamer metadata fields are interpolated into generated Python source without safe quoting, such as `repr()` / `!r`.\n\nAn attacker who can provide a crafted ROOT file can",
+      "link": "https://github.com/advisories/GHSA-6946-mq52-g438"
+    },
+    {
+      "id": "GHSA-c6fm-453r-fqww",
+      "title": "LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner",
+      "published": "2026-12-29T20:30:07Z",
+      "ecosystem": "composer",
+      "summary": "### Summary\n\nThe device SLAs list view (includes/html/pages/device/slas.inc.php) renders the SNMP-sourced IP SLA `tag` and `owner` values without HTML escaping. Anyone who can set an IP SLA tag/owner on a monitored device can inject HTML/JavaScript that runs in the browser of any LibreNMS user (incl",
+      "link": "https://github.com/advisories/GHSA-c6fm-453r-fqww"
+    },
+    {
+      "id": "GHSA-qxp6-2fh7-hvwj",
+      "title": "node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
+      "published": "2026-12-29T20:14:48Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nIn `codecStream`, the zlib `'data'` handler pushes into the output `ReadableStream` controller without checking whether it's already finished. When the input of a gzip archive errors partway (an upload cut short and reset, or an origin that resets mid-download), the error path closes th",
+      "link": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj"
+    },
+    {
+      "id": "GHSA-2h56-6pjq-xv8m",
+      "title": "node-tar: A header with a checksum of 8 digits fails, so the parser reads the body of the entry as headers and shows entries that other tar programs do not show",
+      "published": "2026-12-29T20:11:29Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nThe parser reads the 8-byte checksum field of a tar header as 12 bytes. A checksum of 8 octal digits with no end byte is valid for bsdtar, GNU tar, and Python `tarfile`. This package reads the digits and then the type byte after the field. If the type is a digit, such as `0` for a file,",
+      "link": "https://github.com/advisories/GHSA-2h56-6pjq-xv8m"
+    },
+    {
+      "id": "GHSA-5vw7-xqq4-x9hg",
+      "title": "node-tar: Quadratic splitPrefix() on header re-encode (delete / create @archive) enables O(N^2) CPU-amplification DoS from untrusted archive bytes",
+      "published": "2026-12-29T20:03:51Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n`node-tar` re-encodes tar entry headers without any bound on path length or depth. `Header.encode()` unconditionally calls `splitPrefix()`, whose component-splitting loop re-normalizes the entire growing path string on every iteration, giving O(N^2) CPU cost in the path length. A crafted ",
+      "link": "https://github.com/advisories/GHSA-5vw7-xqq4-x9hg"
+    },
+    {
+      "id": "GHSA-q6pp-gp3x-fc7h",
+      "title": "node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory",
+      "published": "2026-12-29T20:03:27Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nIn tar 8.x, `ReadEntry.arrayBuffer()` (and `bytes()`) can return the whole memory block behind the input chunk instead of a copy of the entry body. For gzip, brotli and zstd archives that's zlib's 64 KiB output buffer. For a small `Buffer` input it's Node's shared Buffer pool. A 3-byte e",
+      "link": "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h"
+    },
+    {
+      "id": "GHSA-hjrx-998g-jwmr",
+      "title": "node-tar does not consume GNU oldgnu sparse (typeflag 'S') continuation blocks, causing an entry-framing differential",
+      "published": "2026-12-29T19:44:34Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nAffected package: npm tar (node-tar). Runtime-tested: 4.4.19, 5.0.11, 6.1.15, 8.1.0 (HEAD d91968321ecaed7a2d014465a919a16898beb627). When an old-GNU sparse header (typeflag 'S') has isextended = 1 (offset 482), GNU tar places one or more 512-byte sparse-map continuation blocks between t",
+      "link": "https://github.com/advisories/GHSA-hjrx-998g-jwmr"
+    },
+    {
+      "id": "GHSA-9pfw-68pj-348w",
+      "title": "node-tar: PAX record key with leading whitespace is honored by GNU tar but ignored by node-tar, causing an entry-name differential",
+      "published": "2026-12-29T18:48:51Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\nnode-tar matches PAX record keys with an exact `switch(k)` after stripping only a `SCHILY.(dev|ino|nlink)` prefix; it never trims surrounding whitespace. A record `19  path=LEADSPACE\\n` (key = `\" path\"`, leading space) matches no `case` and is ignored, so node-tar (and Python `tarfile`) f",
+      "link": "https://github.com/advisories/GHSA-9pfw-68pj-348w"
+    },
+    {
+      "id": "GHSA-c2f4-jhh5-6jxf",
+      "title": "Forge: Prototype pollution in forge.form.serialize() via form field names",
+      "published": "2026-12-29T18:48:06Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`forge.form.serialize()` built its result object from form field names without own-property checks, so a field named `__proto__[x]` or `constructor[prototype][x]` set `x` on `Object.prototype`. Someone who can add a named input to a form that a page serializes with `forge.form` can chang",
+      "link": "https://github.com/advisories/GHSA-c2f4-jhh5-6jxf"
+    },
+    {
+      "id": "GHSA-7748-3pxh-4r6r",
+      "title": "Forge: TLS crash on resuming a session whose handshake did not complete",
+      "published": "2026-12-29T18:47:15Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nA `forge.tls` connection with a `sessionCache` saves its session to the cache when it is closed, even if the handshake did not complete. Resuming such a session makes `connection.process()` throw an uncaught `TypeError`. A TLS client can use this to terminate a Node.js process that runs ",
+      "link": "https://github.com/advisories/GHSA-7748-3pxh-4r6r"
+    },
+    {
+      "id": "GHSA-mvv2-m5qf-cfcc",
+      "title": "Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV",
+      "published": "2026-12-29T18:43:35Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nA `forge.tls` client on a TLS 1.1 connection throws an uncaught `Error` from `connection.process()` when it receives an encrypted record shorter than 16 bytes, before the record's MAC is checked. A malicious server or an on-path attacker can use this to terminate a Node.js process. Fixed",
+      "link": "https://github.com/advisories/GHSA-mvv2-m5qf-cfcc"
+    },
+    {
+      "id": "GHSA-x728-49rf-gm68",
+      "title": "Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty",
+      "published": "2026-12-29T18:40:44Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe AES-GCM mode of `forge.cipher` accepted an empty IV, and read IVs of unsupported types (such as arrays of bytes, numbers or `undefined`) as an empty IV. With an empty IV, the tag of an empty message is the GHASH key, which allows tags to be forged under that key, and all such message",
+      "link": "https://github.com/advisories/GHSA-x728-49rf-gm68"
+    },
+    {
+      "id": "GHSA-fx9c-v7fv-x2gr",
+      "title": "Forge: X.509 name constraints bypass via directoryName string types",
+      "published": "2026-12-29T18:38:17Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.verifyCertificateChain()` compared directoryName attribute values without decoding them by their ASN.1 string type, so a name in a UniversalString, or a non-ASCII name in a BMPString or TeletexString, never matched a name constraint for the same name in a UTF8String, and was not exc",
+      "link": "https://github.com/advisories/GHSA-fx9c-v7fv-x2gr"
+    },
+    {
+      "id": "GHSA-3749-gxg9-4qm7",
+      "title": "Forge: X.509 name constraints bypass via the deprecated subjectAltName extension OID",
+      "published": "2026-12-29T18:33:08Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.verifyCertificateChain()` checks only the names in subjectAltName extensions with the OID `2.5.29.17` against name constraints, but node-forge also parses the deprecated OID `2.5.29.7` as `subjectAltName`, and `cert.getExtension('subjectAltName')` can return it. A name-constrained C",
+      "link": "https://github.com/advisories/GHSA-3749-gxg9-4qm7"
+    },
+    {
+      "id": "GHSA-m29p-c7xq-xwj3",
+      "title": "Forge: X.509 name constraints of a trust anchor not applied when the chain ends in a self-issued certificate",
+      "published": "2026-12-29T18:06:34Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.verifyCertificateChain()` applies the nameConstraints of the trust anchor that issued the last certificate in the chain only if that certificate is not self-issued. A chain that ends in a certificate with the anchor's name, signed by the anchor, is accepted without the anchor's cons",
+      "link": "https://github.com/advisories/GHSA-m29p-c7xq-xwj3"
+    },
+    {
+      "id": "GHSA-4f2g-8g52-xpr2",
+      "title": "Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChain()",
+      "published": "2026-12-29T18:04:57Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.verifyCertificateChain()` accepts certificates that contain the same extension more than once and uses only the first copy. A certificate whose first `basicConstraints` and `keyUsage` extensions allow it to act as a CA is accepted as one, even if later copies added by the issuing CA",
+      "link": "https://github.com/advisories/GHSA-4f2g-8g52-xpr2"
+    },
+    {
+      "id": "GHSA-r7jh-phfh-fm3q",
+      "title": "Nginx UI: Debug request-trace endpoints leak plaintext credentials to read-only (api:read) personal access tokens",
+      "published": "2026-12-29T18:02:22Z",
+      "ecosystem": "go",
+      "summary": "### Summary\nNginx UI mounted the cosy debug router under `/api/debug`, which any authenticated caller could reach, including `api:read` service tokens. It served an in-memory trace store of audited requests and responses, and pprof. The audit sanitizer only redacted login and second-factor bodies. C",
+      "link": "https://github.com/advisories/GHSA-r7jh-phfh-fm3q"
+    },
+    {
+      "id": "GHSA-q7pr-3hx6-cgc4",
+      "title": "SmallVec: Safe Cow::Owned conversion leaves SmallVec owning freed memory",
+      "published": "2026-12-29T17:56:59Z",
+      "ecosystem": "rust",
+      "summary": "## Details\n\n`From<Cow<'_, [Item]>> for SmallVec<Item, INLINE, Global>` adopts the pointer, length, and capacity of the `Cow::Owned` Vec, then returns. It does not stop that Vec from being dropped. The Vec frees the allocation and drops its elements before the returned SmallVec can be used or dropped",
+      "link": "https://github.com/advisories/GHSA-q7pr-3hx6-cgc4"
+    },
+    {
+      "id": "GHSA-g8j9-wcpg-fwqf",
+      "title": "ReactNative Run: Untrusted npm lifecycle scripts executed server-side and service bound to all interfaces in reactnative-esm",
+      "published": "2026-12-29T17:48:00Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\nreactnative-esm ran `npm install` and `bun install` of user-requested packages without `--ignore-scripts`, so a malicious package's lifecycle scripts (preinstall/postinstall) executed on the server. Separately, the service listened on `0.0.0.0:5200`, making it reachable directly from the ",
+      "link": "https://github.com/advisories/GHSA-g8j9-wcpg-fwqf"
+    },
+    {
+      "id": "GHSA-hfjj-rfm5-6x53",
+      "title": "Cube: SQL Injection in database drivers via a specially crafted request",
+      "published": "2026-12-29T17:39:27Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nA specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments using an affected database driver. Depending on the data source and configuration, this may bypass row-level security and disclose data the user is not authorized to access, including",
+      "link": "https://github.com/advisories/GHSA-hfjj-rfm5-6x53"
+    },
+    {
+      "id": "GHSA-m65f-q5gj-hg46",
+      "title": "Kestra: Unauthenticated management `/worker` endpoint exposes live task configuration and plaintext credentials",
+      "published": "2026-12-29T17:33:44Z",
+      "ecosystem": "maven",
+      "summary": "## Summary\n\nKestra's management endpoint on port 8081 exposes the complete configuration of every currently running task through unauthenticated `GET /worker`.\n\nThis remains unauthenticated when Kestra OSS Basic Auth (`kestra.server.basic-auth`) is enabled and correctly protects the main API on port",
+      "link": "https://github.com/advisories/GHSA-m65f-q5gj-hg46"
+    },
+    {
+      "id": "GHSA-j9p8-jr9h-jf4f",
+      "title": "Forge: Restrictions of an issuer in the CA store are not enforced by verifyCertificateChain()",
+      "published": "2026-12-28T21:49:22Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.verifyCertificateChain()` ignored the basicConstraints and keyUsage extensions of a certificate in the CA store if it issued the last certificate of a chain and was not in the chain itself. Certificates issued by a certificate that is not a CA, or below a CA whose pathLenConstraint ",
+      "link": "https://github.com/advisories/GHSA-j9p8-jr9h-jf4f"
+    },
+    {
+      "id": "GHSA-9qhm-wq3j-j774",
+      "title": "Forge: Host name check of forge.http ignores the names in subjectAltName",
+      "published": "2026-12-28T21:48:26Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nThe default certificate check of `forge.http` compared the host of a URL only with the subject's common name (CN), and ignored subjectAltName. A CA with name constraints could issue a certificate that was accepted for a host outside of its constraints. Fixed in node-forge 1.5.0.\n\n### Det",
+      "link": "https://github.com/advisories/GHSA-9qhm-wq3j-j774"
+    },
+    {
+      "id": "GHSA-q5xr-2c22-5qfr",
+      "title": "Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data",
+      "published": "2026-12-28T21:29:37Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`util.decode64()` decoded a misplaced \"=\" to a character that is not a byte. By changing the PEM data of a certificate, without any key, an attacker could change what node-forge reads while the signature still verified. Fixed in node-forge 1.4.6.\n\n### Details\n`util.decode64()`, which is ",
+      "link": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr"
+    },
+    {
+      "id": "GHSA-cr65-7wx4-q5vw",
+      "title": "Forge: X.509 name constraints bypass via multi-valued RDNs in directory names",
+      "published": "2026-12-28T21:28:48Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.verifyCertificateChain()` compared directory names with name constraints without the boundaries of their relative distinguished names (RDNs). A certificate with a name outside of a permitted subtree, or inside of an excluded one, could be accepted. Fixed in node-forge 1.4.6.\n\n### De",
+      "link": "https://github.com/advisories/GHSA-cr65-7wx4-q5vw"
+    },
+    {
+      "id": "GHSA-98gj-8653-gqjx",
+      "title": "TYPO3 CMS: Information Disclosure in Form Framework",
+      "published": "2026-12-28T21:27:59Z",
+      "ecosystem": "composer",
+      "summary": "### Problem\nFiles uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was s",
+      "link": "https://github.com/advisories/GHSA-98gj-8653-gqjx"
+    },
+    {
+      "id": "GHSA-h42g-x9f9-rgvr",
+      "title": "Validator has remote code execution in the checker service through request-supplied schemas",
+      "published": "2026-12-28T20:30:37Z",
+      "ecosystem": "maven",
+      "summary": "### Impact\n\nWhen the checker runs as a web service — `nu.validator.servlet.Main`, `vnu.war`, or the Docker image — an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read.\n\nThe service’s `schema` and `preset` ",
+      "link": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr"
+    },
+    {
+      "id": "GHSA-v27q-xm59-5w47",
+      "title": "Forge: Certificates can be issued for a different name if a name has characters above 0xFF",
+      "published": "2026-12-28T20:08:10Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nIf a subject, issuer or alternative name had a character above 0xFF, node-forge wrote only the low byte of that character to a certificate. For example, a certificate for \"adm\\u0169n\" was issued for \"admin\". Fixed in node-forge 1.4.6.\n\n### Details\n`cert.setSubject()` and `cert.setIssuer(",
+      "link": "https://github.com/advisories/GHSA-v27q-xm59-5w47"
+    },
+    {
+      "id": "GHSA-9q7f-p82q-6r7x",
+      "title": "Tapflow: Unauthenticated relay crash from a truncated multipart upload",
+      "published": "2026-12-28T19:09:33Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nA client that can reach the relay port can stop the relay process without signing in, ending every session on it.\n\n### Impact\nUpload handlers listened for errors on the multipart parser but not on each file's stream. A request body that ends inside a file part makes the parser destroy th",
+      "link": "https://github.com/advisories/GHSA-9q7f-p82q-6r7x"
+    },
+    {
+      "id": "GHSA-x376-cmxx-85c7",
+      "title": "python-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match",
+      "published": "2026-12-28T19:07:13Z",
+      "ecosystem": "pip",
+      "summary": "### Vendor advisory\n\n**Fixed in python-arango-async 1.2.4.**\n\nAffected: python-arango-async 0.0.1 through 1.2.3. This is the same defect as GHSA-p3g4-mcgr-866r in python-arango (affected 7.6.1 through 8.3.3, fixed in 8.3.4).\n\n### Details\n\n`StandardCollection._build_filter_conditions` in `arangoasync",
+      "link": "https://github.com/advisories/GHSA-x376-cmxx-85c7"
+    },
+    {
+      "id": "GHSA-6x7h-hm8p-xch9",
+      "title": "MantisBT: Authorization bypass in mc_issue_note_update due to boolean coercion of Integer threshold",
+      "published": "2026-12-28T19:06:08Z",
+      "ecosystem": "composer",
+      "summary": "The mc_issue_note_update() function in the SOAP API has a broken authorization check. The code retrieves _bugnote_user_edit_threshold_ using config_get() as an integer, then uses it in a boolean context with `!$t_user_can_update_own_bugnote`, which always evaluates to false so the access denial cond",
+      "link": "https://github.com/advisories/GHSA-6x7h-hm8p-xch9"
+    },
+    {
+      "id": "GHSA-jpf2-wjmq-x6cf",
+      "title": "MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying",
+      "published": "2026-12-28T19:05:10Z",
+      "ecosystem": "composer",
+      "summary": "### Summary\n\nA low-privileged user can clone a public issue, copying attachments linked to private notes on the parent issue that they do not have access to. These copied attachments lose their association with the private note and become public.\n\nHidden parent notes are also copied into the child i",
+      "link": "https://github.com/advisories/GHSA-jpf2-wjmq-x6cf"
+    },
+    {
+      "id": "GHSA-9p8q-vwgp-hx32",
+      "title": "MantisBT: Unauthorized attachments deletion by owner without access to the Issue",
+      "published": "2026-12-28T19:03:59Z",
+      "ecosystem": "composer",
+      "summary": "Because of incorrect access checks, when *$g_allow_delete_own_attachments* configuration is ON, an attachment's owner (i.e. the user who uploaded it) is able to delete their file, even after having lost access to the parent Issue (e.g. if it has been made private or moved to another project). \n\nThe ",
+      "link": "https://github.com/advisories/GHSA-9p8q-vwgp-hx32"
+    },
+    {
+      "id": "GHSA-5xh9-366r-7965",
+      "title": "MantisBT: Custom-field write-access control bypass via group actions",
+      "published": "2026-12-28T18:46:24Z",
+      "ecosystem": "composer",
+      "summary": "The bulk group-action handler *bug_actiongroup.php* processes custom field update action (`CUSTOM`) without verifying that the actor has write access to the targeted custom field, allowing any user to overwrite the value of any custom field attached to any issue they have read access to, including t",
+      "link": "https://github.com/advisories/GHSA-5xh9-366r-7965"
+    },
+    {
+      "id": "GHSA-3rhv-q43w-vpjg",
+      "title": "Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit",
+      "published": "2026-12-28T18:43:56Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nPOST /api/v1/auth/login reads the complete request body into memory before checking credentials, without a body size limit. In a test with a 768 MiB memory limit, an unauthenticated request caused the relay process to be killed and its HTTP endpoint to stop responding.\n\n### Details\n\n`Re",
+      "link": "https://github.com/advisories/GHSA-3rhv-q43w-vpjg"
+    },
+    {
+      "id": "GHSA-jj96-5xwq-j8mx",
+      "title": "Tapflow: Authenticated users can exhaust relay disk space through unbounded recording uploads",
+      "published": "2026-12-28T18:43:11Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nAny signed-in user, including a Viewer, can upload recordings of unlimited size to the relay, and no upload route checks the free space left on the data volume. Repeated uploads can fill the volume that also holds the SQLite database, after which writes such as creating an app or upload",
+      "link": "https://github.com/advisories/GHSA-jj96-5xwq-j8mx"
+    },
+    {
+      "id": "GHSA-8vcw-c7rf-mfwq",
+      "title": "Forge: X.509 name constraints are not applied to SmtpUTF8Mailbox names",
+      "published": "2026-12-28T18:16:54Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n`pki.verifyCertificateChain()` didn't apply rfc822Name name constraints to mail addresses in SmtpUTF8Mailbox names in subjectAltName. A CA that is constrained to some mail domains could issue certificates for addresses in others. Fixed in node-forge 1.5.0.\n\n### Details\nSmtpUTF8Mailbox (R",
+      "link": "https://github.com/advisories/GHSA-8vcw-c7rf-mfwq"
+    },
+    {
+      "id": "GHSA-4f24-j528-49r3",
+      "title": "Forge: Certificates can be changed without invalidating their signature through another encoding",
+      "published": "2026-12-28T17:00:10Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\nnode-forge verified the signature of a certificate over a new DER encoding of the parsed certificate instead of the received bytes. Without any key, an attacker could change the encoding of a certificate, including its `serialNumber`, while the signature still verified. Fixed in node-for",
+      "link": "https://github.com/advisories/GHSA-4f24-j528-49r3"
+    },
+    {
+      "id": "GHSA-wm65-64rq-rh8r",
+      "title": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
+      "published": "2026-12-23T22:00:01Z",
+      "ecosystem": "pip",
+      "summary": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the ",
+      "link": "https://github.com/advisories/GHSA-wm65-64rq-rh8r"
+    },
     {
       "id": "GHSA-f37j-mqhm-fvh9",
       "title": "Novu: Environment-scoped API keys can read sibling-environment workflows",
@@ -54,758 +806,6 @@
       "ecosystem": "npm",
       "summary": "### Summary\n\nCron tool could accept mixed-case command payloads. In affected versions, a mixed-case payload kind could pass the agent-facing shell-execution guard and later normalize into a command job.\n\nThis advisory is scoped to cron jobs created or edited through the model-facing `cron` tool. Dir",
       "link": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4"
-    },
-    {
-      "id": "GHSA-4wvr-f35r-f8w4",
-      "title": "OpenClaw : message.action could trust spoofed requester provenance",
-      "published": "2026-12-22T22:44:44Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\n`message.action` could trust spoofed requester provenance. In affected versions, a write-scoped caller in an identity-bearing Gateway deployment could supply another sender's identifier to channel authorization checks.\n\nThis advisory is scoped to Gateway authentication modes that honor ",
-      "link": "https://github.com/advisories/GHSA-4wvr-f35r-f8w4"
-    },
-    {
-      "id": "GHSA-72p2-79fg-pvph",
-      "title": "OpenClaw: Trusted-host DNS checks could admit unspecified addresses",
-      "published": "2026-12-22T22:44:16Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nTrusted-host DNS checks could admit unspecified addresses. In affected versions, a trusted hostname that resolved to `0.0.0.0` or `::` could connect to a loopback service despite OpenClaw's SSRF destination checks.\n\nThis advisory is scoped to fetches that use the trusted-host DNS rechec",
-      "link": "https://github.com/advisories/GHSA-72p2-79fg-pvph"
-    },
-    {
-      "id": "GHSA-5mrc-77hj-xjxv",
-      "title": "OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup",
-      "published": "2026-12-22T22:43:47Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nWorkspace Cloud SDK arguments could execute code during Gmail setup. In affected versions, an untrusted workspace `.env` could set `CLOUDSDK_PYTHON_ARGS`. Gmail setup inherited that value when starting `gcloud`, whose launcher passed it as arguments to Python.\n\nThis advisory is scoped t",
-      "link": "https://github.com/advisories/GHSA-5mrc-77hj-xjxv"
-    },
-    {
-      "id": "GHSA-26xg-pprf-xrpv",
-      "title": "zeep: XML Signature Wrapping in WS-Security signature verification",
-      "published": "2026-12-22T19:48:55Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\n\nzeep's WS-Security signature verification (`zeep.wsse.signature.Signature`,\n`MemorySignature`, `BinarySignature` and `verify_envelope()`) is vulnerable to\nXML Signature Wrapping (XSW). Verification checked that the signature was\ncryptographically valid for the elements it referenced, bu",
-      "link": "https://github.com/advisories/GHSA-26xg-pprf-xrpv"
-    },
-    {
-      "id": "GHSA-67qx-9g9r-35qr",
-      "title": "domutils: Nested feed items multiply media objects in getFeed()",
-      "published": "2026-12-22T19:48:52Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nApplications that read RSS or Atom feeds from untrusted input with domutils' `getFeed()`, including through htmlparser2's `parseFeed()`, are affected. `getFeed()` collected `item` and `entry` elements at any depth, and the media elements at any depth below each of them. An item nested in",
-      "link": "https://github.com/advisories/GHSA-67qx-9g9r-35qr"
-    },
-    {
-      "id": "GHSA-5hp9-7522-fv96",
-      "title": "@enclave-vm/core: Sidecar policy allowComposites: false can be bypassed",
-      "published": "2026-12-22T19:48:45Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nWith the reference sidecar enabled and `allowComposites: false` (the default at `STRICT` and `SECURE`), a script could still make the host resolve a composite of stored references. The policy was applied where a composite is built by the `+` operator, not where it is resolved.\n\n### Deta",
-      "link": "https://github.com/advisories/GHSA-5hp9-7522-fv96"
-    },
-    {
-      "id": "GHSA-8g6g-w2rq-xcmc",
-      "title": "sanitize-html: SMIL attributeName extra-colon bypass (e.g. \"xlink:href:x\") allows javascript: URI injection (XSS); incomplete fix of GHSA-374f-7chj-9948",
-      "published": "2026-12-22T19:47:59Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nsanitize-html 2.18.0 and 2.18.1 (latest) still let a SMIL `<animate>` or `<set>` element animate a link's `xlink:href` to a `javascript:` URL when `attributeName` has an extra colon, for example `attributeName=\"xlink:href:x\"`. The 2.18.0 fix (GHSA-374f-7chj-9948) removes animate/set whe",
-      "link": "https://github.com/advisories/GHSA-8g6g-w2rq-xcmc"
-    },
-    {
-      "id": "GHSA-97x5-8pm7-xfp7",
-      "title": "OpenDJ isInternalAddress IPv6 Transition Address Bypass",
-      "published": "2026-12-22T19:47:34Z",
-      "ecosystem": "maven",
-      "summary": "### Impact\n\nThe DSMLv2 gateway (`opendj-dsml-servlet`) can fetch `xsd:anyURI` values server-side. Since 5.1.2 this feature is disabled by default, and when it is enabled the gateway refuses URIs whose host resolves to a loopback, link-local, private or reserved address (GHSA-68r5-9hpg-7qw9).\n\nThat c",
-      "link": "https://github.com/advisories/GHSA-97x5-8pm7-xfp7"
-    },
-    {
-      "id": "GHSA-xq25-2x9w-94w9",
-      "title": "OpenAM: Stored/pre-auth SSRF bypass via IPv6 transition addresses (NAT64/6to4/Teredo)",
-      "published": "2026-12-22T19:47:24Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nOpenAM 16.1.2 added a URL validator that is meant to stop server-side request forgery (SSRF) through URLs that OpenAM fetches on a client's behalf: the `sector_identifier_uri` supplied during OpenID Connect dynamic client registration (CVE-2026-63467) and the callback URL registered thro",
-      "link": "https://github.com/advisories/GHSA-xq25-2x9w-94w9"
-    },
-    {
-      "id": "GHSA-qcqm-7432-wg7r",
-      "title": "OpenAM: unauthenticated federation-management operations via Liberty ID-FF endpoints",
-      "published": "2026-12-22T19:47:08Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nOpenAM's legacy Liberty ID-FF (Liberty Alliance 1.x) federation endpoints — the SOAP receiver and the HTTP-Redirect binding servlets — accept federation-management requests without authenticating the caller. With the default configuration these requests are not required to be signed, so ",
-      "link": "https://github.com/advisories/GHSA-qcqm-7432-wg7r"
-    },
-    {
-      "id": "GHSA-6jpj-522x-53vv",
-      "title": "OpenAM: arbitrary class loading and instantiation via the entitlement applications REST endpoint",
-      "published": "2026-12-22T19:46:35Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nThe entitlement *applications* (policy set) REST endpoint under `/json/{realm}/applications` lets the caller configure several extension points of a policy set by Java class name. Before OpenAM 16.1.3 those class names are used as supplied: the named class is loaded, statically initialis",
-      "link": "https://github.com/advisories/GHSA-6jpj-522x-53vv"
-    },
-    {
-      "id": "GHSA-q57w-g8rw-8595",
-      "title": "Snowflake drivers: Workload identity attestation generated before login host validation",
-      "published": "2026-12-22T19:45:53Z",
-      "ecosystem": "npm",
-      "summary": "In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fre",
-      "link": "https://github.com/advisories/GHSA-q57w-g8rw-8595"
-    },
-    {
-      "id": "GHSA-28q5-j9qm-gx35",
-      "title": "NetBird: Arbitrary Root File Read via Unauthenticated NetBird Daemon Socket",
-      "published": "2026-12-22T19:45:23Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\nAny unprivileged local user can make the NetBird daemon read arbitrary files as root.\n\nThe daemon socket at `/var/run/netbird.sock` accepts unauthenticated local requests. By setting an arbitrary path through `RegisterUILog` and then requesting a debug bundle, an attacker can cause the ",
-      "link": "https://github.com/advisories/GHSA-28q5-j9qm-gx35"
-    },
-    {
-      "id": "GHSA-m62h-gqp7-9jrw",
-      "title": "DevGuard may allow adding arbitrary users to an organization without their consent",
-      "published": "2026-12-22T19:45:14Z",
-      "ecosystem": "go",
-      "summary": "### Impact\n\nThe organization “change role” endpoint grants a role to any user ID passed in the\nURL path without verifying that the user was ever invited to, or is already a member\nof, the organization:\n\n```\nPUT /api/v1/organizations/{org}/members/{userID}\n```\n\n\n`OrgController.ChangeRole` (controller",
-      "link": "https://github.com/advisories/GHSA-m62h-gqp7-9jrw"
-    },
-    {
-      "id": "GHSA-x439-jhfh-v9x2",
-      "title": "chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user's Chrome session via arbitrary CDP commands",
-      "published": "2026-12-22T19:44:50Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\n`chrome-devtools-axi` runs a long-lived local \"bridge\" HTTP server (default `http://127.0.0.1:9224`) that proxies requests straight into `chrome-devtools-mcp`, which drives a real Chrome instance over the Chrome DevTools Protocol (CDP). The server's request handler dispatches purely on ",
-      "link": "https://github.com/advisories/GHSA-x439-jhfh-v9x2"
-    },
-    {
-      "id": "GHSA-qq8c-fch4-cxq7",
-      "title": "fastCRW: Admin and metrics routes are not covered by API key authentication, and CORS defaults to permissive",
-      "published": "2026-12-22T19:44:39Z",
-      "ecosystem": "rust",
-      "summary": "### Impact\n\nIn `crw-server` before 0.26.1 the API key authentication layer was applied only to the API router. Three operational routes were mounted on the base router and therefore sat outside that boundary:\n\n- `POST /admin/breakers/reset`\n- `GET /metrics`\n- `GET /metrics/renderer-breakers`\n\nOn a d",
-      "link": "https://github.com/advisories/GHSA-qq8c-fch4-cxq7"
-    },
-    {
-      "id": "GHSA-cj6c-8r52-wgg4",
-      "title": "AbstractIntegratedModule: Pickle loads Security Vulnerability in the P2P Layer",
-      "published": "2026-12-22T19:44:18Z",
-      "ecosystem": "pip",
-      "summary": "- Vulnerabilities and Impacts\nAbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes:\n\n- Vulnerability — pickle.loads() before signature verification (line 6797)\nCONFIRMED. The exact sequence is:\nmessage = pickle.loads(data) # line 6797 — d",
-      "link": "https://github.com/advisories/GHSA-cj6c-8r52-wgg4"
-    },
-    {
-      "id": "GHSA-38q3-4r84-crr8",
-      "title": "AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer",
-      "published": "2026-12-22T19:43:09Z",
-      "ecosystem": "pip",
-      "summary": "- Vulnerabilities and Impacts\nAbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes:\n\n✅ Vulnerability — allowed_ips empty = allow all (line 5714)\nCONFIRMED. The logic:\nif self.allowed_ips and ip not in self.allowed_ips:\nreturn False\nWhen a",
-      "link": "https://github.com/advisories/GHSA-38q3-4r84-crr8"
-    },
-    {
-      "id": "GHSA-qmjv-pqjf-57mh",
-      "title": "AbstractIntegratedModule: Unrestricted binding Security Vulnerability in the P2P Layer",
-      "published": "2026-12-22T19:41:39Z",
-      "ecosystem": "pip",
-      "summary": "### Vulnerabilities and Impacts\n- AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes:\n- Vulnerability — binds to 0.0.0.0 (line 6010)\nCONFIRMED. No IP restriction at the bind level in beta version.\n\n- Patches\nThe Problem Has been Patched",
-      "link": "https://github.com/advisories/GHSA-qmjv-pqjf-57mh"
-    },
-    {
-      "id": "GHSA-56qh-7rgp-wfgr",
-      "title": "mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)",
-      "published": "2026-12-22T19:41:25Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\nmcp-shell-server runs shell commands for MCP clients and relies on a command allowlist plus per command argument hardening to stay safe. The project explicitly promises that even when git is on the allowlist, it cannot be used to run arbitrary commands. Its SECURITY.md states that defaul",
-      "link": "https://github.com/advisories/GHSA-56qh-7rgp-wfgr"
-    },
-    {
-      "id": "GHSA-q49f-qmq2-hgc9",
-      "title": "OpenAM: Pre-authentication LDAP injection (certificate authentication)",
-      "published": "2026-12-22T19:40:30Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nThe certificate authentication module builds LDAP search filters from certificate Subject DN attribute values (e.g. CN, UID) by direct string concatenation, without RFC 4515 escaping (`AMCertStore.setSearchFilter`). An attacker who can present a client certificate with LDAP filter metach",
-      "link": "https://github.com/advisories/GHSA-q49f-qmq2-hgc9"
-    },
-    {
-      "id": "GHSA-vm58-h4v3-qw6w",
-      "title": "OpenAM: LDAP injection in entitlement REST API",
-      "published": "2026-12-22T19:40:22Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nThe entitlement REST API (`/ws/1/entitlement/privilege`) builds LDAP search filters by directly concatenating the user-supplied `filter` query-parameter value, without RFC 4515 escaping (`SearchFilter.getFilter`). Any authenticated user can inject LDAP filter metacharacters (`*`, `(`, `)",
-      "link": "https://github.com/advisories/GHSA-vm58-h4v3-qw6w"
-    },
-    {
-      "id": "GHSA-4cw7-9wf6-5536",
-      "title": "OpenAM has pre-authentication SSRF (CRL Distribution Point fetch)",
-      "published": "2026-12-22T19:40:07Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nWhen CRL checking is enabled in the certificate authentication module, OpenAM fetches the CRL Distribution Point URL taken from a presented client certificate **before** completing PKIX trust-chain validation. An unauthenticated attacker can present a self-signed certificate carrying a c",
-      "link": "https://github.com/advisories/GHSA-4cw7-9wf6-5536"
-    },
-    {
-      "id": "GHSA-g499-5qm8-4grm",
-      "title": "OpenAM has stored SSRF via entitlement listener registration",
-      "published": "2026-12-22T19:39:42Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nThe entitlement listener REST endpoint (`POST /openam/ws/1/entitlement/listener`) registers a client-supplied `url` as a policy-change notification callback without validating its scheme, host or address. When any entitlement policy is created, modified or deleted, OpenAM issues an HTTP ",
-      "link": "https://github.com/advisories/GHSA-g499-5qm8-4grm"
-    },
-    {
-      "id": "GHSA-f4gj-9m66-8rcx",
-      "title": "OpenAM has remote code execution via XACML policy import",
-      "published": "2026-12-22T19:38:36Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nThe XACML policy import endpoint (`/xacml/policies`) instantiates arbitrary classes from attacker-controlled XACML XML. `XACMLPrivilegeUtils.createDefaultObject()` calls `Class.forName(className).newInstance()`, where `className` is taken from the `DataType` attribute of `<AttributeValue",
-      "link": "https://github.com/advisories/GHSA-f4gj-9m66-8rcx"
-    },
-    {
-      "id": "GHSA-7c7p-4mff-c9vg",
-      "title": "OpenAM has SSRF in OIDC dynamic client registration",
-      "published": "2026-12-22T19:38:13Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nThe OpenID Connect dynamic client registration endpoint (`POST /oauth2/connect/register`) fetches the client-supplied `sector_identifier_uri` without validating the URL's scheme, host, or address. This lets an attacker make the server issue an HTTP GET to an arbitrary URL — a **server-si",
-      "link": "https://github.com/advisories/GHSA-7c7p-4mff-c9vg"
-    },
-    {
-      "id": "GHSA-w858-46wv-v45w",
-      "title": "OpenAM has unauthenticated stored SSRF (JAXRPC notification registration)",
-      "published": "2026-12-22T19:37:46Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nAn unauthenticated attacker can register an arbitrary callback URL via the legacy JAXRPC endpoint (`/jaxrpc/*`, methods `registerNotificationURL` / `registerNotificationURL_idrepo`). OpenAM then sends a server-side HTTP POST to every registered URL on each service-configuration change, r",
-      "link": "https://github.com/advisories/GHSA-w858-46wv-v45w"
-    },
-    {
-      "id": "GHSA-6v4p-4w5x-9fp2",
-      "title": "suricata-update: rule archive path traversal allows arbitrary file write",
-      "published": "2026-12-22T19:37:16Z",
-      "ecosystem": "pip",
-      "summary": "### Impact\n\nsuricata-update's embedded-file handling for downloaded rule archives did not confine destination paths for files referenced by rule keywords such as `lua`, `filemd5`, `filesha1`, and `filesha256`. A malicious tar or zip rule archive can reference members containing `../` so that suricat",
-      "link": "https://github.com/advisories/GHSA-6v4p-4w5x-9fp2"
-    },
-    {
-      "id": "GHSA-f3h5-h6ch-chp2",
-      "title": "KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens",
-      "published": "2026-12-22T19:37:00Z",
-      "ecosystem": "npm",
-      "summary": "keyguard-express supports two admin token roles: owner (full access) and org_admin (intended to be scoped to a single organization). The middleware requireOrgAccess only verified that a calling token had an organization assigned to it — it did not verify that the organization matched the specific re",
-      "link": "https://github.com/advisories/GHSA-f3h5-h6ch-chp2"
-    },
-    {
-      "id": "GHSA-rv4q-c6mr-wxp7",
-      "title": "OpenDJ has unauthenticated stack exhaustion when decoding an LDAP search filter (DoS)",
-      "published": "2026-12-22T19:36:36Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nThe LDAP search-filter BER decoder recurses over nested `AND`/`OR`/`NOT`\ncomponents without a depth limit. The existing nesting limit is enforced only\nduring filter *evaluation*, which runs **after** decoding. An unauthenticated\nclient can send a single small `SearchRequest` with a deepl",
-      "link": "https://github.com/advisories/GHSA-rv4q-c6mr-wxp7"
-    },
-    {
-      "id": "GHSA-rc2h-3q45-5h55",
-      "title": "DevGuard: Broken Object-Level Authorization on GET endpoints leaks dependency-vulnerability details and release SBOMs/VEX across tenants (including private assets)",
-      "published": "2026-12-22T19:36:09Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n \nDevGuard's multi-tenant backend exposes several **read** (`GET`) endpoints that look up resources—dependency vulnerabilities and releases—by a raw UUID taken from the URL path, without verifying that the UUID belongs to the organization/project/asset identified in the same URL, or to t",
-      "link": "https://github.com/advisories/GHSA-rc2h-3q45-5h55"
-    },
-    {
-      "id": "GHSA-5hgj-6j53-p729",
-      "title": "OpenAM: Groovy script sandbox escape leads to authenticated RCE",
-      "published": "2026-12-22T19:35:49Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\nOpenAM sandboxes Groovy scripts with `org.kohsuke.groovy.sandbox`, which only intercepts **runtime** calls. The Groovy compiler is configured with no AST-transform restriction, so compile-time annotations such as `@groovy.transform.ASTTest` and `@Grab` execute arbitrary code **during comp",
-      "link": "https://github.com/advisories/GHSA-5hgj-6j53-p729"
-    },
-    {
-      "id": "GHSA-2pf8-52jh-5x3m",
-      "title": "OpenAM has Open Redirect in SAML2/IDFF IDP Discovery Endpoints",
-      "published": "2026-12-22T19:35:34Z",
-      "ecosystem": "maven",
-      "summary": "**Summary.** The SAML 2.0 / ID-FF IDP discovery reader and writer endpoints redirect the browser without validating the destination, allowing an attacker to redirect users from a trusted OpenAM domain to an arbitrary external site.\n\n**Affected endpoints.** `/saml2reader`, `/saml2writer`, `/idffreade",
-      "link": "https://github.com/advisories/GHSA-2pf8-52jh-5x3m"
-    },
-    {
-      "id": "GHSA-42h4-gpjh-8xhf",
-      "title": "domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()",
-      "published": "2026-12-22T18:50:56Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nApplications that pass many nodes of untrusted HTML or XML documents to domutils' `removeSubsets()` are affected. css-select calls it on the context nodes whenever a query is given an array of roots, such as `selectAll(query, nodes)` and cheerio's `.find()`. For each node, `removeSubsets",
-      "link": "https://github.com/advisories/GHSA-42h4-gpjh-8xhf"
-    },
-    {
-      "id": "GHSA-qx47-vpjg-465w",
-      "title": "domutils: Deeply nested documents make find() and findAll() take quadratic time",
-      "published": "2026-12-22T18:49:10Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nApplications that search untrusted HTML or XML documents with domutils' `find()` or `findAll()`, or with the helpers built on `find()` (`filter()`, `getElements()`, `getElementsByTagName()`, `getElementsByClassName()` and `getElementsByTagType()`), are affected. These functions kept the ",
-      "link": "https://github.com/advisories/GHSA-qx47-vpjg-465w"
-    },
-    {
-      "id": "GHSA-f3vc-4w2g-4762",
-      "title": "domutils: Deeply nested documents overflow the call stack during text extraction",
-      "published": "2026-12-22T18:49:00Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nApplications that extract text from untrusted HTML or XML documents with domutils' `getText()`, `textContent()` or `innerText()` are affected. These functions called themselves once per level of the document, so a deeply nested document exhausts the JavaScript call stack and makes them t",
-      "link": "https://github.com/advisories/GHSA-f3vc-4w2g-4762"
-    },
-    {
-      "id": "GHSA-5pwf-qwq7-cwxj",
-      "title": "domutils: Deeply nested documents overflow the call stack in findOne(), existsOne() and getElementById()",
-      "published": "2026-12-22T18:48:50Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nApplications that search untrusted HTML or XML documents with domutils' `findOne()`, `existsOne()` or `getElementById()` are affected. These functions recursed once per level of the document, so a deeply nested document exhausts the JavaScript call stack and makes them throw a `RangeErro",
-      "link": "https://github.com/advisories/GHSA-5pwf-qwq7-cwxj"
-    },
-    {
-      "id": "GHSA-pvqx-4ghw-x6gp",
-      "title": "domutils: Comparing the positions of deeply nested nodes takes quadratic time",
-      "published": "2026-12-22T18:48:30Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nApplications that call domutils' `compareDocumentPosition()` or `uniqueSort()` on nodes of untrusted HTML or XML documents are affected. `compareDocumentPosition()` built each node's chain of ancestors with `unshift()`, which moves every entry already in the chain, so comparing two nodes",
-      "link": "https://github.com/advisories/GHSA-pvqx-4ghw-x6gp"
-    },
-    {
-      "id": "GHSA-fchq-xxfc-3c5m",
-      "title": "Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer",
-      "published": "2026-12-22T18:47:27Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nThe AWS Lambda adapter joined the `Host` header and the path as text to build the request URL, and did not check the `Host` value. A value such as `x/admin#` changed the path that Hono routes on.\n\n### Details\n\nWhen the event has no `requestContext.domainName`, the adapter takes the host",
-      "link": "https://github.com/advisories/GHSA-fchq-xxfc-3c5m"
-    },
-    {
-      "id": "GHSA-mrxc-hhfq-r2qm",
-      "title": "Contao: Stored cross-site scripting via the CSV import",
-      "published": "2026-12-22T18:46:18Z",
-      "ecosystem": "composer",
-      "summary": "Backend users who can edit list or table content elements can inject arbitrary HTML via the CSV import.",
-      "link": "https://github.com/advisories/GHSA-mrxc-hhfq-r2qm"
-    },
-    {
-      "id": "GHSA-vxwm-8m4v-3m2w",
-      "title": "pypdf allows excessive memory use through crafted CMap entries",
-      "published": "2026-12-22T18:45:44Z",
-      "ecosystem": "pip",
-      "summary": "### Impact\n\nAn attacker who uses this vulnerability can craft a PDF which leads to large memory usage. This requires loading the cmaps of the file, where too large entries were only rejected after already splitting the input.\n\n### Patches\n\nThis has been fixed in [pypdf==7.2.0](https://github.com/py-",
-      "link": "https://github.com/advisories/GHSA-vxwm-8m4v-3m2w"
-    },
-    {
-      "id": "GHSA-2g6w-c7gx-fxj8",
-      "title": "Guzzle: Reparsed URI string can bypass host-based checks",
-      "published": "2026-12-22T18:45:01Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\nIn affected versions, the client can parse a URI string twice: as given, and again from the string form of the URI it built. When another PSR-7 implementation supplies that URI, through the `uri_factory` option or a `base_uri` object, it can hold a host that is not a valid URI host, and",
-      "link": "https://github.com/advisories/GHSA-2g6w-c7gx-fxj8"
-    },
-    {
-      "id": "GHSA-jg5c-8mvg-5wph",
-      "title": "pnpm v12 global-virtual-store escape: dependency manifest version path traversal writes files outside the store",
-      "published": "2026-12-22T18:44:10Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nOn the Rust pnpm v12 install path, a dependency's `package.json` `version` string is copied verbatim into the global-virtual-store slot directory and never checked for path traversal. When a project runs with `enable-global-virtual-store=true`, a fresh or resolving install (`pnpm install",
-      "link": "https://github.com/advisories/GHSA-jg5c-8mvg-5wph"
-    },
-    {
-      "id": "GHSA-mc5p-3gj7-h877",
-      "title": "es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three injection sites)",
-      "published": "2026-12-22T18:43:31Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\n`template` in `es-toolkit/compat` assembles the body of a JavaScript function as\na string and compiles it with `new Function`. Three separate values taken from\nthe caller's `options` object are spliced into that source with no validation:\n\n1. **`options.variable`** — spliced into the ge",
-      "link": "https://github.com/advisories/GHSA-mc5p-3gj7-h877"
-    },
-    {
-      "id": "GHSA-67xj-gfww-g738",
-      "title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
-      "published": "2026-12-22T18:42:51Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nFour code paths made selector parsing quadratic, so a crafted selector of tens of kilobytes can occupy a CPU core for seconds (a 48 KB selector takes about 21 s). Only services that parse untrusted selectors synchronously are exposed. Build-time use on trusted CSS is not affected.\n\n### ",
-      "link": "https://github.com/advisories/GHSA-67xj-gfww-g738"
-    },
-    {
-      "id": "GHSA-5fhc-4v76-7q52",
-      "title": "Wildcard Match: Polynomial-time ReDoS when matching untrusted paths against patterns with several `**` (`GLOBSTAR`)",
-      "published": "2026-12-22T18:42:19Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\n\nWhen the `GLOBSTAR` flag is enabled, matching a long path against a pattern that has three or more `**` separated by other text, such as `**/src/**/test/**/*.py`, takes time that grows as a high power of the path length. A path of a few kilobytes can keep one CPU core busy for seconds t",
-      "link": "https://github.com/advisories/GHSA-5fhc-4v76-7q52"
-    },
-    {
-      "id": "GHSA-q747-mqgr-4gh7",
-      "title": "better-auth: Phone numbers can be claimed before they are verified",
-      "published": "2026-12-22T18:41:51Z",
-      "ecosystem": "npm",
-      "summary": "## Am I affected?\n\nYou are affected if you use the phone number plugin from `better-auth` 0.4.12-beta.7 or later.\n\nThe shared code problem below affects 1.2.6-beta.8 and later, when you have not set a custom `verifyOTP` function.\n\n## Summary\n\n**Unverified numbers.** Sign-up and other flows could sav",
-      "link": "https://github.com/advisories/GHSA-q747-mqgr-4gh7"
-    },
-    {
-      "id": "GHSA-6746-99mh-37fc",
-      "title": "axios: Prototype-polluted unsubscribe causes an uncaught exception in fetch signal cleanup",
-      "published": "2026-12-22T18:38:17Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\naxios versions 1.7.6 through 1.20.0 contain an unsafe prototype-chain method lookup in fetch-adapter signal cleanup. If another vulnerability has polluted Object.prototype.unsubscribe, axios may treat that inherited value as a signal method when a request uses the fetch adapter with a re",
-      "link": "https://github.com/advisories/GHSA-6746-99mh-37fc"
-    },
-    {
-      "id": "GHSA-cmj4-5g24-pp37",
-      "title": "svglib: Unbounded Recursive Fragment Expansion and Exponential DoS via Internal <image href=\"#...\"> Vector References in SvgRenderer.renderNode()",
-      "published": "2026-12-22T18:37:47Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\nIn `svglib <= 2.4.0` (`HEAD` commit `b1f78e7`), `SvgRenderer.renderNode()` (`src/svglib/svglib.py:1636-1652`) allows `<image xlink:href=\"#...\">` / `<image href=\"#...\">` elements to resolve and recursively render arbitrary internal document fragments (`self.renderNode(target)`) without en",
-      "link": "https://github.com/advisories/GHSA-cmj4-5g24-pp37"
-    },
-    {
-      "id": "GHSA-xmww-55xg-h3vc",
-      "title": "sqlparse: Generated PHP snippets allow code injection through unescaped `$` interpolation",
-      "published": "2026-12-22T18:37:19Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nThe fix for GHSA-3496-9g83-7v6x escapes backslashes before quotes in both output filters, and it correctly closes the backslash-neutralisation primitive it was written against. However, the two output languages are not symmetric.\n\nA Python single-quoted string can only be escaped from vi",
-      "link": "https://github.com/advisories/GHSA-xmww-55xg-h3vc"
-    },
-    {
-      "id": "GHSA-6454-5x88-m6jw",
-      "title": "vm2 host Promise species handling allows sandbox escape",
-      "published": "2026-12-22T18:36:08Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nWhen the embedder hands the sandbox a **host-realm `Promise`** (the return value of any exposed async host API), vm2 relies on its bridge to sanitize rejection reasons before they reach sandbox code. Two facts combine to bypass that:\n\n1. The sandbox-side `.then/.catch/.finally` species n",
-      "link": "https://github.com/advisories/GHSA-6454-5x88-m6jw"
-    },
-    {
-      "id": "GHSA-j89j-5m6r-cr2q",
-      "title": "vm2: Sandbox escape to host RCE via nullish this-receiver on non-strict host function",
-      "published": "2026-12-22T18:36:06Z",
-      "ecosystem": "npm",
-      "summary": "**Affected:** vm2 3.11.8 (fork), Node.js 26\n**Impact:** Full host code execution from sandboxed script\n**Requires:** the embedder exposes a non-strict (sloppy-mode) host function to the sandbox\n\n## Summary\n\nIf the host exposes an ordinary function into the sandbox and sandboxed code calls it without",
-      "link": "https://github.com/advisories/GHSA-j89j-5m6r-cr2q"
-    },
-    {
-      "id": "GHSA-g2p2-75pc-2pm6",
-      "title": "Vaadin Flow does not enforce configured upload limits on non-multipart requests",
-      "published": "2026-12-22T00:58:44Z",
-      "ecosystem": "maven",
-      "summary": "### Summary\n\nThe request size, file size and file count limits that a Vaadin Flow application configures for an upload, on an `UploadHandler` or on the legacy `StreamReceiver`, were only enforced for `multipart/form-data` requests. An upload sent as the raw request body was not checked against them.",
-      "link": "https://github.com/advisories/GHSA-g2p2-75pc-2pm6"
-    },
-    {
-      "id": "GHSA-rr9w-vmjp-9cg9",
-      "title": "Pillow: ImageMath integer division and modulo can trigger a hardware exception",
-      "published": "2026-12-22T00:26:04Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\nImageMath's integer divide and modulo operators guard against a zero divisor but not against `INT32_MIN` divided by `-1`, which overflows and raises a hardware divide exception. A mode-`I` image carrying `INT32_MIN` is obtainable from a crafted TIFF, so an application that runs an ImageM",
-      "link": "https://github.com/advisories/GHSA-rr9w-vmjp-9cg9"
-    },
-    {
-      "id": "GHSA-q4r3-45q2-2846",
-      "title": "Vaadin Flow allows forged JavaScript parameter types and cross-site scripting",
-      "published": "2026-12-22T00:23:56Z",
-      "ecosystem": "maven",
-      "summary": "### Summary\n\nVaadin Flow did not prevent application data from using the reserved keys of JSON objects passed as parameters of `Element.executeJs`, `callJsFunction` or a `JsFunction` capture. An application that passes a `JsonNode`, a `Map` or a bean whose keys come from data lets whoever wrote that",
-      "link": "https://github.com/advisories/GHSA-q4r3-45q2-2846"
-    },
-    {
-      "id": "GHSA-hcrc-q55c-m29x",
-      "title": "Vaadin Flow allows Content-Disposition parameter injection through download filenames",
-      "published": "2026-12-22T00:15:37Z",
-      "ecosystem": "maven",
-      "summary": "### Summary\n\n`DownloadEvent.setFileName(String)` writes the download file name into the `Content-Disposition` header without escaping it. For a pure US-ASCII name the header is built as `attachment; filename=\"<name>\"` with the name inserted verbatim, so a double quote in the name closes the quoted s",
-      "link": "https://github.com/advisories/GHSA-hcrc-q55c-m29x"
-    },
-    {
-      "id": "GHSA-cfx6-c7xx-c77g",
-      "title": "Highcharts library bundled with Vaadin Charts has multiple vulnerabilities",
-      "published": "2026-12-22T00:15:23Z",
-      "ecosystem": "maven",
-      "summary": "Vaadin Charts bundles Highcharts pinned to an exact version, so an application cannot remove these vulnerabilities by upgrading Highcharts on its own. Five of the six vulnerabilities Highsoft disclosed on 29 September 2026 reach acoss the bundled versions: writes to Object.prototype through dotted s",
-      "link": "https://github.com/advisories/GHSA-cfx6-c7xx-c77g"
-    },
-    {
-      "id": "GHSA-jqc8-qjfv-5m6r",
-      "title": "numcodecs: Arbitrary code execution when decoding data with the Pickle codec",
-      "published": "2026-12-21T22:57:01Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\n\nThe `numcodecs.pickles.Pickle` codec decodes data by calling `pickle.loads` on\nthe input buffer. Deserializing untrusted pickle data can execute arbitrary code\nduring decoding. Because the `Pickle` codec is registered by default and is\nselected from the codec id stored in array metadata",
-      "link": "https://github.com/advisories/GHSA-jqc8-qjfv-5m6r"
-    },
-    {
-      "id": "GHSA-8g3h-c45c-7pg3",
-      "title": "ujson leaks objects returned by a recursive `default` handler",
-      "published": "2026-12-21T22:56:07Z",
-      "ecosystem": "pip",
-      "summary": "### Summary\n\nultrajson leaks one reference on every failed `ujson.dumps()`/`ujson.dump()`/`ujson.encode()` call if it uses a `default=` handler and that handler recursively returns an unserializable object until ultrajson's recursion limit kicks in.\n\n### Details\n\nultrajson's serialisation functions ",
-      "link": "https://github.com/advisories/GHSA-8g3h-c45c-7pg3"
-    },
-    {
-      "id": "GHSA-5v8x-rm7w-m4c7",
-      "title": "probe-image-size WebP stream parser buffers an attacker-declared EXIF chunk without limit",
-      "published": "2026-12-21T22:55:17Z",
-      "ecosystem": "npm",
-      "summary": "Found with AploSec and confirmed by execution.\n\n## Summary\nIn the stream and URL paths, a WebP file that declares an EXIF chunk of length 0xFFFFFFF0 makes the parser buffer every byte it receives while waiting for that chunk, and the probe never resolves. In the test, 1,500 MB sent gave 1,564 MB of ",
-      "link": "https://github.com/advisories/GHSA-5v8x-rm7w-m4c7"
-    },
-    {
-      "id": "GHSA-7pqp-3q23-mwr8",
-      "title": "probe-image-size AVIF stream parser buffers an attacker-declared ftyp box without limit",
-      "published": "2026-12-21T22:55:04Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\nIn the stream and URL paths, an AVIF file whose first `ftyp` box declares a size of 0xFFFFFFF0 makes the parser buffer every byte it receives while waiting for that box, and the probe never resolves. In the test, 800 MB sent gave 860 MB of resident memory.\n\n## Affected versions\n- probe-im",
-      "link": "https://github.com/advisories/GHSA-7pqp-3q23-mwr8"
-    },
-    {
-      "id": "GHSA-gvwc-5hr5-44p8",
-      "title": "probe-image-size EXIF sub-IFD fan-out blocks the event loop (9.6 KB JPEG, 23 s)",
-      "published": "2026-12-21T22:54:31Z",
-      "ecosystem": "npm",
-      "summary": "Found with AploSec and confirmed by execution.\n\n## Summary\nA 9.6 KB JPEG whose EXIF IFD points back at itself through many sub-IFD tags makes `probe.sync` block the event loop for about 23 seconds. The cost grows about 15x each time the entry count doubles. The same code runs for `probe(stream)` and",
-      "link": "https://github.com/advisories/GHSA-gvwc-5hr5-44p8"
-    },
-    {
-      "id": "GHSA-xfv2-cqh5-2wc4",
-      "title": "Vaadin Framework 8 session lock leak allows denial of service",
-      "published": "2026-12-21T22:42:02Z",
-      "ecosystem": "maven",
-      "summary": "VaadinService.requestEnd() in Vaadin Framework 8 locks the session and then reads the v-uiId request parameter outside the block that releases the lock. A request carrying a non-numeric v-uiId makes Integer.parseInt throw while the lock is held, so the lock is never released and the container thread",
-      "link": "https://github.com/advisories/GHSA-xfv2-cqh5-2wc4"
-    },
-    {
-      "id": "GHSA-r9w7-75q6-r884",
-      "title": "cron-parser: Unbounded cron field expansion causes heap exhaustion (DoS) in `CronExpressionParser.parse()`",
-      "published": "2026-12-21T22:41:27Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nA crafted cron expression whose single field repeats a wildcard-list token\n(`*,*,*,…`) makes `CronExpressionParser.parse()` expand that field, at parse time, into an\narray of ~30 elements per input byte (~240× memory at 8 bytes/element), with no length or\nelement cap. A ~1.6 MB expressio",
-      "link": "https://github.com/advisories/GHSA-r9w7-75q6-r884"
-    },
-    {
-      "id": "GHSA-7cfq-22r6-qp73",
-      "title": "Docker Engine insecure-registry fallback via malicious DNS responses",
-      "published": "2026-12-21T22:36:26Z",
-      "ecosystem": "go",
-      "summary": "Docker Engine classifies a registry hostname as insecure using a DNS check that matches if any resolved address is insecure. `loadInsecureRegistries()` injects `127.0.0.0/8` and `::1/128` as insecure CIDRs by default. `isCIDRMatch` resolves all of the hostname's addresses and returns true if a singl",
-      "link": "https://github.com/advisories/GHSA-7cfq-22r6-qp73"
-    },
-    {
-      "id": "GHSA-f763-mv98-7rv9",
-      "title": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
-      "published": "2026-12-21T19:32:13Z",
-      "ecosystem": "npm",
-      "summary": "## Summary\n\nWhen a MySQL server runs with the `NO_BACKSLASH_ESCAPES` SQL mode, `mysql2`'s\nclient-side escaping is unsafe and values passed to `connection.query()` are\nvulnerable to SQL injection - including through the standard parameterised\n`connection.query('… WHERE x = ?', [value])` pattern that ",
-      "link": "https://github.com/advisories/GHSA-f763-mv98-7rv9"
-    },
-    {
-      "id": "GHSA-22pj-m7g6-rh43",
-      "title": "ShellHub passes untrusted environment variables into SSH sessions",
-      "published": "2026-12-21T15:02:00Z",
-      "ecosystem": "go",
-      "summary": "## Summary\n\nShellHub SSH server is vulnerable to environment variable injection attacks, allowing authenticated users to set dangerous environment variables that can expose sensitive system information and potentially compromise security.\n\n## Vulnerability Details\n\n- **Type:** Environment Variable I",
-      "link": "https://github.com/advisories/GHSA-22pj-m7g6-rh43"
-    },
-    {
-      "id": "GHSA-v4w4-w6jm-frqw",
-      "title": "Minder emails have HTML injection through organization names",
-      "published": "2026-12-21T15:00:42Z",
-      "ecosystem": "go",
-      "summary": "Issue:\nDetails of following issue where attackers are able to inject HTML into the organization field at https://cloud.stacklok.com/\n\nSteps to reproduce:\nRegister at https://cloud.stacklok.com/ \nInject the organization with fake login  HTML payload.\nOpen the victim's test email, HTML will be rendere",
-      "link": "https://github.com/advisories/GHSA-v4w4-w6jm-frqw"
-    },
-    {
-      "id": "GHSA-4j9p-q6f9-vmwg",
-      "title": "Cross-Site Scripting in Vaadin Icon via an SVG Loaded Through the src Property",
-      "published": "2026-12-18T23:21:04Z",
-      "ecosystem": "maven",
-      "summary": "Cross-site scripting in Vaadin Icon. <vaadin-icon src> fetches an SVG and renders its markup with Lit unsafeSVG without sanitization, so SVG event-handler attributes execute script in the application origin when the application binds src to attacker-influenced data. Flow SvgIcon (src constructors, s",
-      "link": "https://github.com/advisories/GHSA-4j9p-q6f9-vmwg"
-    },
-    {
-      "id": "GHSA-25pm-c39m-65gr",
-      "title": "Vaadin Rich Text Editor video embeds enable stored cross-site scripting",
-      "published": "2026-12-18T23:19:33Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nThe Vaadin Rich Text Editor exports a video embed without escaping its value and then parses the resulting HTML into live DOM, so a crafted embed runs script in the browser of anyone who opens the content.\n\n### Details\n\nThe editor bundles Quill 2.0.3, whose video blot writes its value i",
-      "link": "https://github.com/advisories/GHSA-25pm-c39m-65gr"
-    },
-    {
-      "id": "GHSA-gw7g-m6j7-48mw",
-      "title": "Vaadin Flow push endpoint permits cross-origin reads",
-      "published": "2026-12-18T23:17:25Z",
-      "ecosystem": "maven",
-      "summary": "The push endpoint of a Vaadin application that uses server push reflects the request Origin into the Access-Control-Allow-Origin response header and allows credentials, because Flow configures Atmosphere with DROP_ACCESS_CONTROL_ALLOW_ORIGIN_HEADER set to false and its CorsInterceptor then echoes wh",
-      "link": "https://github.com/advisories/GHSA-gw7g-m6j7-48mw"
-    },
-    {
-      "id": "GHSA-r86g-382c-jjp2",
-      "title": "TerriaJS Server allows server-side request forgery through incomplete reserved IP filtering",
-      "published": "2026-12-18T23:13:21Z",
-      "ecosystem": "npm",
-      "summary": "The `blacklistedAddresses` array does not include all reserved and special-purpose IPv4 and IPv6 ranges. This allows direct-IP SSRF to certain non-global address spaces.\n\n### Details\n\nThe current blacklist includes common private ranges but omits several important blocks.\n\n#### Missing IPv4 ranges\n\n",
-      "link": "https://github.com/advisories/GHSA-r86g-382c-jjp2"
-    },
-    {
-      "id": "GHSA-gwfx-7pfc-xg68",
-      "title": "Prototype pollution in Vaadin Charts and Component Base deep merge helpers",
-      "published": "2026-12-18T21:45:35Z",
-      "ecosystem": "maven",
-      "summary": "A prototype pollution vulnerability exists in the deep merge helpers of Vaadin Charts and Vaadin Component Base. Merging an object the application does not control into a chart configuration or into a component's i18n property writes onto Object.prototype, making the injected properties visible to e",
-      "link": "https://github.com/advisories/GHSA-gwfx-7pfc-xg68"
-    },
-    {
-      "id": "GHSA-7574-87vg-px7c",
-      "title": "Vaadin Spreadsheet allows unauthorized cell comment modification on protected sheets",
-      "published": "2026-12-18T20:51:46Z",
-      "ecosystem": "maven",
-      "summary": "A missing authorization check in the Vaadin Spreadsheet component allows an authenticated user of an application that renders a spreadsheet to add or replace cell comments on a sheet that has protection enabled, including on cells that are locked. Writing a comment to a cell that does not exist yet ",
-      "link": "https://github.com/advisories/GHSA-7574-87vg-px7c"
-    },
-    {
-      "id": "GHSA-m257-f4fp-gr9f",
-      "title": "zserio-runtime: Denial of service via unchecked variable-size array preallocation",
-      "published": "2026-12-18T19:21:17Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nThe fix for GHSA-cwq5-8pvq-j65j shipped in zserio-runtime 2.18.1 is incomplete. The new bounds check in `Array.read()` is gated on `arrayTraits.isBitSizeOfConstant()`, which returns `false` for variable-size element types including strings and complex structs. For those types the check i",
-      "link": "https://github.com/advisories/GHSA-m257-f4fp-gr9f"
-    },
-    {
-      "id": "GHSA-w2xj-4v44-6rqr",
-      "title": "plumber: Remote Code Execution and Arbitrary File Read from Untrusted Repositories",
-      "published": "2026-12-18T17:58:43Z",
-      "ecosystem": "actions",
-      "summary": "### Overview\n\nPlumber reads settings and CI files from the repository it analyzes. When plumber runs against an untrusted branch, for example a fork pull request or merge request pipeline, those files are controlled by the attacker. Two separate flaws let a crafted repository act on the machine that",
-      "link": "https://github.com/advisories/GHSA-w2xj-4v44-6rqr"
-    },
-    {
-      "id": "GHSA-fv8q-rwj8-2c55",
-      "title": "OpenRemote: Cross-Realm Syslog Information Disclosure",
-      "published": "2026-12-18T17:52:45Z",
-      "ecosystem": "maven",
-      "summary": "## Summary\n\nThe `SyslogResource` REST endpoint at `GET /api/{realm}/syslog/event` uses the weaker `READ_RULES_ROLE` (read:rules) for access control instead of the `READ_LOGS_ROLE` used by the equivalent WebSocket subscription. More critically, the underlying `SyslogService.getEvents()` method (line ",
-      "link": "https://github.com/advisories/GHSA-fv8q-rwj8-2c55"
-    },
-    {
-      "id": "GHSA-5948-5q78-cvg6",
-      "title": "pretalx: Stored Cross-Site Scripting in Organiser Backend",
-      "published": "2026-12-18T17:39:45Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nSeveral stored cross-site scripting (XSS) issues let one pretalx user execute JavaScript in the browser of another user viewing the organiser backend. They fall into two classes by who can attack:\n\n### Class A: submitter to organiser\n\nA proposal submitter (an unprivileged, self-registere",
-      "link": "https://github.com/advisories/GHSA-5948-5q78-cvg6"
-    },
-    {
-      "id": "GHSA-w8m6-r35w-9xrq",
-      "title": "baserCMS Admin API SQL injection via unvalidated query conditions",
-      "published": "2026-12-17T22:23:37Z",
-      "ecosystem": "composer",
-      "summary": "## Affected versions\n\n- baserCMS 5.2.x (confirmed on latest 5.2.x branch as of 2026-05)\n- Likely affects all 5.x versions\n\n## Vulnerability Description\n\n`UploaderFilesService::createAdminIndexConditions()` accepts a raw `conditions` array from user-supplied query parameters and passes it directly to",
-      "link": "https://github.com/advisories/GHSA-w8m6-r35w-9xrq"
-    },
-    {
-      "id": "GHSA-x786-6gw9-p85p",
-      "title": "Node.js: V8's JSON parser has a use-after-free",
-      "published": "2026-12-17T21:34:47Z",
-      "ecosystem": "npm",
-      "summary": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths",
-      "link": "https://github.com/advisories/GHSA-x786-6gw9-p85p"
-    },
-    {
-      "id": "GHSA-v8x5-rchq-jr47",
-      "title": "fulgur denial of service via quadratic style processing",
-      "published": "2026-12-17T20:43:17Z",
-      "ecosystem": "rust",
-      "summary": "`fulgur` converts untrusted HTML/CSS into PDF, commonly on a server that\nprocesses input supplied by many tenants. In versions from 0.6.0 up to (but\nnot including) the patched release, resolving the containing block for\nabsolutely-positioned `::before` / `::after` pseudo-elements walked\npositioned a",
-      "link": "https://github.com/advisories/GHSA-v8x5-rchq-jr47"
-    },
-    {
-      "id": "GHSA-fr98-mjq9-7jmj",
-      "title": "AVideo: SSRF in encoder URL fetch after incomplete fix",
-      "published": "2026-12-17T19:45:26Z",
-      "ecosystem": "composer",
-      "summary": "## Summary\nAVideo's encoder download-by-URL flow was hardened for SSRF (CVE-2026-27732 -> CVE-2026-39370) by adding an\nunconditional `isSSRFSafeURL()` check and a DNS-pinned, per-redirect-validated fetch (`ssrfPinnedFetchToFile`).\nHowever, a fallback added in the same hardening retries the fetch **w",
-      "link": "https://github.com/advisories/GHSA-fr98-mjq9-7jmj"
-    },
-    {
-      "id": "GHSA-rhpm-4qpj-gpx6",
-      "title": "Graby: Stored cross-site scripting via ineffective HTML sanitization",
-      "published": "2026-12-17T19:38:15Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\n`Graby::cleanupXss()` (`src/Graby.php:1038-1048`) configures htmLawed with `'deny_attribute' => 'style srcdoc'` (space-separated).\n\nhtmLawed's config parser splits `deny_attribute` on commas only, after first stripping all whitespace. So this value collapses into the single, non-matchin",
-      "link": "https://github.com/advisories/GHSA-rhpm-4qpj-gpx6"
-    },
-    {
-      "id": "GHSA-wh4w-qw73-cw25",
-      "title": "Duplicate Advisory: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer",
-      "published": "2026-12-17T00:34:49Z",
-      "ecosystem": "npm",
-      "summary": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-fchq-xxfc-3c5m. This link is maintained to preserve external references.\n\n## Original Description\nHono before 4.13.26, and @hono/aws-lambda and @hono/lambda-edge before 1.0.3, contain a path confusion vulnerabi",
-      "link": "https://github.com/advisories/GHSA-wh4w-qw73-cw25"
-    },
-    {
-      "id": "GHSA-qc22-rmgc-vg94",
-      "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
-      "published": "2026-12-16T21:47:55Z",
-      "ecosystem": "pip",
-      "summary": "Originally reported by @aws-sec-vdp at https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-cxx7-378q-5622\n\nSolved here (https://github.com/Project-MONAI/MONAILabel/pull/1915) and re-reported to generate CVE in the correct repository. \n### Impact\n\nThe `PUT /datastore/image` endpoint accep",
-      "link": "https://github.com/advisories/GHSA-qc22-rmgc-vg94"
-    },
-    {
-      "id": "GHSA-v267-gpq6-pvhv",
-      "title": "vllm: Oversized images can exhaust server memory and disrupt service",
-      "published": "2026-12-16T18:30:48Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nThe vLLM multimodal image loader can exhaust server memory when it decodes an image with excessive dimensions. Deployments that accept user-supplied images are affected.\n\n## Details\n\nThe loader opened images with Pillow and proceeded to normalization and pixel decoding without enforcing ",
-      "link": "https://github.com/advisories/GHSA-v267-gpq6-pvhv"
-    },
-    {
-      "id": "GHSA-984c-w4rc-mv87",
-      "title": "vllm explicit truncation-side handling can cause excessive tokenizer resource consumption",
-      "published": "2026-12-16T18:29:17Z",
-      "ecosystem": "pip",
-      "summary": "## Summary\n\nAn explicit prompt truncation side can cause the vLLM frontend to tokenize more text than the configured context requires.\n\n## Details\n\nThe frontend performed truncation after tokenization when a request selected a truncation side explicitly. That path skipped an earlier text-length chec",
-      "link": "https://github.com/advisories/GHSA-984c-w4rc-mv87"
-    },
-    {
-      "id": "GHSA-jrxx-w2m8-5hf5",
-      "title": "http4s: Unbounded WebSocket message buffering enables denial of service",
-      "published": "2026-12-16T18:24:14Z",
-      "ecosystem": "maven",
-      "summary": "Two related WebSocket buffering defects allow a client that completes the handshake to exhaust server memory:\n\n- Defragmentation accumulates fragments into an unbounded accumulator.\n- The frame transcoder accepts any declared length up to `Int.MaxValue`\n\n## Impact\n\nUnauthenticated (post-handshake) r",
-      "link": "https://github.com/advisories/GHSA-jrxx-w2m8-5hf5"
-    },
-    {
-      "id": "GHSA-p4f5-76q4-ffq7",
-      "title": "Vite: Network-exposed development server permits remote code execution",
-      "published": "2026-12-16T17:26:37Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nBy sending an HTTP request to the dev server, a arbitrary code execution was possible.\n\n### Impact\n\nOnly apps that match the following condition are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/con",
-      "link": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7"
-    },
-    {
-      "id": "GHSA-6jjj-57g2-ph6c",
-      "title": "go.qbee.io/transport: Symlink-chain path traversal in TAR extraction",
-      "published": "2026-12-15T22:28:04Z",
-      "ecosystem": "go",
-      "summary": "### Summary\n\ngo.qbee.io/transport contains an incomplete fix for the symlink-chain path traversal issue previously tracked as GHSA-f9m7-vc86-p6jj / CVE-2026-55828.\n\nWhile the patch in v1.26.25 successfully blocked the final-symlink overwrite variant, it remained possible to bypass this validation by",
-      "link": "https://github.com/advisories/GHSA-6jjj-57g2-ph6c"
-    },
-    {
-      "id": "GHSA-rfgr-cjwv-66j6",
-      "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
-      "published": "2026-12-15T21:16:58Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nParsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process.\n\n### Impact\n\nThe impact is den",
-      "link": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6"
-    },
-    {
-      "id": "GHSA-9q2g-22gh-hmgg",
-      "title": "Coder VS Code extension allowed workspace settings to trigger command execution",
-      "published": "2026-12-15T21:12:36Z",
-      "ecosystem": "npm",
-      "summary": "### Impact\n\nThe Coder extension for VS Code allowed workspace and folder settings to override security-sensitive Coder settings. A malicious repository could include a `.vscode/settings.json` file that changed settings such as `coder.headerCommand` or `coder.tlsCertRefreshCommand`, which the extensi",
-      "link": "https://github.com/advisories/GHSA-9q2g-22gh-hmgg"
-    },
-    {
-      "id": "GHSA-c59h-fq4p-r36r",
-      "title": "Mint HTTP/1 chunked response decoder allows unbounded memory consumption",
-      "published": "2026-12-15T19:43:57Z",
-      "ecosystem": "erlang",
-      "summary": "### Summary\n\nMint (`Mint.HTTP1`) contains an unbounded-memory denial of service in its chunked transfer-encoding decoder. When decoding a `chunked` response body, Mint buffers every partial fragment of the current chunk in memory and does not release it to the caller until the full declared chunk le",
-      "link": "https://github.com/advisories/GHSA-c59h-fq4p-r36r"
-    },
-    {
-      "id": "GHSA-pjrx-hg69-69c9",
-      "title": "Duplicate Advisory: Contao has stored cross-site scripting via backend CSV import",
-      "published": "2026-12-15T18:34:21Z",
-      "ecosystem": "composer",
-      "summary": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-mrxc-hhfq-r2qm. This link is maintained to preserve external references.\n\n## Original Description\nContao 4.0.0 before 5.3.56, 5.4.0 before 5.7.19, and 6.0.0 before 6.0.9 contains a stored cross-site scripting v",
-      "link": "https://github.com/advisories/GHSA-pjrx-hg69-69c9"
     }
   ]
 }
