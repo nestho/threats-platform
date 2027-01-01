@@ -1,12 +1,196 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-30T13:17:30Z",
-  "snapshot_id": "sha256:c8c9c6ecade20b0957dd57a81c49537c",
+  "updated_at": "2027-01-01T17:32:16Z",
+  "snapshot_id": "sha256:301dbfb2ad30870c768fa9cdca4a4121",
   "source": "GitHub Security Advisories",
   "source_url": "https://api.github.com/advisories",
   "total": 100,
   "normalisation_failures": [],
   "items": [
+    {
+      "id": "GHSA-w4g8-mp59-hhc3",
+      "title": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes",
+      "published": "2026-12-31T00:30:44Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\n`GlobWalker.#step()` only calls `#childrenIgnored(target)` on the step's input directory and never checks `childrenIgnored()` on intermediate literal path segments, `root`-anchored starts, `**/..` parents, or `processor.subwalks.targets` returned by `Processor.processPatterns()`. When a",
+      "link": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3"
+    },
+    {
+      "id": "GHSA-69rp-mmxg-f33g",
+      "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+      "published": "2026-12-31T00:27:09Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nminimatch's matching engine retains attacker-controlled Unicode characters in its DFA transition cache across calls, bypassing the intended eviction budget.\n\nThe issue is reachable with fixed, trusted patterns and untrusted strings to match. The attacker does not need to control pattern",
+      "link": "https://github.com/advisories/GHSA-69rp-mmxg-f33g"
+    },
+    {
+      "id": "GHSA-8862-65x6-997w",
+      "title": "ws: DoS via unaborted decompression after payload limit exceeded",
+      "published": "2026-12-31T00:23:09Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nWhen `permessage-deflate` is enabled, a peer can send compact frames (under 5% in wire bytes sent of the maximum allowed message size) whose zlib inflation continues after the limit is exceeded, triggering gigabytes of work per frame, holding shared concurrency slots, and starving other ",
+      "link": "https://github.com/advisories/GHSA-8862-65x6-997w"
+    },
+    {
+      "id": "GHSA-25qv-j4h4-x525",
+      "title": "ws: DoS via event loop blocking when parsing WebSocket frames",
+      "published": "2026-12-31T00:19:33Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nThe event loop of a receiving peer can be blocked for multiple seconds by another peer by exploiting quadratic time complexity when processing a large number of tiny buffered chunks. The attack is easier to carry out over TLS because TLS records are decrypted and surfaced individually as",
+      "link": "https://github.com/advisories/GHSA-25qv-j4h4-x525"
+    },
+    {
+      "id": "GHSA-x3pc-7mcg-p4r2",
+      "title": "minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap",
+      "published": "2026-12-31T00:18:32Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nThe top-level `minimatch()` function stores every compiled `Minimatch` object in a module-global cache. Release 11.0.8 added `cacheWeight()` to stop the cache retaining large brace expansions (GHSA-hqmv-qgp3-jx75 / CVE-2026-140007). `cacheWeight()` sums the pattern length and the lengths",
+      "link": "https://github.com/advisories/GHSA-x3pc-7mcg-p4r2"
+    },
+    {
+      "id": "GHSA-4v6q-hvv7-49h9",
+      "title": "Puma: Memory exhaustion with SSL connections",
+      "published": "2026-12-31T00:15:16Z",
+      "ecosystem": "rubygems",
+      "summary": "### Impact\n\nAn unauthenticated client can cause excessive memory use in a Puma process with an SSL binding, with no limit, until `first_data_timeout` closes the connection.\n\nWhen OpenSSL hits a fatal error while reading a TLS record, Puma's `MiniSSL` C extension checks `SSL_want_read()` before `SSL_",
+      "link": "https://github.com/advisories/GHSA-4v6q-hvv7-49h9"
+    },
+    {
+      "id": "GHSA-86xc-wrr9-xmmq",
+      "title": "Puma: pumactl does not verify the TLS identity of SSL control servers",
+      "published": "2026-12-31T00:14:48Z",
+      "ecosystem": "rubygems",
+      "summary": "### Impact\n\nAn attacker on the network path between `pumactl` and a Puma control server reached over `ssl://` can steal the control token and use it to stop, restart, or inspect Puma.\n\n`pumactl` support for `ssl://` control URLs was added in v4.3.0 ([#2052](https://github.com/puma/puma/pull/2052)).\n",
+      "link": "https://github.com/advisories/GHSA-86xc-wrr9-xmmq"
+    },
+    {
+      "id": "GHSA-cpqq-22v3-2wfm",
+      "title": "SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)",
+      "published": "2026-12-30T21:44:40Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\nSGLang's weight-transfer endpoints let an HTTP caller do two things:\n\n- enroll an address it controls as a member of the distributed process group, and then have the server broadcast every model weight to it;\n- push weights into the served model.\n\nBefore 1.0.0 these endpoints needed no ",
+      "link": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm"
+    },
+    {
+      "id": "GHSA-r8xv-p3w3-58q4",
+      "title": "SGLang: `/server_info` discloses the configured API keys (CVE-2026-15977)",
+      "published": "2026-12-30T21:36:24Z",
+      "ecosystem": "pip",
+      "summary": "### Summary\n\nSGLang's `/server_info` and deprecated `/get_server_info` endpoints returned sensitive configuration values, including API keys and, when configured, the SSL key-file password.\n\nFrom 0.5.20, the response also included the original launch command, which could contain these credentials.\n\n",
+      "link": "https://github.com/advisories/GHSA-r8xv-p3w3-58q4"
+    },
+    {
+      "id": "GHSA-ph72-6qx5-m2gq",
+      "title": "Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings",
+      "published": "2026-12-30T21:25:41Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\nIn glob 15.0.3, `src/walker.ts` `#matchEmit` builds the internal ignore pattern for `includeChildMatches:false` by interpolating the literal directory name without escaping glob magic:\n\n```ts\nconst ign = `${e.relativePosix()}/**`\nthis.#ignore.add(ign)\n```\n\nA directory whose name contains ",
+      "link": "https://github.com/advisories/GHSA-ph72-6qx5-m2gq"
+    },
+    {
+      "id": "GHSA-7r39-x8rp-x2hf",
+      "title": "debug: Remote debugger cookie is not checked for some kinds of clients",
+      "published": "2026-12-30T21:23:36Z",
+      "ecosystem": "rubygems",
+      "summary": "### Impact\n\nWhen the remote debugger is opened with a connection cookie (`--cookie`, `RUBY_DEBUG_COOKIE`, or the `cookie:` option of `DEBUGGER__.open`), the cookie is not checked for some kinds of clients. Such a client can connect without the cookie and execute arbitrary Ruby code in the debuggee p",
+      "link": "https://github.com/advisories/GHSA-7r39-x8rp-x2hf"
+    },
+    {
+      "id": "GHSA-wg5r-4h8f-3w25",
+      "title": "debug: Remote rdbg cookie can be bypassed by sending the unauthenticated '-' sentinel",
+      "published": "2026-12-30T21:22:44Z",
+      "ecosystem": "rubygems",
+      "summary": "### Impact\n\nWhen the remote debugger is opened with a connection cookie (`--cookie`, `RUBY_DEBUG_COOKIE`, or the `cookie:` option of `DEBUGGER__.open`), a client can connect without knowing the cookie because of an improper check of the greeting message. The connected client gets a full debugger ses",
+      "link": "https://github.com/advisories/GHSA-wg5r-4h8f-3w25"
+    },
+    {
+      "id": "GHSA-w7p6-25gg-jppr",
+      "title": "ws: DoS via uncaught TypeError when parsing WebSocket frames",
+      "published": "2026-12-30T21:17:40Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nA peer can crash the other peer's process by sending properly timed frames that trigger a bug resulting in an uncaught `TypeError`.\n\n### Proof of concept\n\n```js\nimport http from 'node:http';\nimport zlib from 'node:zlib';\nimport { Sender, WebSocketServer } from 'ws';\n\nconst wss = new WebS",
+      "link": "https://github.com/advisories/GHSA-w7p6-25gg-jppr"
+    },
+    {
+      "id": "GHSA-rx28-c24h-x234",
+      "title": "ws: Memory exhaustion DoS via retained backing buffers",
+      "published": "2026-12-30T21:10:48Z",
+      "ecosystem": "npm",
+      "summary": "### Impact\n\nA peer can send an incomplete message in fragments and force the other peer to retain a larger backing buffer for each fragment, of which only a few bytes count toward `maxPayload`, keeping those buffers alive until the message completes or memory is exhausted.\n\n### Proof of concept\n\n```",
+      "link": "https://github.com/advisories/GHSA-rx28-c24h-x234"
+    },
+    {
+      "id": "GHSA-c2rc-mfgr-7g6v",
+      "title": "Glob: Absolute `ignore` pattern silently bypassed when the `root` path contains a literal backslash on POSIX",
+      "published": "2026-12-30T21:09:16Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\n`glob` builds absolute `ignore` matchers by rewriting the resolved `root` path into a glob string and re-parsing it with minimatch. That rewrite unconditionally converts every `\\` in the root path to `/`. On POSIX, `\\` is a valid filename character, so a root path containing one is rewr",
+      "link": "https://github.com/advisories/GHSA-c2rc-mfgr-7g6v"
+    },
+    {
+      "id": "GHSA-49wm-jrhm-7jr8",
+      "title": "minimatch: Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `NaN`, and `±Infinity` to the same key for `maxGlobstarRecursion` and `braceExpandMax`",
+      "published": "2026-12-30T21:08:19Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\n`minimatch()` keeps compiled `Minimatch` objects in a module-global cache keyed by the pattern and by `optionsKey(options)`. For a non-default `braceExpandMax` or `maxGlobstarRecursion`, `optionsKey()` returns `JSON.stringify(copyOptions(options))` (`src/index.ts:232`, `src/index.ts:277",
+      "link": "https://github.com/advisories/GHSA-49wm-jrhm-7jr8"
+    },
+    {
+      "id": "GHSA-2mvf-44v5-7m6v",
+      "title": "minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits inherited options that `copyOptions()` passes to the matcher",
+      "published": "2026-12-30T21:07:08Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\n11.0.10 fixed GHSA-3924-r96c-gp9w by giving the matcher a null-prototype copy of the options. That closes the path where an object holding an own `__proto__` key goes to `minimatch()` directly. A function returned by `minimatch.defaults()` can still poison the module-global matcher cache",
+      "link": "https://github.com/advisories/GHSA-2mvf-44v5-7m6v"
+    },
+    {
+      "id": "GHSA-hp5p-9wvv-f553",
+      "title": "Glob: Incomplete fix for CVE-2026-144291 still drops absolute ignore in bundled build when root has braces and windowsPathsNoEscape is set",
+      "published": "2026-12-30T21:04:49Z",
+      "ecosystem": "npm",
+      "summary": "## Summary\n\nThe fix for GHSA-c6wh-w8c3-cv3g (CVE-2026-144291) is incomplete when `windowsPathsNoEscape` (or `allowWindowsEscape: false`) is set. An absolute `ignore` pattern is still silently dropped when the `root`/`cwd` path contains braces, so the excluded file is returned.\n\n`src/ignore.ts` now e",
+      "link": "https://github.com/advisories/GHSA-hp5p-9wvv-f553"
+    },
+    {
+      "id": "GHSA-2xrw-5p2q-h55j",
+      "title": "js-yaml: Uncontrolled Resource Consumption",
+      "published": "2026-12-30T21:02:36Z",
+      "ecosystem": "npm",
+      "summary": "### Summary\n\nUnbounded CPU and memory amplification (quadratic in input size, leading to an uncatchable process crash) when loading a YAML document that uses alias fan-out inside complex (sequence) mapping keys. The key-normalization step stringifies such keys by joining the sequence, and the existi",
+      "link": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j"
+    },
+    {
+      "id": "GHSA-g8jf-9mcc-x4f2",
+      "title": "kamal-proxy has no client connection timeouts, allowing denial of service via slow or idle connections",
+      "published": "2026-12-30T20:57:22Z",
+      "ecosystem": "go",
+      "summary": "### Impact\n\nkamal-proxy is the internet-facing edge proxy for Kamal 2 deployments. Through version 0.10.1, its HTTP and HTTPS listeners (and the optional metrics listener) set no timeouts on client connections. An unauthenticated remote client that stalls while sending request headers, completing a ",
+      "link": "https://github.com/advisories/GHSA-g8jf-9mcc-x4f2"
+    },
+    {
+      "id": "GHSA-g5gj-723m-2f9x",
+      "title": "Kamal Proxy: Path‑based routing bypass",
+      "published": "2026-12-30T20:43:24Z",
+      "ecosystem": "go",
+      "summary": "### Summary\nkamal-proxy selects a backend service by matching the configured `--path-prefix` against the request path exactly as the client sent it. It performs no URI normalization first, and it forwards that same unnormalized path upstream. A request whose path contains empty segments (`//`) or do",
+      "link": "https://github.com/advisories/GHSA-g5gj-723m-2f9x"
+    },
+    {
+      "id": "GHSA-j2f9-w8wh-9ww4",
+      "title": "Scala.js: java.util.UUID.randomUUID() uses an insecure PRNG",
+      "published": "2026-12-30T19:45:15Z",
+      "ecosystem": "maven",
+      "summary": "### Impact\n\nGeneration of insufficiently random numbers in `java.util.UUID.randomUUID()` allows attackers to predict future generated UUIDs via observation of previously generated UUIDs (observing a single generated UUID may be sufficient). Depending on whether and how particular applications expose",
+      "link": "https://github.com/advisories/GHSA-j2f9-w8wh-9ww4"
+    },
+    {
+      "id": "GHSA-rc5x-vh5v-473f",
+      "title": "AVideo has an incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"`",
+      "published": "2026-12-30T19:18:29Z",
+      "ecosystem": "composer",
+      "summary": "# Responsible-disclosure draft — AVideo\n\n**Title:** Incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"` re-enables OS command injection via `$()`/backtick despite `escapeshellarg()`\n\n**Summary**\n\nThe remediation for CVE-2026-45578 (GHSA-xw67-cg5f-4m2r) replaced unsafe single-",
+      "link": "https://github.com/advisories/GHSA-rc5x-vh5v-473f"
+    },
     {
       "id": "GHSA-fqqw-8w82-9whr",
       "title": "HTML Minifier: Template injection through escaped template delimiters that minification decodes",
@@ -622,190 +806,6 @@
       "ecosystem": "npm",
       "summary": "### Summary\n`pki.verifyCertificateChain()` ignored the basicConstraints and keyUsage extensions of a certificate in the CA store if it issued the last certificate of a chain and was not in the chain itself. Certificates issued by a certificate that is not a CA, or below a CA whose pathLenConstraint ",
       "link": "https://github.com/advisories/GHSA-j9p8-jr9h-jf4f"
-    },
-    {
-      "id": "GHSA-9qhm-wq3j-j774",
-      "title": "Forge: Host name check of forge.http ignores the names in subjectAltName",
-      "published": "2026-12-28T21:48:26Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nThe default certificate check of `forge.http` compared the host of a URL only with the subject's common name (CN), and ignored subjectAltName. A CA with name constraints could issue a certificate that was accepted for a host outside of its constraints. Fixed in node-forge 1.5.0.\n\n### Det",
-      "link": "https://github.com/advisories/GHSA-9qhm-wq3j-j774"
-    },
-    {
-      "id": "GHSA-q5xr-2c22-5qfr",
-      "title": "Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data",
-      "published": "2026-12-28T21:29:37Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n`util.decode64()` decoded a misplaced \"=\" to a character that is not a byte. By changing the PEM data of a certificate, without any key, an attacker could change what node-forge reads while the signature still verified. Fixed in node-forge 1.4.6.\n\n### Details\n`util.decode64()`, which is ",
-      "link": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr"
-    },
-    {
-      "id": "GHSA-cr65-7wx4-q5vw",
-      "title": "Forge: X.509 name constraints bypass via multi-valued RDNs in directory names",
-      "published": "2026-12-28T21:28:48Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n`pki.verifyCertificateChain()` compared directory names with name constraints without the boundaries of their relative distinguished names (RDNs). A certificate with a name outside of a permitted subtree, or inside of an excluded one, could be accepted. Fixed in node-forge 1.4.6.\n\n### De",
-      "link": "https://github.com/advisories/GHSA-cr65-7wx4-q5vw"
-    },
-    {
-      "id": "GHSA-98gj-8653-gqjx",
-      "title": "TYPO3 CMS: Information Disclosure in Form Framework",
-      "published": "2026-12-28T21:27:59Z",
-      "ecosystem": "composer",
-      "summary": "### Problem\nFiles uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was s",
-      "link": "https://github.com/advisories/GHSA-98gj-8653-gqjx"
-    },
-    {
-      "id": "GHSA-h42g-x9f9-rgvr",
-      "title": "Validator has remote code execution in the checker service through request-supplied schemas",
-      "published": "2026-12-28T20:30:37Z",
-      "ecosystem": "maven",
-      "summary": "### Impact\n\nWhen the checker runs as a web service — `nu.validator.servlet.Main`, `vnu.war`, or the Docker image — an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read.\n\nThe service’s `schema` and `preset` ",
-      "link": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr"
-    },
-    {
-      "id": "GHSA-v27q-xm59-5w47",
-      "title": "Forge: Certificates can be issued for a different name if a name has characters above 0xFF",
-      "published": "2026-12-28T20:08:10Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nIf a subject, issuer or alternative name had a character above 0xFF, node-forge wrote only the low byte of that character to a certificate. For example, a certificate for \"adm\\u0169n\" was issued for \"admin\". Fixed in node-forge 1.4.6.\n\n### Details\n`cert.setSubject()` and `cert.setIssuer(",
-      "link": "https://github.com/advisories/GHSA-v27q-xm59-5w47"
-    },
-    {
-      "id": "GHSA-9q7f-p82q-6r7x",
-      "title": "Tapflow: Unauthenticated relay crash from a truncated multipart upload",
-      "published": "2026-12-28T19:09:33Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nA client that can reach the relay port can stop the relay process without signing in, ending every session on it.\n\n### Impact\nUpload handlers listened for errors on the multipart parser but not on each file's stream. A request body that ends inside a file part makes the parser destroy th",
-      "link": "https://github.com/advisories/GHSA-9q7f-p82q-6r7x"
-    },
-    {
-      "id": "GHSA-x376-cmxx-85c7",
-      "title": "python-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match",
-      "published": "2026-12-28T19:07:13Z",
-      "ecosystem": "pip",
-      "summary": "### Vendor advisory\n\n**Fixed in python-arango-async 1.2.4.**\n\nAffected: python-arango-async 0.0.1 through 1.2.3. This is the same defect as GHSA-p3g4-mcgr-866r in python-arango (affected 7.6.1 through 8.3.3, fixed in 8.3.4).\n\n### Details\n\n`StandardCollection._build_filter_conditions` in `arangoasync",
-      "link": "https://github.com/advisories/GHSA-x376-cmxx-85c7"
-    },
-    {
-      "id": "GHSA-6x7h-hm8p-xch9",
-      "title": "MantisBT: Authorization bypass in mc_issue_note_update due to boolean coercion of Integer threshold",
-      "published": "2026-12-28T19:06:08Z",
-      "ecosystem": "composer",
-      "summary": "The mc_issue_note_update() function in the SOAP API has a broken authorization check. The code retrieves _bugnote_user_edit_threshold_ using config_get() as an integer, then uses it in a boolean context with `!$t_user_can_update_own_bugnote`, which always evaluates to false so the access denial cond",
-      "link": "https://github.com/advisories/GHSA-6x7h-hm8p-xch9"
-    },
-    {
-      "id": "GHSA-jpf2-wjmq-x6cf",
-      "title": "MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying",
-      "published": "2026-12-28T19:05:10Z",
-      "ecosystem": "composer",
-      "summary": "### Summary\n\nA low-privileged user can clone a public issue, copying attachments linked to private notes on the parent issue that they do not have access to. These copied attachments lose their association with the private note and become public.\n\nHidden parent notes are also copied into the child i",
-      "link": "https://github.com/advisories/GHSA-jpf2-wjmq-x6cf"
-    },
-    {
-      "id": "GHSA-9p8q-vwgp-hx32",
-      "title": "MantisBT: Unauthorized attachments deletion by owner without access to the Issue",
-      "published": "2026-12-28T19:03:59Z",
-      "ecosystem": "composer",
-      "summary": "Because of incorrect access checks, when *$g_allow_delete_own_attachments* configuration is ON, an attachment's owner (i.e. the user who uploaded it) is able to delete their file, even after having lost access to the parent Issue (e.g. if it has been made private or moved to another project). \n\nThe ",
-      "link": "https://github.com/advisories/GHSA-9p8q-vwgp-hx32"
-    },
-    {
-      "id": "GHSA-5xh9-366r-7965",
-      "title": "MantisBT: Custom-field write-access control bypass via group actions",
-      "published": "2026-12-28T18:46:24Z",
-      "ecosystem": "composer",
-      "summary": "The bulk group-action handler *bug_actiongroup.php* processes custom field update action (`CUSTOM`) without verifying that the actor has write access to the targeted custom field, allowing any user to overwrite the value of any custom field attached to any issue they have read access to, including t",
-      "link": "https://github.com/advisories/GHSA-5xh9-366r-7965"
-    },
-    {
-      "id": "GHSA-3rhv-q43w-vpjg",
-      "title": "Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit",
-      "published": "2026-12-28T18:43:56Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nPOST /api/v1/auth/login reads the complete request body into memory before checking credentials, without a body size limit. In a test with a 768 MiB memory limit, an unauthenticated request caused the relay process to be killed and its HTTP endpoint to stop responding.\n\n### Details\n\n`Re",
-      "link": "https://github.com/advisories/GHSA-3rhv-q43w-vpjg"
-    },
-    {
-      "id": "GHSA-jj96-5xwq-j8mx",
-      "title": "Tapflow: Authenticated users can exhaust relay disk space through unbounded recording uploads",
-      "published": "2026-12-28T18:43:11Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nAny signed-in user, including a Viewer, can upload recordings of unlimited size to the relay, and no upload route checks the free space left on the data volume. Repeated uploads can fill the volume that also holds the SQLite database, after which writes such as creating an app or upload",
-      "link": "https://github.com/advisories/GHSA-jj96-5xwq-j8mx"
-    },
-    {
-      "id": "GHSA-8vcw-c7rf-mfwq",
-      "title": "Forge: X.509 name constraints are not applied to SmtpUTF8Mailbox names",
-      "published": "2026-12-28T18:16:54Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n`pki.verifyCertificateChain()` didn't apply rfc822Name name constraints to mail addresses in SmtpUTF8Mailbox names in subjectAltName. A CA that is constrained to some mail domains could issue certificates for addresses in others. Fixed in node-forge 1.5.0.\n\n### Details\nSmtpUTF8Mailbox (R",
-      "link": "https://github.com/advisories/GHSA-8vcw-c7rf-mfwq"
-    },
-    {
-      "id": "GHSA-4f24-j528-49r3",
-      "title": "Forge: Certificates can be changed without invalidating their signature through another encoding",
-      "published": "2026-12-28T17:00:10Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nnode-forge verified the signature of a certificate over a new DER encoding of the parsed certificate instead of the received bytes. Without any key, an attacker could change the encoding of a certificate, including its `serialNumber`, while the signature still verified. Fixed in node-for",
-      "link": "https://github.com/advisories/GHSA-4f24-j528-49r3"
-    },
-    {
-      "id": "GHSA-wm65-64rq-rh8r",
-      "title": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
-      "published": "2026-12-23T22:00:01Z",
-      "ecosystem": "pip",
-      "summary": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the ",
-      "link": "https://github.com/advisories/GHSA-wm65-64rq-rh8r"
-    },
-    {
-      "id": "GHSA-f37j-mqhm-fvh9",
-      "title": "Novu: Environment-scoped API keys can read sibling-environment workflows",
-      "published": "2026-12-23T19:16:05Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\nAn environment-scoped API key can read a workflow that belongs to a different environment in the same organization by passing that environment's id in a query parameter. The workflow read path checks only that the environment belongs to the caller's organization, and does not apply the e",
-      "link": "https://github.com/advisories/GHSA-f37j-mqhm-fvh9"
-    },
-    {
-      "id": "GHSA-wppr-qmp4-w627",
-      "title": "line/liff: DOM-based cross-site scripting",
-      "published": "2026-12-23T16:07:59Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nLIFF SDK versions 2.20.0 through 2.31.0 contain a DOM-based cross-site scripting (XSS) vulnerability. If a user opens a specially crafted URL in an external browser, arbitrary JavaScript may execute in the origin of the affected LIFF application's endpoint.\n\n### Impact\n\nDepending on the",
-      "link": "https://github.com/advisories/GHSA-wppr-qmp4-w627"
-    },
-    {
-      "id": "GHSA-4pqj-3c56-5fqq",
-      "title": "OpenClaw : Workspace dotenv files could override provider credentials",
-      "published": "2026-12-22T22:46:54Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nWorkspace dotenv files could override provider credentials. In affected versions, a lower-trust caller or configured input path could expose data or credentials that should have remained within the trusted boundary.\n\nThis advisory is scoped to the named feature and configuration. It doe",
-      "link": "https://github.com/advisories/GHSA-4pqj-3c56-5fqq"
-    },
-    {
-      "id": "GHSA-crg9-c62w-j2p5",
-      "title": "OpenClaw : OpenShell filesystem mutations could race path validation",
-      "published": "2026-12-22T22:46:23Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nOpenShell filesystem mutations could race path validation. In affected versions, `remove`, `mkdir`, or `rename` could act on a different filesystem target after OpenClaw completed its sandbox path-safety check.\n\nThis advisory is scoped to OpenShell local mirror mutations during a concur",
-      "link": "https://github.com/advisories/GHSA-crg9-c62w-j2p5"
-    },
-    {
-      "id": "GHSA-q9j5-4xr6-xqqw",
-      "title": "OpenClaw: Group activation changes could omit owner authorization",
-      "published": "2026-12-22T22:45:48Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nGroup activation changes could omit owner authorization. In affected versions, an authorized non-owner channel sender could change whether a group required mention-based activation.\n\nThis advisory is scoped to persistent `/activation` policy changes. It does not make session presence or",
-      "link": "https://github.com/advisories/GHSA-q9j5-4xr6-xqqw"
-    },
-    {
-      "id": "GHSA-8xxh-v4vc-qvm4",
-      "title": "OpenClaw : Cron tool could accept mixed-case command payloads",
-      "published": "2026-12-22T22:45:16Z",
-      "ecosystem": "npm",
-      "summary": "### Summary\n\nCron tool could accept mixed-case command payloads. In affected versions, a mixed-case payload kind could pass the agent-facing shell-execution guard and later normalize into a command job.\n\nThis advisory is scoped to cron jobs created or edited through the model-facing `cron` tool. Dir",
-      "link": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4"
     }
   ]
 }
